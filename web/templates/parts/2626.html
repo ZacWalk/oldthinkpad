@@ -1,0 +1,4742 @@
+{% extends "base.html" %}
+{% block title %}ThinkPad 390 / 390E (MT 2626) – EPRM Service Reference{% endblock %}
+{% block content %}
+  {% if related_pdfs %}
+    <aside class="related-pdfs">
+      <h2>Related Service Manuals &amp; Brochures</h2>
+      <ul>
+        {% for d in related_pdfs %}
+          <li>
+            <a href="/static/pdf/{{ d.filename }}" target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>{{ d.title or d.filename }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+  {% raw %}
+    <div class="mt-layout">
+      <aside class="mt-toc-side" aria-label="Table of contents">
+        <nav class="mt-toc-nav" aria-label="Document contents">
+          <p class="mt-toc-heading">Contents</p>
+          <div class="toc-block">
+            <p>
+              <a href="#product-overview">Product Overview (TP i Series)</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#checkout-guide">Checkout Guide</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#running-the-diagnostics">Running the Diagnostics</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#symptom-to-fru-index">Symptom-to-FRU Index</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#numeric-error-codes">Numeric Error Codes</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#no-beep-symptoms">No Beep Symptoms</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#intermittent-problems">Intermittent Problems</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#fru-removals-and-replacements">FRU Removals and Replacements</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#power-system-checkout">Power System Checkout</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#drive-and-diskette-compatibility-matrix">Drive and Diskette Compatibility Matrix</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#fn-key-combinations">Fn Key Combinations</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#introduction">Introduction</a>
+            </p>
+          </div>
+        </nav>
+      </aside>
+      <main class="mt-doc">
+        <header class="mt-header">
+          <span class="mt-cat">ThinkPad Laptops</span>
+          <h1>ThinkPad 390 / 390E</h1>
+          <p class="mt-sub">
+            Machine Type <strong>2626</strong>
+            · 1998-99    · 52 sections
+          </p>
+          <p class="mt-blurb">ThinkPad 390 and 390E mainstream notebooks.</p>
+          <div class="mt-docs">
+            <h3>Related Documents</h3>
+            <ul>
+              <li>
+                <a href="/static/pdf/37l5153.pdf">Hardware Maintenance Manual: 37L5153</a>
+              </li>
+              <li>
+                <a href="/static/pdf/390hmm.pdf">Hardware Maintenance Manual: 390</a>
+              </li>
+            </ul>
+          </div>
+        </header>
+        <section class="doc-group" id="group-overview">
+          <article class="doc-section" id="product-overview">
+            <h3 class="doc-section-title">
+              Product Overview (TP i Series) <a class="anchor-link"
+    href="#product-overview"
+    aria-label="Permalink to Product Overview (TP i Series)">#</a>
+            </h3>
+            <div class="page-body">
+              <p class="custom-intro">
+                The ThinkPad 390 and 390E are flexible desktop-replacement laptops featuring integrated floppy and CD-ROM drives.
+              </p>
+              <p>
+                <strong>Product Overview</strong>
+              </p>
+              <p>The following shows an overview of the system features of the computer.</p>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Processor</td>
+                    <td>TP 390/i Series 1700<br />° Intel® Pentium® MMX ™ processor 233 MHz, L2 cache<br />° Intel® Pentium® II processor 233 MHz, L2 cache<br />° Intel® Pentium® II processor 266 MHz, L2 cache<br />TP 390E<br />° Intel® Mobile Pentium® II processor 300 MHz, L2 cache<br />° Intel® Mobile Pentium® II processor 333 MHz, L2 cache<br />° Intel® Mobile Celeron ™ processor 300 MHz, L2 cache</td>
+                  </tr>
+                  <tr>
+                    <td>Bus architecture</td>
+                    <td>PCI Bus</td>
+                  </tr>
+                  <tr>
+                    <td>Memory</td>
+                    <td>2 DIMM slots, no memory on the planar board<br />32 MB, 64 MB or 128 MB DIMM card (max. 256 MB)</td>
+                  </tr>
+                  <tr>
+                    <td>CMOS RAM</td>
+                    <td>114 bytes + 4 Kbytes</td>
+                  </tr>
+                  <tr>
+                    <td>Video</td>
+                    <td>° 12.1-inch, 64K colors, 800x600 pixel TFT color LCD<br />° 13.3-inch, 64K colors, 1024x768 pixel TFT color LCD<br />° 14.1-inch, 64K colors, 1024x768 pixel TFT color LCD</td>
+                  </tr>
+                  <tr>
+                    <td>Audio</td>
+                    <td>° 16-bit audio<br />° Internal stereo speakers<br />° Internal microphone<br />° Wavetable MIDI</td>
+                  </tr>
+                  <tr>
+                    <td>Diskette drive</td>
+                    <td>1.44MB (3-mode), 3.5-inch</td>
+                  </tr>
+                  <tr>
+                    <td>Hard disk drive</td>
+                    <td>TP 390/i Series 1700<br />° 3.2 GB, 2.5-inch, IDE interface<br />° 4.0 GB, 2.5-inch, IDE interface<br />TP 390E<br />° 3.2 GB, 2.5-inch, IDE interface<br />° 4.0 GB, 2.5-inch, IDE interface<br />° 6.4 GB, 2.5-inch, IDE interface<br />° 10.0 GB, 2.5-inch, IDE interface</td>
+                  </tr>
+                  <tr>
+                    <td>CD-ROM drive</td>
+                    <td>TP 390/i Series 1700<br />5.25-inch, 20X speed, E-IDE interface<br />TP 390E<br />5.25-inch, 24X speed, E-IDE interface</td>
+                  </tr>
+                  <tr>
+                    <td>I/O ports</td>
+                    <td>° External monitor<br />° Headphone/line-out<br />° Line-in<br />° Microphone-in<br />° Mouse/keyboard<br />° Parallel<br />° Serial<br />° USB<br />° RJ11</td>
+                  </tr>
+                  <tr>
+                    <td>Infrared transfer</td>
+                    <td>IrDA 1.1</td>
+                  </tr>
+                  <tr>
+                    <td>Internal modem</td>
+                    <td>56Kbps (depends on the model) PCI</td>
+                  </tr>
+                  <tr>
+                    <td>PC Card (PCMCIA)</td>
+                    <td>One Type III or two Type II CardBus, ZV port support</td>
+                  </tr>
+                  <tr>
+                    <td>AC Adapter</td>
+                    <td>56-Watt type</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-checkout">
+          <article class="doc-section" id="checkout-guide">
+            <h3 class="doc-section-title">
+              Checkout Guide <a class="anchor-link"
+    href="#checkout-guide"
+    aria-label="Permalink to Checkout Guide">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> The diagnostic tests are intended to test only IBM
+                products. Non-IBM products, prototype cards, or modified options can give false
+                errors and invalid system responses.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> To run the diagnostics, refer to <a href="#running-the-diagnostics">'Running the Diagnostics'</a>
+              </p>
+            </div>
+            <div class="page-body">
+              <p class="custom-intro">
+                The ThinkPad 390 and 390E are flexible desktop-replacement laptops featuring integrated floppy and CD-ROM drives.
+              </p>
+              <p>Use the following procedure as a guide for computer problems.</p>
+              <p>
+                <strong>Note:</strong> The diagnostic tests are intended to test only IBM
+                products. Non-IBM products, prototype cards, or modified options can give false
+                errors and invalid system responses.
+              </p>
+              <ol>
+                <li>
+                  <p>
+                    Obtain the failing symptoms in as much detail as possible.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Verify the symptoms by attempting to recreate the failure by
+                     running the diagnostic test or by repeating the same operation.
+                  </p>
+                  <ul>
+                    <li>
+                      <p>
+                        <strong>Note:</strong> To run the diagnostics, refer to <a href="#running-the-diagnostics">'Running the Diagnostics'</a>
+                      </p>
+                    </li>
+                    <li>
+                      <p>
+                        Use the following table with the verified symptom to determine which page to go to.
+                         Search the symptoms column and find the description that best matches your symptom,
+                         then go to the page shown in the "Go to" column.
+                      </p>
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptoms (Verified)</strong>
+                    </th>
+                    <th>Go to</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Power failure.</td>
+                    <td>
+                      <a href="#power-system-checkout">'Power System Checkout'</a>, then use table
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>(The power-on indicator</td>
+                    <td>
+                      in <a href="#power-related-symptoms">'Power Related Symptoms'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>does not go on or stay on.)</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>POST does not complete.</td>
+                    <td>
+                      <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>, then use table in
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>No beeps or error</td>
+                    <td>
+                      <a href="#no-beep-symptoms">'No Beep Symptoms'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>codes/messages are indicated.</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>POST beeps, but no error</td>
+                    <td>
+                      <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>codes are displayed.</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>POST detected an error and</td>
+                    <td>
+                      <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>, then use table in
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>displayed numeric error codes.</td>
+                    <td>
+                      <a href="#numeric-error-codes">'Numeric Error Codes'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The diagnostic test detected</td>
+                    <td>
+                      <a href="#running-the-diagnostics">'Running the Diagnostics'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>an error and displayed a FRU code.</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Other symptoms (such as</td>
+                    <td>
+                      <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>LCD display problems).</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Symptoms cannot be recreated</td>
+                    <td>Use the customer-reported symptoms, and go to</td>
+                  </tr>
+                  <tr>
+                    <td>(intermittent problems).</td>
+                    <td>
+                      <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-diagnostics">
+          <article class="doc-section" id="running-the-diagnostics">
+            <h3 class="doc-section-title">
+              Running the Diagnostics <a class="anchor-link"
+    href="#running-the-diagnostics"
+    aria-label="Permalink to Running the Diagnostics">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                For <strong><em>ThinkPad 390E</em></strong> - (2626), see &gt; <a href="#pc-doctor-system-diagnostic"><strong>PC Doctor System Diagnostics</strong></a>
+              </p>
+              <p>
+                For <strong><em>ThinkPad 390/i Series 1700</em></strong> - (2626, 2627)
+              </p>
+              <p>The Diagnostic Program Diskette contains the following seven programs:</p>
+              <ul>
+                <li>
+                  <p>
+                    <a href="#pqa-system-diagnostics"><strong>PQA System Diagnostics</strong></a>
+                  </p>
+                </li>
+                <li>Audio Resource and Speaker-out Test</li>
+                <li>PCMCIA WrapCard Test</li>
+                <li>Modem Dial and Data Transfer Test</li>
+                <li>FIR Data Transfer Test</li>
+                <li>USB Connect/Disconnect Test</li>
+                <li>Fan Diagnostics</li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="pqa-system-diagnostics">
+            <h3 class="doc-section-title">
+              PQA System Diagnostics <a class="anchor-link"
+    href="#pqa-system-diagnostics"
+    aria-label="Permalink to PQA System Diagnostics">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Some test items require tools as shown below:
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>PQA System Diagnostics</strong> - TP 390/i Series 1700
+              </p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+                  <strong>Attention</strong> Before running the PQA Diagnostic Program,
+                make sure that the write enable tab of the Diagnostic Program Diskette is set to enable.
+              </p>
+              <p>
+                <strong>Note:</strong> Some test items require tools as shown below:
+              </p>
+              <ul>
+                <li>FDD: Erasable 2HD diskette</li>
+                <li>
+                  Parallel: Wrap plug (P/N <strong>72X8546</strong>)
+                </li>
+                <li>
+                  Serial: Wrap plug (P/N <strong>72X8546</strong>)
+                </li>
+                <li>
+                  PCMCIA: PC test card (P/N <strong>35G4703</strong>)
+                </li>
+                <li>CD-ROM: Any data and audio CDs</li>
+                <li>
+                  Diagnostics Diskette (P/N <strong>10L9942</strong>)
+                </li>
+                <li>
+                  CE Utility Diskette (P/N <strong>10L9947</strong>)
+                </li>
+              </ul>
+              <p>
+                Boot from the Diagnostic Program Diskette and select <strong>PQA System Diagnostics Program</strong> from PC DOS 7.0
+                Startup Menu.
+              </p>
+              <p>The PQA main menu appears on the screen.</p>
+              <p>
+                <img alt="2600_6" src="/static/images/parts/766bf5ac50a8.gif" />
+              </p>
+              <p>
+                Press the <strong>left and right arrow keys</strong> to move around the main menu.
+              </p>
+              <p>
+                Press <strong>Enter</strong> to enable the selected option.
+              </p>
+              <p>The main options are Diag, Result, SysInfo, Option and Exit.</p>
+              <p>The Diag option lets you select testing items and testing times.</p>
+              <p>The following screen appears when you select Diag from the main menu.</p>
+              <p>
+                <img alt="2600_5" src="/static/images/parts/99d7c0c47475.gif" />
+              </p>
+              <p>This screen allows you to specify the number of tests to perform.</p>
+              <p>The options are as follows:</p>
+              <ul>
+                <li>Manual Test performs a single test and manually checks the selected test items in sequence.</li>
+                <li>Auto Test performs multiple tests and auto-checks the selected test items in sequence.</li>
+              </ul>
+              <p>The screen below appears if you select Auto Test.</p>
+              <p>
+                <img alt="2600_7" src="/static/images/parts/f1eb3a703a80.gif" />
+              </p>
+              <p>
+                Specify the desired number of tests and press <strong>Enter</strong>.
+              </p>
+              <p>After you specify the number of tests to perform, the screen shows a list of test items (see below).</p>
+              <p>
+                <img alt="2600_8" src="/static/images/parts/ef5c9cc8ce97.gif" />
+              </p>
+              <p>
+                Press the <strong>up and down arrow keys</strong> to move the highlight bar from one item to another.
+              </p>
+              <p>
+                Press <strong>Space</strong> to enable or disable the item. The <strong>&gt;</strong> mark indicates that there
+                are available sub-options. Press Enter to view the available sub-options of each selected item.
+              </p>
+              <p>
+                Press <strong>Esc</strong> to close the submenu.
+              </p>
+              <p>
+                The right corner screen information gives you the available function keys and the
+                specified test number.
+              </p>
+              <ul>
+                <li>Space enables/disables the item.</li>
+                <li>Esc exits the program.</li>
+                <li>F1 accesses help.</li>
+                <li>F2 tests the selected item(s).</li>
+                <li>Enter opens the available suboptions.</li>
+                <li>Test Times show the number of tests to perform.</li>
+              </ul>
+              <p>
+                <strong>PQA Diagnostic Program Error Codes and Messages</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Message</th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>16XX</strong>
+                    </td>
+                    <td>Backup battery error</td>
+                    <td>Backup battery (RTC)</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>1XXX</strong>
+                    </td>
+                    <td>CPU or planar board error</td>
+                    <td>° Reload BIOS default setting. ° CPU card ° Planar board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>2XXX</strong>
+                    </td>
+                    <td>Memory error</td>
+                    <td>° Reconnect PU card. ° DIMM ° Planar board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>3XXX</strong>
+                    </td>
+                    <td>Keyboard error</td>
+                    <td>° Reseat keyboard. ° Keyboard ° Planar board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>4XXX</strong>
+                    </td>
+                    <td>Video error</td>
+                    <td>Planar board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>5XXX</strong>
+                    </td>
+                    <td>Parallel port error</td>
+                    <td>Planar board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>6XXX</strong>
+                    </td>
+                    <td>Serial port or planar board error</td>
+                    <td>Planar board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>7XXX</strong>
+                    </td>
+                    <td>Diskette drive error</td>
+                    <td>° Diskette drive (FDD ASM) ° Planar board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>8XXX</strong>
+                    </td>
+                    <td>Hard disk error</td>
+                    <td>° Reload BIOS default  setting ° Hard disk drive ° Planar board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>9XXX</strong>
+                    </td>
+                    <td>CD-ROM error</td>
+                    <td>° Reseat CD-ROM cable. ° CD-ROM drive ° Planar board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>10XXX</strong>
+                    </td>
+                    <td>CPU or planar board error</td>
+                    <td>° CPU card ° Planar board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>11XXX</strong>
+                    </td>
+                    <td>Pointing device error</td>
+                    <td>° Reseat keyboard. ° Keyboard ° Planar board</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="fan-diagnostics">
+            <h3 class="doc-section-title">
+              Fan Diagnostics <a class="anchor-link"
+    href="#fan-diagnostics"
+    aria-label="Permalink to Fan Diagnostics">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> If the test fails, try reseating the Fan ASM connector or
+                replacing the Fan ASM.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>The system is equipped with sensors to protect against system overheating.</p>
+              <p>
+                By setting the video controller and processor thermal thresholds, the system can turn on the
+                cooling Fan ASM or shut down automatically when temperatures reach the defined threshold parameters.
+              </p>
+              <p>
+                Systems experiencing frequent auto sensor shutdown may need to reset the thermal sensor threshold
+                (refer to <a href="#ce-utility-program-diskette">'Setting the Thermal Sensor'</a>') and execute the fan test to ensure the
+                cooling Fan ASM is operating normally.
+              </p>
+              <p>Follow the steps below to use the Fan Diagnostics program:</p>
+              <ol>
+                <li>Boot from the Diagnostics Program Diskette.</li>
+                <li>Select Fan Diagnostics from PC DOS 7.0 Startup menu.</li>
+                <li>Follow the instructions on the screen to execute the fan diagnostics.</li>
+              </ol>
+              <p>
+                <strong>Note:</strong> If the test fails, try reseating the Fan ASM connector or
+                replacing the Fan ASM.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-symptom_to_fru">
+          <article class="doc-section" id="symptom-to-fru-index">
+            <h3 class="doc-section-title">
+              Symptom-to-FRU Index <a class="anchor-link"
+    href="#symptom-to-fru-index"
+    aria-label="Permalink to Symptom-to-FRU Index">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Perform the FRU replacement or actions in the sequence shown
+                in the FRU/Action columns.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> For IBM devices not supported by diagnostic codes
+                in this ThinkPad computer, see the manual for that device.
+              </p>
+            </div>
+            <div class="page-body">
+              <ul>
+                <li>
+                  <p>
+                    <a href="#numeric-error-codes">Numeric Error Codes</a>
+                  </p>
+                </li>
+                <li>LCD-Related Symptoms</li>
+                <li>Keyboard-Related Symptoms</li>
+                <li>Indicator-Related Symptoms</li>
+                <li>Power-Related Symptoms</li>
+                <li>PC Card (PCMCIA)-Related Symptoms</li>
+                <li>Speaker-Related Symptoms</li>
+                <li>Power Management-Related Symptoms</li>
+                <li>Peripheral-Device-Related Symptom</li>
+              </ul>
+              <p>
+                The Symptom-to-FRU Index lists the symptoms and errors
+                and the possible causes. The most likely cause is listed first.
+              </p>
+              <p>
+                <strong>Note:</strong> Perform the FRU replacement or actions in the sequence shown
+                in the FRU/Action columns.
+              </p>
+              <p>
+                If a FRU replacement does not solve the problem, put the original
+                part back in the computer. Do not replace a non-defective FRU.
+              </p>
+              <p>
+                This index can also be used to help you decide the next possible FRUs to be
+                replaced when servicing a computer.
+              </p>
+              <p>
+                Numeric error codes show the errors detected in POST or system operation (runtime).
+                In the following error codes, X can be any number. If no codes are available, use narrative symptoms.
+              </p>
+              <p>
+                If the symptom is not listed, go to <a href="#undetermined-problems">'Undetermined Problems'</a>.
+              </p>
+              <p>
+                <strong>Note:</strong> For IBM devices not supported by diagnostic codes
+                in this ThinkPad computer, see the manual for that device.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-error_codes">
+          <article class="doc-section" id="numeric-error-codes">
+            <h3 class="doc-section-title">
+              Numeric Error Codes <a class="anchor-link"
+    href="#numeric-error-codes"
+    aria-label="Permalink to Numeric Error Codes">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <img alt="errorpi" src="/static/images/parts/5a0f17aaeab8.gif" />
+                  <strong>Numeric Error Codes</strong>
+              </p>
+              <p>The following is a list of the message that the BIOS can display.</p>
+              <p>
+                Most of them occur during POST. Some of them display information about a hardware device, e.g., the
+                amount of memory installed. Others may indicate a problem with a device, such as the way it has been
+                configured. Following the list are explanations of the messages and remedies for reported problems.
+              </p>
+              <p>
+                If the system fails after you make changes in the Setup menus, reset the computer,
+                enter Setup and install Setup defaults or correct the error.
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>0200</strong>
+                      Failure Fixed Disk
+                    </td>
+                    <td>
+                      1. Reseat hard disk drive.
+                      <br />
+                      2. Load Setup Defaults in BIOS Setup Utility.
+                      <br />
+                      3. Hard disk drive
+                      <br />
+                      4. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0211</strong>
+                      Stuck Key
+                    </td>
+                    <td>
+                      Go to <a href="#keyboard-and-auxiliary-input-device-checkout">'Keyboard and Auxiliary Input Device Checkout'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0211</strong>
+                      Keyboard error
+                    </td>
+                    <td>
+                      Go to <a href="#keyboard-and-auxiliary-input-device-checkout">'Keyboard and Auxiliary Input Device Checkout'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0212</strong>
+                      Keyboard Controller Failed
+                    </td>
+                    <td>
+                      Go to <a href="#keyboard-and-auxiliary-input-device-checkout">'Keyboard and Auxiliary Input Device Checkout'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0213</strong>
+                      Keyboard locked - Unlock key switch
+                    </td>
+                    <td>Unlock external keyboard.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0220</strong>
+                      Monitor type does not match CMOS - Run Setup
+                    </td>
+                    <td>Load Setup Defaults in BIOS Setup Utility.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0230</strong>
+                      Shadow RAM Failed at offset:nnnn
+                    </td>
+                    <td>
+                      1. BIOS ROM
+                      <br />
+                      2. Planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0231</strong>
+                      System RAM Failed at offset:nnnn
+                    </td>
+                    <td>
+                      1. DIMM
+                      <br />
+                      2. Planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0232</strong>
+                      Extended RAM Failed at offset:nnnn
+                    </td>
+                    <td>
+                      1. DIMM
+                      <br />
+                      2. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0250</strong>
+                      System battery is dead - Replace and run SETUP
+                    </td>
+                    <td>
+                      Replace backup battery (RTC) and run BIOS Setup Utility to reconfigure the system time, then reboot the system.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0251</strong>
+                      System CMOS checksum bad - Default configuration used
+                    </td>
+                    <td>
+                      1. Backup battery (RTC)
+                      <br />
+                      2. Run BIOS Setup Utility to reconfigure the system, then reboot the system.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0260</strong>
+                      System timer error
+                    </td>
+                    <td>
+                      1. Backtup battery (RTC)
+                      <br />
+                      2. Run BIOS Setup Utility to reconfigure the system, then reboot the system.
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0270</strong>
+                      Real time clock error
+                    </td>
+                    <td>
+                      1. Backtup battery (RTC)
+                      <br />
+                      2. Run BIOS Setup Utility to reconfigure the system, then reboot the system.
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0280</strong>
+                      Previous boot incomplete - Default configuration used
+                    </td>
+                    <td>
+                      1. Load Setup Defaults in the BIOS Setup Utility.
+                      <br />
+                      2. Backup battery (RTC)
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0281</strong>
+                      Memory size found by POST differed from CMOS
+                    </td>
+                    <td>
+                      1. Load Setup Defaults in the BIOS Setup Utility.
+                      <br />
+                      2. DIMM
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>02B0</strong>
+                      Diskette drive A error
+                    </td>
+                    <td>
+                      1. Check that the drive is defined with the proper diskette type in BIOS Setup Utility.
+                      <br />
+                      2. Go to <a href="#diskette-drive-checkout">'Diskette Drive Checkout'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>02B2</strong>
+                      Incorrect Drive A type - run SETUP
+                    </td>
+                    <td>
+                      1. Check that the drive is defined with the proper diskette type in BIOS Setup Utility.
+                      <br />
+                      2. Go to <a href="#diskette-drive-checkout">'Diskette Drive Checkout'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>02D0</strong>
+                      System cache error - Cache disabled
+                    </td>
+                    <td>
+                      1. CPU card
+                      <br />
+                      2. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>02F0</strong>
+                      CPU ID:
+                    </td>
+                    <td>
+                      1. CPU card
+                      <br />
+                      2. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>02F5</strong>
+                      DMA Test Failed
+                    </td>
+                    <td>
+                      1. DIMM
+                      <br />
+                      2. CPU card
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>02F6</strong>
+                      Software NMI Failed
+                    </td>
+                    <td>
+                      1. DIMM
+                      <br />
+                      2. CPU card
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>02F7</strong>
+                      Fail-Safe Timer NMI Failed
+                    </td>
+                    <td>
+                      1. DIMM
+                      <br />
+                      2. CPU card
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section"
+                   id="pc-doctor-diagnostics-error-codes-and-messages">
+            <h3 class="doc-section-title">
+              PC Doctor Diagnostics Error Codes and Messages <a class="anchor-link"
+    href="#pc-doctor-diagnostics-error-codes-and-messages"
+    aria-label="Permalink to PC Doctor Diagnostics Error Codes and Messages">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The following table does not include userinitiated aborts, which display
+                the error type 195.
+              </p>
+              <p>
+                <strong>Error Code 0-199</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>0-199</td>
+                    <td>Y2K</td>
+                    <td>Year 2000 issue detected</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>Backup battery (RTC)</li>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 1-1 to 1-260</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1-1</td>
+                    <td>SMBUS</td>
+                    <td>No SMBUS detected (if iFailNoSmbus=1)</td>
+                  </tr>
+                  <tr>
+                    <td>1-34</td>
+                    <td>DMA</td>
+                    <td>DMA transfer buffer allocate</td>
+                  </tr>
+                  <tr>
+                    <td>1-198</td>
+                    <td>SMBUS</td>
+                    <td>No SMBUS detected (if iFailNoSmbus=0)</td>
+                  </tr>
+                  <tr>
+                    <td>1-254</td>
+                    <td>DMA</td>
+                    <td>DMA transfer</td>
+                  </tr>
+                  <tr>
+                    <td>1-255</td>
+                    <td>DMA</td>
+                    <td>DMA page register</td>
+                  </tr>
+                  <tr>
+                    <td>1-256</td>
+                    <td>DMA</td>
+                    <td>DMA register</td>
+                  </tr>
+                  <tr>
+                    <td>1-260</td>
+                    <td>IRQ</td>
+                    <td>IRQ controller</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 1-286 to 1-300</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1-286</td>
+                    <td>Timer</td>
+                    <td>Timer 0 BIOS timer</td>
+                  </tr>
+                  <tr>
+                    <td>1-287</td>
+                    <td>Timer</td>
+                    <td>Timer 1 RAM refresh</td>
+                  </tr>
+                  <tr>
+                    <td>1-288</td>
+                    <td>Timer</td>
+                    <td>Timer 2</td>
+                  </tr>
+                  <tr>
+                    <td>1-292</td>
+                    <td>CMOS RAM</td>
+                    <td>Pattern test</td>
+                  </tr>
+                  <tr>
+                    <td>1-298</td>
+                    <td>RTC</td>
+                    <td>Time update</td>
+                  </tr>
+                  <tr>
+                    <td>1-299</td>
+                    <td>RTC</td>
+                    <td>Periodic interrupt</td>
+                  </tr>
+                  <tr>
+                    <td>1-300</td>
+                    <td>RTC</td>
+                    <td>Alarm interrupt</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>Check BIOS setting</li>
+                <li>Backup battery (RTC)</li>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 5-16 to 15-36</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>5-16</td>
+                    <td>Video</td>
+                    <td>Memory pattern failed</td>
+                  </tr>
+                  <tr>
+                    <td>5-24</td>
+                    <td>Video</td>
+                    <td>Video page test failed</td>
+                  </tr>
+                  <tr>
+                    <td>5-26</td>
+                    <td>Video</td>
+                    <td>Register failed</td>
+                  </tr>
+                  <tr>
+                    <td>5-199</td>
+                    <td>Video</td>
+                    <td>Could not initialize mode 13H for register test.</td>
+                  </tr>
+                  <tr>
+                    <td>11-2</td>
+                    <td>COM</td>
+                    <td>Timeout sending</td>
+                  </tr>
+                  <tr>
+                    <td>11-13</td>
+                    <td>COM</td>
+                    <td>LCR/MCR fail</td>
+                  </tr>
+                  <tr>
+                    <td>11-14</td>
+                    <td>COM</td>
+                    <td>Internal loopback</td>
+                  </tr>
+                  <tr>
+                    <td>11-15</td>
+                    <td>COM</td>
+                    <td>External loopback</td>
+                  </tr>
+                  <tr>
+                    <td>11-40</td>
+                    <td>COM</td>
+                    <td>No interrupt detected</td>
+                  </tr>
+                  <tr>
+                    <td>11-197</td>
+                    <td>COM</td>
+                    <td>
+                      No FIFO part (can't run FIFO test) IR mode enabled (can't run serial test) No external loopback adapter (if prompt times out)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>11-198</td>
+                    <td>COM</td>
+                    <td>Aborted</td>
+                  </tr>
+                  <tr>
+                    <td>11-286</td>
+                    <td>COM</td>
+                    <td>Baudrate register</td>
+                  </tr>
+                  <tr>
+                    <td>11-290</td>
+                    <td>COM</td>
+                    <td>DLAB</td>
+                  </tr>
+                  <tr>
+                    <td>14-15</td>
+                    <td>LPT</td>
+                    <td>External loopback fail</td>
+                  </tr>
+                  <tr>
+                    <td>14-40</td>
+                    <td>LPT</td>
+                    <td>No interrupt</td>
+                  </tr>
+                  <tr>
+                    <td>14-196</td>
+                    <td>LPT</td>
+                    <td>Test aborted (too many failures)</td>
+                  </tr>
+                  <tr>
+                    <td>14-197</td>
+                    <td>LPT</td>
+                    <td>No loopback (prompt timed out)</td>
+                  </tr>
+                  <tr>
+                    <td>14-250</td>
+                    <td>LPT</td>
+                    <td>Data register</td>
+                  </tr>
+                  <tr>
+                    <td>15-1</td>
+                    <td>USB</td>
+                    <td>Not detected</td>
+                  </tr>
+                  <tr>
+                    <td>15-36</td>
+                    <td>USB</td>
+                    <td>Register failed</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 18-1 to 18-27</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>18-1</td>
+                    <td>PCMCIA</td>
+                    <td>No PCMCIA detected</td>
+                  </tr>
+                  <tr>
+                    <td>18-5</td>
+                    <td>PCMCIA</td>
+                    <td>Incorrect PCMCIA version</td>
+                  </tr>
+                  <tr>
+                    <td>18-9</td>
+                    <td>PCMCIA</td>
+                    <td>Incorrect number of sockets</td>
+                  </tr>
+                  <tr>
+                    <td>18-24</td>
+                    <td>PCMCIA</td>
+                    <td>Index register failed</td>
+                  </tr>
+                  <tr>
+                    <td>18-27</td>
+                    <td>PCMCIA</td>
+                    <td>Socket configuration read error</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>PCMCIA holder</li>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 20-1 to 71-41</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>20-1</td>
+                    <td>PCI</td>
+                    <td>No PCI detected</td>
+                  </tr>
+                  <tr>
+                    <td>20-5</td>
+                    <td>PCI</td>
+                    <td>Incorrect PCI BIOS version</td>
+                  </tr>
+                  <tr>
+                    <td>20-27</td>
+                    <td>PCI</td>
+                    <td>Problem reading PCI configuration</td>
+                  </tr>
+                  <tr>
+                    <td>20-196</td>
+                    <td>PCI</td>
+                    <td>To many PCI errors</td>
+                  </tr>
+                  <tr>
+                    <td>25-14</td>
+                    <td>IDE</td>
+                    <td>Controller data loop</td>
+                  </tr>
+                  <tr>
+                    <td>25-32</td>
+                    <td>IDE</td>
+                    <td>Inquiry data change between reads</td>
+                  </tr>
+                  <tr>
+                    <td>25-195</td>
+                    <td>IDE</td>
+                    <td>User abort</td>
+                  </tr>
+                  <tr>
+                    <td>25-198</td>
+                    <td>IDE</td>
+                    <td>No drive parameters readable Testing parameters out of range</td>
+                  </tr>
+                  <tr>
+                    <td>25-250</td>
+                    <td>IDE</td>
+                    <td>POST/BIST</td>
+                  </tr>
+                  <tr>
+                    <td>25-260</td>
+                    <td>IDE</td>
+                    <td>Read/verify</td>
+                  </tr>
+                  <tr>
+                    <td>25-262</td>
+                    <td>IDE</td>
+                    <td>Seek error</td>
+                  </tr>
+                  <tr>
+                    <td>71-1</td>
+                    <td>SB</td>
+                    <td>
+                      - PNPISA sound card detected,  but not enabled - PCI sound card detected,  but not enabled - Sound card not detected
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>71-11</td>
+                    <td>SB</td>
+                    <td>DSP data loopback failed</td>
+                  </tr>
+                  <tr>
+                    <td>71-40</td>
+                    <td>SB</td>
+                    <td>IRQ test failed</td>
+                  </tr>
+                  <tr>
+                    <td>71-41</td>
+                    <td>SB</td>
+                    <td>DMA test failed</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 75-1</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>20-1</td>
+                    <td>PCI</td>
+                    <td>No PCI detected</td>
+                  </tr>
+                  <tr>
+                    <td>75-1</td>
+                    <td>ACCHARGER</td>
+                    <td>AC Charger not supported</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>DC-DC &amp; BATT board ASM</li>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 89-250 to 89-294</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>89-250</td>
+                    <td>CPU</td>
+                    <td>Math coprocessor</td>
+                  </tr>
+                  <tr>
+                    <td>89-266</td>
+                    <td>CPU</td>
+                    <td>Registers MMX™</td>
+                  </tr>
+                  <tr>
+                    <td>89-278</td>
+                    <td>CPU</td>
+                    <td>Arithmetics</td>
+                  </tr>
+                  <tr>
+                    <td>89-282</td>
+                    <td>CPU</td>
+                    <td>Logical ops</td>
+                  </tr>
+                  <tr>
+                    <td>89-286</td>
+                    <td>CPU</td>
+                    <td>String ops</td>
+                  </tr>
+                  <tr>
+                    <td>89-294</td>
+                    <td>CPU</td>
+                    <td>Exceptions</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>Reload BIOS default setting</li>
+                <li>CPU card</li>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 170-1 to 175-198</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>170-1</td>
+                    <td>LM80/LM81</td>
+                    <td>Chip not detected (iFailNoLm80=1)</td>
+                  </tr>
+                  <tr>
+                    <td>170-27</td>
+                    <td>LM80/LM81</td>
+                    <td>All interrupts masked</td>
+                  </tr>
+                  <tr>
+                    <td>170-198</td>
+                    <td>LM80/LM81</td>
+                    <td>Chip not detected (iFailNoLm80=0)</td>
+                  </tr>
+                  <tr>
+                    <td>170-250</td>
+                    <td>LM80/LM81</td>
+                    <td>Interrupt condition detected</td>
+                  </tr>
+                  <tr>
+                    <td>175-1</td>
+                    <td>LM75/ Max1617 FAN</td>
+                    <td>Chip not detected (iFailNoLm80=1) Fan test not supported No fan detected</td>
+                  </tr>
+                  <tr>
+                    <td>175-198</td>
+                    <td>LM75/ Max1617</td>
+                    <td>Chip not detected (iFailNoLm80=0)</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 175-199</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>175-199</td>
+                    <td>FAN</td>
+                    <td>Fan test failed</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>Fan ASM</li>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 175-250 to 185-262</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>175-250</td>
+                    <td>LM75/ Max1617</td>
+                    <td>Interrupt condition detected</td>
+                  </tr>
+                  <tr>
+                    <td>185-1</td>
+                    <td>RFID/ ALERTPACK</td>
+                    <td>
+                      Asset ID not supported SMBUS not detected (if not required) AlertPack not supported AlertPack not detected (if not required)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>185-2</td>
+                    <td>ALERTPACK</td>
+                    <td>Transmission timeout</td>
+                  </tr>
+                  <tr>
+                    <td>185-5</td>
+                    <td>ALERTPACK</td>
+                    <td>Invalid revision</td>
+                  </tr>
+                  <tr>
+                    <td>185-9</td>
+                    <td>RFID/ ALERTPACK</td>
+                    <td>SMBUS not detected (if required) AlertPack not detected (if required)</td>
+                  </tr>
+                  <tr>
+                    <td>185-16</td>
+                    <td>ALERTPACK</td>
+                    <td>Pattern test</td>
+                  </tr>
+                  <tr>
+                    <td>185-262</td>
+                    <td>RFID/ ALERTPACK</td>
+                    <td>Problem reading EEPROM Bad header checksum Bad area checksum Problem detecting antenna No antenna detected</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 201-1 to 201-198</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>201-1</td>
+                    <td>DIMM</td>
+                    <td>No SMBus detected (iFailNoSmbus=1) No DIMMs detected (iFailNoSmbus=1)</td>
+                  </tr>
+                  <tr>
+                    <td>201-13</td>
+                    <td>DIMM</td>
+                    <td>EEPROM write protect failed (iFailEpWr=1)</td>
+                  </tr>
+                  <tr>
+                    <td>201-25</td>
+                    <td>DIMM</td>
+                    <td>Bad EEPROM checksum</td>
+                  </tr>
+                  <tr>
+                    <td>201-198</td>
+                    <td>DIMM</td>
+                    <td>No SMBus detected (iFailNoSmbus=0)</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>DIMM</li>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 202-1 to 202-18</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>202-1</td>
+                    <td>CACHE</td>
+                    <td>CPU not in correct mode for test</td>
+                  </tr>
+                  <tr>
+                    <td>202-3</td>
+                    <td>CACHE</td>
+                    <td>NMI detected during cache test</td>
+                  </tr>
+                  <tr>
+                    <td>202-18</td>
+                    <td>CACHE</td>
+                    <td>Cache failed random pattern test</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>DIMM</li>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 206-16 to 206-290</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>206-16</td>
+                    <td>FD</td>
+                    <td>Sector pattern test failed</td>
+                  </tr>
+                  <tr>
+                    <td>206-27</td>
+                    <td>FD</td>
+                    <td>Read failure (not able to detect disk size)</td>
+                  </tr>
+                  <tr>
+                    <td>206-198</td>
+                    <td>FD</td>
+                    <td>Not able to detect disk size parameters</td>
+                  </tr>
+                  <tr>
+                    <td>206-262</td>
+                    <td>FD</td>
+                    <td>Read, write or verify failure</td>
+                  </tr>
+                  <tr>
+                    <td>206-290</td>
+                    <td>FD</td>
+                    <td>Seek failed</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>Reseat diskette drive cable</li>
+                <li>Diskette drive (FDD ASM)</li>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 215-1 to 215-254</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>215-1</td>
+                    <td>CDROM</td>
+                    <td>No drive or MSCDEX driver detected</td>
+                  </tr>
+                  <tr>
+                    <td>215-196</td>
+                    <td>CDROM</td>
+                    <td>Too many errors</td>
+                  </tr>
+                  <tr>
+                    <td>215-254</td>
+                    <td>CDROM</td>
+                    <td>Sector read failed</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>Reseat CD-ROM cable</li>
+                <li>CD-ROM drive</li>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 217-14 to 217-262</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>217-14</td>
+                    <td>HD</td>
+                    <td>Controller data loop</td>
+                  </tr>
+                  <tr>
+                    <td>217-32</td>
+                    <td>HD</td>
+                    <td>Inquiry data change between reads</td>
+                  </tr>
+                  <tr>
+                    <td>217-195</td>
+                    <td>HD</td>
+                    <td>User abort</td>
+                  </tr>
+                  <tr>
+                    <td>217-198</td>
+                    <td>HD</td>
+                    <td>No drive parameters readable Testing parameters out of range</td>
+                  </tr>
+                  <tr>
+                    <td>217-250</td>
+                    <td>HD</td>
+                    <td>POST/BIST</td>
+                  </tr>
+                  <tr>
+                    <td>217-260</td>
+                    <td>HD</td>
+                    <td>Read/verify</td>
+                  </tr>
+                  <tr>
+                    <td>217-262</td>
+                    <td>HD</td>
+                    <td>Seek error</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>Reload BIOS default setting</li>
+                <li>Hard disk connector</li>
+                <li>Hard disk drive</li>
+              </ul>
+              <p>
+                <strong>Error Code <strong>301</strong>-250 to <strong>301</strong>-266</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>301</strong>-250
+                    </td>
+                    <td>KBD</td>
+                    <td>Interrupt</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>301</strong>-254
+                    </td>
+                    <td>KBD</td>
+                    <td>POST</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>301</strong>-258
+                    </td>
+                    <td>KBD</td>
+                    <td>Interface</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>Reseat keyboard connector</li>
+                <li>Keyboard</li>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code <strong>304</strong>-1 to <strong>304</strong>-199</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>304</strong>-1
+                    </td>
+                    <td>BATTERY</td>
+                    <td>No battery installed No battery detected</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>304</strong>-199
+                    </td>
+                    <td>BATTERY</td>
+                    <td>General battery failure</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>Battery pack</li>
+                <li>DC-DC &amp; BATT board ASM</li>
+                <li>System board</li>
+              </ul>
+              <p>
+                <strong>Error Code 415-1 to 415-250</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Error Code</th>
+                    <th>Test(s)</th>
+                    <th>Message</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>415-1</td>
+                    <td>MODEM</td>
+                    <td>PNPISA modem detected but not enabled PCI modem detected but not enabled Modem not detected</td>
+                  </tr>
+                  <tr>
+                    <td>415-250</td>
+                    <td>COM/Modem</td>
+                    <td>Modem ATZ No dial tone detected</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>FRU/Action in Sequence:</p>
+              <ul>
+                <li>Reseat Modem card</li>
+                <li>Modem card</li>
+                <li>System board</li>
+              </ul>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-beep_symptoms">
+          <article class="doc-section" id="no-beep-symptoms">
+            <h3 class="doc-section-title">
+              No Beep Symptoms <a class="anchor-link"
+    href="#no-beep-symptoms"
+    aria-label="Permalink to No Beep Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>No beep, power-on indicator on, LCD blank, no POST</td>
+                    <td>
+                      ° Ensure every connector is connected tightly and correctly.
+                      <br />
+                      ° DIMM
+                      <br />
+                      ° Reseat CPU card.
+                      <br />
+                      ° CPU card
+                      <br />
+                      ° System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>No beep, power-on indicator off, LCD blank during POST</td>
+                    <td>
+                      ° Battery ASM
+                      <br />
+                      ° AC Adapter
+                      <br />
+                      ° DC-DC &amp; BATT board ASM
+                      <br />
+                      ° System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>No beep, power-on indicator on, LCD blank during POST</td>
+                    <td>
+                      ° Reseat DIMM.
+                      <br />
+                      ° CPU card
+                      <br />
+                      ° System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>No beep during POST but system runs correctly.</td>
+                    <td>Speaker</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-intermittent">
+          <article class="doc-section" id="intermittent-problems">
+            <h3 class="doc-section-title">
+              Intermittent Problems <a class="anchor-link"
+    href="#intermittent-problems"
+    aria-label="Permalink to Intermittent Problems">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                Intermittent system hang problems can be caused by a variety of reasons that have
+                nothing to do with a hardware defect, such as cosmic radiation, electronic discharge, or
+                software errors.
+              </p>
+              <p>FRU replacement should be considered only when a recurring problem exists.</p>
+              <p>When analyzing an intermittent problem, do the following:</p>
+              <ol>
+                <li>Run the advanced diagnostic test for the planar board in loop mode at least 10 times.</li>
+                <li>If no error is detected, do not replace any FRUs.</li>
+                <li>
+                  If any error is detected, replace the FRU shown by the FRU code..
+                   Rerun the test to verify that no more errors exist.
+                </li>
+              </ol>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-removal_replacement">
+          <article class="doc-section" id="fru-removals-and-replacements">
+            <h3 class="doc-section-title">
+              FRU Removals and Replacements <a class="anchor-link"
+    href="#fru-removals-and-replacements"
+    aria-label="Permalink to FRU Removals and Replacements">#</a>
+            </h3>
+            <div class="page-body">
+              <p>This section contains information about removals and replacements.</p>
+              <ul>
+                <li>
+                  <p>Do not damage any parts. Only certified and trained personnel should service the computer.</p>
+                </li>
+                <li>
+                  <p>
+                    The arrows in this section show the direction of movement to remove a FRU, or to turn a
+                     screw to release the FRU. The arrows are marked in numeric order, in square callout,
+                     to show the correct sequence of removal.
+                  </p>
+                  <ul>
+                    <li>
+                      <p>
+                        When other FRUs must be removed before the failing FRU is removed, they are
+                         listed at the top of the page.
+                      </p>
+                    </li>
+                    <li>
+                      <p>To replace a FRU, reverse the removal procedure and follow any notes that pertain to replacement.</p>
+                      <ul>
+                        <li>When replacing a FRU, use the correct screw size, as shown in the procedures.</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+              <p>
+                <img alt="warnpi" src="/static/images/parts/db715ef89f84.gif" />
+                  <strong><em>Safety Notice 1:</em></strong>
+              </p>
+              <p>
+                Before the computer is powered on after FRU replacement, make sure all screws,
+                springs, or other small parts are in place and are not left loose inside the computer.
+              </p>
+              <p>
+                Verify this by shaking the computer and listening for rattling sounds.
+                Metallic parts or metal flakes can cause electrical short circuit.
+              </p>
+              <p>
+                <strong><em>Safety Notice 4:</em></strong>
+              </p>
+              <p>The lithium battery can cause a fire, explosion, or severe burn.</p>
+              <p>
+                Do not recharge it, remove its polarized connector, disassemble it, heat it above 100°C (212 °F),
+                incinerate it, or expose its cell contents to water.
+              </p>
+              <p>Dispose of the battery as required by local ordinances or regulations.</p>
+              <p>Use only the battery in the appropriate parts listing.</p>
+              <p>Use of an incorrect battery can result in ignition or explosion of the battery.</p>
+              <p>
+                <strong><em>Safety Notice 8:</em></strong>
+              </p>
+              <p>
+                Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets,
+                remove the Battery ASM, and then disconnect any interconnecting cables.
+              </p>
+              <p>
+                An electrostatic discharge (ESD) strap (P/N <strong>6405959</strong>) must be used to establish personal grounding.
+              </p>
+              <hr />
+              <p>Back to</p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-power-and-battery">
+          <article class="doc-section" id="power-system-checkout">
+            <h3 class="doc-section-title">
+              Power System Checkout <a class="anchor-link"
+    href="#power-system-checkout"
+    aria-label="Permalink to Power System Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                To verify the symptom of the problem power on the computer using each of
+                the following power sources:
+              </p>
+              <ol>
+                <li>Remove the battery ASM.</li>
+                <li>Connect the AC Adapter and check that power is supplied.</li>
+                <li>
+                  Disconnect the AC Adapter and install the charged battery ASM, then
+                   check that power is supplied by the battery ASM.
+                </li>
+              </ol>
+              <p>If you suspect a power problem, refer the the appropriate power supply check listed below:</p>
+            </div>
+          </article>
+          <article class="doc-section" id="power-management-features">
+            <h3 class="doc-section-title">
+              Power Management Features <a class="anchor-link"
+    href="#power-management-features"
+    aria-label="Permalink to Power Management Features">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> When battery is low, the battery status indicator blinks orange.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> Before using hibernation mode, you need a hibernation file.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> If you change the memory size, you need to recreate the
+                hibernation file or partition. For partition-based hibernation, use the hibernation
+                utility to delete the partition first before creating a new one.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                Three power management modes are available in the computer system to reduce
+                power consumption and to prolong battery life.
+              </p>
+              <p>
+                <strong>Standby Mode:</strong>
+              </p>
+              <p>In standby mode, the following occurs:</p>
+              <p>
+                For <strong><em>TP 390E</em></strong> - (2626)
+              </p>
+              <ul>
+                <li>The LCD backlight turns off.</li>
+                <li>The audio amplifier turns off. (Fn+F3)</li>
+              </ul>
+              <p>
+                For <strong><em>TP 390/i</em></strong> Series 1700 - (2626, 2627)
+              </p>
+              <ul>
+                <li>The LCD backlight turns off.</li>
+                <li>The hard disk drive motor stops.</li>
+                <li>The audio amplifier turns off. (Fn+F3)</li>
+              </ul>
+              <p>Events that cause the computer to enter standby mode:</p>
+              <ul>
+                <li>Standby mode requested by the Fn key (Fn+F3).</li>
+              </ul>
+              <p>The computer exits standby and resumes operation when any key is pressed.</p>
+              <p>
+                <strong>Suspend Mode:</strong>
+              </p>
+              <p>In suspend mode, the following occurs:</p>
+              <ul>
+                <li>The LCD is powered off.</li>
+                <li>The hard disk drive is powered off.</li>
+                <li>The CPU stops.</li>
+              </ul>
+              <p>Events that cause the computer to enter suspend mode:</p>
+              <ul>
+                <li>Suspend mode requested by the Fn key (Fn+F4).</li>
+                <li>The Lid is closed (BIOS Setup)</li>
+                <li>The specified time has elapsed.</li>
+                <li>Battery low occurs and hibernation conditions are insufficient.
+                  <strong>Note:</strong> When battery is low, the battery status indicator blinks orange.</li>
+                <li>The computer is ejected from the ThinkPad Port Replicator with Advanced Etherjet Feature.</li>
+                <li>The UltraBay FX (Combobay) switch is pressed.</li>
+              </ul>
+              <p>
+                <strong>Notes:</strong>
+              </p>
+              <ol>
+                <li>In the IBM BIOS Setup Utility, the computer can be set to suspend when lid is closed.</li>
+                <li>In the IBM BIOS Setup Utility, the computer can be set to suspend when docked.</li>
+              </ol>
+              <p>The following events cause the computer to resume operation from suspend mode:</p>
+              <ul>
+                <li>The Lid is opened.</li>
+                <li>The real time clock alarm is signaled.</li>
+                <li>The ring indicator (RI) is signaled by a serial device or a PC Card device.</li>
+                <li>The Fn key is pressed.</li>
+                <li>Wake on LAN occurs.</li>
+                <li>Power switch is pressed.</li>
+              </ul>
+              <p>
+                The computer also exits suspend mode when timer conditions are satisfied
+                for entering hibernation mode.
+              </p>
+              <p>
+                <strong>Hibernation Mode:</strong> For Windows NT or OS/2 user:
+              </p>
+              <p>
+                A Windows NT or OS/2 user cannot create a hibernation file in a Windows NT
+                or OS/2 system that uses the NTFS/HPFS format system.
+              </p>
+              <p>
+                If you want to use hibernation mode, you should reinstall Windows NT with a FAT format
+                system.
+              </p>
+              <p>Also, if boot manager is installed, the computer cannot enter hibernation mode.</p>
+              <p>
+                <strong>Note:</strong> Before using hibernation mode, you need a hibernation file.
+              </p>
+              <p>In hibernation mode, the following occurs:</p>
+              <ul>
+                <li>The system status, RAM, VRAM, and setup data are stored on the hard disk.</li>
+                <li>The system is powered off.</li>
+              </ul>
+              <p>
+                <strong>Notes:</strong>
+              </p>
+              <ol>
+                <li>In the ThinkPad Configuration program, the computer can be set to suspend when docked.</li>
+                <li>
+                  The computer cannot enter hibernation mode when it is attached to the ThinkPad Port Replicator with
+                   Advanced Etherjet Feature.
+                </li>
+              </ol>
+              <p>Events that cause the computer to enter hibernation mode:</p>
+              <ul>
+                <li>Hibernation mode requested by function key (Fn+F12).</li>
+                <li>Timer conditions are satisfied in suspend mode when hibernate by timer is enabled.</li>
+                <li>A critically low battery condition occurs.</li>
+                <li>The power switch is pressed. (BIOS Setup)</li>
+              </ul>
+              <p>The computer exits hibernation mode and resumes operation when the power-on switch is pressed.</p>
+              <p>
+                When power is turned on, the hibernation file in the boot record on the hard disk drive is read
+                and the system status is restored from the hard disk drive.
+              </p>
+              <p>The following events cause the computer to resume operation from hibernation mode.</p>
+              <ul>
+                <li>The power switch is pressed.</li>
+                <li>The real time clock alarm is signaled.</li>
+                <li>Wake on LAN occurs.</li>
+              </ul>
+              <p>
+                <strong>How to Create the Hibernation Function:</strong>
+              </p>
+              <p>Do as follows:</p>
+              <p>
+                For <strong><em>TP 390E</em></strong> - (2626)
+              </p>
+              <ul>
+                <li>Start the ThinkPad Configuration program.</li>
+                <li>Click on the Power Management icon.</li>
+                <li>Click on the Hibernation Options tab.</li>
+                <li>Click on Enable Hibernation .</li>
+                <li>Click on OK .</li>
+              </ul>
+              <p>
+                For <strong><em>TP 390/i</em></strong> Series 1700 - (2626, 2627)
+              </p>
+              <ul>
+                <li>Turn off the computer.</li>
+                <li>
+                  Insert the hibernation utility diskette into the diskette drive (you can create the diskette using the Diskette Factory).
+                </li>
+                <li>Turn on the computer.</li>
+                <li>Follow the instructions on the screen.</li>
+              </ul>
+              <p>
+                <strong>Note:</strong> If you change the memory size, you need to recreate the
+                hibernation file or partition. For partition-based hibernation, use the hibernation
+                utility to delete the partition first before creating a new one.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="power-related-symptoms">
+            <h3 class="doc-section-title">
+              Power-Related Symptoms <a class="anchor-link"
+    href="#power-related-symptoms"
+    aria-label="Permalink to Power-Related Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Power shuts down during operation.</td>
+                    <td>
+                      1. Battery
+                      <br />
+                      2. AC Adapter
+                      <br />
+                      3. DC/DC &amp; Charger board ASM
+                      <br />
+                      4. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The system will not power on.</td>
+                    <td>
+                      1. Battery ASM
+                      <br />
+                      2. AC Adapter
+                      <br />
+                      3. DC/DC &amp; Charger board ASM
+                      <br />
+                      4. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The system will not power off.</td>
+                    <td>
+                      1. DC/DC &amp; Charger board ASM
+                      <br />
+                      2. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Battery can't be charged.</td>
+                    <td>
+                      ° Battery
+                      <br />
+                      ° DC/DC &amp; Charger board ASM
+                      <br />
+                      ° Combobay board
+                      <br />
+                      ° System/planar board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="power-management-related-symptoms">
+            <h3 class="doc-section-title">
+              Power Management-Related Symptoms <a class="anchor-link"
+    href="#power-management-related-symptoms"
+    aria-label="Permalink to Power Management-Related Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>The system will not enter hibernation mode.</td>
+                    <td>
+                      1. Keyboard (if control is from the keyboard)
+                      <br />
+                      2. Hard disk drive
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The system will not wake up from hibernation mode.</td>
+                    <td>
+                      1. Keyboard (if control is from the keyboard)
+                      <br />
+                      2. Hard disk drive
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The system will not enter suspend mode after closing the LCD.</td>
+                    <td>
+                      1. Lid switch
+                      <br />
+                      2. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Battery fuel-gauge does not go higher than 90%.</td>
+                    <td>
+                      1. Remove Battery ASM and let it cool for 2 hours.
+                      <br />
+                      2. Refresh battery (continue using battery in BIOS Setup mode until powe off, then charge battery).
+                      <br />
+                      3. Battery
+                      <br />
+                      4. DC/DC &amp; Charger board
+                      <br />
+                      5. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>System configuration does not match the installed devices.</td>
+                    <td>
+                      1. Load Setup Defaults and reboot the system.
+                      <br />
+                      2. Reseat the Combobay ASM.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>System hangs intermittently.</td>
+                    <td>
+                      1. Reseat Hard Disk/Combobay ASM.
+                      <br />
+                      2. Fan ASM
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-the-ac-adapter">
+            <h3 class="doc-section-title">
+              Checking the AC Adapter <a class="anchor-link"
+    href="#checking-the-ac-adapter"
+    aria-label="Permalink to Checking the AC Adapter">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> An audible noise from the AC Adapter does not always indicate a
+                defective adapter.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>Checking the AC Adapter</strong>.
+              </p>
+              <p>You are here because the computer fails only when the AC Adapter is used:</p>
+              <ul>
+                <li>If the power problem occurs only when the ThinkPad Port Replicator with Advanced Etherjet Feature.</li>
+                <li>
+                  If the power-on indicator does not turn on, check the power cord of the AC Adapter for correct
+                   continuity and installation.
+                </li>
+                <li>If the operational charge does not work, go to 'Checking the Operational Charging' .</li>
+              </ul>
+              <p>
+                Unplug the AC Adapter cable from the computer and measure the output voltage at the
+                plug of the AC Adapter cable. See the following figure.
+              </p>
+              <p>
+                <img alt="390_4" src="/static/images/parts/00a65c2b1552.gif" />
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pin</th>
+                    <th>Voltage (Vdc)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>for 390/i +14.5 to +17.0 for 390E +15.5 to +17.0</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Ground</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>If the voltage is not correct, replace the AC Adapter.</p>
+              <p>If the voltage is within the range, do the following:</p>
+              <ul>
+                <li>Replace the DC-DC &amp; BATT board.</li>
+                <li>Replace the system/planar board.</li>
+                <li>If the problem is not corrected, go to 'Undetermined Problems' .</li>
+              </ul>
+              <p>
+                <strong>Note:</strong> An audible noise from the AC Adapter does not always indicate a
+                defective adapter.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-the-operational-charging">
+            <h3 class="doc-section-title">
+              Checking the Operational Charging <a class="anchor-link"
+    href="#checking-the-operational-charging"
+    aria-label="Permalink to Checking the Operational Charging">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Checking the Operational Charging</strong>.
+              </p>
+              <p>
+                To check operational charging, use a discharged battery pack (Battery ASM) or a
+                Battery ASM that has less than 50% of the total power remaining when installed in the computer.
+              </p>
+              <p>
+                Perform operational charging. If the battery status indicator does not turn on,
+                remove the Battery ASM and let it return to room temperature.
+              </p>
+              <p>Reinstall the Battery ASM.</p>
+              <p>
+                If the charge indicator still does not turn on, replace the
+                Battery ASM. If the charge indicator still does not turn on, replace the DC-DC &amp;
+                BATT board, then the system/planar board.
+              </p>
+              <p>
+                Then reinstall the Battery ASM. If the reinstalled Battery
+                ASM is not charged, go to the next section
+                (<a href="#checking-the-battery-asm">'Checking the Battery ASM'</a>).
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-the-battery-asm">
+            <h3 class="doc-section-title">
+              Checking the Battery ASM <a class="anchor-link"
+    href="#checking-the-battery-asm"
+    aria-label="Permalink to Checking the Battery ASM">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Signal lines, not used in these steps, are used for communications
+                 between the system and the battery.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                Battery ASM charging will not start until the Fuel-Gauge shows that less
+                than 95% of the total power remains, with this condition, the Battery ASM can charge to 100% of its capacity.
+              </p>
+              <p>This protects the Battery ASM from being overcharged or having a shortened life.</p>
+              <p>Do the following:</p>
+              <ol>
+                <li>
+                  <p>Power off the computer.</p>
+                </li>
+                <li>
+                  <p>Remove the Battery ASM and measure the voltage between battery terminals 1(+) and 7(-).</p>
+                  <p>See the following figure:</p>
+                  <p>
+                    <img alt="390_2" src="/static/images/parts/1351d685dd6a.gif" />
+                  </p>
+                  <p>
+                    <strong>Note:</strong> Signal lines, not used in these steps, are used for communications
+                     between the system and the battery.
+                  </p>
+                  <ul>
+                    <li>
+                      If the voltage is less than 10.6V (Li-Ion) or 9.6V (NiMH), the Battery ASM has been discharged,
+                       recharge the Battery ASM. If the voltage is still less than 10.6V (Li-Ion) or 9.6V (NiMH), replace the
+                       battery.
+                    </li>
+                    <li>
+                      If the voltage is more than 10.6V (Li-Ion) or 9.6V (NiMH), measure the resistance between battery
+                       terminals 5 and 7. The resistance must be 390 ohm (Li-Ion) or 4 to 3K ohm. If the resistance is not
+                       correct, replace the Battery ASM. If the resistance is correct, replace the DC-DC &amp;
+                       BATT board then the system/planar board.
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-peripherals-and-add-ons">
+          <article class="doc-section" id="drive-and-diskette-compatibility-matrix">
+            <h3 class="doc-section-title">
+              Drive and Diskette Compatibility Matrix <a class="anchor-link"
+    href="#drive-and-diskette-compatibility-matrix"
+    aria-label="Permalink to Drive and Diskette Compatibility Matrix">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> A 360KB diskette written to or formatted on a
+                1.2MB drive can be read reliably only on a 1.2MB drive.
+              </p>
+            </div>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Diskette Drive</th>
+                    <th>Identifying Mark</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>3.5-Inch - 1.44MB</td>
+                    <td>1.44 on the eject button</td>
+                  </tr>
+                  <tr>
+                    <td>3.5-Inch - 2.88MB</td>
+                    <td>2.88 on the eject button</td>
+                  </tr>
+                </tbody>
+              </table>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Diskette Capacity</th>
+                    <th>1.44MB Drive</th>
+                    <th>2.88MB Drive</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1.0MB</td>
+                    <td>Read/Write</td>
+                    <td>Read/Write</td>
+                  </tr>
+                  <tr>
+                    <td>2.0MB</td>
+                    <td>Read/Write</td>
+                    <td>Read/Write</td>
+                  </tr>
+                  <tr>
+                    <td>4.0MB</td>
+                    <td>Not Compatible</td>
+                    <td>Read/Write</td>
+                  </tr>
+                </tbody>
+              </table>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Diskette Drive</th>
+                    <th>Identifying Mark</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>5.25-Inch - 360KB (External)</td>
+                    <td>Asterisk on bezel</td>
+                  </tr>
+                  <tr>
+                    <td>5.25-Inch - 1.2MB (Internal)</td>
+                    <td>1.2 on the eject button</td>
+                  </tr>
+                </tbody>
+              </table>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Diskette Capacity</th>
+                    <th>360KB Drive</th>
+                    <th>1.2MB Drive</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>360KB</td>
+                    <td>Read/Write</td>
+                    <td>Read/Write</td>
+                  </tr>
+                  <tr>
+                    <td>1.2MB</td>
+                    <td>Not Compatible</td>
+                    <td>Read/Write</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>Note:</strong> A 360KB diskette written to or formatted on a
+                1.2MB drive can be read reliably only on a 1.2MB drive.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="audio-checkout">
+            <h3 class="doc-section-title">
+              Audio Checkout <a class="anchor-link"
+    href="#audio-checkout"
+    aria-label="Permalink to Audio Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <p>Do as follows:</p>
+              <p>
+                For <strong><em>TP 390E</em></strong> - (2626)
+              </p>
+              <ol>
+                <li>Boot from and start PC Doctor, (See <a href="#pc-doctor-system-diagnostic">'PC Doctor Systems Diagnostics'</a> for details.)</li>
+                <li>Select <strong>Interactive Tests</strong></li>
+                <li>Select <strong>Internal Speaker</strong>
+                  <p>
+                    If no sound is played, replace the speaker or the system board.
+                  </p>
+                </li>
+                <li>Select <strong>Stereo Speaker</strong>
+                  <p>
+                    If no music is played, replace the speaker or the system board.
+                  </p>
+                </li>
+              </ol>
+              <p>
+                For <strong><em>TP 390/i</em></strong> Series 1700 - (2626, 2627)
+              </p>
+              <ol>
+                <li>Go to the Startup menu by selecting Audio Play and Record Test in the diagnostic diskette..</li>
+                <li>If no music is played, replace the speaker or the planar board.</li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="diskette-drive-checkout">
+            <h3 class="doc-section-title">
+              Diskette Drive Checkout <a class="anchor-link"
+    href="#diskette-drive-checkout"
+    aria-label="Permalink to Diskette Drive Checkout">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Make sure that the diskette does not
+                have more than one label attached to it. Multiple labels can cause damage to the drive or
+                can cause the drive to fail. Do the following to select the test device.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>Do the following to isolate the problem to a controller, drive, or diskette.</p>
+              <p>A scratch, write-enabled, non-defective, high-density (2HD) diskette is required.</p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+                  <strong>CAUTION</strong> Make sure that the diskette does not
+                have more than one label attached to it. Multiple labels can cause damage to the drive or
+                can cause the drive to fail. Do the following to select the test device.
+              </p>
+              <p>
+                See <a href="#running-the-diagnostics">'Running the Diagnostics'</a> for details.
+              </p>
+              <p>
+                For <strong><em>TP 390E</em></strong> - (2626)
+              </p>
+              <p>Do the following to isolate the problem to a controller, drive, or diskette.</p>
+              <p>
+                See <a href="#pc-doctor-system-diagnostic">'Running the Diagnostics'</a> for details.
+              </p>
+              <ol>
+                <li>Boot from and start PC Doctor. (See 'PC Doctor System Diagnostics' for details.)</li>
+                <li>Select Diagnostics .</li>
+                <li>Select Diskette Drives .</li>
+                <li>Follow the instructions in the message window.</li>
+              </ol>
+              <p>
+                For <strong><em>TP 390/i</em></strong> Series 1700 - (2626, 2627)
+              </p>
+              <ol>
+                <li>
+                  Boot from the diagnostics diskette and start the PQA program
+                   (please refer to 'PQA System Diagnostics' ).
+                </li>
+                <li>Go to Diskette Drive (FDD ASM) in the test items.</li>
+                <li>Press F2 in the test items.</li>
+                <li>Follow the instructions in the message window.</li>
+              </ol>
+              <p>
+                For <strong><em>TP 390E or 390/i</em></strong> - (2626, 2627)
+              </p>
+              <p>If an error occurs with the internal diskette drive, reseat the connector on the planar board.</p>
+              <p>If the error still remains:</p>
+              <ol>
+                <li>Reseat the Combobay ASM.</li>
+                <li>Reseat the Diskette Drive (FDD ASM).</li>
+                <li>Replace the Diskette Drive (FDD ASM).</li>
+                <li>Replace the Combobay Interposer card ASM.</li>
+                <li>Replace the Planar board.</li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="cd-rom-asm-checkout">
+            <h3 class="doc-section-title">
+              CD-ROM ASM Checkout <a class="anchor-link"
+    href="#cd-rom-asm-checkout"
+    aria-label="Permalink to CD-ROM ASM Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <p>Do the following to isolate the problem to a controller, drive, or CD-ROM.</p>
+              <p>Make sure that the CD-ROM disc does not have any label attached to it.</p>
+              <p>The label can cause damage to the drive or can cause the drive to fail.</p>
+              <p>Do the following to select the test device:</p>
+              <p>
+                For <strong><em>TP 390E</em></strong> - (2626)
+              </p>
+              <ol>
+                <li>Boot from and start PC Doctor. (See <a href="#pc-doctor-system-diagnostic">'PC Doctor System Diagnostics'</a> for details.)</li>
+                <li>Select <strong>Interactive Tests</strong>.</li>
+                <li>Select <strong>CD-ROM/DVD Test</strong>.</li>
+                <li>Follow the instructions in the message window.</li>
+                <li>If an error occurs, reseat the connector on the system board.</li>
+              </ol>
+              <p>
+                For <strong><em>TP 390/i</em></strong> Series 1700 - (2626, 2627)
+              </p>
+              <ol>
+                <li>
+                  Boot from the diagnostics diskette and start the PQA program
+                   (please refer to <a href="#pqa-system-diagnostics">'PQA System Diagnostics'</a>).</li>
+                <li>Go to CD-ROM in the test items.</li>
+                <li>Press F2 in the test items.</li>
+                <li>Follow the instructions in the message window.</li>
+                <li>If an error occurs, reseat the connector on the planar board.
+                </li>
+              </ol>
+              <p>
+                For <strong><em>TP 390E or 390/i</em></strong> - (2626, 2627)
+              </p>
+              <p>If the error still remains:</p>
+              <ol>
+                <li>Reseat the Combobay ASM.</li>
+                <li>Reseat the CD-ROM ASM.</li>
+                <li>Replace the CD-ROM ASM.</li>
+                <li>Replace the Combobay Interposer card ASM.</li>
+                <li>Replace the System/Planar board.</li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="keyboard-and-auxiliary-input-device-checkout">
+            <h3 class="doc-section-title">
+              Keyboard and Auxiliary Input Device Checkout <a class="anchor-link"
+    href="#keyboard-and-auxiliary-input-device-checkout"
+    aria-label="Permalink to Keyboard and Auxiliary Input Device Checkout">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Remove the external keyboard if the internal keyboard is to be tested.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>Note:</strong> Remove the external keyboard if the internal keyboard is to be tested.
+              </p>
+              <p>
+                If the internal keyboard does not work or an unexpected character appears,
+                make sure that the flexible cable extending from the keyboard is correctly seated in the connector.
+              </p>
+              <p>If the keyboard cable connection is correct, run the Keyboard Test.</p>
+              <p>
+                For <strong><em>TP 390E</em></strong> - (2626)
+              </p>
+              <ol>
+                <li>Boot from and start PC Doctor. (See 'PC Doctor System Diagnostics' for details.)</li>
+                <li>Select Interactive Tests .</li>
+                <li>Select Keyboard .</li>
+                <li>Follow the instructions in the message window.</li>
+              </ol>
+              <p>
+                For <strong><em>TP 390/i</em></strong> Series 1700 - (2626, 2627)
+              </p>
+              <p>
+                See <a href="#running-the-diagnostics">'Running the Diagnostics'</a> for details.
+              </p>
+              <p>
+                If the test detects a keyboard problem, do the following one at a time to correct the problem.
+                Do not replace a nondefective FRU.
+              </p>
+              <ol>
+                <li>Replace the keyboard.</li>
+                <li>Replace the system/planar board.</li>
+              </ol>
+              <p>The following auxiliary input devices are supported for this computer:</p>
+              <ul>
+                <li>Numeric keypad</li>
+                <li>Mouse (PS/2 compatible)</li>
+                <li>External keyboard (with keyboard/mouse cable)</li>
+              </ul>
+              <p>If any of these devices do not work, reseat the cable connector and repeat the failing operation.</p>
+              <p>If the problem does not reoccur, replace the device and then the planar board.</p>
+            </div>
+          </article>
+          <article class="doc-section" id="modem-board-checkout">
+            <h3 class="doc-section-title">
+              Modem Board Checkout <a class="anchor-link"
+    href="#modem-board-checkout"
+    aria-label="Permalink to Modem Board Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <p>Do the following to isolate the problem to the system internal modem:</p>
+              <p>
+                For <strong><em>TP 390E</em></strong> - (2626)
+              </p>
+              <ol>
+                <li>Boot from and start PC Doctor. (See 'PC Doctor System Diagnostics' for details.)</li>
+                <li>Select Diagnostics .</li>
+                <li>Select Other Devices .</li>
+                <li>Run Modem Loopback Test and Modem Dialtone/DTMF Test .</li>
+                <li>Follow the instructions in the message window.</li>
+                <li>If the test detects a modem problem, replace the modem card.</li>
+              </ol>
+              <p>
+                For <strong><em>TP 390/i</em></strong> Series 1700 - (2626, 2627)
+              </p>
+              <ol>
+                <li>Go to the Startup menu by selecting Modem Dial and Data Transfer in the diagnostics diskette.</li>
+                <li>Follow the instructions in the message window.</li>
+                <li>If the test detects a modem problem, replace the modem card.</li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="trackpoint-checkout">
+            <h3 class="doc-section-title">
+              TrackPoint Checkout <a class="anchor-link"
+    href="#trackpoint-checkout"
+    aria-label="Permalink to TrackPoint Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                If the external mouse is connected, the TrackPoint does not work.
+                In this case, please detach the external mouse to check the TrackPoint.
+              </p>
+              <p>If this does not correct the TrackPoint problem, continue with the following.</p>
+              <p>
+                After you use the TrackPoint, the pointer drifts on the screen for a short time.
+                This self-acting pointer movement can occur when a slight, steady pressure is applied to the
+                TrackPoint pointer.
+              </p>
+              <p>
+                This symptom is not a hardware problem. No service actions are necessary if the pointer
+                movement stops ina short period of time.
+              </p>
+              <p>If a click button problem or pointing stick problem occurs, do the following:</p>
+              <p>
+                For <strong><em>TP 390E</em></strong> - (2626)
+              </p>
+              <ol>
+                <li>Boot from and start PC Doctor. (See 'PC Doctor System Diagnostics' for details.)</li>
+                <li>Select Interactive Tests</li>
+                <li>Select Mouse</li>
+                <li>Follow the instructions in the message window.</li>
+              </ol>
+              <p>
+                For <strong><em>TP 390/i</em></strong> Series 1700 - (2626, 2627)
+              </p>
+              <ol>
+                <li>
+                  Boot from the diagnostics diskette and start the PQA program
+                   (please refer to 'PQA System Diagnostics' ).
+                </li>
+                <li>Go to Pointing Dev. in the test items.</li>
+                <li>Press F2 in the test items.</li>
+                <li>Follow the instructions in the message window.</li>
+              </ol>
+              <p>
+                If either the pointing stick or the click button does not work,
+                do the following actions one a time to correct the problem.
+              </p>
+              <p>Do not replace a non-defective FRU.</p>
+              <ol>
+                <li>Reseat the keyboard cables.</li>
+                <li>Replace the keyboard.</li>
+                <li>Replace the system/planar board.</li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="ce-utility-program-diskette">
+            <h3 class="doc-section-title">
+              CE Utility Program Diskette <a class="anchor-link"
+    href="#ce-utility-program-diskette"
+    aria-label="Permalink to CE Utility Program Diskette">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> You can download the CE Utility Program Diskette from the IBM webside.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> When you set a new LCD Panel ID and the new LCD is not yet enabled
+                 (to function), connect an external CRT to see the program execution process.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> . If the LCD cannot display after changing the ID code,
+                make sure you write the correct ID code or try reconnecting the LCD FPC cable connectors.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>NOTE:</strong> You can download the CE Utility Program Diskette from the IBM webside.
+              </p>
+              <p>
+                <img alt="flashpi" src="/static/images/parts/be4252180235.gif" />
+                  <strong>Setting the LCD Panel ID</strong>
+              </p>
+              <p>There is an EEPROM in the inverter which stores its supported LCD type ID code.</p>
+              <p>
+                If you replace a LCD with one of a different brand or use a new inverter, the ID information
+                in the inverter EEPROM should be updated.
+              </p>
+              <p>Follow the steps below to set the LCD Panel ID:</p>
+              <ol>
+                <li>
+                  <p>
+                    Boot from the Utility Program Diskette.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Select <strong>LCD Panel ID Utility</strong> from PC DOS 7.0 Startup Menu.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Follow the instructions on the screen to read the current or to set a new LCD Panel ID code.
+                  </p>
+                  <p>
+                    <strong>Note:</strong> When you set a new LCD Panel ID and the new LCD is not yet enabled
+                     (to function), connect an external CRT to see the program execution process.
+                  </p>
+                  <p>
+                    <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+                      <strong>Attention:</strong> Make sure the new ID code you choose
+                     corresponds to the LCD brand and type.
+                  </p>
+                  <p>
+                    If you write a wrong ID into the inverter, just reboot and re-execute the program
+                     and input the correct ID code.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Restart the computer - the new LCD should work normally.
+                  </p>
+                </li>
+              </ol>
+              <p>
+                <strong>Note:</strong>. If the LCD cannot display after changing the ID code,
+                make sure you write the correct ID code or try reconnecting the LCD FPC cable connectors.
+              </p>
+              <p>
+                <strong>Setting the Thermal Sensor</strong>
+              </p>
+              <p>The system is equipped with sensors to protect against system overheating.</p>
+              <p>
+                By setting the system and processor thermal thresholds, the system can turn on the cooling Fan
+                ASM or shut down automatically when the temperature reaches the defined threshold parameters.
+              </p>
+              <p>
+                System experiencing frequent auto sensor shutdown may need to reset the thermal sensor
+                threshold and execute the Fan ASM test to ensure the normal operation of the cooling Fan ASM
+              </p>
+              <p>
+                (For TP 390/i Series 1700 - refer to <a href="#fan-diagnostics">'Fan Diagnostics'</a>,
+                for TP 390E - refer to <a href="#fan-asm-checkout">'Fan ASM Checkout'</a>).
+              </p>
+              <p>Follow the steps below to set the thermal threshold:</p>
+              <ol>
+                <li>Boot from the Utility Program Diskette.</li>
+                <li>Select Thermal Sensor Utility from PC DOS 7.0 Startup menu, then press F4 .</li>
+              </ol>
+              <p>
+                For TP 390E - <strong>Writing the RFID Data</strong>
+              </p>
+              <p>The EEPROM on the system board contains the system unit serial number and the system board serial number.</p>
+              <p>
+                When you replace the system board, restore the system unit serial number using the RFID Utility in the
+                ThinkPad CE Utility Diskette.
+              </p>
+              <p>The serial number label is attached to the computer.</p>
+              <p>This utility allows you to</p>
+              <ul>
+                <li>add S/N data to the EEPROM (option 1)</li>
+                <li>read S/N data from the EEPROM (option 2)</li>
+                <li>delete S/N data from the EEPROM (option 3)</li>
+              </ul>
+              <p>Follow the instructions on the screen.</p>
+              <p>
+                For TP 390/i Series 1700 - <strong>Writing the VPD Data</strong>
+              </p>
+              <p>
+                The EEPROM on the planar board contains the Vital Product Data (VPD) - that is,
+                a system unit serial number and a planar board serial number.
+              </p>
+              <p>
+                When you replace the planar board, restore the system unit serial number using the
+                VPD Data Utility in the ThinkPad CE Utility Diskette.
+              </p>
+              <p>The serial number label is attached to the computer.</p>
+              <p>Edit the batch file in the diskette A:\active.bat</p>
+              <ul>
+                <li>VPD_BUILDID</li>
+                <li>VPD_BOXSERIAL</li>
+                <li>VPD_PLANARSERIAL</li>
+              </ul>
+              <p>
+                <strong>Flash UUID</strong>
+              </p>
+              <p>
+                The EEPROM on the planar board contains the Universal Unique ID (UUID) - that is,
+                for Microsoft or Internet use.
+              </p>
+              <p>When you replace the planar board using the Flash UUID Utility in the ThinkPad CE Utility Diskette.</p>
+              <p>The UUID utility will automatically assign the UUID via Windows.</p>
+            </div>
+          </article>
+          <article class="doc-section" id="audio-resource-and-speaker-out-test">
+            <h3 class="doc-section-title">
+              Audio Resource and Speaker-out Test <a class="anchor-link"
+    href="#audio-resource-and-speaker-out-test"
+    aria-label="Permalink to Audio Resource and Speaker-out Test">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                Boot from the Diagnostic Program Diskette and select <strong>Running Audio Resource and Speaker-Out Test</strong>
+                from PC DOS 7.0 Startup Menu. Follow the instructions on the screen to execute the audio test. If the test fails, go to
+                <a href="#audio-checkout">'Audio Checkout'</a>.
+              </p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+                  <strong>Attention</strong> You should execute this program two times
+                (one for internal and the other for external speakers) to verify if the system's audio function is in working order.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="modem-dial-and-data-transfer-test">
+            <h3 class="doc-section-title">
+              Modem Dial and Data Transfer Test <a class="anchor-link"
+    href="#modem-dial-and-data-transfer-test"
+    aria-label="Permalink to Modem Dial and Data Transfer Test">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> A telephone line is required for completing the modem test.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                Boot from the Diagnostic Program Diskette and select
+                <strong>Modem Dial and Data Transfer Test</strong> from PC DOS 7.0
+                Startup Menu. Follow the instructions on the screen to
+                execute modem test. If the test fails, go to <a href="#modem-board-checkout">'Modem Board Checkout'</a>.
+              </p>
+              <p>
+                <strong>Note:</strong> A telephone line is required for completing the modem test.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="keyboard-related-symptoms">
+            <h3 class="doc-section-title">
+              Keyboard-Related Symptoms <a class="anchor-link"
+    href="#keyboard-related-symptoms"
+    aria-label="Permalink to Keyboard-Related Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Keyboard (one or more keys) doesn't work.</td>
+                    <td>
+                      1. Reseat the keyboard cable.
+                      <br />
+                      2. Keyboard
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-symptoms-and-troubleshooting">
+          <article class="doc-section" id="fn-key-combinations">
+            <h3 class="doc-section-title">
+              Fn Key Combinations <a class="anchor-link"
+    href="#fn-key-combinations"
+    aria-label="Permalink to Fn Key Combinations">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The following table shows the Fn key and function key
+                combinations and their corresponding functions.
+              </p>
+              <p>
+                The Fn key works independently of the operating system.
+                The operating system obtains the status through the
+                system management interface to control the system.
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fn +</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>F2</td>
+                    <td>Fuel-Gauge display on and off</td>
+                  </tr>
+                  <tr>
+                    <td>F3</td>
+                    <td>Standby mode</td>
+                  </tr>
+                  <tr>
+                    <td>F4</td>
+                    <td>Suspend mode</td>
+                  </tr>
+                  <tr>
+                    <td>F7</td>
+                    <td>Switch between the LCD, the external monitor, and both the LCD and external monitor</td>
+                  </tr>
+                  <tr>
+                    <td>F8</td>
+                    <td>Expand/shrink screen</td>
+                  </tr>
+                  <tr>
+                    <td>F11</td>
+                    <td>Switch power mode</td>
+                  </tr>
+                  <tr>
+                    <td>F12</td>
+                    <td>Hibernation mode</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="status-indicators">
+            <h3 class="doc-section-title">
+              Status Indicators <a class="anchor-link"
+    href="#status-indicators"
+    aria-label="Permalink to Status Indicators">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The system status LED indicators show the current com
+                puter status. The following shows the location of each indicator
+                symbol and the meaning of each indicator.
+              </p>
+              <p>
+                <img alt="390_1" src="/static/images/parts/ae4fca21ce86.gif" />
+              </p>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Symbol</th>
+                    <th>Color</th>
+                    <th>Meaning</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      -<strong>1</strong>- Battery status
+                    </td>
+                    <td>Green</td>
+                    <td>Enough battery power remains for operation.</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>Blinking orange</td>
+                    <td>The battery pack needs to be charged</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>Orange</td>
+                    <td>The battery pack is being charged.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      -<strong>2</strong>- Suspend mode
+                    </td>
+                    <td>Green</td>
+                    <td>The computer is in suspend mode.</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>Blinking green</td>
+                    <td>The computer is entering suspend mode.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      -<strong>3</strong>- Drive in use
+                    </td>
+                    <td>Orange</td>
+                    <td>Data is being read from or written to the hard</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>disk drive, diskette drive, or data is being read</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>from the CD-ROM drive.</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>Do not enter hibernation mode or power off the</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>computer when this indicator is on.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      -<strong>4</strong>- Numeric lock
+                    </td>
+                    <td>Green</td>
+                    <td>The numeric keypad on the keyboard is enabled.</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>You enable or disable the keypad by pressing</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>
+                      and holding the <strong>Shift</strong> key, and pressing
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>
+                      the <strong>NumLk</strong> key.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>For details, see the User's Reference.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      -<strong>5</strong>- Caps lock
+                    </td>
+                    <td>Green</td>
+                    <td>Caps Lock mode is enabled.</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>All alphabetic characters (A-Z) are entered in</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>
+                      capital letters without the <strong>Shift</strong> key being pressed.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>You enable or disable the Caps Lock mode by pressing</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>
+                      the <strong>Caps Lock</strong> key.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      -<strong>6</strong>- Scroll lock
+                    </td>
+                    <td>Green</td>
+                    <td>
+                      Scroll Lock mode is enabled. The <strong>Arrow</strong> keys can be
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>used as screen-scroll function keys.</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>
+                      The cursor cannot be moved with the <strong>Arrow</strong> keys.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>Not all application programs support this function.</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>You enable or disable Scroll Lock mode by pressing</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>
+                      the <strong>ScrLk</strong> key.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      -<strong>7</strong>- Power on
+                    </td>
+                    <td>Green</td>
+                    <td>The computer is operational. This indicator is always on</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td>when the computer is on and not in suspend mode.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="fan-asm-checkout">
+            <h3 class="doc-section-title">
+              Fan ASM Checkout <a class="anchor-link"
+    href="#fan-asm-checkout"
+    aria-label="Permalink to Fan ASM Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <p>To check the Fan ASM, do the following:</p>
+              <p>
+                For <strong><em>TP 390E</em></strong> - (2626)
+              </p>
+              <ol>
+                <li>Boot from and start PC Doctor. (See 'PC Doctor System Diagnostics' for details.)</li>
+                <li>Select Diagnostics .</li>
+                <li>Select Other Devices .</li>
+                <li>Select Fan .</li>
+                <li>Follow the instructions in the message window.</li>
+              </ol>
+              <p>
+                For <strong><em>TP 390/i</em></strong> Series 1700 - (2626, 2627)
+              </p>
+              <ol>
+                <li>Boot from the diagnostics diskette and start the Fan ASM Diagnostics.</li>
+                <li>Follow the description in the window. If the test detects the Fan ASM problem, replace it.</li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="memory-checkout">
+            <h3 class="doc-section-title">
+              Memory Checkout <a class="anchor-link"
+    href="#memory-checkout"
+    aria-label="Permalink to Memory Checkout">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Make sure that the DIMM is properly installed into
+                the connector.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>DIMM are available for increasing memory capacity.</p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Slot 1 (MB)</th>
+                    <th>Slot 2 (MB)</th>
+                    <th>Total Memory (MB)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>32</td>
+                    <td>0</td>
+                    <td>32</td>
+                  </tr>
+                  <tr>
+                    <td>0</td>
+                    <td>32</td>
+                    <td>32</td>
+                  </tr>
+                  <tr>
+                    <td>32</td>
+                    <td>32</td>
+                    <td>64</td>
+                  </tr>
+                  <tr>
+                    <td>64</td>
+                    <td>0</td>
+                    <td>64</td>
+                  </tr>
+                  <tr>
+                    <td>0</td>
+                    <td>64</td>
+                    <td>64</td>
+                  </tr>
+                  <tr>
+                    <td>64</td>
+                    <td>32</td>
+                    <td>96</td>
+                  </tr>
+                  <tr>
+                    <td>32</td>
+                    <td>64</td>
+                    <td>96</td>
+                  </tr>
+                  <tr>
+                    <td>64</td>
+                    <td>64</td>
+                    <td>128</td>
+                  </tr>
+                  <tr>
+                    <td>128</td>
+                    <td>0</td>
+                    <td>128</td>
+                  </tr>
+                  <tr>
+                    <td>0</td>
+                    <td>128</td>
+                    <td>128</td>
+                  </tr>
+                  <tr>
+                    <td>128</td>
+                    <td>32</td>
+                    <td>160</td>
+                  </tr>
+                  <tr>
+                    <td>32</td>
+                    <td>128</td>
+                    <td>160</td>
+                  </tr>
+                  <tr>
+                    <td>128</td>
+                    <td>64</td>
+                    <td>192</td>
+                  </tr>
+                  <tr>
+                    <td>64</td>
+                    <td>128</td>
+                    <td>192</td>
+                  </tr>
+                  <tr>
+                    <td>128</td>
+                    <td>128</td>
+                    <td>256</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>Memory errors might stop system operation, show error messages on the screen, or hang the system.</p>
+              <p>Use the following procedure to isolate memory problems:</p>
+              <p>
+                For <strong><em>TP 390E</em></strong> - (2626)
+              </p>
+              <ol>
+                <li>Boot from and start PC Doctor. (See 'PC Doctor System Diagnostics' for details.)</li>
+                <li>Select Memory Test</li>
+                <li>Full and/or Memory Test</li>
+                <li>Quick .</li>
+                <li>Follow the instructions in the message window.</li>
+              </ol>
+              <p>
+                For <strong><em>TP 390/i</em></strong> Series 1700 - (2626, 2627)
+              </p>
+              <ol>
+                <li>
+                  Boot from the diagnostics diskette and start the PQA program
+                   (please refer to 'PQA System Diagnostics' ).
+                </li>
+                <li>Go to Memory in the test items.</li>
+                <li>Press F2 in the test items.</li>
+                <li>Follow the instructions in the message window.</li>
+              </ol>
+              <p>
+                <strong>Note:</strong> Make sure that the DIMM is properly installed into
+                the connector.
+              </p>
+              <p>A loose connection can cause an error.</p>
+            </div>
+          </article>
+          <article class="doc-section" id="error-messages">
+            <h3 class="doc-section-title">
+              Error Messages <a class="anchor-link"
+    href="#error-messages"
+    aria-label="Permalink to Error Messages">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Device Address Conflict</td>
+                    <td>
+                      1. Load Setup Defaults in BIOS Setup Utility.
+                      <br />
+                      2. Backup battery (RTC)
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Allocation Error for: device</td>
+                    <td>
+                      1. Load Setup Defaults in BIOS Setup Utility.
+                      <br />
+                      2. Backup battery (RTC)
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Failing Bits: nnnn</td>
+                    <td>
+                      1. DIMM
+                      <br />
+                      2. BIOS ROM
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Invalid System Configuration Data</td>
+                    <td>
+                      1. BIOS ROM
+                      <br />
+                      2. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>I/O device IRQ conflict</td>
+                    <td>
+                      1. Load Setup Defaults in BIOS Setup Utility.
+                      <br />
+                      2. Backup battery (RTC)
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Operating system not found</td>
+                    <td>
+                      1. Enter BIOS Setup Utility and see if the hard disk drive and diskette drive A: are properly identified.
+                      <br />
+                      2. Diskette drive (FDD ASM)
+                      <br />
+                      3. Hard disk drive
+                      <br />
+                      4. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Critical battery low</td>
+                    <td>Save your work, then connect the AC Adapter to the computer to recharge the battery.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="undetermined-problems">
+            <h3 class="doc-section-title">
+              Undetermined Problems <a class="anchor-link"
+    href="#undetermined-problems"
+    aria-label="Permalink to Undetermined Problems">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                You are here because the diagnostic tests did not identify
+                which adapter or device failed, which installed devices are
+                incorrect, whether a short circuit is suspected, or whether
+                the system is inoperative.
+              </p>
+              <p>
+                Follow these procedures to isolate the failing FRU (do not isolate nondefective FRUs).
+                Verify that the power supply being used at the time of the failure is operating correctly.
+              </p>
+              <p>
+                (See <a href="#power-system-checkout">'Power System Checkout'</a>).
+              </p>
+              <ol>
+                <li>
+                  <p>
+                    Power off the computer.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Visually check them for damage. If any problems are found, replace the FRU.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Remove or disconnect all of the following devices:
+                  </p>
+                  <ol>
+                    <li>Non-IBM devices</li>
+                    <li>Devices attached to the ThinkPad Port Replicator with Advanced Etherjet Feature</li>
+                    <li>Printer, mouse, and other external devices</li>
+                    <li>Battery ASM</li>
+                    <li>Hard disk drive</li>
+                    <li>DIMM</li>
+                    <li>CD-ROM and Diskette Drive (FDD ASM) in the Combobay (UltraBay FX)</li>
+                    <li>PC Cards (PCMCIA)</li>
+                  </ol>
+                  <ul>
+                    <li>Power on the computer.</li>
+                    <li>Determine if the problem has changed.</li>
+                    <li>If the problem does not recur, reconnect the removed devices one at a time until you find the failing FRU.</li>
+                    <li>If the problem remains, replace the following FRUs one at a time. Do not replace a non-defective FRU.
+                      <ol>
+                        <li>System/planar board</li>
+                        <li>LCD panel ASM</li>
+                        <li>CPU card</li>
+                      </ol>
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="pcmcia-wrapcard-test">
+            <h3 class="doc-section-title">
+              PCMCIA WrapCard Test <a class="anchor-link"
+    href="#pcmcia-wrapcard-test"
+    aria-label="Permalink to PCMCIA WrapCard Test">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                Boot from the Diagnostic Program Diskette and select
+                <strong>PCMCIA WrapCard Test</strong> from PC DOS 7.0 Startup Menu.
+                Follow the instructions on the screen to run the PCMCIA
+                test.
+              </p>
+              <p>The green LED on the PC test card lights up when the PCMCIA test is running.</p>
+              <p>
+                If the LED does not light up, check whether the card is installed correctly by reseating
+                the card. If it still does not light up after it is reseated, try
+                using another slot for the test. If the LED still does not turn
+                on and the test fails, replace the FRU shown by the diagnostic error code.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="fir-data-transfer-test">
+            <h3 class="doc-section-title">
+              FIR Data Transfer Test <a class="anchor-link"
+    href="#fir-data-transfer-test"
+    aria-label="Permalink to FIR Data Transfer Test">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                Boot from the Diagnostic Program Diskette and select
+                <strong>Running FIR Data Transfer Test</strong> from PC DOS 7.0
+                Startup Menu.
+              </p>
+              <p>Follow the instructions on the screen to execute FIR test.</p>
+            </div>
+          </article>
+          <article class="doc-section" id="usb-connect-disconnect-test">
+            <h3 class="doc-section-title">
+              USB Connect/Disconnect Test <a class="anchor-link"
+    href="#usb-connect-disconnect-test"
+    aria-label="Permalink to USB Connect/Disconnect Test">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                Boot from the Diagnostic Program Diskette and select
+                <strong>Running USB Connect/Disconnect Test</strong> from PC DOS
+                7.0 Startup Menu.
+              </p>
+              <p>Follow the instructions on the screen to execute the USB test.</p>
+            </div>
+          </article>
+          <article class="doc-section" id="lcd-related-symptoms">
+            <h3 class="doc-section-title">
+              LCD-Related Symptoms <a class="anchor-link"
+    href="#lcd-related-symptoms"
+    aria-label="Permalink to LCD-Related Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>LCD backlight not working LCD too dark LCD brightness cannot be adjusted LCD contrast cannot be adjusted</td>
+                    <td>
+                      1. Reseat the LCD connector.
+                      <br />
+                      2. Check the LCD inverter ID
+                      <br />
+                      3. LCD FPC ASM
+                      <br />
+                      4. LCD inverter
+                      <br />
+                      5. LCD
+                      <br />
+                      6. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>LCD screen unreadable Character missing pels Screen abnormal Wrong color displayed</td>
+                    <td>
+                      1. Reseat the LCD connector.
+                      <br />
+                      2. Check the LCD inverter ID
+                      <br />
+                      3. LCD FPC ASM
+                      <br />
+                      4. LCD inverter
+                      <br />
+                      5. LCD
+                      <br />
+                      6. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>LCD has extra horizontal or vertical lines displayed.</td>
+                    <td>
+                      1. Check the LCD inverter ID
+                      <br />
+                      2. LCD FPC ASM
+                      <br />
+                      3. LCD inverter
+                      <br />
+                      4. LCD
+                      <br />
+                      5. System/planar board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="indicator-related-symptoms">
+            <h3 class="doc-section-title">
+              Indicator-Related Symptoms <a class="anchor-link"
+    href="#indicator-related-symptoms"
+    aria-label="Permalink to Indicator-Related Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Indicator incorrectly remains off or on, but system runs correctly.</td>
+                    <td>
+                      1. Reseat the LED board.
+                      <br />
+                      2. LED board
+                      <br />
+                      3. System/planar board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="pc-card-pcmcia-related-symptoms">
+            <h3 class="doc-section-title">
+              PC Card (PCMCIA) Related Symptoms <a class="anchor-link"
+    href="#pc-card-pcmcia-related-symptoms"
+    aria-label="Permalink to PC Card (PCMCIA) Related Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>System cannot detect the PC Card (PCMCIA)</td>
+                    <td>
+                      1. PC Card (PCMCIA) slots assembly
+                      <br />
+                      2. System/planar board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="speaker-related-symptoms">
+            <h3 class="doc-section-title">
+              Speaker-Related Symptoms <a class="anchor-link"
+    href="#speaker-related-symptoms"
+    aria-label="Permalink to Speaker-Related Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Speakers make noise or no sound comes from system.</td>
+                    <td>
+                      1. Speaker
+                      <br />
+                      2. System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>In DOS or Windows multimedia programs, no sound comes from the computer.</td>
+                    <td>
+                      1. Speaker
+                      <br />
+                      2. System/planar board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="peripheral-device-related-symptoms">
+            <h3 class="doc-section-title">
+              Peripheral-Device-Related Symptoms <a class="anchor-link"
+    href="#peripheral-device-related-symptoms"
+    aria-label="Permalink to Peripheral-Device-Related Symptoms">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> If you cannot find a symptom or an error in this list
+                and the problem remains, see <a href="#undetermined-problems">'Undetermined Problems'</a>.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>Peripheral-Device-Related Symptom</strong>
+              </p>
+              <p>
+                <strong>Note:</strong> If you cannot find a symptom or an error in this list
+                and the problem remains, see <a href="#undetermined-problems">'Undetermined Problems'</a>.
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>External display does not work correctly.</td>
+                    <td>System/planar board</td>
+                  </tr>
+                  <tr>
+                    <td>USB does not work correctly.</td>
+                    <td>System/planar board</td>
+                  </tr>
+                  <tr>
+                    <td>Print problems.</td>
+                    <td>
+                      ° Run printer self-test.
+                      <br />
+                      ° Printer driver
+                      <br />
+                      ° Printer cable
+                      <br />
+                      ° System/planar board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Serial or parallel port device problems.</td>
+                    <td>
+                      ° Device driver
+                      <br />
+                      ° Device cable
+                      <br />
+                      ° Device
+                      <br />
+                      ° System/planar board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="pc-doctor-system-diagnostic">
+            <h3 class="doc-section-title">
+              PC Doctor System Diagnostic <a class="anchor-link"
+    href="#pc-doctor-system-diagnostic"
+    aria-label="Permalink to PC Doctor System Diagnostic">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Some test items require tools as shown below:
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> You can press <strong>F1</strong> for help.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>Running the Diagnostics</strong> - TP 390E - 2626
+              </p>
+              <p>PC Doctor for DOS is used to perform diagnostics on the ThinkPad 390E</p>
+              <p>
+                <strong>Note:</strong> Some test items require tools as shown below:
+              </p>
+              <ul>
+                <li>FDD: Erasable 2HD diskette</li>
+                <li>
+                  Parallel: Wrap plug (P/N <strong>72X8546</strong>)
+                </li>
+                <li>
+                  Serial: Wrap plug (P/N <strong>72X8546</strong>)
+                </li>
+                <li>
+                  PCMCIA: PC test card (P/N <strong>35G4703</strong>)
+                </li>
+                <li>CD-ROM: Any data and audio CDs</li>
+                <li>ThinkPad 390E PC Doctor for DOS Diskettes 1 and 2 (available from the website)</li>
+                <li>ThinkPad 390E CE Utility Diskette (available from the website)</li>
+              </ul>
+              <p>
+                <strong>To run PC Doctor:</strong>
+              </p>
+              <ol>
+                <li>
+                  Shutdown the computer.</li>
+                <li>Insert the PC Doctor for DOS diskette #1 into the diskette drive.</li>
+                <li>Turn on the computer.</li>
+                <li>Select the correct model name and test type:
+                  <ul>
+                    <li>Option 1: TP-390E without audio</li>
+                    <li>Option 2: TP-390E with audio</li>
+                  </ul>
+                  and press <strong>Enter</strong>
+                </li>
+                <li>When prompted, remove the diskette from the diskette drive, then insert
+                  the PC Doctor for DOS diskette #2 into the diskette drive and press any key.
+                  <p>The PC Doctor for DOS diagnostics program screen appears.</p>
+                </li>
+              </ol>
+              <p>
+                <strong>To use PC Doctor:</strong>
+              </p>
+              <ol>
+                <li>
+                  Press the <strong>left and right arrow keys</strong> to move around the main menu.
+                </li>
+              </ol>
+              <p>
+                Press <strong>Enter</strong> to enable the highlighted option. The main options are:
+              </p>
+              <ul>
+                <li>Diagnostics</li>
+                <li>Interactive Tests</li>
+                <li>Hardware Info</li>
+                <li>Utility</li>
+                <li>Quit</li>
+                <li>
+                  <p>
+                    Press the <strong>up and down arrow keys</strong> to move in a selected menu.
+                  </p>
+                  <p>
+                    Press <strong>Enter</strong> to enable the highlighted option.
+                  </p>
+                </li>
+              </ul>
+              <p>
+                <strong>Note:</strong> You can press <strong>F1</strong> for help.
+              </p>
+              <p>The Diagnostics and Interactive Tests menus contain test items you perform on the computer.</p>
+              <p>
+                After performing a test, press <strong>F3</strong> to view the test result log for detailed information.
+              </p>
+              <p>
+                See <a href="#pc-doctor-diagnostics-error-codes-and-messages">PC Doctor Diagnostics Error Codes and Messages</a>
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-mechanical-and-diagrams">
+          <article class="doc-section" id="introduction">
+            <h3 class="doc-section-title">
+              Introduction <a class="anchor-link"
+    href="#introduction"
+    aria-label="Permalink to Introduction">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Diskette fixes are customer installable.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>Important Service Information</p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+                  <strong>Important</strong> Diskette fixes are customer installable.
+              </p>
+              <p>The diskette fixes are located on the PC Company Bulletin Board Service (BBS).</p>
+              <p>The direct phone line for modem connection is 919-557-0001 or tieline 255-0001.</p>
+              <p>
+                Advise customers to contact the PC Company HelpCenter at 800-772-2227 if they need assistance in
+                obtaining or installing any diskette fixes.
+              </p>
+              <p>Customers in Canada should call IBM HelpPC at 800-565-3344 for assistance or down-load information.</p>
+              <p>The Canadian BBS phone numbers are:</p>
+              <ul>
+                <li>Montreal 514-938-3022</li>
+                <li>Toronto 905-316-4255</li>
+                <li>Vancouver 604-664-6464</li>
+                <li>Winnipeg 204-934-2735</li>
+              </ul>
+              <p>
+                <strong>FRU Replacement Strategy</strong>
+              </p>
+              <p>
+                Before Replacing Parts Ensure that all diskette fixes are installed prior to
+                replacing any FRUs listed in this manual.
+              </p>
+              <p>Use the following strategy to prevent unnecessary FRU replacement and service expense:</p>
+              <ul>
+                <li>
+                  If you are instructed to replace a FRU and that does not correct the problem, reinstall the original
+                   FRU before you continue.
+                </li>
+                <li>
+                  Some computers have both a processor board and a system board.
+                   If you are instructed to replace either the processor board or the system board, and the first
+                   board that you replaced does not correct the problem, reinstall the original board, then replace the other
+                   (processor or system) board.
+                </li>
+                <li>
+                  If an adapter or device consists of more than one FRU, an error code may be caused by any of the
+                   FRUs. Before replacing the adapter or device, remove the FRUs, one by one, to see if the symptoms change.
+                   Replace only the FRU that changed the symptoms.
+                </li>
+              </ul>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+                  <strong>Attention</strong> A customized setup configuration
+                (other than default settings) may exist on the computer you are servicing.
+              </p>
+              <p>
+                Running Automatic Configuration may alter those settings.
+                Note the current configuration settings (using the View Configuration option) and verify that the settings
+                are in place when service is complete.
+              </p>
+              <p>
+                <strong>Hard Disk Drive Replacement Strategy:</strong>
+              </p>
+              <p>Always try to run a low-level format before replacing a hard disk drive.</p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+                  <strong>Attention</strong> The drive startup sequence in the computer
+                you are servicing might have been changed.
+              </p>
+              <p>Be extremely careful during write operations such as copying, saving, or formatting.</p>
+              <p>Data or programs can be overwritten if you select an incorrect drive.</p>
+              <p>
+                <strong>How to Use Error Messages</strong>
+              </p>
+              <p>Use the error codes displayed on the screen to diagnose failures.</p>
+              <p>If more than one error code is displayed, begin the diagnosis with the first error code.</p>
+              <p>
+                The cause of the first error code can result in false error codes being displayed.
+                If no error code is displayed, see if the error symptom is listed in the Symptom-to-FRU Index for the
+                computer you are servicing.
+              </p>
+              <p>
+                <strong>How to Read POST Error Messages</strong>
+              </p>
+              <p>POST error messages are displayed on the screen as three, four, five, or eight digits.</p>
+              <p>The error messages that can be displayed as shorter POST messages are highlighted in this index.</p>
+              <p>Some digits will represent different information for SCSI errors versus non-SCSI errors.</p>
+              <p>
+                The following example shows which digits display the shorter POST error messages and also defines
+                the SCSI information in an eight-digit error message.
+              </p>
+              <p>
+                <strong>Shorter POST Messages</strong>
+              </p>
+              <ul>
+                <li>Format: an 8-character string with varying definitions.</li>
+                <li>Characters 1 and 2: Reserved.</li>
+                <li>Character 3: Device Code.</li>
+                <li>Characters 4 to 8: Dependent on SCSI or non-SCSI error.</li>
+                <li>
+                  <strong>For SCSI errors:</strong>
+                  <ul>
+                    <li>Character 4: SCSI ID.</li>
+                    <li>Character 5: Logical Unit Number (SCSI).</li>
+                    <li>Character 6: Slot Number (SCSI).</li>
+                    <li>Characters 7 and 8: Size (SCSI).</li>
+                  </ul>
+                </li>
+              </ul>
+              <p>
+                All SCSI devices are set to a different SCSI ID. Duplicate SCSI ID settings can generate a false error
+                message.
+              </p>
+              <p>Use the SCSI ID to determine whether the error message is coming from an internal or an external device.</p>
+            </div>
+          </article>
+          <article class="doc-section" id="how-to-disable-the-password">
+            <h3 class="doc-section-title">
+              How to Disable the Password <a class="anchor-link"
+    href="#how-to-disable-the-password"
+    aria-label="Permalink to How to Disable the Password">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <img alt="passpi" src="/static/images/parts/13d433be6c3c.gif" />
+                  <strong>How to Disable the Password</strong>
+              </p>
+              <p>There are three passwords used at a typical customer site:</p>
+              <p>The Setup password, the HDD password, and the Power On password.</p>
+              <ul>
+                <li>
+                  <strong>Power On password:</strong>
+                </li>
+              </ul>
+              <ol>
+                <li>Power off the computer.</li>
+                <li>Remove the battery pack and AC Adapter.</li>
+                <li>
+                  Remove the backup battery (RTC) for 20 minutes or use a screwdriver to touch the
+                   backup battery (RTC) for 1 second.
+                </li>
+                <li>Put back the backup battery (RTC).</li>
+                <li>Power on the computer and wait until POST ends.</li>
+                <li>Verifty that the password prompt does not appear.</li>
+              </ol>
+              <ul>
+                <li>
+                  <p>
+                    <strong>Supervisor and HDD passwords:</strong>No overriding capability is provided, so it cannot be reset if forgotten.****
+                  </p>
+                  <p>
+                    The Supervisor password and HDD password (HDD-1 and HDD-2) are security features that are used to
+                     protect the system and the hard disk drive data from unauthorized access.
+                  </p>
+                </li>
+              </ul>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+                  If the customer forgets the Supervisor password, the planar board must must be replaced.
+                If the customer forgets the HDD password, the hard disk drive must be replaced.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="system-programs-in-flash-memory">
+            <h3 class="doc-section-title">
+              System Programs in Flash Memory <a class="anchor-link"
+    href="#system-programs-in-flash-memory"
+    aria-label="Permalink to System Programs in Flash Memory">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>System Programs in Flash Memory</strong>.
+              </p>
+              <p>System setup programs are stored in the flash memory.</p>
+              <p>
+                <strong>Flash Memory Update:</strong> The flash memory update is required for the
+                following conditions:
+              </p>
+              <ul>
+                <li>New versions of system programs</li>
+                <li>New features or options</li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="fru-service-procedures">
+            <h3 class="doc-section-title">
+              FRU Service Procedures <a class="anchor-link"
+    href="#fru-service-procedures"
+    aria-label="Permalink to FRU Service Procedures">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Do not power off the computer while restoring the VPD.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>Review the following procedures before replacing any FRU.</p>
+              <p>
+                <strong>LCD FRU Replacement Notice:</strong> The TFT LCD for the notebook computer
+                contains over 2,359,296 thinfilm transistors (TFTs). A small number of missing, discolored,
+                or lighted dots (on all the time) is characteristic of TFT LCD technology, but excessive
+                pixel problems can cause viewing concerns. The LCD should be replaced if the number of missing,
+                discolored, or lighted dots in any background is 8 or more.
+              </p>
+              <p>
+                <strong>Replacing the System Board</strong>
+              </p>
+              <p>
+                When you replace the system board, restore the system unit serial number using the
+                VPD Data Utility and reassign the UUID using the Flash UUID Utility in the ThinkPad 390/i Series
+                1700 CE Utility Diskette.
+              </p>
+              <p>
+                <strong>Note:</strong> Do not power off the computer while restoring the VPD.
+              </p>
+              <p>
+                <strong>Screw Notices:</strong> When you service this machine, do the following:
+              </p>
+              <ul>
+                <li>
+                  Keep the screw kit (P/N <strong>12J0808</strong>) in your tool bag.
+                </li>
+                <li>Always use new screws. Plastic screws cannot be reused.</li>
+                <li>Use a torque screwdriver if possible.</li>
+              </ul>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+                  <strong>ThinkPad/WorkPad - SCREW KIT FRUs</strong>
+              </p>
+              <p>
+                A <strong>new range of</strong>FRU Screw Kits<strong><em> have been released for various
+              Thinkpad/WorkPad Models.These new Screw Kits contain </em>*Nylock screws</strong>
+              where the thread of the screws have been coated with Nylon
+              to ensure that the appropriate screw torque is maintained
+              for the life of the product.
+            </p>
+            <ul>
+              <li>They maintain tight connections.</li>
+              <li>They do not easily come loose, even with shock or vibration.</li>
+              <li>They need additional force to tighten.</li>
+              <li>The should be used only once .</li>
+            </ul>
+            <p>Do the following when you service one of the below listed machines:</p>
+            <ul>
+              <li>Keep the screw kit in your tool bag.</li>
+              <li>Always use new screws .</li>
+              <li>Use a torque screwdriver if available. (see below 'Screw Tightening Information')</li>
+            </ul>
+            <p>
+              The following screw FRU part numbers have been made available
+              for servicers.
+            </p>
+            <p>Bulk, kit, and individual screw FRUs are listed.</p>
+            <p>Use the appropreate FRU P/N that correspond to your usage of screw FRUs.</p>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>D/T</th>
+                  <th>FRU P/N</th>
+                  <th>Qty</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2608</td>
+                  <td>05K5941</td>
+                  <td>Kit</td>
+                  <td>Various screws incl. Nyloc</td>
+                </tr>
+                <tr>
+                  <td>2609</td>
+                  <td>10L1956</td>
+                  <td>Kit</td>
+                  <td>Various screws incl. Nyloc</td>
+                </tr>
+                <tr>
+                  <td>2611</td>
+                  <td>05K5687</td>
+                  <td>Kit</td>
+                  <td>Various screws incl. Nyloc</td>
+                </tr>
+                <tr>
+                  <td>2621</td>
+                  <td>05K5877</td>
+                  <td>Kit</td>
+                  <td>Various screws incl. Nyloc</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>05K4313</td>
+                  <td>Kit</td>
+                  <td>2   M2.5 x 8mm  Nyloc screws</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>5</td>
+                  <td>M2.5 x 8mm  Nyloc screws</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>1</td>
+                  <td>M2.5 x 16mm flat  screw</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>97H3445</td>
+                  <td>1</td>
+                  <td>Nyloc screw M2.5 x 6mm</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>97H3446</td>
+                  <td>1</td>
+                  <td>Nyloc screw M2.5 x 8mm</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>05K4314</td>
+                  <td>1</td>
+                  <td>Nyloc screw M2.5 x 25mm</td>
+                </tr>
+                <tr>
+                  <td>2635 380Z| 05K5725</td>
+                  <td>9</td>
+                  <td>M2.5 x 6mm</td>
+                  <td>Flat Head</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>1</td>
+                  <td>M2.5 x 3mm    Flat Head</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>1</td>
+                  <td>M2.5 x 4.8mm  Flat Head</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>6</td>
+                  <td>Hex Stud</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>19</td>
+                  <td>M2.5 x 6      Bind Black</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>7</td>
+                  <td>M2.5 x 8      Bind Black</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>4</td>
+                  <td>M2 x 6        Bind</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>3</td>
+                  <td>M2 x 18       Bind</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>2</td>
+                  <td>M2.5 x 22     Bind Nylock</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>3</td>
+                  <td>M2.5 x 12     Bind Nylock</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>1</td>
+                  <td>M2.6 x 4      Bind Yellow</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>3</td>
+                  <td>M2.6 x 2.8    Bind Red</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>4</td>
+                  <td>M2 x 1.7  Special Pan Blue</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>2</td>
+                  <td>M2 x 2.4  Special Pan Yellow</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>4</td>
+                  <td>M3 x 3        Flat</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>1</td>
+                  <td>M2.5 x 6      Special</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>1</td>
+                  <td>M2.5 x 6      Big Head Yellow</td>
+                </tr>
+                <tr>
+                  <td>2635</td>
+                  <td>"</td>
+                  <td>1</td>
+                  <td>M2.5 x 25     Bind Nylock</td>
+                </tr>
+                <tr>
+                  <td>2640</td>
+                  <td>12J0808</td>
+                  <td>Kit</td>
+                  <td>4   M2.5 x 4mm</td>
+                </tr>
+                <tr>
+                  <td>2640</td>
+                  <td>"</td>
+                  <td>4</td>
+                  <td>M2.5 x 4mm  FLAT/LOC screws</td>
+                </tr>
+                <tr>
+                  <td>2640</td>
+                  <td>"</td>
+                  <td>19</td>
+                  <td>M2.5 x 7mm  BIND/LOC screws</td>
+                </tr>
+                <tr>
+                  <td>2640</td>
+                  <td>"</td>
+                  <td>2</td>
+                  <td>M2.5 x 12mm BND/LOC  screws</td>
+                </tr>
+                <tr>
+                  <td>2640</td>
+                  <td>"</td>
+                  <td>10</td>
+                  <td>M2.5 x 16mm FLAT     screws</td>
+                </tr>
+                <tr>
+                  <td>2640</td>
+                  <td>"</td>
+                  <td>1</td>
+                  <td>M2.0 x 13mm PAN      screw</td>
+                </tr>
+                <tr>
+                  <td>2640</td>
+                  <td>"</td>
+                  <td>6</td>
+                  <td>M2.5        HEX STUD</td>
+                </tr>
+                <tr>
+                  <td>2640</td>
+                  <td>97H3917</td>
+                  <td>200</td>
+                  <td>Nyloc screw M2.5 x 4mm</td>
+                </tr>
+                <tr>
+                  <td>2640</td>
+                  <td>97H3918</td>
+                  <td>1000</td>
+                  <td>Nyloc screw M2.5 x 7mm</td>
+                </tr>
+                <tr>
+                  <td>2640</td>
+                  <td>97H3919</td>
+                  <td>100</td>
+                  <td>Nyloc screw M2.5 x 12mm</td>
+                </tr>
+                <tr>
+                  <td>2644</td>
+                  <td>05K6083</td>
+                  <td>Kit</td>
+                  <td>Various screws incl. Nyloc</td>
+                </tr>
+                <tr>
+                  <td>2645</td>
+                  <td>05K4841</td>
+                  <td>Kit</td>
+                  <td>Various screws incl. Nyloc</td>
+                </tr>
+                <tr>
+                  <td>9545</td>
+                  <td>05K4464</td>
+                  <td>Kit</td>
+                  <td>Various screws incl. Nyloc</td>
+                </tr>
+                <tr>
+                  <td>9546</td>
+                  <td>97H3449</td>
+                  <td>Kit</td>
+                  <td>20   M2.5 x 4mm  BW/N</td>
+                </tr>
+                <tr>
+                  <td>9546</td>
+                  <td>"</td>
+                  <td>15</td>
+                  <td>M2.5 x 6mm  Nyloc</td>
+                </tr>
+                <tr>
+                  <td>9546</td>
+                  <td>"</td>
+                  <td>10</td>
+                  <td>M2.5 x 8mm  Nyloc</td>
+                </tr>
+                <tr>
+                  <td>9546</td>
+                  <td>"</td>
+                  <td>5</td>
+                  <td>M2.5 x 14mm Nyloc</td>
+                </tr>
+                <tr>
+                  <td>9546</td>
+                  <td>"</td>
+                  <td>5</td>
+                  <td>M2   x 14mm PAN W/NY</td>
+                </tr>
+                <tr>
+                  <td>9546/47</td>
+                  <td>97H3444</td>
+                  <td>1</td>
+                  <td>Nyloc screw M2.5 x 4mm</td>
+                </tr>
+                <tr>
+                  <td>9546/47</td>
+                  <td>97H3445</td>
+                  <td>1</td>
+                  <td>Nyloc screw M2.5 x 6mm</td>
+                </tr>
+                <tr>
+                  <td>9546/47</td>
+                  <td>97H3446</td>
+                  <td>1</td>
+                  <td>Nyloc screw M2.5 x 8mm</td>
+                </tr>
+                <tr>
+                  <td>9546/47</td>
+                  <td>97H3447</td>
+                  <td>1</td>
+                  <td>Nyloc screw M2.5 x 14mm</td>
+                </tr>
+                <tr>
+                  <td>9546/47</td>
+                  <td>97H3448</td>
+                  <td>1</td>
+                  <td>Nyloc screw M2   x 14mm</td>
+                </tr>
+                <tr>
+                  <td>9548/49</td>
+                  <td>05K4478</td>
+                  <td>Kit</td>
+                  <td>Various screws incl. Nyloc</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              <strong>Screw Tightening Information</strong>
+            </p>
+            <p>
+              Loose screws can cause reliability problems. The IBM ThinkPad/WorkPad
+              computer addresses this problem with nylon-coated screws.
+            </p>
+            <p>Tighten screws as follows:</p>
+            <p>
+              <strong><em>Plastic to Plastic</em></strong>
+            </p>
+            <p>
+              Turn an additional <strong>90 degrees</strong> after the screw head touches
+              the surface of the plastic part.
+            </p>
+            <p>
+              <img alt="torqa" src="/static/images/parts/7ce73b8b7257.gif" />
+            </p>
+            <p>
+              <strong><em>Logic Card to Plastic</em></strong>
+            </p>
+            <p>
+              Turn an additional <strong>180 degrees</strong> after the screw head touches
+              the surface of the plastic part.
+            </p>
+            <p>
+              <img alt="torqb" src="/static/images/parts/e56deb31dbe3.gif" />
+            </p>
+            <p>
+              <strong>Torque screw-drivers</strong> can be ordered from:
+            </p>
+            <p>
+              Techni-Tool
+              <br />
+                  5 Apollo Road
+              <br />
+                  Box 368
+              <br />
+                  Plymouth Meeting
+              <br />
+                  PA 19462
+              <br />
+                  USA
+              <br />
+                  Phone : Sales  1-610-941-2400
+              <br />
+                  Fax   :        1-610-828-5623
+              <br />
+              <a href="http://www.techni-tool.com">http://www.techni-tool.com</a>
+            </p>
+          </div>
+        </article>
+        <article class="doc-section" id="system-unit-parts">
+          <h3 class="doc-section-title">
+            System Unit Parts (TP i Series) <a class="anchor-link"
+    href="#system-unit-parts"
+    aria-label="Permalink to System Unit Parts (TP i Series)">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <strong>ThinkPad 390/i Series 1700</strong> 2626, 2627
+            </p>
+            <p>
+              <img alt="390_p1" src="/static/images/parts/6cee276faaec.gif" />
+            </p>
+          </div>
+        </article>
+        <article class="doc-section" id="parts-thinkpad-390x-i-1700">
+          <h3 class="doc-section-title">
+            Parts - ThinkPad 390X / i 1700 - <a class="anchor-link"
+    href="#parts-thinkpad-390x-i-1700"
+    aria-label="Permalink to Parts - ThinkPad 390X / i 1700 -">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <img alt="390_px1" src="/static/images/parts/cbc446d52a8b.gif" />
+            </p>
+          </div>
+        </article>
+        <article class="doc-section" id="system-unit-parts-2">
+          <h3 class="doc-section-title">
+            System Unit Parts (TP) <a class="anchor-link"
+    href="#system-unit-parts-2"
+    aria-label="Permalink to System Unit Parts (TP)">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <strong>ThinkPad 390E</strong> 2626
+            </p>
+            <p>
+              <img alt="390_p1" src="/static/images/parts/6cee276faaec.gif" />
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+{% endraw %}
+{% endblock %}

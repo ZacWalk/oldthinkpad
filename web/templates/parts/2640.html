@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}ThinkPad 560 (MT 2640) – EPRM Service Reference{% endblock %}
+{% block content %}
+  {% if related_pdfs %}
+    <aside class="related-pdfs">
+      <h2>Related Service Manuals &amp; Brochures</h2>
+      <ul>
+        {% for d in related_pdfs %}
+          <li>
+            <a href="/static/pdf/{{ d.filename }}" target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>{{ d.title or d.filename }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+  {% raw %}
+    <div class="mt-layout">
+      <aside class="mt-toc-side" aria-label="Table of contents">
+        <nav class="mt-toc-nav" aria-label="Document contents">
+          <p class="mt-toc-heading">Contents</p>
+          <div class="toc-block">
+            <p>
+              <a href="#product-overview">Overview</a>
+            </p>
+          </div>
+        </nav>
+      </aside>
+      <main class="mt-doc">
+        <header class="mt-header">
+          <span class="mt-cat">ThinkPad Laptops</span>
+          <h1>ThinkPad 560</h1>
+          <p class="mt-sub">
+            Machine Type <strong>2640</strong>
+            · 1996-98    · <strong>112</strong> sections
+          </p>
+          <p class="mt-blurb">Ultraportable ThinkPad 560, 560E, 560X, 560Z.</p>
+          <div class="mt-docs">
+            <h3>Related Documents</h3>
+            <ul>
+              <li>
+                <a href="/static/pdf/560xhmm.pdf">Hardware Maintenance Manual: 560Xhmm</a>
+              </li>
+              <li>
+                <a href="/static/pdf/56zhmm.pdf">Hardware Maintenance Manual: 56Zhmm</a>
+              </li>
+              <li>
+                <a href="/static/pdf/tpvol3.pdf">Hardware Maintenance Manual: System PSREF Volume 3</a>
+              </li>
+              <li>
+                <a href="/static/pdf/vol4hmm.pdf">Service Manual - Vol 4</a>
+              </li>
+            </ul>
+          </div>
+        </header>
+        <section class="doc-group" id="group-overview">
+          <article class="doc-section" id="product-overview">
+            <h3 class="doc-section-title">
+              Overview <a class="anchor-link"
+    href="#product-overview"
+    aria-label="Permalink to Overview">#</a>
+            </h3>
+            <div class="page-body">
+              <p class="custom-intro">
+                <strong>Introduction:</strong> The ThinkPad 560 was a breakthrough in ultraportable computing, offering a full-sized keyboard and screen in a surprisingly slim profile.
+              </p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  {% endraw %}
+{% endblock %}

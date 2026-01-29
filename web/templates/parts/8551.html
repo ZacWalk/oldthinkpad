@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}IBM PS/2 Note N33 SX &amp; N51 SX (MT 8551) – EPRM Service Reference{% endblock %}
+{% block content %}
+  {% if related_pdfs %}
+    <aside class="related-pdfs">
+      <h2>Related Service Manuals &amp; Brochures</h2>
+      <ul>
+        {% for d in related_pdfs %}
+          <li>
+            <a href="/static/pdf/{{ d.filename }}" target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>{{ d.title or d.filename }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+  {% raw %}
+    <div class="mt-layout">
+      <aside class="mt-toc-side" aria-label="Table of contents">
+        <nav class="mt-toc-nav" aria-label="Document contents">
+          <p class="mt-toc-heading">Contents</p>
+          <div class="toc-block">
+            <p>
+              <a href="#product-overview">Overview</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#n33sx">N33 SX</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#n51sx">N51 SX</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#system-board">N51 System Board (Top View)</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#system-board-2">N51 System Board (Bottom View)</a>
+            </p>
+          </div>
+        </nav>
+      </aside>
+      <main class="mt-doc">
+        <header class="mt-header">
+          <img class="mt-header-image" src="/static/images/ibm-ps2-n33.png" alt="IBM PS/2 Note N33">
+          <span class="mt-cat">Pre-ThinkPad IBM Portables</span>
+          <h1>IBM PS/2 Note N33 SX &amp; N51 SX</h1>
+          <p class="mt-sub">
+            Machine Type <strong>8551</strong>
+            · 1991-93
+          </p>
+          <p class="mt-blurb">The AT-bus N33 SX and MCA-bus N51 SX notebooks from IBM's PS/2 Note line.</p>
+        </header>
+        <section class="doc-group" id="group-overview">
+          <article class="doc-section" id="product-overview">
+            <h3 class="doc-section-title">
+              Overview <a class="anchor-link"
+    href="#product-overview"
+    aria-label="Permalink to Overview">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The IBM PS/2 Note series was a line of notebooks from the PS/2 family announced in March 1992, half a year prior to the release of the first ThinkPad, the IBM ThinkPad 700. The notebooks were modeled after the PS/55 Note which was released by IBM in Japan in April 1991.
+              </p>
+              <h4>Background</h4>
+              <p>
+                After the departure of Bob Lawten from IBM, the team at IBM had little development direction after the IBM PS/2 L40 SX. James Cannavino pushed for the new notebook series, which fell behind schedule. During this time there was a distinction between notebooks and laptops, where the former are A4 sized and the latter are larger.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="n33sx">
+            <h3 class="doc-section-title">
+              PS/2 Note N33 SX <a class="anchor-link"
+    href="#n33sx"
+    aria-label="Permalink to PS/2 Note N33 SX">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The PS/2 Model N33 SX (also known as PS/2 note N33 SX) was the first Western-released notebook-sized computer from IBM which was announced in 1991. This model was based on the AT-bus and had between 2 or 6MB RAM. It has a 9.5" 16-greyscale VGA LCD (640x480), external 1.44MB floppy connector, expansion ports and a 40MB or 80MB HDD, and weighs 5.5 lb (2.5 kg). There were two versions with one based on the original Japanese 12Mhz PS/55 Note and the other based on the Japanese 16Mhz N23 SX. The main two changes is that neither had internal floppy drives and they both had a Western keyboard.
+              </p>
+              <h4>External Resources &amp; References</h4>
+              <ul>
+                <li>
+                  <a href="https://www.ardent-tool.com/8533/"
+                     rel="noopener"
+                     target="_blank">Ardent Tool of Capitalism: PS/2 Model N33 SX (Type 8533)</a> — Original system reference disks, deep-dive repairs, component pinouts, logic board layouts, and tech specs.
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="n51sx">
+            <h3 class="doc-section-title">
+              PS/2 Note N51 SX <a class="anchor-link"
+    href="#n51sx"
+    aria-label="Permalink to PS/2 Note N51 SX">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The PS/2 Note N51 SX (or PS/2 Model N51 SX) was a low-end mainstream notebook with the new MCA bus, which contained a slower version of the typical 386SX found in other notebooks. The N51 SX was delayed for months.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-mechanical-and-diagrams">
+          <article class="doc-section" id="system-board">
+            <h3 class="doc-section-title">
+              N51 System Board (Top View) <a class="anchor-link"
+    href="#system-board"
+    aria-label="Permalink to N51 System Board (Top View)">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>LCD Interface Connector</li>
+                <li>System-Expansion Port (120-pin)</li>
+                <li>Keyboard-Control Card Connector</li>
+                <li>Battery Presence Switch</li>
+                <li>LCD Interface Connector</li>
+                <li>LCD Interface Connector</li>
+              </ol>
+              <p>
+                <img alt="d2na0330" src="/static/images/parts/017bd3bc7b2f.gif" />
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="system-board-2">
+            <h3 class="doc-section-title">
+              N51 System Board (Bottom View) <a class="anchor-link"
+    href="#system-board-2"
+    aria-label="Permalink to N51 System Board (Bottom View)">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>I/O Panel Connector</li>
+                <li>Voltage Converter Connector</li>
+                <li>System Expansion Port (120-pin)</li>
+                <li>Password-Override Connector</li>
+                <li>Memory-Module Kit Connector</li>
+                <li>Hard-Disk Drive Connector</li>
+                <li>Voltage Converter Connector</li>
+                <li>Hard-Disk Drive Connector</li>
+                <li>Diskette-Drive Connector</li>
+                <li>Diskette-Drive Connector</li>
+                <li>I/O Panel Connector</li>
+                <li>I/O Panel Connector</li>
+              </ol>
+              <p>
+                <img alt="d2na0335" src="/static/images/parts/634865f1f4fb.gif" />
+              </p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  {% endraw %}
+{% endblock %}

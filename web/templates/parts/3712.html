@@ -1,0 +1,1132 @@
+{% extends "base.html" %}
+{% block title %}ThinkPad Port Replicator (MT 3712) – EPRM Service Reference{% endblock %}
+{% block content %}
+  {% if related_pdfs %}
+    <aside class="related-pdfs">
+      <h2>Related Service Manuals &amp; Brochures</h2>
+      <ul>
+        {% for d in related_pdfs %}
+          <li>
+            <a href="/static/pdf/{{ d.filename }}" target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>{{ d.title or d.filename }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+  {% raw %}
+    <div class="mt-layout">
+      <aside class="mt-toc-side" aria-label="Table of contents">
+        <nav class="mt-toc-nav" aria-label="Document contents">
+          <p class="mt-toc-heading">Contents</p>
+          <div class="toc-block">
+            <p>
+              <a href="#product-overview">Overview</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#running-the-diagnostics">Running the Diagnostics (TP)</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#symptom-to-fru-index">Symptom-to-FRU Index (TP)</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#numeric-error-codes">Numeric Error Codes (TP)</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#no-beep-symptoms">No Beep Symptoms (TP)</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#intermittent-problems">Intermittent Problems (TP)</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#power-related-symptoms">Power-Related Symptoms (TP)</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#keyboard-related-symptoms">Keyboard-Related Symptoms (TP)</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#error-messages">Error Messages (TP)</a>
+            </p>
+          </div>
+        </nav>
+      </aside>
+      <main class="mt-doc">
+        <header class="mt-header">
+          <span class="mt-cat">Accessories</span>
+          <h1>ThinkPad Port Replicator</h1>
+          <p class="mt-sub">
+            Machine Type <strong>3712</strong>
+            · 1996+    · 20 sections
+          </p>
+          <p class="mt-blurb">Port replicator accessory.</p>
+        </header>
+        <section class="doc-group" id="group-overview">
+          <article class="doc-section" id="product-overview">
+            <h3 class="doc-section-title">
+              Overview <a class="anchor-link"
+    href="#product-overview"
+    aria-label="Permalink to Overview">#</a>
+            </h3>
+            <div class="page-body">
+              <p class="custom-intro">
+                <strong>Introduction:</strong> The ThinkPad Port Replicator allows users to quickly connect to a desktop environment with a single cable.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-diagnostics">
+          <article class="doc-section" id="running-the-diagnostics">
+            <h3 class="doc-section-title">
+              Running the Diagnostics (TP) <a class="anchor-link"
+    href="#running-the-diagnostics"
+    aria-label="Permalink to Running the Diagnostics (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Running the Diagnostics</strong>
+              </p>
+              <p>Use either the TrackPoint or the cursor move keys to interact with the tests.</p>
+              <ol>
+                <li>Connect the external floppy disk drive to the computer</li>
+                <li>Insert the PC Doctor Startup disk into the FDD</li>
+                <li>Power-on the computer</li>
+                <li>
+                  From the PC DOS 7.0 Startup Menu, select <strong>2. CONFIG for TP-240 Audio Test</strong> to run the audio test
+                </li>
+                <li>
+                  After the audio test, you will be prompted to insert the PC Doctor for DOS Disk 2.    Follow the instructions on the screen and proceed to the main menu
+                </li>
+                <li>At the main menu, select the test to run</li>
+                <li>
+                  Press <strong>Enter</strong> to run the test selected
+                </li>
+                <li>After starting a test, do not press any key until prompted, then follow the instructions on the screen</li>
+                <li>
+                  When the test is completed, press <strong>Esc</strong> to return to the main menu
+                </li>
+                <li>
+                  Select <strong>Quit/Exit Diags</strong> to exit the diagnostics utility.
+                </li>
+              </ol>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-symptom_to_fru">
+          <article class="doc-section" id="symptom-to-fru-index">
+            <h3 class="doc-section-title">
+              Symptom-to-FRU Index (TP) <a class="anchor-link"
+    href="#symptom-to-fru-index"
+    aria-label="Permalink to Symptom-to-FRU Index (TP)">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Perform the FRU replacement or actions in the sequence shown in the FRU/Action columns.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> For IBM devices not supported by diagnostic codes in this ThinkPad computer,
+                see the manual for that device.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>Symptom-to-FRU Index</strong>
+              </p>
+              <p>The Symptom-to-FRU Index lists the symptoms and errors and the possible causes.</p>
+              <p>The most likely cause is listed first.</p>
+              <p>
+                <strong>Note:</strong> Perform the FRU replacement or actions in the sequence shown in the FRU/Action columns.
+              </p>
+              <p>If a FRU replacement does not solve the problem, put the original part back in the computer.</p>
+              <p>
+                <strong>Do not replace a non-defective FRU.</strong>
+              </p>
+              <p>This index can also be used to help you decide the next possible FRUs to be replaced when servicing a computer.</p>
+              <p>Numeric error codes show the errors detected in POST or system operation (runtime).</p>
+              <p>
+                In the following error codes, <strong>X</strong> can be any number.
+              </p>
+              <p>If no codes are available, use narrative symptoms.</p>
+              <p>
+                If the symptom is not listed, go to <a href="#undetermined-problems">'Undetermined Problems'</a>.
+              </p>
+              <p>
+                <strong>Note:</strong> For IBM devices not supported by diagnostic codes in this ThinkPad computer,
+                see the manual for that device.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-error_codes">
+          <article class="doc-section" id="numeric-error-codes">
+            <h3 class="doc-section-title">
+              Numeric Error Codes (TP) <a class="anchor-link"
+    href="#numeric-error-codes"
+    aria-label="Permalink to Numeric Error Codes (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Numeric Error Codes</strong>
+              </p>
+              <p>The following is a list of the message that the BIOS can display.</p>
+              <p>
+                Most of them occur during POST. Some of them display information about a hardware device, e.g., the
+                amount of memory installed. Others may indicate a problem with a device, such as the way it has been configured.
+              </p>
+              <p>Following the list are explanations of the messages and remedies for reported problems.</p>
+              <p>
+                If the system fails after you make changes in the Setup menus, reset the computer, enter Setup
+                and install Setup defaults or correct the error.
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>0200</strong> Failure Fixed Disk
+                    </td>
+                    <td>
+                      1. Reseat hard disk drive.
+                      <br />
+                      2. Load Setup Defaults in BIOS Setup Utility.
+                      <br />
+                      3. Hard disk drive
+                      <br />
+                      4. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0211</strong> Keyboard error / Stuck Key
+                    </td>
+                    <td>
+                      Go to <a href="#keyboard-and-axiliary-input-device-checkout">'Keyboard and Auxiliary Input Device Checkout'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0212</strong> Keyboard Controller Failed
+                    </td>
+                    <td>
+                      Go to <a href="#keyboard-and-axiliary-input-device-checkout">'Keyboard and Auxiliary Input Device Checkout'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0213</strong> Keyboard locked - Unlock key switch
+                    </td>
+                    <td>Unlock external keyboard.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0220</strong> Monitor type does not match CMOS - Run Setup
+                    </td>
+                    <td>Load Setup Defaults in BIOS Setup Utility.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0230</strong> Shadow RAM Failed at offset:nnnn
+                    </td>
+                    <td>System board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0231</strong> System RAM Failed at offset:nnnn
+                    </td>
+                    <td>
+                      1. DIMM
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0232</strong> Extended RAM Failed at offset:nnnn
+                    </td>
+                    <td>
+                      1. DIMM
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0250</strong> System battery is dead
+                    </td>
+                    <td>System board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0251</strong> System CMOS checksum bad - Default configuration used
+                    </td>
+                    <td>System board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0260</strong> System timer error
+                    </td>
+                    <td>
+                      1. Run BIOS Setup Utility to reconfigure the system, then reboot the system.
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0270</strong> Real time clock error
+                    </td>
+                    <td>
+                      1. Run BIOS Setup Utility to reconfigure the system, then reboot the system.
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0280</strong> Previous boot incomplete - Default configuration used
+                    </td>
+                    <td>
+                      1. Load Setup Defaults in the BIOS Setup Utility.
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>0281</strong> Memory size found by POST differed from CMOS
+                    </td>
+                    <td>
+                      1. Load Setup Defaults in the BIOS Setup Utility.
+                      <br />
+                      2. DIMM
+                      <br />
+                      3. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>02D0</strong> System cache error (cache disabled)
+                    </td>
+                    <td>System board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>02F0</strong> CPU ID error
+                    </td>
+                    <td>System board</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>02F5</strong> DMA Test Failed
+                    </td>
+                    <td>
+                      1. DIMM
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>02F6</strong> Software NMI Failed
+                    </td>
+                    <td>
+                      1. DIMM
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>02F7</strong> Fail-Safe Timer NMI Failed
+                    </td>
+                    <td>
+                      1. DIMM
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-beep_symptoms">
+          <article class="doc-section" id="no-beep-symptoms">
+            <h3 class="doc-section-title">
+              No Beep Symptoms (TP) <a class="anchor-link"
+    href="#no-beep-symptoms"
+    aria-label="Permalink to No Beep Symptoms (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>No Beep Symptoms</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      No beep, power-on indicator on, LCD blank, no POST No beep, power-on indicator off, LCD blank during POST No beep, power-on indicator on, LCD blank during POST
+                    </td>
+                    <td>
+                      a. Ensure every connector is connected tightly and correctly. b. DIMM c. System board a. Battery Asm b. AC Adapter c. System board a. Reseat DIMM. b. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>No beep during POST but system runs correctly.</td>
+                    <td>Speaker</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-intermittent">
+          <article class="doc-section" id="intermittent-problems">
+            <h3 class="doc-section-title">
+              Intermittent Problems (TP) <a class="anchor-link"
+    href="#intermittent-problems"
+    aria-label="Permalink to Intermittent Problems (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Intermittent Problems</strong>
+              </p>
+              <p>
+                Intermittent system hang problems can be caused by a variety of reasons that have nothing
+                to do with a hardware defect, such as cosmic radiation, electronic discharge, or software errors.
+              </p>
+              <p>FRU replacement should be considered only when a recurring problem exists.</p>
+              <p>When analyzing an intermittent problem, do the following:</p>
+              <ol>
+                <li>Run the diagnostic test for the system board in loop mode at least 10 times.</li>
+                <li>If no error is detected, do not replace any FRUs.</li>
+                <li>
+                  If any error is detected, replace the FRU shown by the FRU code. Rerun the test to verify that no more errors exist.
+                </li>
+              </ol>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-power-and-battery">
+          <article class="doc-section" id="power-related-symptoms">
+            <h3 class="doc-section-title">
+              Power-Related Symptoms (TP) <a class="anchor-link"
+    href="#power-related-symptoms"
+    aria-label="Permalink to Power-Related Symptoms (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Power-Related Symptoms</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Power shuts down during operation.</td>
+                    <td>
+                      1. Battery
+                      <br />
+                      2. AC Adapter
+                      <br />
+                      3. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The system will not power on.</td>
+                    <td>
+                      1. Battery Asm
+                      <br />
+                      2. AC Adapter
+                      <br />
+                      3. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The system will not power off. Battery can't be charged.</td>
+                    <td>1. System board a. Battery b. System board</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="power-management-related-symptoms">
+            <h3 class="doc-section-title">
+              Power Management-Related Symptoms (TP) <a class="anchor-link"
+    href="#power-management-related-symptoms"
+    aria-label="Permalink to Power Management-Related Symptoms (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Power Management-Related Symptoms</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>The system will not enter hibernation mode.</td>
+                    <td>
+                      1. Keyboard (if control is from the keyboard)
+                      <br />
+                      2. Hard disk drive
+                      <br />
+                      3. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The system will not wake up from hibernation mode.</td>
+                    <td>
+                      1. Keyboard (if control is from the keyboard)
+                      <br />
+                      2. Hard disk drive
+                      <br />
+                      3. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The system will not enter suspend mode after closing the LCD.</td>
+                    <td>
+                      1. LED Card Asm (R)
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Battery fuel-gauge does not go higher than 90%.</td>
+                    <td>
+                      1. Remove battery Asm and let it cool for 2 hours.
+                      <br />
+                      2. Refresh battery (continue using battery in BIOS Setup mode until power off, then charge battery).
+                      <br />
+                      3. Battery
+                      <br />
+                      4. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>System configuration does not match the installed devices.</td>
+                    <td>1. Load Setup Defaults and reboot the system.</td>
+                  </tr>
+                  <tr>
+                    <td>System hangs intermittently.</td>
+                    <td>
+                      1. Fan Asm
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="power-system-checkout">
+            <h3 class="doc-section-title">
+              Power System Checkout (TP) <a class="anchor-link"
+    href="#power-system-checkout"
+    aria-label="Permalink to Power System Checkout (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Power System Checkout</strong>
+              </p>
+              <p>To verify the symptom of the problem power on the computer using each of the following power sources:</p>
+              <ol>
+                <li>Remove the battery Asm.</li>
+                <li>Connect the AC Adapter and check that power is supplied.</li>
+                <li>
+                  Disconnect the AC Adapter and install the charged battery Asm, then check that power is supplied by the
+                   battery Asm.
+                </li>
+              </ol>
+              <p>If you suspect a power problem, refer to the appropriate power supply check listed below:</p>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-the-ac-adapter">
+            <h3 class="doc-section-title">
+              Checking the AC Adapter (TP) <a class="anchor-link"
+    href="#checking-the-ac-adapter"
+    aria-label="Permalink to Checking the AC Adapter (TP)">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> An audible noise from the AC Adapter does not always indicate a defective adapter.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>Checking the AC Adapter</strong>
+              </p>
+              <p>You are here because the computer fails only when the AC Adapter is used:</p>
+              <ul>
+                <li>
+                  If the power-on indicator does not turn on, check the power cord of the AC Adapter for correct continuity
+                   and installation.
+                </li>
+                <li>If the operational charge does not work, go to 'Checking the Operational Charging'</li>
+              </ul>
+              <p>
+                Unplug the AC Adapter cable from the computer and measure the output voltage
+                at the plug of the AC Adapter cable.
+              </p>
+              <p>See the following figure:</p>
+              <p>
+                <img alt="larkacp" src="/static/images/parts/4d581e6c5d10.gif" /> 
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pin</th>
+                    <th>Voltage (Vdc)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>+15 to +17.0</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Ground</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>If the voltage is not correct, replace the AC Adapter.</p>
+              <p>If the voltage is within the range, do the following:</p>
+              <ul>
+                <li>Replace the system board.</li>
+                <li>If the problem is not corrected, go to 'Undetermined Problems' .</li>
+              </ul>
+              <p>
+                <strong>Note:</strong> An audible noise from the AC Adapter does not always indicate a defective adapter.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-the-operational-charging">
+            <h3 class="doc-section-title">
+              Checking the Operational Charging (TP) <a class="anchor-link"
+    href="#checking-the-operational-charging"
+    aria-label="Permalink to Checking the Operational Charging (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Checking the Operational Charging</strong>
+              </p>
+              <p>
+                To check operational charging, use a discharged battery pack (battery Asm) or a battery Asm
+                that has less than 50% of the total power remaining when installed in the computer.
+              </p>
+              <p>
+                Perform operational charging. If the battery status indicator does not turn on,
+                remove the battery Asm and let it return to room temperature. Reinstall the battery Asm.
+              </p>
+              <p>If the charge indicator still does not turn on, replace the battery Asm.</p>
+              <p>If the charge indicator still does not turn on, replace the system board. Then reinstall the battery Asm.</p>
+              <p>
+                If the reinstalled battery Asm is not charged, go to <a href="#checking-the-battery-asm">'Checking the Battery Asm'</a>.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-the-battery-asm">
+            <h3 class="doc-section-title">
+              Checking the Battery Asm (TP) <a class="anchor-link"
+    href="#checking-the-battery-asm"
+    aria-label="Permalink to Checking the Battery Asm (TP)">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Signal lines, not used in these steps, are used for communications
+                 between the system and the battery.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>Checking the Battery Asm</strong>
+              </p>
+              <p>Do the following:</p>
+              <ol>
+                <li>
+                  <p>Power off the computer</p>
+                </li>
+                <li>
+                  Remove the battery Asm and measure the voltage between battery terminals <strong>1</strong> (+) and <strong>5</strong> (-).
+                  <p>See the following figure:</p>
+                  <p>
+                    <img alt="2609_3" src="/static/images/parts/fb94d5838843.gif" />
+                  </p>
+                  <p>
+                    <strong>Note:</strong> Signal lines, not used in these steps, are used for communications
+                     between the system and the battery.
+                  </p>
+                  <ul>
+                    <li>If the voltage is less than 10.6V, the battery Asm has been discharged, recharge the battery Asm.</li>
+                  </ul>
+                  <p>If the voltage is still less than 10.6V, replace the battery.</p>
+                </li>
+              </ol>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-peripherals-and-add-ons">
+          <article class="doc-section" id="keyboard-related-symptoms">
+            <h3 class="doc-section-title">
+              Keyboard-Related Symptoms (TP) <a class="anchor-link"
+    href="#keyboard-related-symptoms"
+    aria-label="Permalink to Keyboard-Related Symptoms (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Keyboard-Related Symptoms</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Keyboard (one or more keys) doesn't work.</td>
+                    <td>
+                      1. Reseat the keyboard cable.
+                      <br />
+                      2. Keyboard
+                      <br />
+                      3. System board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="keyboard-and-axiliary-input-device-checkout">
+            <h3 class="doc-section-title">
+              Keyboard and Axiliary Input Device Checkout (TP) <a class="anchor-link"
+    href="#keyboard-and-axiliary-input-device-checkout"
+    aria-label="Permalink to Keyboard and Axiliary Input Device Checkout (TP)">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Remove the external keyboard if the internal keyboard is to be tested.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>Keyboard and Auxiliary Input Device Checkout</strong>
+              </p>
+              <p>
+                <strong>Note:</strong> Remove the external keyboard if the internal keyboard is to be tested.
+              </p>
+              <p>
+                If the internal keyboard does not work or an unexpected character appears, make sure that the flexible cable
+                extending from the keyboard is correctly seated on the connector.
+              </p>
+              <p>If the keyboard cable connection is correct, run the Keyboard Test.</p>
+              <p>
+                See <a href="#running-the-diagnostics">'Running the Diagnostics'</a> for details.
+              </p>
+              <p>If the test detects a keyboard problem, do the following one at a time to correct the problem.</p>
+              <p>Do not replace a nondefective FRU.</p>
+              <ol>
+                <li>Replace the keyboard.</li>
+                <li>Replace the system board.</li>
+              </ol>
+              <p>The following auxiliary input devices are supported for this computer:</p>
+              <ul>
+                <li>Numeric keypad</li>
+                <li>Mouse (PS/2 compatible)</li>
+                <li>External keyboard (with keyboard/mouse cable)</li>
+              </ul>
+              <p>If any of these devices do not work, reseat the cable connector and repeat the failing operation.</p>
+              <p>If the problem does not reoccur, replace the device and then the planar board.</p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-symptoms-and-troubleshooting">
+          <article class="doc-section" id="error-messages">
+            <h3 class="doc-section-title">
+              Error Messages (TP) <a class="anchor-link"
+    href="#error-messages"
+    aria-label="Permalink to Error Messages (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Error Messages</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Device Address Conflict</td>
+                    <td>
+                      1. Load Setup Defaults in BIOS Setup Utility.
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Allocation Error for: device</td>
+                    <td>
+                      1. Load Setup Defaults in BIOS Setup Utility.
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Failing Bits: nnnn Invalid System</td>
+                    <td>
+                      1. DIMM
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Configuration Data</td>
+                    <td>System board</td>
+                  </tr>
+                  <tr>
+                    <td>I/O device IRQ conflict</td>
+                    <td>
+                      1. Load Setup Defaults in BIOS Setup Utility.
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Operating system not found</td>
+                    <td>
+                      1. Enter BIOS Setup Utility and see if the hard disk drive and diskette drive A: are properly identified.
+                      <br />
+                      2. Hard disk drive
+                      <br />
+                      3. System board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="lcd-related-symptoms">
+            <h3 class="doc-section-title">
+              LCD-Related Symptoms (TP) <a class="anchor-link"
+    href="#lcd-related-symptoms"
+    aria-label="Permalink to LCD-Related Symptoms (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>LCD-Related Symptoms</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>LCD backlight not working LCD too dark LCD brightness cannot be adjusted LCD contrast cannot be adjusted</td>
+                    <td>
+                      1. Reseat the LCD connector.
+                      <br />
+                      2. LCD FPC Asm
+                      <br />
+                      3. LCD inverter
+                      <br />
+                      4. LCD
+                      <br />
+                      5. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>LCD screen unreadable Character missing pels Screen abnormal Wrong color displayed</td>
+                    <td>
+                      1. Reseat the LCD connector.
+                      <br />
+                      2. LCD FPC Asm
+                      <br />
+                      3. LCD inverter
+                      <br />
+                      4. LCD
+                      <br />
+                      5. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>LCD has extra horizontal or vertical lines displayed.</td>
+                    <td>
+                      1. LCD FPC Asm
+                      <br />
+                      2. LCD inverter
+                      <br />
+                      3. LCD
+                      <br />
+                      4. System board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="indicator-related-symptoms">
+            <h3 class="doc-section-title">
+              Indicator-Related Symptoms (TP) <a class="anchor-link"
+    href="#indicator-related-symptoms"
+    aria-label="Permalink to Indicator-Related Symptoms (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Indicator-Related Symptoms</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Indicator incorrectly remains off or on, but system runs correctly.</td>
+                    <td>
+                      1. Reseat the LED cable.
+                      <br />
+                      2. LED cable
+                      <br />
+                      3. System board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="pc-card-pcmcia-related-symptoms">
+            <h3 class="doc-section-title">
+              PC Card (PCMCIA)-Related Symptoms (TP) <a class="anchor-link"
+    href="#pc-card-pcmcia-related-symptoms"
+    aria-label="Permalink to PC Card (PCMCIA)-Related Symptoms (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>PC Card (PCMCIA)-Related Symptoms</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>System cannot detect the PC Card (PCMCIA)</td>
+                    <td>
+                      1. PC Card (PCMCIA) slots assembly
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="speaker-related-symptoms">
+            <h3 class="doc-section-title">
+              Speaker-Related Symptoms (TP) <a class="anchor-link"
+    href="#speaker-related-symptoms"
+    aria-label="Permalink to Speaker-Related Symptoms (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Speaker-Related Symptoms</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Speakers make noise or no sound comes from system.</td>
+                    <td>
+                      1. Speaker
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>In DOS or Windows multimedia programs, no sound comes from the computer.</td>
+                    <td>
+                      1. Speaker
+                      <br />
+                      2. System board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="peripheral-device-related-symptom">
+            <h3 class="doc-section-title">
+              Peripheral-Device-Related Symptom (TP) <a class="anchor-link"
+    href="#peripheral-device-related-symptom"
+    aria-label="Permalink to Peripheral-Device-Related Symptom (TP)">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> If you cannot find a symptom or an error in this list
+                and the problem remains, see <a href="#undetermined-problems">'Undetermined Problems'</a>.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>Peripheral-Device-Related Symptom</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>External display does not work correctly.</td>
+                    <td>System board</td>
+                  </tr>
+                  <tr>
+                    <td>USB does not work correctly. Print problems Serial or parallel port device problems</td>
+                    <td>
+                      System board a. Run printer self-test. b. Printer driver c. Printer cable d. System board a. Device driver b. Device cable c. Device d. System board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>Note:</strong> If you cannot find a symptom or an error in this list
+                and the problem remains, see <a href="#undetermined-problems">'Undetermined Problems'</a>.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="undetermined-problems">
+            <h3 class="doc-section-title">
+              Undetermined Problems (TP) <a class="anchor-link"
+    href="#undetermined-problems"
+    aria-label="Permalink to Undetermined Problems (TP)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Undetermined Problems</strong>
+              </p>
+              <p>
+                You are here because the diagnostic tests did not identify which adapter or device failed,
+                which installed devices are incorrect, whether a short circuit is suspected, or whether the system
+                is inoperative.
+              </p>
+              <p>Follow these procedures to isolate the failing FRU (do not isolate non-defective FRUs).</p>
+              <p>Verify that the power supply being used at the time of the failure is operating correctly.</p>
+              <p>
+                (See <a href="#power-system-checkout">'Power System Checkout'</a>.)
+              </p>
+              <ol>
+                <li>
+                  <p>Power off the computer</p>
+                </li>
+                <li>Visually check for damage. If any problems are found, replace the FRU</li>
+                <li>
+                  Remove or disconnect all of the following devices:
+                  <ol>
+                    <li>Non-IBM devices</li>
+                    <li>Printer, mouse, and other external devices</li>
+                    <li>Battery Asm</li>
+                    <li>Hard disk drive</li>
+                    <li>DIMM</li>
+                    <li>PC Cards (PCMCIA)</li>
+                  </ol>
+                  <ul>
+                    <li>Power on the computer.</li>
+                    <li>Determine if the problem has changed.</li>
+                    <li>If the problem does not recur, reconnect the removed devices one at a time until you find the failing FRU.</li>
+                    <li>
+                      If the problem remains, replace the following FRUs one at a time. Do not replace a non-defective FRU.
+                      <ol>
+                        <li>System board</li>
+                        <li>LCD panel Asm</li>
+                      </ol>
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  {% endraw %}
+{% endblock %}

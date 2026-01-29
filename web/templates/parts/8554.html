@@ -1,0 +1,2375 @@
+{% extends "base.html" %}
+{% block title %}IBM CL57 SX (MT 8554) – EPRM Service Reference{% endblock %}
+{% block content %}
+  {% if related_pdfs %}
+    <aside class="related-pdfs">
+      <h2>Related Service Manuals &amp; Brochures</h2>
+      <ul>
+        {% for d in related_pdfs %}
+          <li>
+            <a href="/static/pdf/{{ d.filename }}" target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>{{ d.title or d.filename }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+  {% raw %}
+    <div class="mt-layout">
+      <aside class="mt-toc-side" aria-label="Table of contents">
+        <nav class="mt-toc-nav" aria-label="Document contents">
+          <p class="mt-toc-heading">Contents</p>
+          <div class="toc-block">
+            <p>
+              <a href="#product-overview">Product Overview</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#general-checkout">General Checkout</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#how-to-run-the-advanced-diagnostics">How to Run the Advanced Diagnostics</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#symptom-to-fru-index">Symptom-to-FRU Index</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#numeric-error-codes">Numeric Error Codes</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#beep-symptoms">Beep Symptoms</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#cl57-lcd-fru-replacement-notice">CL57 LCD FRU Replacement Notice</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#locations">Locations</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#parts-listing">Parts Listing</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#safety-notice-8">Safety Notice 8</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#power-systems-checkout">Power Systems Checkout</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#printer-checkout">Printer Checkout</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#memory-checkout">Memory Checkout</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#related-service-procedure">Related Service Procedure</a>
+            </p>
+          </div>
+        </nav>
+      </aside>
+      <main class="mt-doc">
+        <header class="mt-header">
+          <span class="mt-cat">Pre-ThinkPad IBM Portables</span>
+          <h1>IBM CL57 SX</h1>
+          <p class="mt-sub">
+            Machine Type <strong>8554</strong>
+            · 1991    · 30 sections
+          </p>
+          <p class="mt-blurb">IBM PS/2 CL57 SX color laptop.</p>
+          <div class="mt-docs">
+            <h3>Related Documents</h3>
+            <ul>
+              <li>
+                <a href="/static/pdf/ibm-ps2modelcl57sx.pdf">IBM PS/2 Model CL57SX</a>
+              </li>
+            </ul>
+          </div>
+        </header>
+        <section class="doc-group" id="group-overview">
+          <article class="doc-section" id="product-overview">
+            <h3 class="doc-section-title">
+              Product Overview <a class="anchor-link"
+    href="#product-overview"
+    aria-label="Permalink to Product Overview">#</a>
+            </h3>
+            <div class="page-body">
+              <p class="custom-intro">
+                The IBM PS/2 CL57 SX is renowned for being IBM's first portable computer featuring a color TFT display.
+              </p>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Processor (MHz)</td>
+                    <td>386SX 20 MHz</td>
+                  </tr>
+                  <tr>
+                    <td>Bus Architecture</td>
+                    <td>Micro Channel</td>
+                  </tr>
+                  <tr>
+                    <td>Memory (Standard)</td>
+                    <td>2MB</td>
+                  </tr>
+                  <tr>
+                    <td>Memory (Maximum)</td>
+                    <td>16MB</td>
+                  </tr>
+                  <tr>
+                    <td>Video</td>
+                    <td>VGA</td>
+                  </tr>
+                  <tr>
+                    <td>Diskette Drive</td>
+                    <td>3.5-inch</td>
+                  </tr>
+                  <tr>
+                    <td>Hard Drive</td>
+                    <td>80MB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-checkout">
+          <article class="doc-section" id="general-checkout">
+            <h3 class="doc-section-title">
+              General Checkout <a class="anchor-link"
+    href="#general-checkout"
+    aria-label="Permalink to General Checkout">#</a>
+            </h3>
+            <div class="callouts">
+              <div class="flowchart-steps">
+                <div class="flowchart-step">
+                  <strong>Step 008</strong>: - Press <strong>Ctrl+Alt+Del</strong>.  When the cursor moves to the upper right, press <strong>Ctrl+Alt+Ins</strong> to start the system program. If the IBM logo screen does not appear, insert the backup Reference Diskette into the diskette drive and repeat this step. 1. If you are not at the Main Menu, follow the instructions on the screen to advance to the Main Menu. If you cannot advance to the Main Menu, go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a> - or - If that does not correct the problem, go to <a href="#undetermined-problem">'Undetermined Problem'</a> <strong>NOTE:</strong> a. If the computer has an incorrect keyboard or numeric keypad response, go to 'Ext. Keyboard/Aux. Input Device Checkout' b. If the printer has incorrect responses, go to 'Printer Checkout' c. If the external CRT display has problems such as jittering, rolling, shifting, or being out-of-focus, then go to 'External Display Self-Test' 2. Press <strong>Ctrl+A</strong> and run the system checkout. IS THE LIST OF INSTALLED DEVICES CORRECT ? Go to <a href="#checking-installed-devices">'Checking Installed Devices'</a>
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 010</strong>: - Run the diagnostic tests. DID THE TEST IDENTIFY A FAILURE ? <strong>NOTE:</strong> If the test stops and you cannot continue, replace the last device tested. - or - If any POST error code appears, go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a> You might have an intermittent problem:  ° Check for damaged cables and connectors. ° Reseat all adapters, drives, and modules. ° Start an error log and run the tests multiple times. ° Check the power supply in use when the error is reported (see <a href="#power-systems-checkout">'Power Systems Checkout'</a>). ° Check <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a> If this did not fix +-+-+             the problem, go to <a href="#undetermined-problem">'Undetermined Problem'</a>  Go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 013</strong>: DID NOTHING APPEAR ON THE SCREEN ?   ° If all system-status indicators do not appear for about 1 second, go to Step <strong>016</strong> under <a href="#power-systems-checkout">'Power Systems Checkout'</a> ° If the memory count is incorrect, go to <a href="#memory-checkout">'Memory Checkout'</a> ° Go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a> If that does not correct the problem, +-+-+             go to <a href="#undetermined-problem">'Undetermined Problem'</a>  Go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a> - or - If that does not correct the problem, go to <a href="#undetermined-problem">'Undetermined Problem'</a>
+                </div>
+              </div>
+            </div>
+            <div class="page-body">
+              <div class="flowchart-steps">
+                <div class="flowchart-step">
+                  <strong>Step 001</strong>: DOES THE PROBLEM APPEAR TO BE A POWER SUPPLY FAILURE? Go to Step 006
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 003</strong>: DO ALL SYSTEM-STATUS INDICATORS REMAIN OFF? Go to Step 006
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 005</strong>: - Make sure the power control switch at the rear of the computer is set to ON. - Go to <a href="#power-systems-checkout">'Power Systems Checkout'</a>
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 006</strong>: - Power-off the computer and all external devices. - Check all cables and power cords. - Make sure no diskette is in the drive. - Power-on all external devices. - Power-on the computer and check for the following responses: 1. All system-status indicators appear once for about 1 second. <strong>NOTE:</strong> Some indicators remain on and others go off after 1 second. 2. Memory test (the number increases.) 3. Audible responses: One short beep - or - Two short beeps. DID YOU RECEIVE THE RESPONSES LISTED ABOVE ? Go to Step <strong>013</strong>
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 008</strong>: - Press <strong>Ctrl+Alt+Del</strong>.  When the cursor moves to the upper right, press <strong>Ctrl+Alt+Ins</strong> to start the system program. If the IBM logo screen does not appear, insert the backup Reference Diskette into the diskette drive and repeat this step. 1. If you are not at the Main Menu, follow the instructions on the screen to advance to the Main Menu. If you cannot advance to the Main Menu, go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a> - or - If that does not correct the problem, go to <a href="#undetermined-problem">'Undetermined Problem'</a> <strong>NOTE:</strong> a. If the computer has an incorrect keyboard or numeric keypad response, go to 'Ext. Keyboard/Aux. Input Device Checkout' b. If the printer has incorrect responses, go to 'Printer Checkout' c. If the external CRT display has problems such as jittering, rolling, shifting, or being out-of-focus, then go to 'External Display Self-Test' 2. Press <strong>Ctrl+A</strong> and run the system checkout. IS THE LIST OF INSTALLED DEVICES CORRECT ? Go to <a href="#checking-installed-devices">'Checking Installed Devices'</a>
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 010</strong>: - Run the diagnostic tests. DID THE TEST IDENTIFY A FAILURE ? <strong>NOTE:</strong> If the test stops and you cannot continue, replace the last device tested. - or - If any POST error code appears, go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a> You might have an intermittent problem:  ° Check for damaged cables and connectors. ° Reseat all adapters, drives, and modules. ° Start an error log and run the tests multiple times. ° Check the power supply in use when the error is reported (see <a href="#power-systems-checkout">'Power Systems Checkout'</a>). ° Check <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a> If this did not fix +-+-+             the problem, go to <a href="#undetermined-problem">'Undetermined Problem'</a>  Go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 013</strong>: DID NOTHING APPEAR ON THE SCREEN ?   ° If all system-status indicators do not appear for about 1 second, go to Step <strong>016</strong> under <a href="#power-systems-checkout">'Power Systems Checkout'</a> ° If the memory count is incorrect, go to <a href="#memory-checkout">'Memory Checkout'</a> ° Go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a> If that does not correct the problem, +-+-+             go to <a href="#undetermined-problem">'Undetermined Problem'</a>  Go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a> - or - If that does not correct the problem, go to <a href="#undetermined-problem">'Undetermined Problem'</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-diagnostics">
+          <article class="doc-section" id="how-to-run-the-advanced-diagnostics">
+            <h3 class="doc-section-title">
+              How to Run the Advanced Diagnostics <a class="anchor-link"
+    href="#how-to-run-the-advanced-diagnostics"
+    aria-label="Permalink to How to Run the Advanced Diagnostics">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>Power-on the computer.</li>
+                <li>
+                  When the cursor moves to the upper right, press Ctrl+Alt+Ins to start the system program. If the IBM
+                   logo does not appear, insert the backup copy of the Reference Diskette into
+                   the diskette drive, press Ctrl+Alt+Del , then repeat this
+                   step.
+                </li>
+                <li>Advance to the Main Menu.</li>
+                <li>Press Ctrl+A to run the system checkout.</li>
+              </ol>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-symptom_to_fru">
+          <article class="doc-section" id="symptom-to-fru-index">
+            <h3 class="doc-section-title">
+              Symptom-to-FRU Index <a class="anchor-link"
+    href="#symptom-to-fru-index"
+    aria-label="Permalink to Symptom-to-FRU Index">#</a>
+            </h3>
+            <div class="page-body">
+              <p class="custom-intro">
+                The IBM PS/2 CL57 SX is renowned for being IBM's first portable computer featuring a color TFT display.
+              </p>
+              <p>
+                The Symptom-to-FRU Index lists error symptoms and possible
+                causes. The most likely cause is listed first.
+                Always begin
+                with <a href="#general-checkout">'General Checkout'</a>
+                This index also can be used to help you decide which FRUs to have
+                available when servicing a computer.
+              </p>
+              <p>
+                If you are unable to correct the problem using this index,
+                go to <a href="#undetermined-problem">'Undetermined Problem'</a>
+              </p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+                If you have both an error message and an
+                incorrect audio response, diagnose the error message first.
+              </p>
+              <p>
+                If you cannot run the advanced diagnostics tests, but did receive a
+                POST error message, diagnose the POST error message.
+              </p>
+              <p>
+                If you did not receive an error message, look for a description of your
+                error symptoms in the first part of this index.
+              </p>
+              <p>
+                Check all power supply voltages before you replace the system board.
+                (See <a href="#power-systems-checkout">'Power Systems Checkout'</a>)
+              </p>
+              <p>
+                If an error message is not listed,
+                there is a device installed that requires an additional diskette or
+                service manual.
+                Refer to the diskette or service manual for that device.
+              </p>
+              <p>
+                <strong>How to Read POST Error Messages</strong>
+              </p>
+              <p>
+                POST error messages are displayed on the screen as 3, 4, 5,
+                or 8 digits.
+                The error messages that can be displayed as shorter POST messages are
+                highlighted in the <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-error_codes">
+          <article class="doc-section" id="numeric-error-codes">
+            <h3 class="doc-section-title">
+              Numeric Error Codes <a class="anchor-link"
+    href="#numeric-error-codes"
+    aria-label="Permalink to Numeric Error Codes">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                In the <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>, an <strong>X</strong> in an error message
+                can be any number.
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      000<strong>102</strong>00, 000<strong>103</strong>00,
+                      000<strong>104</strong>00, 000<strong>107</strong>00
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>108</strong>00
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Communications Cartridge
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>110</strong>00
+                      (See <a href="#memory-checkout">'Memory Checkout'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>IC DRAM Card</strong> or <strong>Memory Module</strong>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>110</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>IC DRAM Card</strong> or <strong>Memory Module</strong>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>113</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Communications Cartridge
+                      <br />
+                      3. Any Drive
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>114</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>Communications Cartridge</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>118</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>IC DRAM Card</strong> or <strong>Memory Module</strong>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>161</strong>00
+                    </td>
+                    <td>
+                      1. <strong>See</strong> <a href="#testing-the-backup-battery">'Testing the Backup Battery'</a>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Voltage Converter
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>163</strong>00, 000<strong>164</strong>00,
+                      000<strong>165</strong>00, 000<strong>169</strong>00
+                      (If setting configuration does not solve the problem,
+                      see <a href="#checking-installed-devices">'Checking Installed Devices'</a>)
+                    </td>
+                    <td>
+                      1. <strong>Set Configuration</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Communications Cartridge
+                      <br />
+                      4. Hard Disk Drive
+                      <br />
+                      5. IC DRAM Card
+                      <br />
+                      6. Memory Module
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>166</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>Communications Cartridge</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>171</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>See</strong> <a href="#testing-the-backup-battery">'Testing the Backup Battery'</a>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>172</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>173</strong>00
+                    </td>
+                    <td>
+                      1. <strong>See</strong> <a href="#testing-the-backup-battery">Testing the Backup Battery.</a>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Voltage Converter
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>174</strong>00
+                      (If Automatic Configuration does not solve the problem, run Advanced Diagnostics.)
+                    </td>
+                    <td>
+                      1. <strong>Set Configuration</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Math Coprocessor
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>190</strong>00, 000<strong>191</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>192</strong>00
+                    </td>
+                    <td>
+                      1. <strong>Lid Switch</strong>
+                      <br />
+                      2. Keyboard Control Card
+                      <br />
+                      3. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>193</strong>00
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>199</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>1XX</strong>XX
+                      (not listed above)
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Communications Cartridge
+                      <br />
+                      3. Indicator Card
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>2XX</strong>XX
+                      (See <a href="#memory-checkout">'Memory Checkout'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>IC DRAM Card</strong> or <strong>Memory Module</strong>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>301</strong>00, 000<strong>305</strong>00
+                    </td>
+                    <td>
+                      1. <strong>Keyboard Control Card</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Keyboard or Numeric Keypad
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>302</strong>00, 000<strong>303</strong>00,
+                      000<strong>304</strong>00
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Keyboard Control Card
+                      <br />
+                      3. Keyboard or Numeric Keypad
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>306</strong>00
+                    </td>
+                    <td>
+                      1. <strong>Keyboard or Numeric Keypad</strong>
+                      Auxiliary Input Device
+                      <br />
+                      2. Keyboard Control Card System Board
+                      <br />
+                      3. I/O Panel Assembly
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>4XX</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Any Parallel Device
+                      <br />
+                      3. Communication Cable
+                      <br />
+                      4. I/O Panel Assembly
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>601</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>Diskette Drive</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Diskette Drive Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>602</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>Defective Diskette</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>655</strong>XX, 000<strong>662</strong>XX
+                      000<strong>670</strong>XX to 000<strong>675</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Diskette Drive
+                      <br />
+                      3. Diskette Drive Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>6XX</strong>XX
+                      Unsupported drive or cable.
+                    </td>
+                    <td>
+                      1. <strong>Diskette Drive</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Diskette Drive Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>720</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Math Coprocessor
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      000<strong>7XX</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>Math Coprocessor</strong>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      00<strong>11XX</strong>00
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Serial Connector
+                      <br />
+                      3. Any Serial Device
+                      <br />
+                      4. Communication Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      00<strong>14XX</strong>XX
+                      (See <a href="#printer-checkout">'Printer Checkout'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>Printer</strong>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      00<strong>24XX</strong>00
+                    </td>
+                    <td>
+                      1. <strong>Display Control Card</strong>
+                      <br />
+                      2. Voltage Converter
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      00<strong>5002</strong>XX, 00<strong>5006</strong>XX,
+                      00<strong>5008</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>Display Control Card</strong>
+                      <br />
+                      2. Voltage Converter
+                      <br />
+                      3. External Display
+                      <br />
+                      4. I/O Panel Assembly
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      00<strong>5004</strong>XX, 00<strong>5010</strong>XX,
+                      00<strong>5032</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>Display Control Card</strong>
+                      <br />
+                      2. LCD Panel
+                      <br />
+                      3. LCD Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      00<strong>5009</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>External Display</strong>
+                      <br />
+                      2. Display Control Card
+                      <br />
+                      3. I/O Panel Assembly
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      00<strong>8601</strong>00, 00<strong>8602</strong>00
+                      00<strong>8617</strong>00, 00<strong>8618</strong>00
+                    </td>
+                    <td>
+                      1. <strong>Mouse or Trackball</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Numeric Keypad
+                      <br />
+                      4. I/O Panel Assembly
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      00<strong>86XX</strong>00
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Mouse or Trackball
+                      <br />
+                      3. Numeric Keypad
+                      <br />
+                      4. I/O Panel Assembly
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      0<strong>101XX</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>See</strong> <a href="#fax-modem-checkout">'Fax/Modem Checkout'</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      0<strong>10436</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Hard Disk Drive
+                      <br />
+                      3. Hard Disk Drive Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      0<strong>104XX</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>Hard Disk Drive</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Hard Disk Drive Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      0<strong>130XX</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>Indicator Card</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Keyboard Control Card
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      0<strong>137XX</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>Serial Adapter</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Communication Adapter Holder
+                      <br />
+                      4. Any Serial Device
+                      <br />
+                      5. Communication Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      0<strong>166XX</strong>XX, 0<strong>167XX</strong>XX
+                    </td>
+                    <td>
+                      1. <strong>Adapter in Communications Cartridge</strong>
+                      <br />
+                      2. Communications Cartridge
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>I9990301</strong>
+                      (Startup drive not found.)
+                    </td>
+                    <td>
+                      a. Select <strong>Set features</strong> from the Main Menu.
+                      <strong>the Reference Diskette and</strong>
+                      <strong>verify if the startup sequence is correct.</strong>
+                      b. Select <strong>Set features</strong> from the Main Menu.
+                      c. Select <strong>Set startup sequence</strong>.
+                      d. Check the list of devices on the screen.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>I9990302</strong>
+                      (Operating system not found.)
+                    </td>
+                    <td>
+                      1. <strong>Make sure that an operating system is installed.</strong>
+                      <br />
+                      2. Hard Disk Drive
+                      <br />
+                      3. System Board
+                      <br />
+                      4. Hard Disk Drive Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>I998XXXX</strong>, <strong>I9990303</strong>
+                      (See <a href="#hard-disk-partition">'Hard Disk Partition'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>Restore the system programs onto the system partition.</strong>
+                      <br />
+                      2. Set configuration
+                      <br />
+                      3. Hard Disk Drive
+                      <br />
+                      4. System Board
+                      <br />
+                      5. Hard Disk Drive Cable
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-beep_symptoms">
+          <article class="doc-section" id="beep-symptoms">
+            <h3 class="doc-section-title">
+              Beep Symptoms <a class="anchor-link"
+    href="#beep-symptoms"
+    aria-label="Permalink to Beep Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Continuous beep.</td>
+                    <td>
+                      1. <strong>System Board</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Repeating short beeps. (See
+                      <a href="#external-keyboard-auxiliary-input-device-checkout">'Ext. Keyboard/Aux. Input Device Checkout'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>Keyboard</strong>
+                      <br />
+                      2. Keyboard Control Card
+                      <br />
+                      3. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>One long and one short beep.</td>
+                    <td>
+                      1. <strong>System Board</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>One long and two short beeps.</td>
+                    <td>
+                      1. <strong>Display Control Card</strong>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      One short beep and a blank, unreadable, or flashing display with no external display attached. (See
+                      <a href="#cl57-lcd-fru-replacement-notice">'CL57 LCD FRU Replacement Notice'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>LCD Panel</strong>
+                      <br />
+                      2. Display Control Card
+                      <br />
+                      3. System Board
+                      <br />
+                      4. LCD Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>One short beep and Diskette Prompt or a program load from the hard disk or unable to read diskette.</td>
+                    <td>
+                      1. <strong>Diskette Drive</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Diskette Drive Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Two short beeps and a blank display.</td>
+                    <td>
+                      1. <strong>System Board</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-removal_replacement">
+          <article class="doc-section" id="cl57-lcd-fru-replacement-notice">
+            <h3 class="doc-section-title">
+              CL57 LCD FRU Replacement Notice <a class="anchor-link"
+    href="#cl57-lcd-fru-replacement-notice"
+    aria-label="Permalink to CL57 LCD FRU Replacement Notice">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                If missing or discolored dots appear on the LCD, carefully
+                read the following note to determine whether
+                you should replace the LCD.
+              </p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+                The LCD for the Model CL57 contains over 921000 thin film
+                transistors (TFTs). A small number of missing, discolored or lighted
+                dots (on all the time) is
+                characteristic of TFT LCD technology,
+                but excessive pixel problems can cause viewing concerns.
+                The LCD should
+                be replaced if the number of dots satisfies either of
+                the following conditions:
+              </p>
+              <ul>
+                <li>
+                  The number of missing or discolored dots in any colored back ground,
+                   except black, is 14 or more.
+                </li>
+                <li>The number of lighted dots in a black background is 7 or more.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="fru-removals-and-replacements">
+            <h3 class="doc-section-title">
+              FRU Removals and Replacements <a class="anchor-link"
+    href="#fru-removals-and-replacements"
+    aria-label="Permalink to FRU Removals and Replacements">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <img alt="reminpi" src="/static/images/parts/121a8417155c.gif" />
+                  <strong>FRU Removals and Replacements</strong>
+              </p>
+              <p>
+                Follow the numerical sequence in the FRU removal sequence list and the
+                exploded view to remove or disconnect parts in the correct order. The
+                letters in parentheses in the list indicate screw types.
+                See the <a href="#screw-size-chart">'Screw Size Chart'</a> to match the letters to the correct screw type
+                and size before replacing each screw.
+              </p>
+              <p>
+                <img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" />
+                **<a href="#safety-notice-8">Safety 8</a>
+            </p>
+            <p>
+              <a href="#safety-notice-1">Safety 1</a>**
+            </p>
+            <ol>
+              <li><strong>Battery Cover</strong></li>
+              <li><strong>Battery Pack</strong></li>
+              <li><strong>Hinge Covers</strong></li>
+              <li>
+                <strong>Six Screws</strong> (<a href="#screw-size-chart">4-EE, 2-C</a>)(One at each bottom corner and two through extensions at bottom of LCD)
+              </li>
+              <li>
+                <strong>LCD Rear Cover</strong> (To separate panel from rear cover, place screwdriver in small slit in bottom front of LCD panel and release latch.)
+              </li>
+              <li><strong>Two Cables from LCD Assembly</strong></li>
+              <li>
+                <strong>Four Screws</strong> (<a href="#screw-size-chart">LL</a>) (Two on each side) <strong>LCD Assembly</strong>
+              </li>
+              <li>
+                <strong>Bend Back Thirteen LCD Panel Tabs</strong> <strong>Four LCD Panel Screws</strong> (<a href="#screw-size-chart">MM</a>) (From back of panel)
+              </li>
+              <li><strong>Separate LCD Panel and LCD Bezel</strong></li>
+              <li>
+                <strong>Three Bottom Cover Screws</strong> (<a href="#screw-size-chart">LL</a>) (At bottom-front)
+              </li>
+              <li><strong>Keyboard Frame</strong></li>
+              <li>
+                <strong>Two Screws</strong> (<a href="#screw-size-chart">MM</a>) (At rear of keyboard)
+              </li>
+              <li><strong>Loosen Keyboard</strong></li>
+              <li>
+                <strong>Four Screws</strong> (<a href="#screw-size-chart">MM</a>) (Look for <strong>13</strong> four times in illustration.)
+              </li>
+              <li><strong>Loosen Top Cover</strong></li>
+              <li>
+                <strong>Two Ribbon Cables</strong> <strong>Keyboard</strong> (Keyboard can be removed without removing top cover. However, keyboard cables cannot be reconnected with top cover installed.)
+              </li>
+              <li><strong>Trackball Cable</strong> (At right-rear of keyboard)</li>
+              <li>
+                <strong>Indicator Card Cable</strong> <strong>Top Cover</strong> (See step <strong>14</strong> Ensure that keyboard is removed before removing top cover.)
+              </li>
+              <li>
+                <strong>Two Trackball Assembly Screws</strong> (<a href="#screw-size-chart">LL</a>)
+              </li>
+              <li><strong>Trackball Assembly</strong></li>
+              <li><strong>Speaker Cable</strong></li>
+              <li>
+                <strong>Four Screws</strong> (<a href="#screw-size-chart">LL</a>) (Two indicator card screws from rear and two speaker retainer bracket screws from bottom)
+              </li>
+              <li>
+                <strong>Indicator Card</strong> (When replacing indicator card, ensure that speaker volume switch and power-on switch fit into their respective slots in top cover.)
+              </li>
+              <li><strong>Speaker</strong></li>
+              <li><strong>Two Diskette Drive Ribbon Cables</strong></li>
+              <li>
+                <strong>Four Diskette Drive Screws</strong> (<a href="#screw-size-chart">LL</a>)
+              </li>
+              <li><strong>Micro Switch Cable</strong></li>
+              <li><strong>Diskette Drive and Mounting Bracket</strong></li>
+              <li><strong>Two Hard Disk Drive Ribbon Cables</strong></li>
+              <li>
+                <strong>Four Hard Disk Drive Screws</strong> (<a href="#screw-size-chart">LL</a>)
+              </li>
+              <li>
+                <strong>Hard Disk Drive and Mounting Bracket</strong> (Have customer backup all information on hard disk drive before removal. When replacing hard disk drive, use customer's backup Reference Diskette to restore system partition.)
+              </li>
+              <li><strong>Backup Battery</strong></li>
+              <li><strong>Keyboard Control Card Ribbon Cable</strong></li>
+              <li>
+                <strong>Three Keyboard Control Card Screws</strong> (<a href="#screw-size-chart">NN</a>)
+              </li>
+              <li><strong>Keyboard Control Card</strong></li>
+              <li>
+                <strong>Display Control Card Ribbon Cable</strong> (Press and hold metal clips on each side of cable connector.)
+              </li>
+              <li>
+                <strong>Two Display Control Card Screws</strong> (<a href="#screw-size-chart">LL</a>)
+              </li>
+              <li><strong>Display Control Card</strong></li>
+              <li>
+                <strong>Two Hinge Support Screws</strong> (<a href="#screw-size-chart">LL</a>) (On hinge support) <strong>Six Screws</strong> (<a href="#screw-size-chart">4-PP, 2-QQ</a>) <strong>and Hinge Assemblies</strong> (Three screws on each side)
+              </li>
+              <li>
+                <strong>Loosen Hinge Support</strong> <strong>Two Regulator Card Cables</strong>
+              </li>
+              <li>
+                <strong>Three Regulator Card Screws</strong> (<a href="#screw-size-chart">LL</a>)
+              </li>
+              <li><strong>Regulator Card</strong></li>
+              <li><strong>Two I/O Connector Ribbon Cables</strong></li>
+              <li><strong>Two Threaded Spacers</strong></li>
+              <li><strong>Three Modem Guide Screws</strong> (<a href="#screw-size-chart">V</a>)</li>
+              <li><strong>Two Threaded Hex Spacers</strong> (At each end of system board)</li>
+              <li>
+                <strong>Voltage Converter Cable</strong> <strong>System Board Cable (upper left)</strong> <strong>System Board and Mounting Bracket</strong> (When installing system board, ensure that power control switch on I/O panel is set to On. Also, run Automatic Configuration and set time and date. Transfer math coprocessor (if installed) to new system board.) <strong>IC DRAM Card Connector</strong> (Connected under system board.)
+              </li>
+              <li><strong>Two I/O Connector Screws</strong> (<a href="#screw-size-chart">LL</a>)</li>
+              <li><strong>I/O Connectors and Cover</strong></li>
+              <li>
+                <strong>Six Voltage Converter Card Screws</strong> (<a href="#screw-size-chart">SS</a>)
+              </li>
+              <li>
+                <strong>Two Threaded Spacers</strong> (On voltage converter card) <strong>Battery Cable</strong>
+              </li>
+              <li>
+                <strong>Voltage Converter Card</strong> (Be careful to use correct screws to replace voltage converter. Bottom cover can be cracked.)
+              </li>
+            </ol>
+            <hr />
+            <p>Back to</p>
+          </div>
+        </article>
+      </section>
+      <section class="doc-group" id="group-locations">
+        <article class="doc-section" id="locations">
+          <h3 class="doc-section-title">
+            Locations <a class="anchor-link"
+    href="#locations"
+    aria-label="Permalink to Locations">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <strong>Locations</strong> System Board
+            </p>
+            <ol>
+              <li>
+                System Expansion Connector (<strong>150</strong>-pin)
+              </li>
+              <li>Display Control Card</li>
+              <li>Serial Connector</li>
+              <li>I/O Panel (Parallel/External Input)</li>
+              <li>Indicator Card</li>
+              <li>Password-Override Connector</li>
+              <li>Backup Battery</li>
+              <li>Communication Interface (Modem/Serial)</li>
+              <li>Diskette Drive</li>
+              <li>Thermal Sensor</li>
+              <li>Hard Disk Drive</li>
+              <li>Trackball/Keyboard Card Connector</li>
+              <li>Dew Point Sensor</li>
+              <li>Voltage Converter</li>
+              <li>Voltage Converter</li>
+            </ol>
+            <p>
+              <img alt="d2na0345" src="/static/images/parts/0b74ccd8a5eb.gif" />
+            </p>
+          </div>
+        </article>
+      </section>
+      <section class="doc-group" id="group-parts_catalog">
+        <article class="doc-section" id="parts-listing">
+          <h3 class="doc-section-title">
+            Parts Listing <a class="anchor-link"
+    href="#parts-listing"
+    aria-label="Permalink to Parts Listing">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <img alt="d2na0190" src="/static/images/parts/a27872814c8c.gif" />
+            </p>
+          </div>
+        </article>
+      </section>
+      <section class="doc-group" id="group-safety">
+        <article class="doc-section" id="safety-notice-8">
+          <h3 class="doc-section-title">
+            Safety Notice 8 <a class="anchor-link"
+    href="#safety-notice-8"
+    aria-label="Permalink to Safety Notice 8">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" />
+               <strong>Safety Notice 8</strong>
+            </p>
+            <p>
+              Before removing any FRU, power-off the computer, unplug all power cords
+              from electrical outlets, remove the battery pack, then disconnect any
+              interconnecting cables.
+            </p>
+            <p>
+              Avant de retirer une unité
+              remplaçable en clientèle, mettez le système
+              hors tension, débranchez tous les cordons d'alimentation des socles de
+              prise de courant,
+              retirez la batterie et déconnectez tous les cordons
+              d'interface.
+            </p>
+            <p>
+              Die Stromzufuhr muß
+              abgeschaltet, alle Stromkabel aus der Steckdose
+              gezogen, der Akku entfernt
+              und alle Verbindungskabel abgenommen sein, bevor
+              eine FRU entfernt wird.
+            </p>
+            <p>
+              Prima di rimuovere qualsiasi FRU, spegnere il sistema,
+              scollegare dalle prese elettriche tutti i cavi di
+              alimentazione, rimuovere la batteria e poi scollegare i
+              cavi di interconnessione.
+            </p>
+            <p>
+              Antes de quitar una FRU, apague el sistema, desenchufe todos los cables
+              de las tomas de corriente eléctrica, quite la batería
+              y, a continuación,
+              desconecte cualquier cable de conexión entre dispositivos.
+            </p>
+          </div>
+        </article>
+        <article class="doc-section" id="safety-notice-1">
+          <h3 class="doc-section-title">
+            Safety Notice 1. <a class="anchor-link"
+    href="#safety-notice-1"
+    aria-label="Permalink to Safety Notice 1.">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" />
+               <strong>Safety Notice 1</strong>
+            </p>
+            <p>
+              Before the computer is powered-on after FRU replacement, make sure all
+              screws,
+              springs, or other small parts are in place and are not left loose inside the computer.
+              Verify this by shaking the computer and listening for rattling sounds.
+              Metallic parts or metal flakes can cause electrical shorts.
+            </p>
+            <p>
+              Avant de remettre l'ordinateur sous tension
+              après remplacement d'une
+              unité
+              en clientèle,
+              vérifiez que tous les ressorts, vis et autres pièces sont
+              bien en place et bien fixées.
+              Pour ce faire, secouez l'unité et
+              assurez-vous qu'aucun bruit suspect ne se produit. Des
+              pièces métalliques
+              ou des copeaux de métal pourraient causer un court-circuit.
+            </p>
+            <p>
+              Bevor nach einem FRU-Austausch der Computer wieder angeschlossen wird,
+              muß
+              sichergestellt werden, daß
+              keine Schrauben, Federn oder andere Kleinteile
+              fehlen oder im Gehäuse vergessen wurden. Der Computer muß
+              geschüttelt und
+              auf Klappergeräusche geprüft werden. Metallteile oder
+              -splitter können
+              Kurzschlüsse erzeugen.
+            </p>
+            <p>
+              Prima di accendere l'elaboratore dopo che é stata effettuata
+              la sostituzione di una FRU, accertarsi che tutte le viti, le
+              molle e tutte le altri parti di piccole dimensioni siano
+              nella corretta posizione e non siano sparse all'interno
+              dell'elaboratore. Verificare ci scuotendo l'elaboratore e
+              prestando attenzione ad eventuali rumori, eventuali parti o
+              pezzetti metallici possono provocare cortocircuiti pericolosi.
+            </p>
+            <p>
+              Antes de encender el sistema despues de sustituir una FRU, compruebe que
+              todos
+              los tornillos, muelles y demás piezas pequeñas
+              se encuentran en su sitio y no se
+              encuentran sueltas dentro del sistema. Compruébelo
+              agitando el sistema y
+              escuchando los posibles ruidos que
+              provocarían. Las piezas metálicas pueden causar
+              cortocircuitos eléctricos.
+            </p>
+          </div>
+        </article>
+      </section>
+      <section class="doc-group" id="group-addl-power-and-battery">
+        <article class="doc-section" id="power-systems-checkout">
+          <h3 class="doc-section-title">
+            Power Systems Checkout <a class="anchor-link"
+    href="#power-systems-checkout"
+    aria-label="Permalink to Power Systems Checkout">#</a>
+          </h3>
+          <div class="callouts">
+            <p class="callout">
+              <strong>Note:</strong> One or all of the
+              batteries can discharge if there is a short circuit in the computer.
+            </p>
+          </div>
+          <div class="page-body">
+            <p>
+              <strong>NOTE:</strong> One or all of the
+              batteries can discharge if there is a short circuit in the computer.
+            </p>
+            <ol>
+              <li>
+                Replace the failing FRU if the power supply problem is caused by
+                 a short circuit.
+              </li>
+              <li>
+                Determine if one (or all) of the batteries have become discharged.
+                 Replace a discharged battery with a known-good spare.
+              </li>
+              <li>
+                Observe the Battery ID indicators or swap the two battery packs
+                 to determine which one has become discharged.
+              </li>
+            </ol>
+            <p>
+              The test procedures for each power supply are found
+              on the following pages.
+            </p>
+            <p>
+              <a href="#testing-the-ac-adapter">Testing the AC Adapter</a>
+            </p>
+            <p>
+              <a href="#testing-the-battery-pack">Testing the Battery Pack</a>
+            </p>
+            <p>
+              <a href="#testing-the-backup-battery">Testing the Backup Battery</a>
+            </p>
+            <p>None of the above ? Follow the steps below.</p>
+            <div class="flowchart-steps">
+              <div class="flowchart-step">
+                <strong>Step 001</strong>: DID THE PROBLEM OCCUR ONLY WHEN USING THE AC ADAPTER ? Go to Step 004
+              </div>
+              <div class="flowchart-step">
+                <strong>Step 003</strong>: Go to <a href="#testing-the-ac-adapter">'Testing the AC Adapter'</a>, If that does not correct the problem, replace the voltage converter.
+              </div>
+              <div class="flowchart-step">
+                <strong>Step 004</strong>: DID THE PROBLEM OCCUR ONLY ON BATTERY POWERED OPERATION ? Go to Step 007
+              </div>
+              <div class="flowchart-step">
+                <strong>Step 006</strong>: - Make sure the battery packs are fully charged. - Go to <a href="#testing-the-battery-pack">'Testing the Battery Pack'</a> and check the battery packs. If that does not correct the problem, replace the voltage converter.
+              </div>
+              <div class="flowchart-step">
+                <strong>Step 007</strong>: DO ALL SYSTEM STATUS INDICATORS REMAIN OFF AFTER POWER ON ? Go to Step <strong>016</strong>
+              </div>
+              <div class="flowchart-step">
+                <strong>Step 009</strong>: - Remove the following if installed: ° Battery packs ° Backup battery ° IC DRAM card ° Internal Data/Fax modem ° Serial adapter ° Numeric keypad ° Math coprocessor ° Mouse ° External display - Go to Step <strong>010</strong>
+              </div>
+              <div class="flowchart-step">
+                <strong>Step 010</strong>: - Plug in the AC adapter and power-on the computer. DOES ANY INDICATOR REMAIN ON ?   - Power-off the computer and remove the following. ° Hard disk drive ° Diskette drive ° LCD cables ° Keyboard flexible cables - Power-on the computer again. +-+-+          - Go to Step <strong>013</strong>  Suspect one of the options or devices. - Reinstall each of the options or devices to the computer one at a time, and power-on the computer to see if the original problem occurs. - Replace the last installed option or device when the problem occurs.
+              </div>
+              <div class="flowchart-step">
+                <strong>Step 013</strong>: DOES ANY INDICATOR REMAIN ON ?   - Replace the following FRUs one at a time until the problem is corrected ° Indicator card ° System board +-+-+            ° Voltage converter  Suspect one of the devices. - Reinstall each of the devices to the computer one at a time, and power-on the computer to see if the original problem occurs. - Replace the last installed device when the problem occurs.
+              </div>
+              <div class="flowchart-step">
+                <strong>Step 016</strong>: - Observe the system-status indicators for about 1 second after power on. <strong>System-Status Indicator   Condition A   Condition B</strong> Power-On                  Off           On Suspend Mode              Off           On Scroll Lock               On            Off Caps Lock                 On            Off Numeric Lock              On            Off Diskette Drive            On            Off Hard Disk Drive           On            Off Battery ID 2              Off           On Battery Status 2          Off           On Battery ID 1              Off           On Battery Status 1          Off           On Carrier Detect            -             -
+              </div>
+            </div>
+            <p>
+              If the status lights match either condition A or B,
+              replace
+              the voltage converter. If the status lights are different from
+              condition A or B, or replacing the
+              voltage converter does not correct the problem, go to <a href="#undetermined-problem">'Undetermined Problem'</a>
+            </p>
+          </div>
+        </article>
+        <article class="doc-section" id="power-on-password">
+          <h3 class="doc-section-title">
+            Power-on Password <a class="anchor-link"
+    href="#power-on-password"
+    aria-label="Permalink to Power-on Password">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <img alt="passpi" src="/static/images/parts/13d433be6c3c.gif" />
+                <strong>Power-on Password</strong>
+            </p>
+            <p>
+              To service a computer with an active, unknown, power-on password, do
+              the following.
+            </p>
+            <ol>
+              <li>Power-off the computer and unplug the power cord.</li>
+              <li>Remove the keyboard and top cover.</li>
+              <li>
+                Locate the override connector on the system board.
+                 Some models use connector J12 (8 pins shown below). Other models
+                 use connector J13 (a 2-pin connector).
+              </li>
+              <li>Install a jumper over the pins of the connector as shown.</li>
+              <li>Power-on the computer to erase the password.</li>
+              <li>
+                After POST completes, remove the jumper. Otherwise, you will
+                 not be able to reset a power-on password.
+              </li>
+            </ol>
+            <p>
+              <img alt="d2na6400" src="/static/images/parts/c3a76448af49.gif" />
+            </p>
+            <p>
+              To set the password, start the system programs, select
+              <strong>Set features</strong> from the Main Menu, then select <strong>Set
+                password and unattended start mode</strong>, and follow the instructions
+                on the screen.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="testing-the-ac-adapter">
+            <h3 class="doc-section-title">
+              Testing the AC Adapter <a class="anchor-link"
+    href="#testing-the-ac-adapter"
+    aria-label="Permalink to Testing the AC Adapter">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                If the Power-On indicator is not on, check the power cord of the
+                AC adapter for proper installation and continuity.
+              </p>
+              <ol>
+                <li>
+                  If any noise can be heard from the AC adapter when it is
+                   plugged into line voltage, replace
+                   the AC adapter with a new one.
+                </li>
+              </ol>
+              <p>
+                If no noise can be heard from the adapter, go to Step 2.
+              </p>
+              <p>
+                If the noise still comes from the new AC adapter, suspect the computer. Replace the AC adapter with the original one, then go to the next step. If no noise comes from the new adapter, the original adapter has the problem.
+              </p>
+              <p>
+                Unplug the AC adapter cable from the computer and measure the output voltages at the plug of the AC adapter cable. Connect the minus lead of the volt-ohm meter to pin 3 during the measurement.
+              </p>
+              <p>
+                <img alt="d2na0770" src="/static/images/parts/68ce2558cf5c.gif" /> 
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pin</th>
+                    <th>Voltage (Vdc)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>+18 to +22</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>+17 to +21</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>GND</td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>Communication GND</td>
+                  </tr>
+                </tbody>
+              </table>
+              <ul>
+                <li>If the voltages are not correct:</li>
+              </ul>
+              <ol>
+                <li>
+                  Unplug the AC adapter from the ac power outlet and leave it for
+                   a few minutes.
+                </li>
+                <li>Plug the AC adapter into the ac outlet.</li>
+                <li>Measure the output voltages of the AC adapter.</li>
+                <li>If the voltages are still not correct, replace the AC adapter.</li>
+              </ol>
+              <ul>
+                <li>
+                  If the voltages are OK, plug the cable into the computer
+                   and try the failing operation again.
+                </li>
+              </ul>
+              <p>
+                If the problem still remains, replace the voltage converter.
+                If the problem disappeared, suspect the installation and continuity
+                of the AC adapter cable.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="testing-the-battery-pack">
+            <h3 class="doc-section-title">
+              Testing the Battery Pack <a class="anchor-link"
+    href="#testing-the-battery-pack"
+    aria-label="Permalink to Testing the Battery Pack">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>
+                  Remove each battery pack and measure the voltage at the
+                   battery terminals between (+) and (-).
+                </li>
+              </ol>
+              <p>
+                <img alt="d2na0782" src="/static/images/parts/a67329e1f62a.gif" /> 
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Terminal</th>
+                    <th>Voltage (Vdc)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>(+)</td>
+                    <td>+12 to +18</td>
+                  </tr>
+                  <tr>
+                    <td>( T )</td>
+                    <td>Thermal Detection</td>
+                  </tr>
+                  <tr>
+                    <td>( - )</td>
+                    <td>Ground</td>
+                  </tr>
+                </tbody>
+              </table>
+              <ul>
+                <li>
+                  If the voltage is less than +12 V dc, the battery pack is
+                   discharged or defective.
+                </li>
+                <li>
+                  If the voltage is more than +12 V dc,
+                   go to the next step.
+                </li>
+                <li>
+                  <p>
+                    Using a low-power ohm meter, measure the resistance at
+                     the battery terminals between
+                  </p>
+                  <p>
+                    (T) and (-).
+                     The resistance must be 500 ohms to 20 kilohms.
+                  </p>
+                  <p>If the resistance is out of range, replace the battery pack.</p>
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="testing-the-backup-battery">
+            <h3 class="doc-section-title">
+              Testing the Backup Battery <a class="anchor-link"
+    href="#testing-the-backup-battery"
+    aria-label="Permalink to Testing the Backup Battery">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>Remove the keyboard and the top cover.</li>
+                <li>Disconnect the battery connector from the system board.</li>
+                <li>Measure the voltage of the backup battery.</li>
+              </ol>
+              <p>
+                <img alt="d2na0792" src="/static/images/parts/7bc135717112.gif" /> 
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Wire</th>
+                    <th>Voltage (Vdc)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Red</td>
+                    <td>+2.5 to +3.7</td>
+                  </tr>
+                  <tr>
+                    <td>Black</td>
+                    <td>Ground</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                If the voltage is correct, replace the system board.
+                If it is not, the backup battery is discharged by a short circuit or is
+                defective.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-peripherals-and-add-ons">
+          <article class="doc-section" id="printer-checkout">
+            <h3 class="doc-section-title">
+              Printer Checkout <a class="anchor-link"
+    href="#printer-checkout"
+    aria-label="Permalink to Printer Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>Make sure the printer is correctly connected and is powered-on.</li>
+                <li>Run the printer self-test.</li>
+              </ol>
+              <p>
+                If the printer self-test does not run correctly, the problem is in
+                the printer. Refer to the printer service manual.
+              </p>
+              <p>If the printer self-test runs correctly, do the following.</p>
+              <ol>
+                <li>Verify the port settings in configuration.</li>
+                <li>
+                  Install a wrap plug on the port (indicated in configuration)
+                   and run the advanced diagnostic tests.
+                </li>
+                <li>
+                  If the advanced diagnostic tests (with the wrap plug installed)
+                   do not detect a failure, replace the printer cable. If the problem is not corrected, replace the system board.
+                </li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="fax-modem-checkout">
+            <h3 class="doc-section-title">
+              Fax/Modem Checkout <a class="anchor-link"
+    href="#fax-modem-checkout"
+    aria-label="Permalink to Fax/Modem Checkout">#</a>
+            </h3>
+            <div class="callouts">
+              <div class="flowchart-steps">
+                <div class="flowchart-step">
+                  <strong>Step 004</strong>: - Check the PSTN cable and the DAA cable, if installed, for continuity. IS THE CABLE(S) GOOD?   +-+-+         Replace the defective cable(s).  - Have the customer transmit a call. WAS THE CALL TRANSMITTED SUCCESSFULLY?   +-+-+         Go to step <strong>011</strong>  - Have the customer receive an incoming call on the modem. WAS THE INCOMING CALL RECEIVED?   +-+-+         Go to step <strong>014</strong>  The diagnostic tests have completed successfully.  If you still suspect a problem that is not software related, replace the External DAA, then replace the modem.
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 011</strong>: - Have the customer transmit a call at a lower speed. WAS THE CALL TRANSMITTED SUCCESSFULLY?   If installed, replace the external DAA. If you do not have an external DAA installed, or replacing the external DAA does not correct +-+-+         the problem, replace the modem.  Have the telephone line checked.
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 014</strong>: - Have the customer receive an incoming call on the modem at a lower speed. WAS THE INCOMING CALL RECEIVED?   If installed, replace the external DAA. If you do not have an external DAA installed, or replacing the external DAA does not correct +-+-+         the problem, replace the modem.  Have the telephone line checked.
+                </div>
+              </div>
+            </div>
+            <div class="page-body">
+              <div class="flowchart-steps">
+                <div class="flowchart-step">
+                  <strong>Step 001</strong>: - Power-off the computer. - Ensure that the modem is installed correctly. - If the modem never worked in customer mode, ensure that all drivers are loaded correctly onto the computer. - Ensure that the communication program is supported on the computer. - Ensure that the public switch telephone network (PSTN) cable and the data access arrangement (DAA) cable, if installed, are connected correctly. If you need to correct one of the above conditions, do so now, then continue. <strong>NOTE:</strong> PCMCIA cards can be inserted and removed while the system is powered on - Power-on the system. - Insert the IBM Data/FAX Modem diskette into the default diskette drive. - If you are servicing a High Speed Internal Data/Fax Modem (Models FC3632 and FC3650), at the DOS prompt (for example, A:), type <strong>IBMDIAG</strong>, then press <strong>Enter</strong>. - If you are servicing a PCMCIA Data/FAX Modem (Models FC3634 and FC3635), at the DOS prompt (for example, A:), type <strong>ESTDIAG</strong>, then press <strong>Enter</strong>. - Follow the instructions on the screen.  (If you need help, press <strong>F1</strong>.) DID THE DIAGNOSTIC TESTS DETECT AN ERROR?   The diagnostic tests have completed successfully. +-+-+         If you suspect a problen, go to step 004  Go to the Symptom-to-FRU Index for the computer you are servicing.
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 004</strong>: - Check the PSTN cable and the DAA cable, if installed, for continuity. IS THE CABLE(S) GOOD?   +-+-+         Replace the defective cable(s).  - Have the customer transmit a call. WAS THE CALL TRANSMITTED SUCCESSFULLY?   +-+-+         Go to step <strong>011</strong>  - Have the customer receive an incoming call on the modem. WAS THE INCOMING CALL RECEIVED?   +-+-+         Go to step <strong>014</strong>  The diagnostic tests have completed successfully.  If you still suspect a problem that is not software related, replace the External DAA, then replace the modem.
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 011</strong>: - Have the customer transmit a call at a lower speed. WAS THE CALL TRANSMITTED SUCCESSFULLY?   If installed, replace the external DAA. If you do not have an external DAA installed, or replacing the external DAA does not correct +-+-+         the problem, replace the modem.  Have the telephone line checked.
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 014</strong>: - Have the customer receive an incoming call on the modem at a lower speed. WAS THE INCOMING CALL RECEIVED?   If installed, replace the external DAA. If you do not have an external DAA installed, or replacing the external DAA does not correct +-+-+         the problem, replace the modem.  Have the telephone line checked.
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="doc-section"
+                   id="external-keyboard-auxiliary-input-device-checkout">
+            <h3 class="doc-section-title">
+              External Keyboard / Auxiliary Input Device Checkout <a class="anchor-link"
+    href="#external-keyboard-auxiliary-input-device-checkout"
+    aria-label="Permalink to External Keyboard / Auxiliary Input Device Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The following auxiliary input devices may be available for
+                IBM ThinkPad models.
+              </p>
+              <ul>
+                <li>Numeric keypad</li>
+                <li>Mouse (PS/2 compatible)</li>
+                <li>External keyboard (with Keyboard/Miniature Mouse cable)</li>
+                <li>
+                  <p>
+                    If you suspect a problem with any of the auxiliary input devices
+                     (listed above), replace the device.
+                  </p>
+                </li>
+              </ul>
+              <p>
+                If the problem is not corrected, replace the following FRUs one
+                 at a time to correct the problem.
+              </p>
+              <ul>
+                <li>Keyboard control card</li>
+                <li>System board</li>
+                <li>
+                  <p>
+                    If the computer receives an incorrect keyboard response,
+                     remove other external devices, check the keyboard connections, and recheck
+                     the keyboard responses. If the problem remains, replace the following FRUs
+                     one at a time to correct the problem.
+                  </p>
+                  <ul>
+                    <li>Keyboard</li>
+                    <li>Keyboard control card</li>
+                    <li>System board</li>
+                    <li>
+                      <p>
+                        If a 000<strong>30100</strong> error message appears,
+                         power-off the computer and the external devices.
+                         Then power-on the computer before you power-on the external devices.
+                      </p>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="external-display-self-test">
+            <h3 class="doc-section-title">
+              External Display Self-Test <a class="anchor-link"
+    href="#external-display-self-test"
+    aria-label="Permalink to External Display Self-Test">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Before you replace a display, check the following list to see if it is
+                connected correctly.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> The location of the test margin varies with the type of display. The
+                 test margin might be on the top, bottom, or one or both sides.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                If the display problem occurs only when using an external display, use the
+                following instructions to correct the problem.
+              </p>
+              <p>
+                <strong>Note:</strong>
+                Before you replace a display, check the following list to see if it is
+                connected correctly.
+              </p>
+              <ul>
+                <li>
+                  8506 and 8508 displays must be connected to an Image Adapter/A or an
+                   Image-I Adapter/A.
+                </li>
+                <li>63XX and 85XX systems support either 63XX or 85XX displays.</li>
+                <li>85XX systems with an XGA-2 adapter support 95XX displays.</li>
+                <li>95XX systems support either 63XX, 85XX, or 95XX displays.</li>
+                <li>ThinkPad models support either 85XX or 95XX displays.</li>
+              </ul>
+              <p>
+                If the screen is rolling, replace the display assembly. If that
+                does not correct the problem, replace
+                FRUs in the following order until the problem goes away:
+              </p>
+              <ol>
+                <li>Video card</li>
+                <li>Display adapter (any type)</li>
+                <li>System board</li>
+                <li>Bus adapter (if used)</li>
+              </ol>
+              <p>If the screen is not rolling, run the display self-test as follows:</p>
+              <ol>
+                <li>Power-off the computer and display.</li>
+                <li>Disconnect the display signal cable.</li>
+                <li>Power-on the display.</li>
+                <li>Set the contrast to its maximum position.</li>
+                <li>Set the brightness control to the center detent position.</li>
+              </ol>
+              <p>Check for the following conditions:</p>
+              <ul>
+                <li>
+                  You should be able to vary the screen intensity by adjusting the contrast
+                   and brightness controls.
+                </li>
+                <li>
+                  The screen should be white or light gray,
+                   with a black margin (test margin) on the screen. NOTE: The location of the test margin varies with the type of display. The
+                   test margin might be on the top, bottom, or one or both sides.
+                </li>
+              </ul>
+              <p>
+                If you do not see a test margin on the screen, replace the
+                display. If there is a test margin on the screen, replace the system board.
+              </p>
+              <p>On ThinkPad Models 700, 700C, 720C, 720C, do the following:</p>
+              <ol>
+                <li>Video card</li>
+                <li>System board</li>
+              </ol>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-symptoms-and-troubleshooting">
+          <article class="doc-section" id="memory-checkout">
+            <h3 class="doc-section-title">
+              Memory Checkout <a class="anchor-link"
+    href="#memory-checkout"
+    aria-label="Permalink to Memory Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                Customer diagnostics can eliminate defective memory so no memory
+                error code appears at power-on reset.
+                After you replace a defective memory module on the system board or
+                IC DRAM card, run <strong>Automatic Configuration</strong>. Otherwise, the
+                new memory will not be recognized.
+                (If you have to run configuration with your own diskette, be sure the
+                customer has all the correct option diskettes available.)
+                Power-off the computer before removing or replacing
+                parts.
+              </p>
+              <div class="flowchart-steps">
+                <div class="flowchart-step">
+                  <strong>Step 001</strong>: - Remove all IC DRAM cards from the slots if installed. - Run the memory tests. Use the RUN TESTS ONE TIME option. DID THE MEMORY TESTS END WITHOUT AN ERROR ? Replace the memory module on the system board.
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 003</strong>: DID YOU REMOVE THE IC DRAM CARD FROM SLOT 1 ? Go to Step 007
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 005</strong>: - Reinstall the IC DRAM card into slot 1 and run <strong>Automatic Configuration</strong> - Run the memory test. Use the RUN TESTS ONE TIME option. DID THE MEMORY TESTS END WITHOUT AN ERROR ? Replace the IC DRAM card in slot 1. If that does not correct the problem, +-+-+           replace the system board.  DID YOU REMOVE THE IC DRAM CARD FROM SLOT 1 ? Go to Step <strong>011</strong>.
+                </div>
+                <div class="flowchart-step">
+                  <strong>Step 009</strong>: - Reinstall the IC DRAM card into slot 2 and run <strong>Automatic Configuration</strong> - Run the memory test. Use the RUN TESTS ONE TIME option. DID THE MEMORY TESTS END WITHOUT AN ERROR ? Replace the IC DRAM card in slot 2. If that does not correct the problem, +-+-+           replace the system board.  If the problem occurs intermittently, run the memory tests multiple times to have an error log.
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="doc-section" id="miscellaneous-symptoms">
+            <h3 class="doc-section-title">
+              Miscellaneous Symptoms <a class="anchor-link"
+    href="#miscellaneous-symptoms"
+    aria-label="Permalink to Miscellaneous Symptoms">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> A <em>no beep</em> symptom can be caused by incorrect volume
+                setting of the speaker. Set the speaker volume to its maximum position.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>NOTE:</strong>
+                A <em>no beep</em> symptom can be caused by incorrect volume
+                setting of the speaker. Set the speaker volume to its maximum position.
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      A <em>no beep</em> and a blank or unreadable
+                      display during POST.
+                      (See <a href="#power-systems-checkout">'Power Systems Checkout'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Voltage Converter
+                      <br />
+                      3. Communications Cartridge
+                      <br />
+                      4. Hard Disk Drive
+                      <br />
+                      5. Display Control Card
+                      <br />
+                      6. Any options
+                      <br />
+                      7. Power source when failing
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      A <em>no beep</em> with a blinking cursor.
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Display Control Card
+                      <br />
+                      3. Communications Cartridge
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      A <em>no beep</em> with a normal
+                      display during POST.
+                    </td>
+                    <td>
+                      1. <strong>Speaker</strong>
+                      <br />
+                      2. Indicator Card
+                      <br />
+                      3. System Board
+                      <br />
+                      4. Keyboard Control Card
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      A <em>no beep</em> and the computer
+                      hangs after displaying memory count.
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Communications Cartridge
+                      <br />
+                      3. Hard Disk Drive
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      LCD too dark, unable to adjust contrast or brightness. (See
+                      <a href="#cl57-lcd-fru-replacement-notice">'CL57LCD FRU Replacement Notice'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>LCD Panel</strong>
+                      <br />
+                      2. Regulator
+                      <br />
+                      3. Voltage Converter
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      LCD unreadable or illegible. (See
+                      <a href="#cl57-lcd-fru-replacement-notice">'CL57 LCD FRU Replacement Notice'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>LCD Panel</strong>
+                      <br />
+                      2. Display Control Card
+                      <br />
+                      3. LCD Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Missing or discolored dots on the LCD panel.</td>
+                    <td>
+                      1. <strong>See</strong> <a href="#cl57-lcd-fru-replacement-notice">'CL57 LCD FRU Replacement Notice'</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Unable to turn the LCD on and off.</td>
+                    <td>
+                      1. <strong>Regulator</strong>
+                      <br />
+                      2. Voltage Converter
+                      <br />
+                      3. LCD Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Blank screen, or extra horizontal or vertical line(s) displayed on upper or lower half of the LCD.
+                      (See <a href="#cl57-lcd-fru-replacement-notice">'CL57 LCD FRU Replacement Notice'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>LCD Panel</strong>
+                      <br />
+                      2. Display Control Card
+                      <br />
+                      3. LCD Cable
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Four battery indicators are blinking. Battery ID 1 Battery Status 1 Battery ID 2 Battery Status 2</td>
+                    <td>
+                      1. <strong>Voltage Converter</strong>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>System status indicator is incorrectly blinking or stays on.</td>
+                    <td>
+                      1. <strong>Related Device</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Indicator Card
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>System status indicator stays off, but the POST ends without an error</td>
+                    <td>
+                      1. <strong>Indicator Card</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Related Device
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Reference Diskette does not work. (Try another Reference Diskette or any bootable diskette before replacing FRUs. Ensure all correct level drivers are loaded.)
+                    </td>
+                    <td>
+                      1. <strong>Diskette Drive</strong>
+                      <br />
+                      2. System Board
+                      <br />
+                      3. Diskette Drive Cable
+                      <br />
+                      4. Reference Diskette
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keyboard does not work.</td>
+                    <td>
+                      1. <strong>Keyboard Control Card</strong>
+                      <br />
+                      2. Keyboard Cable
+                      <br />
+                      3. Numeric Keypad if used
+                      <br />
+                      4. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      One or more keys do not work. (See
+                      <a href="#external-keyboard-auxiliary-input-device-checkout">'Ext. Keyboard/Aux. Input Device Checkout'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>Keyboard</strong>
+                      <br />
+                      2. Numeric Keypad
+                      <br />
+                      3. Keyboard Control Card
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      External display problems. (See
+                      <a href="#external-display-self-test">'External Display Self-Test'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>External Display</strong>
+                      <br />
+                      2. Display Control Card
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Incorrect memory size during POST.
+                      (See <a href="#memory-checkout">'Memory Checkout'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Memory Module
+                      <br />
+                      3. IC DRAM Card
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Computer hang or Intermittent hang.
+                      (See <a href="#undetermined-problem">'Undetermined Problem'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Hard Disk Drive Cable
+                      <br />
+                      3. Hard Disk Drive
+                      <br />
+                      4. Replace the last device being tested
+                      <br />
+                      5. Display Control Card
+                      <br />
+                      6. Memory Module
+                      <br />
+                      7. IC DRAM Card
+                      <br />
+                      8. Voltage Converter
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The computer goes into suspend mode after the POST.</td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Voltage Converter
+                      <br />
+                      3. Lid Switch
+                      <br />
+                      4. Keyboard Control Card
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The computer does not suspend or resume.</td>
+                    <td>
+                      1. <strong>System Board</strong>
+                      <br />
+                      2. Voltage Converter
+                      <br />
+                      3. Lid Switch
+                      <br />
+                      4. Keyboard Control Card
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The computer does not power off.</td>
+                    <td>
+                      1. <strong>Voltage Converter</strong>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>1. Indicator Card</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Real-time clock inaccurate.
+                      (See <a href="#testing-the-backup-battery">'Testing the Backup Battery'</a>
+                      before replacing any FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>Backup Battery</strong>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Printer problems.</td>
+                    <td>
+                      1. <strong>See <a href="#printer-checkout">'Printer Checkout'</a></strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Serial or parallel port device problems.</td>
+                    <td>
+                      1. <strong>Device</strong>
+                      <br />
+                      2. Cable
+                      <br />
+                      3. System Board
+                      <br />
+                      4. Serial Adapter (if attached)
+                      <br />
+                      5. I/O Panel Assembly
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Internal Data/Fax modem does not communicate with a remote modem or a fax</td>
+                    <td>
+                      1. <strong>See</strong> <a href="#fax-modem-checkout">'Fax/Modem Checkout'</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="undetermined-problem">
+            <h3 class="doc-section-title">
+              Undetermined Problem <a class="anchor-link"
+    href="#undetermined-problem"
+    aria-label="Permalink to Undetermined Problem">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                You are here because the diagnostics tests did not identify the
+                failing FRU.
+              </p>
+              <p>
+                Check the power supply in use (see <a href="#power-systems-checkout">'Power Systems Checkout'</a>).
+                If the power supply is operating correctly, return here and continue
+                with the following procedure.
+              </p>
+              <ol>
+                <li>
+                  <p>
+                    Power-off the computer and remove the battery packs from the
+                     computer.
+                  </p>
+                  <p>
+                    Remove or disconnect one of the following devices or adapter
+                     (do not isolate FRUs that are known to be good).
+                  </p>
+                  <ol>
+                    <li>Non-IBM devices</li>
+                    <li>Modem, printer, mouse, or other external device</li>
+                    <li>IC DRAM card</li>
+                    <li>Hard disk drive (fixed disk drive) or diskette drive</li>
+                    <li>Communications cartridge</li>
+                    <li>Any adapter and device</li>
+                  </ol>
+                  <ul>
+                    <li>Power-on the computer and start the system program.</li>
+                    <li>
+                      Press Ctrl+A to run the system
+                       checkout. Do not configure the computer. If diagnostics cannot be loaded
+                       from the hard disk, try and load them from the Reference
+                       Diskette. Test only those adapters and devices still attached to the
+                       computer.
+                    </li>
+                    <li>
+                      If the symptom remains, repeat steps 1 through 3 until you find
+                       the failing FRU or until all FRUs have been removed.
+                    </li>
+                    <li>
+                      If all of the FRUs listed have been removed and the problem remains,
+                       replace the system board.
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-installed-devices">
+            <h3 class="doc-section-title">
+              Checking Installed Devices <a class="anchor-link"
+    href="#checking-installed-devices"
+    aria-label="Permalink to Checking Installed Devices">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The Installed Devices List shows the presence of devices
+                in the computer.
+                If an adapter or device is missing from the list, you might have one
+                of the following conditions.
+              </p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+                A customized setup configuration (other than default settings) might
+                exist on the computer you are servicing.
+                Running Automatic Configuration can alter those settings.
+                Note the current configuration settings (using the <strong>View
+                configuration</strong>) and verify that the same settings are
+                in place when service is complete.
+              </p>
+              <ul>
+                <li>
+                  The protected partition on the hard disk or the Reference
+                   Diskette you are using does not contain the code required to support
+                   that device.
+                </li>
+                <li>An adapter or device is defective.</li>
+                <li>
+                  The device missing from the list is an unrecognizable drive or
+                   adapter.
+                </li>
+                <li>The device missing from the list requires an additional diskette.</li>
+                <li>A power supply voltage is incorrect (see 'Power Systems Checkout' ).</li>
+              </ul>
+              <p>
+                If the adapter is on the list, run the adapter diagnostics tests.
+                If the list contains an adapter or device that is not installed,
+                go to <a href="#undetermined-problem">'Undetermined Problem'</a>
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-mechanical-and-diagrams">
+          <article class="doc-section" id="related-service-procedure">
+            <h3 class="doc-section-title">
+              Related Service Procedure <a class="anchor-link"
+    href="#related-service-procedure"
+    aria-label="Permalink to Related Service Procedure">#</a>
+            </h3>
+            <div class="page-body">
+              <p>This section provides related service information on the following:</p>
+            </div>
+          </article>
+          <article class="doc-section" id="hard-disk-partition">
+            <h3 class="doc-section-title">
+              Hard Disk Partition <a class="anchor-link"
+    href="#hard-disk-partition"
+    aria-label="Permalink to Hard Disk Partition">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                A protected partition on the hard disk contains
+                the system configuration data set,
+                system setup programs, and customer and advanced diagnostics.
+                System setup and diagnostic programs can be loaded from this partition
+                by pressing and holding <strong>Ctrl+Alt+Del</strong> and, as soon as the
+                cursor moves to the upper right corner of the display, pressing and
+                holding <strong>Ctrl+Alt+Ins</strong>.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="restoring-the-partition">
+            <h3 class="doc-section-title">
+              Restoring the Partition <a class="anchor-link"
+    href="#restoring-the-partition"
+    aria-label="Permalink to Restoring the Partition">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> After the programs have been restored, the Diskette and F1 prompts
+                appear, unless an operating system is present.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                If a computer or hard disk problem prevents system setup or diagnostic
+                programs from being loaded from the protected partition,
+                load and run the programs from the Reference Diskette.
+                If no errors are found, restore the programs to the protected partition
+                on the hard disk using the following procedure.
+              </p>
+              <ol>
+                <li>
+                  Start the computer with the customer's backup
+                   copy of the Reference Diskette installed.
+                </li>
+                <li>
+                  Select the Backup/Restore system programs from the
+                   Main Menu.
+                </li>
+                <li>
+                  Select the Restore the system partition to
+                   load the system setup and utility programs, and
+                   the customer and advanced diagnostics
+                   programs onto the system partition of the hard disk.
+                </li>
+              </ol>
+              <p>
+                If this does not correct the problem, use the backup copy of the
+                Reference Diskette to
+                format the hard disk and then restore the programs to the
+                protected partition.
+                If the problem remains, return to the
+                <strong>I998XXXX, I9990303</strong> error code (in the <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>)
+              </p>
+              <p>
+                <strong>NOTE:</strong>
+                After the programs have been restored, the Diskette and F1 prompts
+                appear, unless an operating system is present.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="screw-size-chart">
+            <h3 class="doc-section-title">
+              Screw Size Chart <a class="anchor-link"
+    href="#screw-size-chart"
+    aria-label="Permalink to Screw Size Chart">#</a>
+            </h3>
+            <div class="page-body">
+              <p>Use the chart to match the size and shape of the screws in the computer you are servicing.</p>
+              <p>
+                <img alt="screws1" src="/static/images/parts/a5e31de8e55e.gif" />
+              </p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  {% endraw %}
+{% endblock %}

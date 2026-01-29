@@ -1,0 +1,2826 @@
+{% extends "base.html" %}
+{% block title %}ThinkPad 770 (MT 9548) – EPRM Service Reference{% endblock %}
+{% block content %}
+  {% if related_pdfs %}
+    <aside class="related-pdfs">
+      <h2>Related Service Manuals &amp; Brochures</h2>
+      <ul>
+        {% for d in related_pdfs %}
+          <li>
+            <a href="/static/pdf/{{ d.filename }}" target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>{{ d.title or d.filename }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+  {% raw %}
+    <div class="mt-layout">
+      <aside class="mt-toc-side" aria-label="Table of contents">
+        <nav class="mt-toc-nav" aria-label="Document contents">
+          <p class="mt-toc-heading">Contents</p>
+          <div class="toc-block">
+            <p>
+              <a href="#product-overview">Overview</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#common-devices-checkout">Common Devices Checkout</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#power-on-the-tv-tuner">Power-on the TV Tuner</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#external-diskette-drive-test">External Diskette Drive Test</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#other-symptoms">Other Symptoms</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#1040-hard-disk-drive">1040  Hard Disk Drive</a>
+            </p>
+          </div>
+        </nav>
+      </aside>
+      <main class="mt-doc">
+        <header class="mt-header">
+          <span class="mt-cat">ThinkPad Laptops</span>
+          <h1>ThinkPad 770</h1>
+          <p class="mt-sub">
+            Machine Type <strong>9548</strong>
+            · 1997-99    · 33 sections
+          </p>
+          <p class="mt-blurb">ThinkPad 770, 770E, 770ED, 770X, 770Z.</p>
+          <div class="mt-docs">
+            <h3>Related Documents</h3>
+            <ul>
+              <li>
+                <a href="/static/pdf/37l5152.pdf">Hardware Maintenance Manual: 37L5152</a>
+              </li>
+              <li>
+                <a href="/static/pdf/ibm-service-manual-770x.pdf">IBM Service Manual - ThinkPad 770X</a>
+              </li>
+              <li>
+                <a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf">IBM Service Manual - ThinkPad 770 Series</a>
+              </li>
+              <li>
+                <a href="/static/pdf/ibm-thinkpad770pentiummmx-de.pdf">IBM ThinkPad 770 (German)</a>
+              </li>
+              <li>
+                <a href="/static/pdf/vol4hmm.pdf">Service Manual - Vol 4</a>
+              </li>
+            </ul>
+          </div>
+        </header>
+        <section class="doc-group" id="group-overview">
+          <article class="doc-section" id="product-overview">
+            <h3 class="doc-section-title">
+              Overview <a class="anchor-link"
+    href="#product-overview"
+    aria-label="Permalink to Overview">#</a>
+            </h3>
+            <div class="page-body">
+              <p class="custom-intro">
+                <strong>Introduction:</strong> The ThinkPad 770 is a massive, high-performance multimedia powerhouse and one of the first laptops to support a DVD-ROM drive.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-parts_catalog">
+          <article class="doc-section" id="common-devices-checkout">
+            <h3 class="doc-section-title">
+              Common Devices Checkout <a class="anchor-link"
+    href="#common-devices-checkout"
+    aria-label="Permalink to Common Devices Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>ThinkPad Common Parts List</strong>
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="thinkpad-common-parts-listing">
+            <h3 class="doc-section-title">
+              ThinkPad - Common Parts Listing <a class="anchor-link"
+    href="#thinkpad-common-parts-listing"
+    aria-label="Permalink to ThinkPad - Common Parts Listing">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Common Parts Listing</strong>
+              </p>
+              <p>
+                This section contains FRUs common to most IBM portable, laptop, and
+                notebook computers.
+              </p>
+              <p>
+                <strong>External Diskette Drives</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>5.25-Inch Diskette Drives:</strong>
+                    </th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>360KB External (4869-001)</td>
+                    <td>
+                      <strong>72X6759</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>360KB External (4869-501)</td>
+                    <td>
+                      <strong>72X6768</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>1.2MB External (4869-002)</td>
+                    <td>
+                      <strong>15X7993</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>1.2MB External (4869-502)</td>
+                    <td>
+                      <strong>15X7994</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>Hard Disk Drive.</strong>
+                    </td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>1.2GB HDD (for all 9545)</td>
+                    <td>
+                      <strong>85G8549</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>5.25-Inch Drive Adapter</td>
+                    <td>
+                      <strong>72X6757</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>5.25-Inch Drive Adapter/A</td>
+                    <td>
+                      <strong>15F7996</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>5.25-Inch External Diskette Drive Cable</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>(from system board to adapter)</td>
+                    <td>
+                      <strong>27F4211</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Diskette Drive Bus Adapter</td>
+                    <td>
+                      <strong>72X8524</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>CD-ROM Drives</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Enhanced Internal CD-ROM II Drive</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>(Eject button below slot)</td>
+                    <td>
+                      <strong>61G1901</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Internal CD-ROM I Drive</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>(Eject button above slot)</td>
+                    <td>
+                      <strong>81F7930</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Terminator Kit (for <strong>81F7930</strong>)
+                    </td>
+                    <td>
+                      <strong>59F3530</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Cleaning Kit (for <strong>81F7930</strong>)
+                    </td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>(Disks, CD Caddy)</td>
+                    <td>
+                      <strong>59F3562</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Internal CD-ROM II Drive</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>(Eject button below slot)</td>
+                    <td>
+                      <strong>92F0084</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Terminator Kit (for <strong>92F0084</strong>)
+                    </td>
+                    <td>
+                      <strong>92F0082</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Media Kit (for <strong>92F0084</strong>)
+                    </td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>(No cleaning necessary,</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Test Disk, CD Caddy)</td>
+                    <td>
+                      <strong>31F4232</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Signal Cable</td>
+                    <td>
+                      <strong>34F0043</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Power Cable</td>
+                    <td>
+                      <strong>72X8521</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Remote ID Switch Cable (3510)</td>
+                    <td>
+                      <strong>92F0086</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Audio Card, Cable, Screws (3510)</td>
+                    <td>
+                      <strong>92F0085</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>CD Caddy</td>
+                    <td>
+                      <strong>22F9419</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Rail Kit (3510)</td>
+                    <td>
+                      <strong>34F0041</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Headphones</td>
+                    <td>
+                      <strong>53F3610</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>SCSI Adapters, Terminators, Cables</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>SCSI Adapter/A (without Cache)</th>
+                    <th>
+                      <strong>85F0002</strong>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>SCSI Internal Cable</td>
+                    <td>
+                      <strong>64F4127</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>SCSI Adapter/A (with Cache)</td>
+                    <td>
+                      <strong>85F0063</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Terminator, External (for <strong>85F0063</strong>)
+                    </td>
+                    <td>
+                      <strong>33F8464</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Terminator, Internal (for <strong>85F0063</strong>)
+                    </td>
+                    <td>
+                      <strong>34F0025</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Terminator, Internal (for <strong>85F0002</strong>)
+                    </td>
+                    <td>
+                      <strong>57F2870</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>SCSI Fast Adapter (16 bit)</td>
+                    <td>
+                      <strong>92F0330</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      SCSI External Cable (for <strong>92F0330</strong>)
+                    </td>
+                    <td>
+                      <strong>32G4089</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      SCSI Internal Cable (for <strong>92F0330</strong>)
+                    </td>
+                    <td>
+                      <strong>32G0084</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Terminator, Inline (space permitting)</td>
+                    <td>
+                      <strong>92F0412</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>Rewritable Optical Drives</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>3.5-Inch Rewritable Optical Drive</th>
+                    <th>
+                      <strong>92F0167</strong>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Rewritable Optical Cartridge</td>
+                    <td>
+                      <strong>38F8647</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Rewritable Optical Cartridge (5 Pack)</td>
+                    <td>
+                      <strong>38F8646</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Drive Mounting Slide (for <strong>92F0167</strong>)
+                    </td>
+                    <td>
+                      <strong>85F0022</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Tray with Bezel (for <strong>92F0167</strong>)
+                    </td>
+                    <td>
+                      <strong>85F0021</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Objective Lens Cleaner (for <strong>92F0167</strong>)
+                    </td>
+                    <td>
+                      <strong>38F8681</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Prism Lens Cleaner (for <strong>92F0167</strong>)
+                    </td>
+                    <td>
+                      <strong>38F8682</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>3.5-Inch Enhanced Rewritable Optical Drive</td>
+                    <td>
+                      <strong>92F0167</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Mounting Tray</td>
+                    <td>
+                      <strong>92F0269</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Mounting Tray/Bezel (Model 3510)</td>
+                    <td>
+                      <strong>92F0268</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>External Keyboard/Mouse</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Keyboard Cable</th>
+                    <th>
+                      <strong>72X8537</strong>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Mouse</td>
+                    <td>
+                      <strong>61X8923</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Mouse Ball and Pop-Off Retainer</td>
+                    <td>
+                      <strong>33F8461</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Mouse Ball and Twist-Off Retainer</td>
+                    <td>
+                      <strong>33F8462</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Mouse (New Style) (<strong>33G5420</strong>)
+                    </td>
+                    <td>
+                      <strong>06H4595</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Mouse Retainer Ring</td>
+                    <td>
+                      <strong>33G5417</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Miniature Mouse</td>
+                    <td>
+                      <strong>95F5723</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>Enhanced Keyboards (101/102 Key)</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Country</strong>
+                    </th>
+                    <th>FRU P/N</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Arabic</td>
+                    <td>
+                      <strong>1391490</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Belgian</td>
+                    <td>
+                      <strong>1391414</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Canadian French</td>
+                    <td>
+                      <strong>1392011</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Cyrillic</td>
+                    <td>
+                      <strong>1393866</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Danish</td>
+                    <td>
+                      <strong>1391407</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Dutch</td>
+                    <td>
+                      <strong>1391511</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>French</td>
+                    <td>
+                      <strong>1391402</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>German</td>
+                    <td>
+                      <strong>1391403</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Greek</td>
+                    <td>
+                      <strong>1393285</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Hebrew</td>
+                    <td>
+                      <strong>1391408</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Italian</td>
+                    <td>
+                      <strong>1393395</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Latin American Spanish</td>
+                    <td>
+                      <strong>1392015</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Norwegian</td>
+                    <td>
+                      <strong>1391409</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Portuguese</td>
+                    <td>
+                      <strong>1391410</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Russian/Cyrillic</td>
+                    <td>
+                      <strong>1395622</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Spanish</td>
+                    <td>
+                      <strong>1391405</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Swedish/Finnish</td>
+                    <td>
+                      <strong>1391411</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Swiss</td>
+                    <td>
+                      <strong>1391412</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Swiss/French</td>
+                    <td>
+                      <strong>1395881</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Swiss/German</td>
+                    <td>
+                      <strong>1395882</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Turkish</td>
+                    <td>
+                      <strong>1393286</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>U.K. English</td>
+                    <td>
+                      <strong>1391406</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>U.S. English (E/ME/A use only)</td>
+                    <td>
+                      <strong>1396790</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>U.S. English</td>
+                    <td>
+                      <strong>1392090</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Yugoslavian</td>
+                    <td>
+                      <strong>1393669</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>Optional Enhanced Keyboards (101/102 Key)</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>with PS/2 Style Cable</th>
+                    <th>
+                      <strong>59G7980</strong>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>with AT Style Cable</td>
+                    <td>
+                      <strong>59G7981</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>with 25mm PS/2 Trackball</td>
+                    <td>
+                      <strong>59G7982</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>with 25mm Serial Trackball</td>
+                    <td>
+                      <strong>59G9757</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>Keybutton Kits (101/102 Key)</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Keybutton Kits (R), Belgian</th>
+                    <th>
+                      <strong>1392033</strong>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Keybutton Kits (R), Canadian French</td>
+                    <td>
+                      <strong>1392032</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits (R), Danish</td>
+                    <td>
+                      <strong>1392026</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits (R), Dutch</td>
+                    <td>
+                      <strong>1392034</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits (R), French</td>
+                    <td>
+                      <strong>6447047</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits (R), German</td>
+                    <td>
+                      <strong>6447048</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits (R), Italian</td>
+                    <td>
+                      <strong>6447049</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits (R), Norwegian</td>
+                    <td>
+                      <strong>1392028</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits (R), Portuguese</td>
+                    <td>
+                      <strong>1392029</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits (R), Spanish</td>
+                    <td>
+                      <strong>6447050</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits (R), Spanish / Latin</td>
+                    <td>
+                      <strong>1392035</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits (R), Swedish</td>
+                    <td>
+                      <strong>1392030</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits (R), Swiss / French / German</td>
+                    <td>
+                      <strong>1392031</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits (R), U.K. English</td>
+                    <td>
+                      <strong>6447046</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keybutton Kits, U.S. English</td>
+                    <td>
+                      <strong>6447045</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>Japanese Keyboard Type 2 (106 Key, DBCS Support)</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Japanese Keyboard</th>
+                    <th>
+                      <strong>94X1110</strong>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Keyboard Cable</td>
+                    <td>
+                      <strong>94X1147</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>Space-Saving Keyboards (84/85 Key)</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Canadian French</th>
+                    <th>
+                      <strong>1396046</strong>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Spanish/Latin</td>
+                    <td>
+                      <strong>1396047</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>U.S. English</td>
+                    <td>
+                      <strong>1393290</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Cable Assembly, External</td>
+                    <td>
+                      <strong>1393082</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>Tools and Miscellaneous</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Audio Wrap Cable</th>
+                    <th>
+                      <strong>66G5180</strong>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Ethernet BNC T-Connector</td>
+                    <td>
+                      <strong>84F8207</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Ethernet BNC 50-ohm Terminator</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>(2 required)</td>
+                    <td>
+                      <strong>85F0037</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Grounding Wire Set</td>
+                    <td>
+                      <strong>38F4684</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keyboard Key Cap Removal Tool</td>
+                    <td>
+                      <strong>6110464</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>PC Test Card</td>
+                    <td>
+                      <strong>33G4703</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Screwdriver Kit</td>
+                    <td>
+                      <strong>95F3598</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>SCSI Terminator</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>(any SCSI device, space permitting)</td>
+                    <td>
+                      <strong>92F0142</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>SCSI Terminator Kit</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>(R-PAC Terminator Modules (3) for 40, 60,</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>80, 120, and 160MB SCSI Hard Disk Drives)</td>
+                    <td>
+                      <strong>92F0143</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Wrap Plug Ethernet D-Shell</td>
+                    <td>
+                      <strong>85F0036</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Wrap Plug, Tri-Connector</td>
+                    <td>
+                      <strong>72X8546</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Wrap Plug (6157 Tape Attachment Adapter/A)</td>
+                    <td>
+                      <strong>4178459</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Wrap Plug (Token-Ring Network Adapter/A)</td>
+                    <td>
+                      <strong>6165899</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Plastic Envelope (For Wrap Plug)</td>
+                    <td>
+                      <strong>6138013</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-power-and-battery">
+          <article class="doc-section" id="power-on-the-tv-tuner">
+            <h3 class="doc-section-title">
+              Power-on the TV Tuner <a class="anchor-link"
+    href="#power-on-the-tv-tuner"
+    aria-label="Permalink to Power-on the TV Tuner">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                Use the ThinkPad Features program or PS2.EXE.
+                to power-on the TV Tuner, then
+                power-on the internal device in the
+                diskette drive compartment.
+              </p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+                  If power for the internal device is turned off
+                when the TV Tuner is set up,
+                nothing appears on the LCD display.
+                Turn on power for the TV Tuner again.
+              </p>
+              <ul>
+                <li>
+                  <p>If you are using DOS, do one of the following:</p>
+                </li>
+                <li>
+                  Power-on the computer and type PS2 from the
+                   command prompt to start the ThinkPad Features program. Select Set Power Features from the ThinkPad Features
+                   menu,then put a check mark at Internal Serial Port (or Diskette Drive Compartment )
+                   under the Power for devices .
+                   If you need help, press F1 to display the help menu.
+                </li>
+                <li>
+                  Type ps2 modem on from the command prompt,
+                   press the Enter key to set the power ON.
+                </li>
+                <li>
+                  <p>
+                    If you are using OS/2 or
+                     Microsoft Windows, do the following:
+                  </p>
+                  <ol>
+                    <li>Power-on the computer and start the ThinkPad Features program.</li>
+                    <li>
+                      Select the Power icon, then move the pointer to Internal Serial Port (or Diskette Drive Compartment )
+                       under the Power for devices and click the button to check mark it.
+                    </li>
+                    <li>Press the OK button.</li>
+                  </ol>
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-the-ac-adapter">
+            <h3 class="doc-section-title">
+              Checking the AC Adapter <a class="anchor-link"
+    href="#checking-the-ac-adapter"
+    aria-label="Permalink to Checking the AC Adapter">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> For Model 760CD, 760ED, 760LD, and 760ELD, there are two
+                types of adapters.
+                The procedure for
+                checking both types is the same.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> An audible noise from the
+                AC Adapter does not always indicate a defective adapter.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                You are here because the computer fails only when the AC Adapter
+                is used.
+              </p>
+              <ul>
+                <li>
+                  If the power problem occurs only when the port replicator is used,
+                   replace the replicator.
+                </li>
+                <li>
+                  If the power-on indicator does not turn on, check the power
+                   cord of the AC Adapter for correct continuity and installation.
+                </li>
+                <li>If the operational charge does not work, go to 'Checking Operational Charging' .</li>
+              </ul>
+              <p>
+                <strong>NOTE:</strong> For Model 760CD, 760ED, 760LD, and 760ELD, there are two
+                types of adapters.
+                The procedure for
+                checking both types is the same.
+              </p>
+              <ol>
+                <li>
+                  Unplug the AC Adapter cable from the computer and
+                   measure the output voltage at the plug of the AC Adapter cable.
+                </li>
+              </ol>
+              <p>
+                <img alt="d2nae111" src="/static/images/parts/09154980fc5b.gif" /> 
+                <br />
+                <strong>(20 - 10 V)</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pin</th>
+                    <th>Voltage (Vdc)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>+18.0 to +21.0</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Ground</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>(16 - 10 V)</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pin</th>
+                    <th>Voltage (Vdc)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>+14.5 to +17.0</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Ground</td>
+                  </tr>
+                </tbody>
+              </table>
+              <ul>
+                <li>
+                  If the voltage is correct, make sure the
+                   connection between DC/DC card and system board is not loose.
+                </li>
+                <li>Replace the DC/DC card.</li>
+                <li>If the problem is not corrected, replace the system board.</li>
+                <li>If the problem is still not corrected, go to 'Undetermined Problems' .</li>
+                <li>If the voltage is not correct, go to the next step.</li>
+                <li>
+                  Unplug the AC Adapter cable from the ac power outlet and wait
+                   five minutes or longer to allow the over-voltage protection circuit
+                   to be fully discharged and initialized.
+                </li>
+                <li>Plug the AC Adapter cable into the ac power outlet.</li>
+                <li>Measure the output voltage of the AC Adapter.</li>
+                <li>If the voltage is still not correct, replace the AC Adapter.</li>
+              </ul>
+              <p>
+                <strong>NOTE:</strong> An audible noise from the
+                AC Adapter does not always indicate a defective adapter.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-operational-charging">
+            <h3 class="doc-section-title">
+              Checking Operational Charging <a class="anchor-link"
+    href="#checking-operational-charging"
+    aria-label="Permalink to Checking Operational Charging">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                To check operational charging, use a discharged battery pack or
+                a battery pack that has
+                less than 50% of the total power remaining
+                when installed in the computer.
+              </p>
+              <p>
+                Perform operational charging. If the battery status indicator
+                does not turn on, remove the battery pack and leave it
+                to return to room temperature. Reinstall the battery pack.
+                If the charge indicator still does not
+                turn on, replace the battery pack.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-the-battery-pack">
+            <h3 class="doc-section-title">
+              Checking the Battery Pack <a class="anchor-link"
+    href="#checking-the-battery-pack"
+    aria-label="Permalink to Checking the Battery Pack">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Signal lines, not used in these steps,
+                 are used for communication between the system and the battery.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> If the voltage of the battery pack is 0 V, it is not defective.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                Battery charging will not start until the Fuel-Gauge shows that
+                less than 95% of the total power remains;
+                with this condition the battery pack will charge to 100% of its
+                capacity.
+                This protects the battery pack from being
+                overcharged or having a shortened life.
+              </p>
+              <p>Do the following:</p>
+              <ol>
+                <li>
+                  <p>
+                    Power-off the computer.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Remove the battery pack and measure the voltage between battery
+                     terminals 1 (+) and 4 (-).
+                  </p>
+                  <p>
+                    <img alt="c78tbbt2" src="/static/images/parts/b187cd3d46c2.gif" /> 
+                  </p>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Terminal</th>
+                        <th>Voltage (Vdc) / Signal</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>+0 to +13.5</td>
+                      </tr>
+                      <tr>
+                        <td>2</td>
+                        <td>Send</td>
+                      </tr>
+                      <tr>
+                        <td>3</td>
+                        <td>Thermal</td>
+                      </tr>
+                      <tr>
+                        <td>4</td>
+                        <td>Ground (-)</td>
+                      </tr>
+                      <tr>
+                        <td>5</td>
+                        <td>Select</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p>
+                    <strong>NOTE:</strong> Signal lines, not used in these steps,
+                     are used for communication between the system and the battery.
+                  </p>
+                  <p>
+                    If the voltage is less than +11.0 Vdc, the battery pack has
+                     been discharged. Recharge the battery pack.
+                  </p>
+                  <ul>
+                    <li>
+                      If the voltage is still less than +11.0 Vdc after recharging,
+                       replace the battery.
+                    </li>
+                  </ul>
+                  <p>
+                    <strong>NOTE:</strong>
+                      If the voltage of the battery pack is 0 V, it is not defective.
+                  </p>
+                  <ul>
+                    <li>
+                      If the voltage is more than +11.0 Vdc,
+                       measure the resistance between
+                       battery terminals 3 and 4.
+                       The resistance must be 4 to 30 K ohm.
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+              <p>If the resistance is not correct, replace the battery pack.</p>
+              <p>If the resistance is correct, replace the DC/DC card.</p>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-the-car-battery-adapter">
+            <h3 class="doc-section-title">
+              Checking the Car-Battery Adapter <a class="anchor-link"
+    href="#checking-the-car-battery-adapter"
+    aria-label="Permalink to Checking the Car-Battery Adapter">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> If the adapter is already plugged in, reseat it.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> If the output voltage from the cigarette lighter socket of the
+                car is less than 10.5 Vdc,
+                a continuous noise may be heard.
+                The condition of the car battery
+                should be checked by appropriate service personal.
+              </p>
+            </div>
+            <div class="page-body">
+              <ol>
+                <li>
+                  <p>
+                    Unplug the Car-Battery Adapter cable from the computer.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Plug the Car-Battery Adapter into the cigarette lighter socket.
+                  </p>
+                  <p>
+                    <strong>NOTE:</strong> If the adapter is already plugged in, reseat it.
+                  </p>
+                  <ul>
+                    <li>Measure the output voltage of the Car-Battery Adapter cable.</li>
+                  </ul>
+                  <p>
+                    <img alt="d2na1acp" src="/static/images/parts/94caf6808aa4.gif" /> 
+                  </p>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Pin</th>
+                        <th>Voltage (Vdc)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>+19.0 to +21.0</td>
+                      </tr>
+                      <tr>
+                        <td>2</td>
+                        <td>Ground</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <ul>
+                    <li>
+                      <p>
+                        If the voltage is correct, the Car-Battery Adapter is working correctly.
+                         Check that the computer runs with the AC Adapter.
+                      </p>
+                      <p>If it runs correctly with the AC Adapter, check the system board.</p>
+                      <p>
+                        If the problem still remains,
+                         replace the following FRUs one at a time.
+                      </p>
+                      <ol>
+                        <li>DC/DC card</li>
+                        <li>System board</li>
+                      </ol>
+                      <ul>
+                        <li>
+                          <p>
+                            If the problem is not resolved when the system board is replaced,
+                             go to <a href="#undetermined-problems">'Undetermined Problems'</a>.
+                          </p>
+                        </li>
+                        <li>
+                          <p>
+                            If the voltage is outside the normal voltage range, do one of the
+                             following:
+                          </p>
+                          <ul>
+                            <li>
+                              Try these test procedures in a different car,
+                               if one is available.
+                            </li>
+                            <li>
+                              Replace the Car-Battery Adapter if the computer works
+                               correctly with the AC Adapter.
+                            </li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+              <p>
+                <strong>NOTE:</strong>
+                If the output voltage from the cigarette lighter socket of the
+                car is less than 10.5 Vdc,
+                a continuous noise may be heard.
+                The condition of the car battery
+                should be checked by appropriate service personal.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-the-backup-battery">
+            <h3 class="doc-section-title">
+              Checking the Backup Battery <a class="anchor-link"
+    href="#checking-the-backup-battery"
+    aria-label="Permalink to Checking the Backup Battery">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>
+                  Power-off the computer and unplug the AC Adapter
+                   from the computer.
+                </li>
+                <li>
+                  Open the keyboard, and remove the
+                   diskette drive/CD-ROM drive, the battery pack, and the hard disk drive.
+                </li>
+                <li>Remove the top cover and keyboard unit.</li>
+                <li>Open the keyboard unit, then remove the keyboard card.</li>
+                <li>
+                  Remove the backup battery from the keyboard card.
+                   (Refer to 'Backup Battery, Speaker, Standby Battery' to remove the battery.)
+                </li>
+                <li>
+                  Measure the voltage of the backup battery.
+                   See the following figure:
+                </li>
+              </ol>
+              <p>
+                <img alt="p760bh" src="/static/images/parts/d6a3a2951c11.gif" /> 
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Wire</th>
+                    <th>Voltage (Vdc)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Red</td>
+                    <td>+2.5 to +3.7</td>
+                  </tr>
+                  <tr>
+                    <td>Black</td>
+                    <td>Ground</td>
+                  </tr>
+                </tbody>
+              </table>
+              <ul>
+                <li>If the voltage is correct, replace the system board.</li>
+                <li>
+                  If the voltage is not correct, the backup battery has been
+                   discharged. Replace the backup battery.
+                </li>
+                <li>
+                  If the backup battery discharges quickly after replacement,
+                   replace the system board.
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="checking-the-standby-battery">
+            <h3 class="doc-section-title">
+              Checking the Standby Battery <a class="anchor-link"
+    href="#checking-the-standby-battery"
+    aria-label="Permalink to Checking the Standby Battery">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Removing and installing the battery pack during suspend mode
+                <strong>should be done within one minute.</strong>
+                 The resume operation must start.
+                 If the
+                 resume operation does not work, switching of power from the battery
+                 pack to standby battery
+                 will not be correct. Replace the DC/DC card.
+              </p>
+            </div>
+            <div class="page-body">
+              <ol>
+                <li>
+                  Power-off the computer and unplug the AC Adapter
+                   from the computer.
+                </li>
+                <li>
+                  Open the keyboard, remove the
+                   diskette drive/CD-ROM drive, the battery pack, and hard disk drive.
+                </li>
+                <li>
+                  Remove the top cover and keyboard unit.
+                </li>
+                <li>
+                  Open the keyboard unit and remove the keyboard card.
+                </li>
+                <li>
+                  Remove the standby battery from the keyboard card.
+                   (Refer to <a href="#1085-backup-battery-speaker-standby-battery">'Backup Battery, Speaker, Standby Battery'</a> to remove the battery.)
+                  <div class="warning">
+                    <p>
+                      <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+                      Be careful <strong>not to cause a short circuit when measuring the voltage.</strong>
+                    </p>
+                    <ul>
+                      <li>Measure the voltage of the standby battery.</li>
+                      <li>If the voltage between red and black is less than +3.0 Vdc, replace the standby battery.</li>
+                    </ul>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="port-replicator-power-overload">
+            <h3 class="doc-section-title">
+              Port Replicator Power Overload <a class="anchor-link"
+    href="#port-replicator-power-overload"
+    aria-label="Permalink to Port Replicator Power Overload">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                If power shutdowns occur intermittently when using PCMCIA-2 devices
+                via a port replicator,
+                suspect a current overload.
+                <strong>Some PCMCIA devices use much power</strong>, if
+                the maximum usage of each device occurs simultaneously, the
+                total current will exceed the limit, thereby
+                causing a power shutdown.
+                Isolate this problem by removing one of the devices, and use the computer
+                under the same condition to see whether a power shutdown
+                occurs.
+              </p>
+              <p>Do this procedure for all devices, then determine the cause.</p>
+            </div>
+          </article>
+          <article class="doc-section" id="1030-battery-pack">
+            <h3 class="doc-section-title">
+              1030  Battery Pack <a class="anchor-link"
+    href="#1030-battery-pack"
+    aria-label="Permalink to 1030  Battery Pack">#</a>
+            </h3>
+            <div class="page-body">
+              <ul>
+                <li>
+                  <a href="#1020-diskette-drive-cd-rom-drive">Diskette Drive/CD-ROM Drive</a> (Model Unique)
+                </li>
+              </ul>
+              <p>
+                Be careful that the computer does not fall backward when
+                the battery pack is removed.
+              </p>
+              <p>
+                <img alt="d2nax011" src="/static/images/parts/8c0e456c679f.gif" />
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-peripherals-and-add-ons">
+          <article class="doc-section" id="external-diskette-drive-test">
+            <h3 class="doc-section-title">
+              External Diskette Drive Test <a class="anchor-link"
+    href="#external-diskette-drive-test"
+    aria-label="Permalink to External Diskette Drive Test">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                Use the following procedure to isolate the diskette problem to a
+                controller, drive or diskette. A scratch, write-enabled 2HD
+                diskette is required.
+              </p>
+              <ol>
+                <li>
+                  Select the icon FDD on the TEST MENU . By
+                   doing this, the controller test and the drive
+                   read/write test run.
+                   If the controller test detects an error, FRU code 10 appears.
+                   In this case, replace the system board.
+                </li>
+                <li>
+                  If the controller test run without errors,
+                   follow the instructions on the screen and insert a scratch
+                   diskette.
+                </li>
+                <li>
+                  If the drive test detects an error, FRU code 50 appears.
+                   If the diskette media are known to be good, replace the drive or the
+                   drive cable.
+                </li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="external-display-self-test">
+            <h3 class="doc-section-title">
+              External Display Self-Test <a class="anchor-link"
+    href="#external-display-self-test"
+    aria-label="Permalink to External Display Self-Test">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Before you replace a display, check the following list to see if it is
+                connected correctly.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> The location of the test margin varies with the type of display. The
+                 test margin might be on the top, bottom, or one or both sides.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                If the display problem occurs only when using an external display, use the
+                following instructions to correct the problem.
+              </p>
+              <p>
+                <strong>Note:</strong>
+                Before you replace a display, check the following list to see if it is
+                connected correctly.
+              </p>
+              <ul>
+                <li>
+                  8506 and 8508 displays must be connected to an Image Adapter/A or an
+                   Image-I Adapter/A.
+                </li>
+                <li>63XX and 85XX systems support either 63XX or 85XX displays.</li>
+                <li>85XX systems with an XGA-2 adapter support 95XX displays.</li>
+                <li>95XX systems support either 63XX, 85XX, or 95XX displays.</li>
+                <li>ThinkPad models support either 85XX or 95XX displays.</li>
+              </ul>
+              <p>
+                If the screen is rolling, replace the display assembly. If that
+                does not correct the problem, replace
+                FRUs in the following order until the problem goes away:
+              </p>
+              <ol>
+                <li>Video card</li>
+                <li>Display adapter (any type)</li>
+                <li>System board</li>
+                <li>Bus adapter (if used)</li>
+              </ol>
+              <p>If the screen is not rolling, run the display self-test as follows:</p>
+              <ol>
+                <li>Power-off the computer and display.</li>
+                <li>Disconnect the display signal cable.</li>
+                <li>Power-on the display.</li>
+                <li>Set the contrast to its maximum position.</li>
+                <li>Set the brightness control to the center detent position.</li>
+              </ol>
+              <p>Check for the following conditions:</p>
+              <ul>
+                <li>
+                  You should be able to vary the screen intensity by adjusting the contrast
+                   and brightness controls.
+                </li>
+                <li>
+                  The screen should be white or light gray,
+                   with a black margin (test margin) on the screen. NOTE: The location of the test margin varies with the type of display. The
+                   test margin might be on the top, bottom, or one or both sides.
+                </li>
+              </ul>
+              <p>
+                If you do not see a test margin on the screen, replace the
+                display. If there is a test margin on the screen, replace the system board.
+              </p>
+              <p>On ThinkPad Models 700, 700C, 720C, 720C, do the following:</p>
+              <ol>
+                <li>Video card</li>
+                <li>System board</li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section"
+                   id="external-keyboard-auxiliary-input-device-checkout">
+            <h3 class="doc-section-title">
+              External Keyboard / Auxiliary Input Device Checkout <a class="anchor-link"
+    href="#external-keyboard-auxiliary-input-device-checkout"
+    aria-label="Permalink to External Keyboard / Auxiliary Input Device Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The following auxiliary input devices may be available for
+                IBM ThinkPad models.
+              </p>
+              <ul>
+                <li>Numeric keypad</li>
+                <li>Mouse (PS/2 compatible)</li>
+                <li>External keyboard (with Keyboard/Miniature Mouse cable)</li>
+                <li>
+                  <p>
+                    If you suspect a problem with any of the auxiliary input devices
+                     (listed above), replace the device.
+                  </p>
+                </li>
+              </ul>
+              <p>
+                If the problem is not corrected, replace the following FRUs one
+                 at a time to correct the problem.
+              </p>
+              <ul>
+                <li>Keyboard control card</li>
+                <li>System board</li>
+                <li>
+                  <p>
+                    If the computer receives an incorrect keyboard response,
+                     remove other external devices, check the keyboard connections, and recheck
+                     the keyboard responses. If the problem remains, replace the following FRUs
+                     one at a time to correct the problem.
+                  </p>
+                  <ul>
+                    <li>Keyboard</li>
+                    <li>Keyboard control card</li>
+                    <li>System board</li>
+                    <li>
+                      <p>
+                        If a 000<strong>30100</strong> error message appears,
+                         power-off the computer and the external devices.
+                         Then power-on the computer before you power-on the external devices.
+                      </p>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="fax-modem-checkout">
+            <h3 class="doc-section-title">
+              Fax/Modem Checkout <a class="anchor-link"
+    href="#fax-modem-checkout"
+    aria-label="Permalink to Fax/Modem Checkout">#</a>
+            </h3>
+            <div class="callouts">
+              <pre class="callout ascii-flow"><strong>Note:</strong> PCMCIA cards can be inserted and removed while
+       the system is powered on
+</pre>
+            </div>
+            <div class="page-body">
+              <ol>
+                <li>
+                  <strong>001</strong>
+                  <ul>
+                    <li>Power-off the computer.</li>
+                    <li>Ensure that the modem is installed correctly.</li>
+                    <li>If the modem never worked in customer mode, ensure that all drivers are loaded correctly onto the computer.</li>
+                    <li>Ensure that the communication program is supported on the computer.</li>
+                    <li>
+                      Ensure that the public switch telephone network (PSTN) cable and the data access arrangement (DAA) cable, if installed, are connected correctly.
+                    </li>
+                    <li>If you need to correct one of the above conditions, do so now, then continue.</li>
+                    <li>
+                      <strong>NOTE:</strong> PCMCIA cards can be inserted and removed while the system is powered on.
+                    </li>
+                    <li>Power-on the system.</li>
+                    <li>Insert the IBM Data/FAX Modem diskette into the default diskette drive.</li>
+                    <li>
+                      If you are servicing a High Speed Internal Data/Fax Modem (Models FC3632 and FC3650), at the DOS prompt (for example, A:), type <strong>IBMDIAG</strong>, then press <strong>Enter</strong>.
+                    </li>
+                    <li>
+                      If you are servicing a PCMCIA Data/FAX Modem (Models FC3634 and FC3635), at the DOS prompt (for example, A:), type <strong>ESTDIAG</strong>, then press <strong>Enter</strong>.
+                    </li>
+                    <li>
+                      Follow the instructions on the screen. (If you need help, press <strong>F1</strong>.)
+                    </li>
+                    <li>
+                      DID THE DIAGNOSTIC TESTS DETECT AN ERROR?
+                      <ul>
+                        <li>
+                          If <strong>Yes</strong>: Go to step <strong>003</strong>
+                        </li>
+                        <li>
+                          If <strong>No</strong>: Go to step <strong>002</strong> (The diagnostic tests have completed successfully. If you suspect a problem, go to step <strong>004</strong>)
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>003</strong>
+                  <ul>
+                    <li>Go to the Symptom-to-FRU Index for the computer you are servicing.</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>004</strong>
+                  <ul>
+                    <li>Check the PSTN cable and the DAA cable, if installed, for continuity.</li>
+                    <li>
+                      IS THE CABLE(S) GOOD?
+                      <ul>
+                        <li>
+                          If <strong>Yes</strong>: Go to step <strong>006</strong>
+                        </li>
+                        <li>
+                          If <strong>No</strong>: Go to step <strong>005</strong> (Replace the defective cable(s).)
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>006</strong>
+                  <ul>
+                    <li>Have the customer transmit a call.</li>
+                    <li>
+                      WAS THE CALL TRANSMITTED SUCCESSFULLY?
+                      <ul>
+                        <li>
+                          If <strong>Yes</strong>: Go to step <strong>008</strong>
+                        </li>
+                        <li>
+                          If <strong>No</strong>: Go to step <strong>007</strong> (Go to step <strong>011</strong>)
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>008</strong>
+                  <ul>
+                    <li>Have the customer receive an incoming call on the modem.</li>
+                    <li>
+                      WAS THE INCOMING CALL RECEIVED?
+                      <ul>
+                        <li>
+                          If <strong>Yes</strong>: Go to step <strong>010</strong>
+                        </li>
+                        <li>
+                          If <strong>No</strong>: Go to step <strong>009</strong> (Go to step <strong>014</strong>)
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>010</strong>
+                  <ul>
+                    <li>
+                      The diagnostic tests have completed successfully. If you still suspect a problem that is not software related, replace the External DAA, then replace the modem.
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>011</strong>
+                  <ul>
+                    <li>Have the customer transmit a call at a lower speed.</li>
+                    <li>
+                      WAS THE CALL TRANSMITTED SUCCESSFULLY?
+                      <ul>
+                        <li>
+                          If <strong>Yes</strong>: Go to step <strong>013</strong> (Have the telephone line checked.)
+                        </li>
+                        <li>
+                          If <strong>No</strong>: Go to step <strong>012</strong> (If installed, replace the external DAA. If you do not have an external DAA installed, or replacing the external DAA does not correct the problem, replace the modem.)
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>014</strong>
+                  <ul>
+                    <li>Have the customer receive an incoming call on the modem at a lower speed.</li>
+                    <li>
+                      WAS THE INCOMING CALL RECEIVED?
+                      <ul>
+                        <li>
+                          If <strong>Yes</strong>: Go to step <strong>016</strong> (Have the telephone line checked.)
+                        </li>
+                        <li>
+                          If <strong>No</strong>: Go to step <strong>015</strong> (If installed, replace the external DAA. If you do not have an external DAA installed, or replacing the external DAA does not correct the problem, replace the modem.)
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="printer-checkout">
+            <h3 class="doc-section-title">
+              Printer Checkout <a class="anchor-link"
+    href="#printer-checkout"
+    aria-label="Permalink to Printer Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>Make sure the printer is correctly connected and is powered-on.</li>
+                <li>Run the printer self-test.</li>
+              </ol>
+              <p>
+                If the printer self-test does not run correctly, the problem is in
+                the printer. Refer to the printer service manual.
+              </p>
+              <p>If the printer self-test runs correctly, do the following.</p>
+              <ol>
+                <li>Verify the port settings in configuration.</li>
+                <li>
+                  Install a wrap plug on the port (indicated in configuration)
+                   and run the advanced diagnostic tests.
+                </li>
+                <li>
+                  If the advanced diagnostic tests (with the wrap plug installed)
+                   do not detect a failure, replace the printer cable. If the problem is not corrected, replace the system board.
+                </li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="port-replicator-checkout">
+            <h3 class="doc-section-title">
+              Port Replicator Checkout <a class="anchor-link"
+    href="#port-replicator-checkout"
+    aria-label="Permalink to Port Replicator Checkout">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                Use the following procedure to isolate a port replicator problem.
+                A port replicator attaches to the system expansion connector
+                at the rear of the computer.
+              </p>
+              <ol>
+                <li>
+                  Power-off the computer.
+                </li>
+                <li>
+                  Remove the failing devices from the replicator.
+                </li>
+                <li>
+                  Unplug the AC adapter from the replicator, if attached.
+                </li>
+                <li>
+                  Remove the port replicator from the computer.
+                </li>
+                <li>
+                  Reconnect the failing device directly to the computer.
+                   (If another device occupies the connector, remove it first.)
+                </li>
+                <li>
+                  Go to General Checkout and follow that procedure.
+                </li>
+                <li>
+                  If the advanced diagnostic device test does not find an error,
+                   suspect a problem with the port replicator
+                   or the system expansion bus.
+                </li>
+                <li>
+                  Power-off the computer and reconnect the port replicator.
+                </li>
+                <li>
+                  Power-on the computer and run the following advanced diagnostic tests:
+                  <ul>
+                    <li>Serial port test with the wrap plug installed on the replicator.</li>
+                    <li>Parallel port test with the wrap plug installed on the replicator.</li>
+                    <li>PCMCIA-2 test with the PC test card installed.</li>
+                    <li>FDD-2 (FDD-1 if no drive is installed in the computer) drive test on the failing device.</li>
+                    <li>
+                      If diagnostic errors appear, replace the replicator or diskette drive attachment unit. If the problem remains after the replacement, replace the system board.
+                    </li>
+                    <li>If power problems appear only when using the replicator, replace the replicator.</li>
+                  </ul>
+                </li>
+              </ol>
+              <p>
+                If power shut downs occur intermittently when using PCMCIA-2 devices
+                via a port replicator, suspect an over-current problem.
+                Some PCMCIA devices use more power; if
+                the maximum usage of each device occurs simultaneously, the
+                total current will exceed the limit, thereby
+                causing a power shut down.
+                Isolate this problem by removing one of the devices, and use the computer
+                under the same condition, and see whether a power shut down
+                occurs.
+                Do this procedure
+                for all devices then determine the cause.
+              </p>
+              <p>
+                Customer purchase of the larger AC adapter (50W, optional)
+                is recommended, if it is not yet in use.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="trackpoint-ii-checkout">
+            <h3 class="doc-section-title">
+              TrackPoint II Checkout <a class="anchor-link"
+    href="#trackpoint-ii-checkout"
+    aria-label="Permalink to TrackPoint II Checkout">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> TrackPoint II automatically compensates to adjust
+                 the pointer sensor. This causes the pointer to move slightly on
+                 the screen and then stop. Pointer
+                 movement might occur when
+                 a slight, steady pressure is applied to the TrackPoint II pointer when
+                 the computer is powered-on or running, or
+                 when exceeded temperature range requires re-adjustment.
+              </p>
+            </div>
+            <div class="page-body">
+              <ul>
+                <li>
+                  If the TrackPoint II
+                   does not work, check the configuration.
+                   If the configuration of the TrackPoint II is set to <strong>Disabled</strong> or
+                  <strong>Off</strong>, change it to <strong>Enable</strong> or <strong>On</strong>.
+                </li>
+              </ul>
+              <p>If the problem remains, continue.</p>
+              <p>
+                <strong>NOTE:</strong> TrackPoint II automatically compensates to adjust
+                 the pointer sensor. This causes the pointer to move slightly on
+                 the screen and then stop. Pointer
+                 movement might occur when
+                 a slight, steady pressure is applied to the TrackPoint II pointer when
+                 the computer is powered-on or running, or
+                 when exceeded temperature range requires re-adjustment.
+              </p>
+              <ul>
+                <li>
+                  <p>
+                    If the cursor floats or moves erratically, power-off and disconnect the
+                     mouse. Power-on the computer. If the
+                     problem goes away, replace the mouse. If the problem remains, replace the
+                     keyboard.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    For click button or pointing stick problems:
+                  </p>
+                  <ol>
+                    <li>Go to the Easy-Setup screen.</li>
+                    <li>Select an item with the pointing stick.</li>
+                    <li>Press either left or right click button.</li>
+                    <li>Verify that both buttons work correctly.</li>
+                  </ol>
+                  <p>
+                    If the pointing stick or the click button does not work,
+                     do the following.
+                  </p>
+                  <ol>
+                    <li>Reseat the keyboard cables.</li>
+                    <li>Replace the keyboard.</li>
+                    <li>Replace the interposer card (355x, 360x, 750x, 755x).</li>
+                    <li>Replace keyboard control card (720).</li>
+                    <li>Replace the system board.</li>
+                  </ol>
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="tv-tuner">
+            <h3 class="doc-section-title">
+              TV Tuner <a class="anchor-link"
+    href="#tv-tuner"
+    aria-label="Permalink to TV Tuner">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The TV Tuner Pack (hereafter called TV Tuner) is an option for
+                watching TV programs or videos on the IBM TFT color notebook
+                computer. The computer changes to TV reception when the
+                removable diskette drive is replaced with the TV Tuner.
+              </p>
+              <p>
+                The TV screen and normal computer display are easily
+                switched by using the Hot key on the front panel of the TV Tuner.
+              </p>
+              <p>
+                <strong>Identifying Names and Functions</strong>
+              </p>
+              <p>
+                The following figure and table show the names and functions
+                of each part of the TV Tuner.
+              </p>
+              <p>
+                <img alt="c73pvew" src="/static/images/parts/56cf7cd9ead4.gif" />
+              </p>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Icons</th>
+                    <th>Functions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Front Panel</td>
+                    <td>Used to change the TV channels, switch TV mode to computer mode, and operate most functions of the TV Tuner.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Headphone Jack
+                      <img alt="c73pihd" src="/static/images/parts/0c991e9894fa.gif" />
+                    </td>
+                    <td>Connects the headphones.</td>
+                  </tr>
+                  <tr>
+                    <td>Power Indicator</td>
+                    <td>Shows the TV Tuner is powered on.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Power Switch
+                      <img alt="c73pipo" src="/static/images/parts/e8887b496993.gif" />
+                    </td>
+                    <td>Powered on and off the TV Tuner.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Hot Key
+                      <img alt="c73piht" src="/static/images/parts/6f467e6fa9a9.gif" />
+                    </td>
+                    <td>Switches between the TV screen and computer screen.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Up Switch
+                      <img alt="c73piin" src="/static/images/parts/c79f9f46c60c.gif" />
+                    </td>
+                    <td>Increases the value such as the channel number.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Down Switch
+                      <img alt="c73pide" src="/static/images/parts/45d85f45e1d1.gif" />
+                    </td>
+                    <td>Decreases the value such as the channel number.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Function Key
+                      <img alt="c73pifn" src="/static/images/parts/4a629a372862.gif" />
+                    </td>
+                    <td>
+                      Enters the mode to change the value of each function, such as TV channel or color contrast. (See <a href="#using-the-function-key">'Using the Function Key'</a>)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      TV/EXT Switch
+                      <img alt="c73pitv" src="/static/images/parts/14ff3ce55c98.gif" />
+                    </td>
+                    <td>Switches the TV mode or external video mode.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Volume Knob
+                      <img alt="c73pivm" src="/static/images/parts/a3c4f1ed3870.gif" />
+                    </td>
+                    <td>Controls the speaker volume.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Audio-In Jack
+                      <img alt="c73piad" src="/static/images/parts/6d924b6e256c.gif" />
+                    </td>
+                    <td>Connects the audio-in connector of the AV cable.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Video-In Jack
+                      <img alt="c73pivi" src="/static/images/parts/6828aa4f0315.gif" />
+                    </td>
+                    <td>Connects video-in connector of the AV cable.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      RF Connector
+                      <img alt="c73pian" src="/static/images/parts/327c304b9710.gif" />
+                    </td>
+                    <td>Connects the active antenna unit or antenna cable.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>Using the Front Panel</strong>
+              </p>
+              <p>
+                The following table shows how to
+                operate all functions of the TV Tuner
+                with the controls on the front panel.
+              </p>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Key</th>
+                    <th>Function</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      Power
+                      <img alt="c73pipo" src="/static/images/parts/e8887b496993.gif" />
+                    </td>
+                    <td>
+                      Turns on the TV Tuner.
+                      <br />
+                      This key is used only when the computer is turned on.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Hot Key
+                      <img alt="c73piht" src="/static/images/parts/6f467e6fa9a9.gif" />
+                    </td>
+                    <td>Switches computer display and TV screen.</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Up
+                      <img alt="c73piin" src="/static/images/parts/c79f9f46c60c.gif" />
+                    </td>
+                    <td>
+                      Increases the value of parameters, Channel Number,
+                      <br />
+                      Color, Tint, Brightness, Contrast, Auto Tuning Sensitivity,
+                      <br />
+                      On-screen Message Selection.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Down
+                      <img alt="c73pide" src="/static/images/parts/45d85f45e1d1.gif" />
+                    </td>
+                    <td>
+                      Decreases the value of parameters, Channel Number
+                      <br />
+                      Color, Tint, Brightness, Contrast, Auto Tuning Sensitivity,
+                      <br />
+                      On-screen Message Selection.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Function
+                      <img alt="c73pifn" src="/static/images/parts/4a629a372862.gif" />
+                    </td>
+                    <td>
+                      Selects a function mode to adjust each function parameter.
+                      <br />
+                      (See <a href="#using-the-function-key">Using the Function Key</a>)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      TV/Ext
+                      <img alt="c73pitv" src="/static/images/parts/14ff3ce55c98.gif" />
+                    </td>
+                    <td>
+                      Switches the displayed video source between
+                      <br />
+                      the receiving TV broadcast program and external devices such as
+                      <br />
+                      VCR, video camera recorder, laser disk, and so on.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="1020-diskette-drive-cd-rom-drive">
+            <h3 class="doc-section-title">
+              1020  Diskette Drive/CD-ROM Drive <a class="anchor-link"
+    href="#1020-diskette-drive-cd-rom-drive"
+    aria-label="Permalink to 1020  Diskette Drive/CD-ROM Drive">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <em>Model Unique</em>
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="1070-keyboard-unit">
+            <h3 class="doc-section-title">
+              1070  Keyboard Unit <a class="anchor-link"
+    href="#1070-keyboard-unit"
+    aria-label="Permalink to 1070  Keyboard Unit">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> When replacing the keyboard, affix the model number label.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>NOTE:</strong> When replacing the keyboard, affix the model number label.
+              </p>
+              <p>
+                <img alt="p760ao" src="/static/images/parts/85bce84e78f5.gif" /> 
+              </p>
+              <p>
+                When replacing the keyboard unit, connect the keyboard connector
+                as shown in the figure, then replace the keyboard.
+              </p>
+              <p>
+                <img alt="p760ap" src="/static/images/parts/48db11b5c0b4.gif" />
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="diskette-drive">
+            <h3 class="doc-section-title">
+              Diskette Drive (Model Unique) <a class="anchor-link"
+    href="#diskette-drive"
+    aria-label="Permalink to Diskette Drive (Model Unique)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                If the security latch <strong>A</strong> is at the left position,
+                push and slide it to the right position (unlock).
+              </p>
+              <p>
+                <img alt="p760be" src="/static/images/parts/7de8be0f45d1.gif" />
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="cd-rom-drive">
+            <h3 class="doc-section-title">
+              CD-ROM Drive (Model Unique) <a class="anchor-link"
+    href="#cd-rom-drive"
+    aria-label="Permalink to CD-ROM Drive (Model Unique)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+                Remove the CD-ROM drive exactly as shown in the figure.
+              </p>
+              <p>
+                Do <strong>not apply any extra force</strong> to the CD-ROM drive
+                when removing it.
+              </p>
+              <p>
+                If the security latch <strong>A</strong> is at the left position,
+                push and slide it to the right position (unlock).
+              </p>
+              <p>
+                <img alt="p760bf" src="/static/images/parts/d304e800318c.gif" />
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-symptoms-and-troubleshooting">
+          <article class="doc-section" id="other-symptoms">
+            <h3 class="doc-section-title">
+              Other Symptoms <a class="anchor-link"
+    href="#other-symptoms"
+    aria-label="Permalink to Other Symptoms">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> If you cannot find a symptom or error in this list and
+                the problem remains, see <a href="#undetermined-problems">'Undetermined Problems'</a>.
+              </p>
+            </div>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom / Error</strong>
+                    </th>
+                    <th>FRU / Action in Sequence</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Errors occur only when Port</td>
+                    <td>
+                      1. <strong>See 'Port Replicator Checkout' in the</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Replicator is used.</td>
+                    <td>
+                      <a href="#common-devices-checkout">Common Devices Checkout section.</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>PCMCIA slot pin is damaged.</td>
+                    <td>
+                      1. <strong>PCMCIA slots assembly</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>NOTE:</strong> If you cannot find a symptom or error in this list and
+                the problem remains, see <a href="#undetermined-problems">'Undetermined Problems'</a>.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="undetermined-problems">
+            <h3 class="doc-section-title">
+              Undetermined Problems <a class="anchor-link"
+    href="#undetermined-problems"
+    aria-label="Permalink to Undetermined Problems">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                You are here because the diagnostic tests did not identify
+                which adapter or device failed, installed devices are incorrect,
+                a short circuit is suspected, or the system is inoperative.
+                Follow the procedures below to isolate the failing
+                FRU (do not isolate nondefective FRUs).
+              </p>
+              <p>Verify that all attached devices are supported by the computer.</p>
+              <p>
+                Verify that
+                the power supply being used at the time of the failure is operating
+                correctly.
+              </p>
+              <p>
+                (See <a href="#power-systems-checkout">'Power Systems Checkout'</a>.)
+              </p>
+              <ol>
+                <li>
+                  <p>
+                    Power-off the computer.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Check the cables, wires, and connectors for
+                     short circuits and open circuits. Visually check them for damage.
+                     If any problems are found, replace the FRU.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Remove or disconnect all of the following devices:
+                  </p>
+                  <ol>
+                    <li>Non-IBM devices</li>
+                    <li>Devices attached to the expansion bus connector</li>
+                    <li>Printer, mouse, and other external devices</li>
+                    <li>Battery pack</li>
+                    <li>Hard disk drive</li>
+                    <li>
+                      Diskette drive/CD-ROM drive
+                       or the device attached in the UltraBay.
+                    </li>
+                    <li>DIMM card</li>
+                    <li>PC Cards</li>
+                  </ol>
+                  <ul>
+                    <li>
+                      Power-on the computer.
+                    </li>
+                    <li>
+                      Determine if the problem has changed.
+                    </li>
+                    <li>
+                      If the problem does not occur again,
+                       reconnect the removed devices one
+                       at a time until you find the failing FRU.
+                    </li>
+                    <li>
+                      If the problem remains, replace the following FRUs one at a time.
+                       Do not replace a nondefective FRU.
+                      <ul>
+                        <li>DC/DC card</li>
+                        <li>Video card</li>
+                        <li>Keyboard card</li>
+                        <li>LCD assembly</li>
+                        <li>System board</li>
+                        <li>DSP card or audio (ESS) card</li>
+                        <li>CPU card</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="using-the-function-key">
+            <h3 class="doc-section-title">
+              Using the Function Key <a class="anchor-link"
+    href="#using-the-function-key"
+    aria-label="Permalink to Using the Function Key">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                Each time you press the Function key
+                <img alt="c73pifn" src="/static/images/parts/4a629a372862.gif" /> 
+                <br />
+                one of the following messages (called <em>On-Screen Message</em>)
+                appears at the top left corner of the LCD.
+              </p>
+              <p>
+                The changed values are automatically saved when you return
+                to the <strong>TV Channel</strong> On-Screen message.
+                The values are not saved when you power-off the
+                TV Tuner without returning to this message.
+              </p>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Message on LCD</th>
+                    <th>Parameter</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>(xx)</td>
+                    <td>
+                      <strong>TV Channel:</strong>
+                      <br />
+                      By using &lt;- and +&gt; you can select the channels from 2 to 69.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>COL</td>
+                    <td>
+                      <strong>Color Adjustment:</strong>
+                      <br />
+                      By pressing and holding &lt;- or +&gt; you can change the color.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>TNT</td>
+                    <td>
+                      <strong>TINT Adjustment:</strong>
+                      <br />
+                      By pressing and holding &lt;- or +&gt; you can change the tint.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>BRT</td>
+                    <td>
+                      <strong>Bright Adjustment:</strong>
+                      <br />
+                      By pressing and holding &lt;- or +&gt; you can change the brightness.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>CNT</td>
+                    <td>
+                      <strong>Contrast Adjustment:</strong>
+                      <br />
+                      By pressing and holding &lt;- or +&gt; you can change the contrast.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>---</td>
+                    <td>(No function) Reserved.</td>
+                  </tr>
+                  <tr>
+                    <td>LO</td>
+                    <td>
+                      <strong>Auto Tune Sensitivity Selection:</strong>
+                      <br />
+                      <strong>LO</strong>: Means the sensitivity of the TV is low. In this mode, the TV Tuner receives strong TV signals only. To set <strong>LO</strong>, press &lt;-.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>HI</td>
+                    <td>
+                      <strong>Auto Tune Sensitivity Selection:</strong>
+                      <br />
+                      <strong>HI</strong>: Means the sensitivity of the TV is high (factory default). In this mode, the TV Tuner receives weak and strong TV signals. To set <strong>HI</strong>, press +&gt;.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>D3S</td>
+                    <td>
+                      <strong>Time On-Screen Message appears:</strong>
+                      <br />
+                      D3S: On-screen Message appears for 3 seconds. To set D3S, press &lt;-.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>DON</td>
+                    <td>
+                      <strong>Time On-Screen Message appears:</strong>
+                      <br />
+                      DON: On-screen Message always appears. To set DON press +&gt;.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="troubleshooting">
+            <h3 class="doc-section-title">
+              Troubleshooting <a class="anchor-link"
+    href="#troubleshooting"
+    aria-label="Permalink to Troubleshooting">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The following table shows what to do to solve problems
+                when the TV Tuner does not work correctly.
+              </p>
+              <p>
+                <strong>Problem        Probable Cause</strong>
+                <br />
+                 The TV Tuner        ° Computer is not powered on.
+                <br />
+                 does not operate.   ° Computer is in suspend mode.
+                <br />
+                  (No picture        ° Volume control of the TV Tuner or computer
+                <br />
+                   or sound)           is not adjusted correctly.
+                <br />
+                                     ° The power for the TV Tuner is not supplied.
+                <br />
+                                       (See <a href="#power-on-the-tv-tuner">Power-on the TV Tuner</a>)
+                <br />
+                                     ° The wall outlet from the outdoor antenna is not active.
+                <br />
+                                     ° The video or antenna cable is not connected correctly.
+                <br />
+                                     ° Antenna elements of the active antenna unit are not adjusted.
+                <br />
+                                     ° The batteries in the active antenna unit are not inserted
+                <br />
+                                       correctly.
+                <br />
+                                     ° The batteries in the active antenna unit are depleted.
+                <br />
+                                     ° The TV Tuner is not set up correctly.
+                <br />
+                                     ° You cannot watch TV or videos on the external display.
+                <br />
+                                     ° <strong>LO</strong> is set for the auto tune sensitivity
+                <br />
+                                       selection.
+                <br />
+                 No color.           ° The program is not in color.
+              </p>
+              <p>
+                Snow and noise      ° Switch the TV/EXT (
+                <img alt="c73pitv" src="/static/images/parts/14ff3ce55c98.gif" />
+                 ) button.
+                <br />
+                 only.
+                <br />
+                 Pictures are out    For TV:
+                <br />
+                 of shape, or have   ° The channel is not tuned correctly.
+                <br />
+                 double images.      ° Adjust the antenna.
+                <br />
+                                     For VCR:
+                <br />
+                                     ° Change the tracking adjustment.
+                <br />
+                 Dotted lines        ° Usually caused by interference from
+                <br />
+                 or stripes.           neon signs, hair dryers, and so on.
+                <br />
+                                       Move the computer to avoid the interference.
+                <br />
+                 Picture control     ° Do not power-off the TV Tuner
+                <br />
+                 are not saved.        when adjusting functions such as picture control,
+                <br />
+                                       color, tint, brightness, or contrast.
+                <br />
+                 Channel number is   ° Select your favorite mode for the on-screen message.
+                <br />
+                 always displayed or
+                <br />
+                 is not displayed.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-mechanical-and-diagrams">
+          <article class="doc-section" id="1040-hard-disk-drive">
+            <h3 class="doc-section-title">
+              1040  Hard Disk Drive <a class="anchor-link"
+    href="#1040-hard-disk-drive"
+    aria-label="Permalink to 1040  Hard Disk Drive">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> After replacing the hard disk drive, latch the removal strap
+                into the correct position.
+              </p>
+            </div>
+            <div class="page-body">
+              <ul>
+                <li>Diskette Drive/CD-ROM Drive (Model Unique)</li>
+                <li>Battery Pack</li>
+              </ul>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+                <strong>Do not drop or apply any shock to the hard disk drive.</strong>
+                The hard disk drive is sensitive to physical shock.
+                Incorrect handling can cause damage
+                and permanent loss of data on the hard disk.
+                Before removing the hard disk drive, have
+                the user make a
+                backup copy of all the information on the hard disk.
+                Never remove the hard disk drive while the system is operating or is in
+                suspend mode.
+              </p>
+              <p>
+                Remove the hard disk drive exactly as shown in the figure.
+                Do not apply any extra force to the hard disk drive when removing it.
+              </p>
+              <p>
+                <img alt="c74v1025" src="/static/images/parts/3d844c094e3d.gif" /> 
+              </p>
+              <p>
+                <strong>NOTE:</strong> After replacing the hard disk drive, latch the removal strap
+                into the correct position.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="1060-top-cover">
+            <h3 class="doc-section-title">
+              1060  Top Cover <a class="anchor-link"
+    href="#1060-top-cover"
+    aria-label="Permalink to 1060  Top Cover">#</a>
+            </h3>
+            <div class="page-body">
+              <ul>
+                <li>Diskette Drive/CD-ROM Drive (Model Unique)</li>
+                <li>Battery Pack (760C/760L/760E/760EL)</li>
+                <li>Hard Disk Drive</li>
+              </ul>
+              <p>
+                When replacing the top cover, be careful not damage the
+                resume switch shown in the figure.
+              </p>
+              <p>
+                <img alt="p760an" src="/static/images/parts/47db3811c26c.gif" />
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="1075-palm-rest">
+            <h3 class="doc-section-title">
+              1075  Palm Rest <a class="anchor-link"
+    href="#1075-palm-rest"
+    aria-label="Permalink to 1075  Palm Rest">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <img alt="p760al" src="/static/images/parts/fb8a5d013d7d.gif" />
+              </p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  {% endraw %}
+{% endblock %}

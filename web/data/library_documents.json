@@ -1,0 +1,410 @@
+{
+  "documents": [
+    {
+      "filename": "1970-1984.pdf",
+      "category": "Marketing Materials",
+      "title": "Marketing & Promotional: 1970 1984",
+      "description": "Original marketing brochures, advertisements, and promotional materials from IBM.",
+      "pages": 20
+    },
+    {
+      "filename": "1985-1989.pdf",
+      "category": "Marketing Materials",
+      "title": "Marketing & Promotional: 1985 1989",
+      "description": "Original marketing brochures, advertisements, and promotional materials from IBM.",
+      "pages": 30
+    },
+    {
+      "filename": "1987_06_ibm_ps2_presentation.pdf",
+      "category": "Marketing Materials",
+      "title": "Marketing & Promotional: 1987 06 IBM Ps2 Presentation",
+      "description": "Original marketing brochures, advertisements, and promotional materials from IBM.",
+      "pages": 24
+    },
+    {
+      "filename": "1990-1995.pdf",
+      "category": "Marketing Materials",
+      "title": "Marketing & Promotional: 1990 1995",
+      "description": "Original marketing brochures, advertisements, and promotional materials from IBM.",
+      "pages": 31
+    },
+    {
+      "filename": "1996-1999.pdf",
+      "category": "Marketing Materials",
+      "title": "Marketing & Promotional: 1996 1999",
+      "description": "Original marketing brochures, advertisements, and promotional materials from IBM.",
+      "pages": 26
+    },
+    {
+      "filename": "37l2095.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "Hardware Maintenance Manual: 37l2095",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 77
+    },
+    {
+      "filename": "37l5152.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad 770 (9548), 770",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 136
+    },
+    {
+      "filename": "37l5153.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad 390",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 130
+    },
+    {
+      "filename": "37l5192.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad i S",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 204
+    },
+    {
+      "filename": "38xhmm.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad 380X",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 132
+    },
+    {
+      "filename": "38zhmm.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad380Z(2635) Comput",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 104
+    },
+    {
+      "filename": "390hmm.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad 390/i S",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 101
+    },
+    {
+      "filename": "560xhmm.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad 560X (2640-60x, 70x) Hardware Maintenance Manual",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 110
+    },
+    {
+      "filename": "56zhmm.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad560Z(2640) Comput",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 88
+    },
+    {
+      "filename": "820_hmm.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "Hardware Maintenance Manual: 820_hmm",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 43
+    },
+    {
+      "filename": "850_hmm.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "Hardware Maintenance Manual: 850_hmm",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 45
+    },
+    {
+      "filename": "IBM_ThinkPad_701_HMM.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad 701C/701CS (2630)  C",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 69
+    },
+    {
+      "filename": "Thinkpad_Online_Reference.pdf",
+      "category": "Reference",
+      "title": "ThinkPad Reference Manual",
+      "description": "General reference guidelines and documentation.",
+      "pages": 77
+    },
+    {
+      "filename": "ibm-anothercluchperformanceatindy.pdf",
+      "category": "Other Documents",
+      "title": "Ibm Anothercluchperformanceatindy",
+      "description": "A standard ThinkPad document.",
+      "pages": 1
+    },
+    {
+      "filename": "ibm-dostrangerswatchyouunpackyourlaptopontheairplane.pdf",
+      "category": "Other Documents",
+      "title": "Ibm Dostrangerswatchyouunpackyourlaptopontheairplane",
+      "description": "A standard ThinkPad document.",
+      "pages": 2
+    },
+    {
+      "filename": "ibm-powerpcportablesystemdev.pdf",
+      "category": "Historical Documents",
+      "title": "IBM PowerPC Portable System",
+      "description": "Information regarding IBM's PowerPC-based portable systems.",
+      "pages": 2
+    },
+    {
+      "filename": "ibm-precisionmanufacture.pdf",
+      "category": "Other Documents",
+      "title": "Ibm Precisionmanufacture",
+      "description": "A standard ThinkPad document.",
+      "pages": 6
+    },
+    {
+      "filename": "ibm-ps-noten45sl.pdf",
+      "category": "Historical Documents",
+      "title": "Ibm Ps Noten45Sl",
+      "description": "Documentation for early IBM Personal System/2 portables and PS/Note.",
+      "pages": 4
+    },
+    {
+      "filename": "ibm-ps2modelcl57sx.pdf",
+      "category": "Historical Documents",
+      "title": "IBM PS/2 Modelcl57Sx",
+      "description": "Documentation for early IBM Personal System/2 portables and PS/Note.",
+      "pages": 4
+    },
+    {
+      "filename": "ibm-ps2modell40sx.pdf",
+      "category": "Historical Documents",
+      "title": "IBM PS/2 Modell40Sx",
+      "description": "Documentation for early IBM Personal System/2 portables and PS/Note.",
+      "pages": 4
+    },
+    {
+      "filename": "ibm-service-manual-770x.pdf",
+      "category": "Marketing Materials",
+      "title": "Marketing & Promotional: IBM Service Manual 770X",
+      "description": "Original marketing brochures, advertisements, and promotional materials from IBM.",
+      "pages": 201
+    },
+    {
+      "filename": "ibm-service-manual-pee.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad 340x  (2610) T",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 508
+    },
+    {
+      "filename": "ibm-service-manual-thinkpad310315.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad 310, 310",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 120
+    },
+    {
+      "filename": "ibm-service-manual-thinkpad770series.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad 770 (9548), 770",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 136
+    },
+    {
+      "filename": "ibm-thebodyfolaptopthehearthandsoulofps2.pdf",
+      "category": "Historical Documents",
+      "title": "Ibm Thebodyfolaptopthehearthandsoulofps2",
+      "description": "Documentation for early IBM Personal System/2 portables and PS/Note.",
+      "pages": 2
+    },
+    {
+      "filename": "ibm-thenewthinkpad240takenote.pdf",
+      "category": "Marketing Materials",
+      "title": "Ibm Thenewthinkpad240Takenote",
+      "description": "Historical documentation about IBM ThinkPad systems.",
+      "pages": 1
+    },
+    {
+      "filename": "ibm-thinkpad-factsandfeatures.pdf",
+      "category": "Marketing Materials",
+      "title": "IBM ThinkPad  Factsandfeatures",
+      "description": "Historical documentation about IBM ThinkPad systems.",
+      "pages": 8
+    },
+    {
+      "filename": "ibm-thinkpad300notebook.pdf",
+      "category": "Marketing Materials",
+      "title": "IBM ThinkPad 300Notebook",
+      "description": "Historical documentation about IBM ThinkPad systems.",
+      "pages": 4
+    },
+    {
+      "filename": "ibm-thinkpad340cse.pdf",
+      "category": "Marketing Materials",
+      "title": "IBM ThinkPad 340Cse",
+      "description": "Historical documentation about IBM ThinkPad systems.",
+      "pages": 1
+    },
+    {
+      "filename": "ibm-thinkpad365.pdf",
+      "category": "Marketing Materials",
+      "title": "Marketing & Promotional: IBM Thinkpad365",
+      "description": "Original marketing brochures, advertisements, and promotional materials from IBM.",
+      "pages": 1
+    },
+    {
+      "filename": "ibm-thinkpad365laptop.pdf",
+      "category": "Marketing Materials",
+      "title": "Marketing & Promotional: IBM Thinkpad365Laptop",
+      "description": "Original marketing brochures, advertisements, and promotional materials from IBM.",
+      "pages": 1
+    },
+    {
+      "filename": "ibm-thinkpad365notebook.pdf",
+      "category": "Marketing Materials",
+      "title": "Marketing & Promotional: IBM Thinkpad365Notebook",
+      "description": "Original marketing brochures, advertisements, and promotional materials from IBM.",
+      "pages": 2
+    },
+    {
+      "filename": "ibm-thinkpad-365-starting-at-2499.pdf",
+      "category": "Marketing Materials",
+      "title": "Marketing & Promotional: IBM Thinkpad365Startingat$2499",
+      "description": "Original marketing brochures, advertisements, and promotional materials from IBM.",
+      "pages": 1
+    },
+    {
+      "filename": "ibm-thinkpad700t.pdf",
+      "category": "Marketing Materials",
+      "title": "IBM ThinkPad 700T",
+      "description": "Historical documentation about IBM ThinkPad systems.",
+      "pages": 4
+    },
+    {
+      "filename": "ibm-thinkpad700xps2.pdf",
+      "category": "Historical Documents",
+      "title": "Ibm Thinkpad700Xps2",
+      "description": "Documentation for early IBM Personal System/2 portables and PS/Note.",
+      "pages": 4
+    },
+    {
+      "filename": "ibm-thinkpad701c.pdf",
+      "category": "Marketing Materials",
+      "title": "IBM ThinkPad 701C",
+      "description": "Historical documentation about IBM ThinkPad systems.",
+      "pages": 1
+    },
+    {
+      "filename": "ibm-thinkpad760notebook.pdf",
+      "category": "Marketing Materials",
+      "title": "Marketing & Promotional: IBM Thinkpad760Notebook",
+      "description": "Original marketing brochures, advertisements, and promotional materials from IBM.",
+      "pages": 4
+    },
+    {
+      "filename": "ibm-thinkpad770pentiummmx-de.pdf",
+      "category": "Marketing Materials",
+      "title": "IBM ThinkPad 770Pentiummmx De",
+      "description": "Historical documentation about IBM ThinkPad systems.",
+      "pages": 1
+    },
+    {
+      "filename": "ibm-thinkpad-facts-and-features-variant.pdf",
+      "category": "Marketing Materials",
+      "title": "Marketing & Promotional: IBM Thinkpadfact&Fectures",
+      "description": "Original marketing brochures, advertisements, and promotional materials from IBM.",
+      "pages": 8
+    },
+    {
+      "filename": "ibm-thinkpadnotebookoverview.pdf",
+      "category": "Marketing Materials",
+      "title": "IBM ThinkPad notebookoverview",
+      "description": "Historical documentation about IBM ThinkPad systems.",
+      "pages": 2
+    },
+    {
+      "filename": "ibm_pc_convertible.pdf",
+      "category": "Historical Documents",
+      "title": "IBM PC Convertible",
+      "description": "Documentation for the IBM PC Convertible, an early portable computer.",
+      "pages": 2
+    },
+    {
+      "filename": "ibmconvertible.pdf",
+      "category": "Historical Documents",
+      "title": "IBM PC Convertible",
+      "description": "Documentation for the IBM PC Convertible, an early portable computer.",
+      "pages": 5
+    },
+    {
+      "filename": "ibmportable-8130011.pdf",
+      "category": "Other Documents",
+      "title": "Ibmportable 8130011",
+      "description": "A standard ThinkPad document.",
+      "pages": 2
+    },
+    {
+      "filename": "ibmps2modl40sx.pdf",
+      "category": "Historical Documents",
+      "title": "Ibmps2Modl40Sx",
+      "description": "Documentation for early IBM Personal System/2 portables and PS/Note.",
+      "pages": 4
+    },
+    {
+      "filename": "ibmsuddenlytomorrowcame.pdf",
+      "category": "Other Documents",
+      "title": "Ibmsuddenlytomorrowcame",
+      "description": "A standard ThinkPad document.",
+      "pages": 40
+    },
+    {
+      "filename": "ibmthinkpadoptions.pdf",
+      "category": "Marketing Materials",
+      "title": "Ibmthinkpadoptions",
+      "description": "Historical documentation about IBM ThinkPad systems.",
+      "pages": 10
+    },
+    {
+      "filename": "sad2sup.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "Hardware Maintenance Manual: sad2sup",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 66
+    },
+    {
+      "filename": "tecwbook.pdf",
+      "category": "PSREF / Withdrawal Books",
+      "title": "ThinkPad Education/Custom PSREF",
+      "description": "Specifications for education and custom ThinkPad models.",
+      "pages": 47
+    },
+    {
+      "filename": "tpvol1.pdf",
+      "category": "PSREF / Withdrawal Books",
+      "title": "ThinkPad PSREF Volume 1",
+      "description": "Personal Systems Reference details and specifications.",
+      "pages": 503
+    },
+    {
+      "filename": "tpvol2.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad 340x  (2610) T",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 508
+    },
+    {
+      "filename": "tpvol3.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad  365C/C",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 630
+    },
+    {
+      "filename": "twbook.pdf",
+      "category": "PSREF / Withdrawal Books",
+      "title": "ThinkPad Personal Systems Reference (PSREF) - Withdrawn Systems",
+      "description": "Comprehensive specifications and model details for withdrawn ThinkPad machines.",
+      "pages": 87
+    },
+    {
+      "filename": "vol4hmm.pdf",
+      "category": "Hardware Maintenance Manuals",
+      "title": "ThinkPad 380 (2635) T",
+      "description": "Detailed hardware maintenance manual covering disassembly, checkout processes, and parts list.",
+      "pages": 716
+    }
+  ]
+}

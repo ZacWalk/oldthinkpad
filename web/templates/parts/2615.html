@@ -1,0 +1,1277 @@
+{% extends "base.html" %}
+{% block title %}ThinkPad 300 (MT 2615) – EPRM Service Reference{% endblock %}
+{% block content %}
+  {% if related_pdfs %}
+    <aside class="related-pdfs">
+      <h2>Related Service Manuals &amp; Brochures</h2>
+      <ul>
+        {% for d in related_pdfs %}
+          <li>
+            <a href="/static/pdf/{{ d.filename }}" target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>{{ d.title or d.filename }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+  {% raw %}
+    <div class="mt-layout">
+      <aside class="mt-toc-side" aria-label="Table of contents">
+        <nav class="mt-toc-nav" aria-label="Document contents">
+          <p class="mt-toc-heading">Contents</p>
+          <div class="toc-block">
+            <p>
+              <a href="#product-overview">Product Overview</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#general-checkout">General Checkout</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#how-to-run-advanced-diagnostics">How to Run Advanced Diagnostics</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#symptom-to-fru-index">Symptom-to-FRU Index</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#numeric-error-codes">Numeric Error Codes</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#fru-removals-and-replacements">FRU Removals and Replacements</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#system-board-locations">System Board Locations</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#parts-listing">Parts Listing</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#safety-notice-8">Safety Notice 8</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#power-on-password">Power-On Password</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#miscellaneous-symptoms">Miscellaneous Symptoms</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#using-the-advanced-utilities">Using the Advanced Utilities</a>
+            </p>
+          </div>
+        </nav>
+      </aside>
+      <main class="mt-doc">
+        <header class="mt-header">
+          <span class="mt-cat">ThinkPad Laptops</span>
+          <h1>ThinkPad 300</h1>
+          <p class="mt-sub">
+            Machine Type <strong>2615</strong>
+            · 1992    · 21 sections
+          </p>
+          <p class="mt-blurb">First-generation business notebook (mono/color variants).</p>
+          <div class="mt-docs">
+            <h3>Related Documents</h3>
+            <ul>
+              <li>
+                <a href="/static/pdf/Thinkpad_Online_Reference.pdf">Thinkpad Online Reference</a>
+              </li>
+              <li>
+                <a href="/static/pdf/ibm-thinkpad-factsandfeatures.pdf">IBM ThinkPad Facts and Features</a>
+              </li>
+              <li>
+                <a href="/static/pdf/ibm-thinkpad300notebook.pdf">IBM ThinkPad 300 Notebook</a>
+              </li>
+              <li>
+                <a href="/static/pdf/ibm-thinkpadfact&amp;features.pdf">IBM ThinkPad Facts &amp; Features</a>
+              </li>
+            </ul>
+          </div>
+        </header>
+        <section class="doc-group" id="group-overview">
+          <article class="doc-section" id="product-overview">
+            <h3 class="doc-section-title">
+              Product Overview <a class="anchor-link"
+    href="#product-overview"
+    aria-label="Permalink to Product Overview">#</a>
+            </h3>
+            <div class="page-body">
+              <p class="custom-intro">
+                The ThinkPad 300 was one of the very first ThinkPad models, manufactured by Zenith Data Systems for IBM.
+              </p>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Processor (MHz)</td>
+                    <td>386SL 25-MHz</td>
+                  </tr>
+                  <tr>
+                    <td>Bus Architecture</td>
+                    <td>AT Bus</td>
+                  </tr>
+                  <tr>
+                    <td>Memory (Standard)</td>
+                    <td>4MB</td>
+                  </tr>
+                  <tr>
+                    <td>Memory (Maximum)</td>
+                    <td>12MB</td>
+                  </tr>
+                  <tr>
+                    <td>CMOS RAM</td>
+                    <td>256KB</td>
+                  </tr>
+                  <tr>
+                    <td>Video</td>
+                    <td>VGA</td>
+                  </tr>
+                  <tr>
+                    <td>Diskette Drive</td>
+                    <td>3.5-inch</td>
+                  </tr>
+                  <tr>
+                    <td>Hard Drive</td>
+                    <td>80MB / 120MB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-checkout">
+          <article class="doc-section" id="general-checkout">
+            <h3 class="doc-section-title">
+              General Checkout <a class="anchor-link"
+    href="#general-checkout"
+    aria-label="Permalink to General Checkout">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Press <strong>F1</strong> to access the help screens.
+              </p>
+            </div>
+            <div class="page-body">
+              <p class="custom-intro">
+                The ThinkPad 300 was one of the very first ThinkPad models, manufactured by Zenith Data Systems for IBM.
+              </p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+                The diagnostic tests are intended to test <em>only</em>
+                IBM products. Non-IBM products, prototype card, or
+                modified options can give false errors and invalid computer
+                responses.
+              </p>
+              <ol>
+                <li>Power-off the computer and all external devices.</li>
+                <li>Insert the Advanced Diagnostics diskette into the diskette drive.</li>
+                <li>Power-on all external devices, then power-on the computer.</li>
+                <li>Press <strong>Ctrl+Alt+Ins</strong> to start the Monitor program.</li>
+                <li>At the Monitor-program prompt, type <strong>BF</strong> then press
+                  <strong>Enter</strong>.</li>
+                <li>Follow the instructions on the screen and run the diagnostics
+                   tests. For information on how to disable a password,
+                   see <a href="#power-on-password">'Power-on Password'</a></li>
+              </ol>
+              <p><strong>NOTE:</strong> Press <strong>F1</strong> to access the help screens.</p>
+              <ul>
+                <li>If you receive an error or message, find your symptom below, then go
+                   to the appropriate page.</li>
+              </ul>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Symptom</th>
+                    <th>Go to ...</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Numeric Error Code</td>
+                    <td>'Symptom-to-FRU Index'</td>
+                  </tr>
+                  <tr>
+                    <td>Error Messages</td>
+                    <td>'Miscellaneous Symptoms'</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+                For information about how to run diagnostics, passwords,
+                and various other tests, go to <a href="#related-service-procedures">'Related Service Procedures'</a>.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-diagnostics">
+          <article class="doc-section" id="how-to-run-advanced-diagnostics">
+            <h3 class="doc-section-title">
+              How to Run Advanced Diagnostics <a class="anchor-link"
+    href="#how-to-run-advanced-diagnostics"
+    aria-label="Permalink to How to Run Advanced Diagnostics">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Press <strong>F1</strong> to access the help screens.
+              </p>
+            </div>
+            <div class="page-body">
+              <ol>
+                <li>Power-off the computer and all external devices.</li>
+                <li>Insert the Advanced Diagnostics diskette into diskette drive.</li>
+                <li>Power-on all external devices, then power-on the computer.</li>
+                <li>Press Ctrl+Alt+Ins to start the Monitor program.</li>
+                <li>At the Monitor-program prompt, type BF then press Enter .</li>
+                <li>
+                  Follow the instructions on the screen and run the diagnostics
+                   tests.
+                </li>
+              </ol>
+              <p>
+                <strong>NOTE:</strong> Press <strong>F1</strong> to access the help screens.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-symptom_to_fru">
+          <article class="doc-section" id="symptom-to-fru-index">
+            <h3 class="doc-section-title">
+              Symptom-to-FRU Index <a class="anchor-link"
+    href="#symptom-to-fru-index"
+    aria-label="Permalink to Symptom-to-FRU Index">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> For IBM devices not supported by the ThinkPad 300
+                diagnostic code, refer to the manual for that device.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                The Symptom-to-FRU Index lists symptoms, errors, and the possible
+                causes. The most likely cause is listed first. Use this
+                index to help you decide which FRUs to have available
+                when servicing the computer.
+              </p>
+              <p>
+                <strong>NOTE:</strong>
+                For IBM devices not supported by the ThinkPad 300
+                diagnostic code, refer to the manual for that device.
+              </p>
+              <p>
+                For Error Codes see <a href="#numeric-error-codes">Numeric Error Codes</a>
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-error_codes">
+          <article class="doc-section" id="numeric-error-codes">
+            <h3 class="doc-section-title">
+              Numeric Error Codes <a class="anchor-link"
+    href="#numeric-error-codes"
+    aria-label="Permalink to Numeric Error Codes">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th><strong>Symptom/Error</strong></th>
+                    <th>FRU/Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>200006</strong> - Hard Drive Error
+                    </td>
+                    <td>1. <strong>Check drive cable connection.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200007</strong> - Hard Drive Error
+                    </td>
+                    <td>1. <strong>Check drive cable connection.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200008</strong> - Hard Drive Error
+                    </td>
+                    <td>1. <strong>Check drive cable connection.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200009</strong> - Hard Drive Error
+                    </td>
+                    <td>1. <strong>Check drive cable connection.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200102</strong> - Diskette Error
+                    </td>
+                    <td>1. <strong>Make sure diskette is properly formatted</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200103</strong> - Diskette Error
+                    </td>
+                    <td>1. <strong>Make sure diskette is properly inserted.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200104</strong> - Diskette Error
+                    </td>
+                    <td>1. <strong>Remove any non-system diskettes when booting.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200105</strong> - Diskette Error
+                    </td>
+                    <td>1. <strong>Reformat the diskette.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200301</strong> - Memory Error
+                    </td>
+                    <td>1. <strong>Power-off computer, wait 15 seconds, then power-on.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200302</strong> - Memory Error
+                    </td>
+                    <td>1. <strong>Power-off computer, wait 15 seconds, then power-on.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200303</strong> - Memory Error
+                    </td>
+                    <td>1. <strong>Power-off computer, wait 15 seconds, then power-on.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200304</strong> - Memory Error
+                    </td>
+                    <td>1. <strong>Replace system board.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200305</strong> - Memory Error
+                    </td>
+                    <td>1. <strong>Perform BIOS update.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200307</strong> - Memory Error
+                    </td>
+                    <td>1. <strong>Charge battery, re-enter configuration</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200308</strong> - Memory Error
+                    </td>
+                    <td>1. <strong>Make sure memory modules are properly seated.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200351</strong> - PMI Error
+                    </td>
+                    <td>1. <strong>This message appears if an SVGA monitor is not connected or not supported.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200352</strong> or <strong>200353</strong> - PMI Error
+                    </td>
+                    <td>
+                      1. <strong>Retry the operation after the computer is</strong>
+                      <br />
+                      <strong>finished accessing the diskette drive.</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200354</strong> - PMI Error
+                    </td>
+                    <td>1. <strong>Insert the diskette that was in the computer when it entered suspend mode.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200355</strong> - PMI Error
+                    </td>
+                    <td>1. <strong>Retry the operation after modem or fax transmission is complete.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200402</strong>, <strong>200403</strong>,
+                    </td>
+                    <td>1. <strong>Power-off computer, wait 15 seconds, then power-on.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200404</strong>, <strong>200405</strong> - Memory Error
+                    </td>
+                    <td>
+                      <strong>then power-on.</strong>
+                      <br />
+                      2. Replace system board.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200453</strong> or <strong>200459</strong> - Configuration Error. This message is normal after a configuration change.
+                    </td>
+                    <td>
+                      1. <strong>Use the Setup program to reconfigure.</strong>
+                      <br />
+                      2. Replace backup battery.
+                      <br />
+                      3. Replace system board.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200552</strong> - Error
+                    </td>
+                    <td>1. <strong>Verify keyboard is properly connected.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200553</strong> - Error
+                    </td>
+                    <td>1. <strong>Recharge the battery pack.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200554</strong> - Error
+                    </td>
+                    <td>1. <strong>Replace battery pack.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200555</strong> - Error
+                    </td>
+                    <td>1. <strong>Reboot computer and retry the operation.</strong></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>200558</strong> - Error
+                    </td>
+                    <td>1. <strong>Try another copy of the software, or have the software vendor check for compatibility.</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-removal_replacement">
+          <article class="doc-section" id="fru-removals-and-replacements">
+            <h3 class="doc-section-title">
+              FRU Removals and Replacements <a class="anchor-link"
+    href="#fru-removals-and-replacements"
+    aria-label="Permalink to FRU Removals and Replacements">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <img alt="reminpi" src="/static/images/parts/121a8417155c.gif" />
+                  <strong>FRU Removals and Replacements</strong>
+              </p>
+              <p>
+                Follow the numerical sequence in the FRU removal sequence list and in the
+                exploded view to remove or disconnect parts in the correct order. The
+                letters in parentheses in the list indicate screw
+                types.
+                See the <a href="#screw-size-chart">'Screw Sice Chart'</a> to match the letters to the correct screw type
+                and size before replacing each screw.
+              </p>
+              <p>
+                <img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" />
+                **<a href="#safety-notice-8">Safety 8</a>
+            </p>
+            <p>
+              <a href="#safety-notice-1">Safety 1</a>**
+            </p>
+            <ol>
+              <li>
+                <ul>
+                  <p>
+                    <strong>Battery Pack</strong>
+                    <li>
+                      <strong>Coprocessor Cover</strong>
+                      <li>
+                        <strong>Three Top Cover Screws</strong> (<a href="#screw-size-chart">1-B, 2-TT</a>)
+                      </li>
+                    </li>
+                  </p>
+                  <p>
+                    (At rear of keyboard)
+                    <li>
+                      <strong>Five Bottom Cover Screws</strong> (<a href="#screw-size-chart">4-B, 1-UU</a>)
+                    </li>
+                  </p>
+                  (One is inside battery compartment)
+<li><strong>LCD Cable</strong>
+<li><strong>LCD Ribbon Cable</strong>
+<li><strong>LCD Assembly</strong>
+<li><strong>One Keyboard Screw</strong> (<a href="#screw-size-chart">D</a>)
+
+           (At front of keyboard)
+<li><strong>Two Ribbon Cables</strong>
+<li><strong>Keyboard Assembly</strong>
+<li><strong>Four System Board Screws</strong> (<a href="#screw-size-chart">D</a>)
+<li><strong>Two Threaded Hex Spacers</strong>
+
+                   (At rear of system board)
+<li><strong>System Board</strong>
+<li><strong>Three Hard Disk Drive Screws</strong> (<a href="#screw-size-chart">D</a>)
+<li><strong>Hard Disk Drive and Mounting Brackets</strong>
+
+                         (Have customer backup all information before replacing drive. Do
+
+                         not replace the hard drive if the computer is operating or is in suspend
+
+                         mode. Restore drive system information using the customer's backup
+
+                         copy of the system programs.)
+<li><strong>Diskette Drive Ribbon Cable</strong>
+<li><strong>Diskette Drive</strong>
+<li><strong>Backup Battery</strong>
+<li><strong>Speaker</strong>
+<li><strong>Five Threaded Spacers</strong>
+<li><strong>Video/Power Board</strong>
+</li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li></li>
+                </ul>
+              </li>
+            </ol>
+            <hr />
+            <p>Back to</p>
+          </div>
+        </article>
+      </section>
+      <section class="doc-group" id="group-locations">
+        <article class="doc-section" id="system-board-locations">
+          <h3 class="doc-section-title">
+            System Board Locations <a class="anchor-link"
+    href="#system-board-locations"
+    aria-label="Permalink to System Board Locations">#</a>
+          </h3>
+          <div class="page-body">
+            <ol>
+              <li>Serial Connector</li>
+              <li>Parallel Connector</li>
+              <li>Port Replicator Connector</li>
+              <li>Memory Module Connectors</li>
+              <li>Math Coprocessor Connector</li>
+              <li>Keyboard Connector</li>
+              <li>Status Light Panel Connector</li>
+              <li>AC Adapter Connector</li>
+              <li>External Display Connector</li>
+              <li>LAN Connector</li>
+              <li>LCD Connectors</li>
+              <li>System Board Connectors</li>
+              <li>Modem Connector</li>
+              <li>Diskette Connector</li>
+              <li>Speaker Connector</li>
+              <li>Backup Battery Connector</li>
+              <li>Hard Disk Drive Connector</li>
+              <li>Battery Contacts</li>
+            </ol>
+            <p>
+              <img alt="d2na0610" src="/static/images/parts/bf9e7b0cd200.gif" />
+            </p>
+          </div>
+        </article>
+      </section>
+      <section class="doc-group" id="group-parts_catalog">
+        <article class="doc-section" id="parts-listing">
+          <h3 class="doc-section-title">
+            Parts Listing <a class="anchor-link"
+    href="#parts-listing"
+    aria-label="Permalink to Parts Listing">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <img alt="d2na0630" src="/static/images/parts/3080fa6e5233.gif" />
+            </p>
+          </div>
+        </article>
+      </section>
+      <section class="doc-group" id="group-safety">
+        <article class="doc-section" id="safety-notice-8">
+          <h3 class="doc-section-title">
+            Safety Notice 8 <a class="anchor-link"
+    href="#safety-notice-8"
+    aria-label="Permalink to Safety Notice 8">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" />
+               <strong>Safety Notice 8</strong>
+            </p>
+            <p>
+              Before removing any FRU, power-off the computer, unplug all power cords
+              from electrical outlets, remove the battery pack, then disconnect any
+              interconnecting cables.
+            </p>
+            <p>
+              Avant de retirer une unité
+              remplaçable en clientèle, mettez le système
+              hors tension, débranchez tous les cordons d'alimentation des socles de
+              prise de courant,
+              retirez la batterie et déconnectez tous les cordons
+              d'interface.
+            </p>
+            <p>
+              Die Stromzufuhr muß
+              abgeschaltet, alle Stromkabel aus der Steckdose
+              gezogen, der Akku entfernt
+              und alle Verbindungskabel abgenommen sein, bevor
+              eine FRU entfernt wird.
+            </p>
+            <p>
+              Prima di rimuovere qualsiasi FRU, spegnere il sistema,
+              scollegare dalle prese elettriche tutti i cavi di
+              alimentazione, rimuovere la batteria e poi scollegare i
+              cavi di interconnessione.
+            </p>
+            <p>
+              Antes de quitar una FRU, apague el sistema, desenchufe todos los cables
+              de las tomas de corriente eléctrica, quite la batería
+              y, a continuación,
+              desconecte cualquier cable de conexión entre dispositivos.
+            </p>
+          </div>
+        </article>
+        <article class="doc-section" id="safety-notice-1">
+          <h3 class="doc-section-title">
+            Safety Notice 1. <a class="anchor-link"
+    href="#safety-notice-1"
+    aria-label="Permalink to Safety Notice 1.">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" />
+               <strong>Safety Notice 1</strong>
+            </p>
+            <p>
+              Before the computer is powered-on after FRU replacement, make sure all
+              screws,
+              springs, or other small parts are in place and are not left loose inside the computer.
+              Verify this by shaking the computer and listening for rattling sounds.
+              Metallic parts or metal flakes can cause electrical shorts.
+            </p>
+            <p>
+              Avant de remettre l'ordinateur sous tension
+              après remplacement d'une
+              unité
+              en clientèle,
+              vérifiez que tous les ressorts, vis et autres pièces sont
+              bien en place et bien fixées.
+              Pour ce faire, secouez l'unité et
+              assurez-vous qu'aucun bruit suspect ne se produit. Des
+              pièces métalliques
+              ou des copeaux de métal pourraient causer un court-circuit.
+            </p>
+            <p>
+              Bevor nach einem FRU-Austausch der Computer wieder angeschlossen wird,
+              muß
+              sichergestellt werden, daß
+              keine Schrauben, Federn oder andere Kleinteile
+              fehlen oder im Gehäuse vergessen wurden. Der Computer muß
+              geschüttelt und
+              auf Klappergeräusche geprüft werden. Metallteile oder
+              -splitter können
+              Kurzschlüsse erzeugen.
+            </p>
+            <p>
+              Prima di accendere l'elaboratore dopo che é stata effettuata
+              la sostituzione di una FRU, accertarsi che tutte le viti, le
+              molle e tutte le altri parti di piccole dimensioni siano
+              nella corretta posizione e non siano sparse all'interno
+              dell'elaboratore. Verificare ci scuotendo l'elaboratore e
+              prestando attenzione ad eventuali rumori, eventuali parti o
+              pezzetti metallici possono provocare cortocircuiti pericolosi.
+            </p>
+            <p>
+              Antes de encender el sistema despues de sustituir una FRU, compruebe que
+              todos
+              los tornillos, muelles y demás piezas pequeñas
+              se encuentran en su sitio y no se
+              encuentran sueltas dentro del sistema. Compruébelo
+              agitando el sistema y
+              escuchando los posibles ruidos que
+              provocarían. Las piezas metálicas pueden causar
+              cortocircuitos eléctricos.
+            </p>
+          </div>
+        </article>
+      </section>
+      <section class="doc-group" id="group-addl-power-and-battery">
+        <article class="doc-section" id="power-on-password">
+          <h3 class="doc-section-title">
+            Power-On Password <a class="anchor-link"
+    href="#power-on-password"
+    aria-label="Permalink to Power-On Password">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <img alt="passpi" src="/static/images/parts/13d433be6c3c.gif" />
+                <strong>Power-On Password</strong>
+            </p>
+            <p>
+              <em>To override a password</em>, do the following.
+            </p>
+            <ol>
+              <li>Power-off the computer.</li>
+              <li>Remove the access panel.</li>
+              <li>Remove the battery pack.</li>
+              <li>Remove the top assembly (do not disconnect any cables).</li>
+              <li>
+                Connect a jumper to the two pads (R39) at the side of
+                 the math coprocessor socket.
+              </li>
+              <li>Reinstall the battery pack.</li>
+              <li>
+                Power-on the computer. Keep the computer on until the LEDs blink and
+                 the system locks.
+              </li>
+              <li>Remove the jumper.</li>
+              <li>
+                Press and hold the reset switch, then power-on
+                 the computer.
+              </li>
+              <li>Power-off the computer.</li>
+              <li>Replace the top assembly and the access panel.</li>
+            </ol>
+          </div>
+        </article>
+      </section>
+      <section class="doc-group" id="group-addl-symptoms-and-troubleshooting">
+        <article class="doc-section" id="miscellaneous-symptoms">
+          <h3 class="doc-section-title">
+            Miscellaneous Symptoms <a class="anchor-link"
+    href="#miscellaneous-symptoms"
+    aria-label="Permalink to Miscellaneous Symptoms">#</a>
+          </h3>
+          <div class="page-body">
+            <table>
+              <thead>
+                <tr>
+                  <th><strong>Symptom/Error</strong></th>
+                  <th>FRU/Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AC Adapter connected, no charge light</td>
+                  <td>1. <strong>Replace AC Adapter</strong></td>
+                </tr>
+                <tr>
+                  <td>Red Charge LED</td>
+                  <td>1. <strong>Replace battery</strong></td>
+                </tr>
+                <tr>
+                  <td>No display and no status icons</td>
+                  <td>1. <strong>System board</strong></td>
+                </tr>
+                <tr>
+                  <td>Display blank, any status icon on</td>
+                  <td>1. <strong>Top cabinet/LCD</strong></td>
+                </tr>
+                <tr>
+                  <td>Rest/Resume problem</td>
+                  <td>1. <strong>Check setup</strong></td>
+                </tr>
+                <tr>
+                  <td>Won't boot from diskette</td>
+                  <td>1. <strong>Check setup</strong></td>
+                </tr>
+                <tr>
+                  <td>Won't boot from hard disk</td>
+                  <td>1. <strong>Check Setup</strong></td>
+                </tr>
+                <tr>
+                  <td>Time/Date problems</td>
+                  <td>1. <strong>Backup battery</strong></td>
+                </tr>
+                <tr>
+                  <td>LCD not readable</td>
+                  <td>1. <strong>Top cabinet/LCD</strong></td>
+                </tr>
+                <tr>
+                  <td>No backlight</td>
+                  <td>1. <strong>Top cabinet/LCD</strong></td>
+                </tr>
+                <tr>
+                  <td>'No system'</td>
+                  <td>1. <strong>Install the operating system.</strong></td>
+                </tr>
+                <tr>
+                  <td>'Non-maskable interrupt received'</td>
+                  <td>1. <strong>If a software problem is suspected, have</strong></td>
+                </tr>
+                <tr>
+                  <td>'Device failure !</td>
+                  <td>1. <strong>Replace system board.</strong></td>
+                </tr>
+                <tr>
+                  <td>'Remove floppy and re-insert to try again, else reboot'</td>
+                  <td>
+                    1. <strong>Follow the instructions listed. If this does</strong>
+                    <br />
+                    <strong>not work, power-off computer, wait</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td>'Device error during erasing process'</td>
+                  <td>1. <strong>Replace system board.</strong></td>
+                </tr>
+                <tr>
+                  <td>'Device error during programming process'</td>
+                  <td>1. <strong>Replace DC-to-DC board.</strong></td>
+                </tr>
+                <tr>
+                  <td>'Program verify failure'</td>
+                  <td>1. <strong>Replace system board.</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <article class="doc-section" id="failed-device-to-fru-index">
+          <h3 class="doc-section-title">
+            Failed Device to FRU Index <a class="anchor-link"
+    href="#failed-device-to-fru-index"
+    aria-label="Permalink to Failed Device to FRU Index">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              Whenever a diagnostic test fails, an error message
+              is displayed indicating what device failed. The
+              following table cross references a failed device message
+              to the failing FRU.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Diagnostic Message</th>
+                  <th>FRU</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CPU</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Real Time Clock</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Math Coprocessor</td>
+                  <td>1. Math Coprocessor 2. Main Board</td>
+                </tr>
+                <tr>
+                  <td>DMA Controller</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Speaker</td>
+                  <td>1. Bottom Cabinet Assy</td>
+                </tr>
+                <tr>
+                  <td>Flash ROM</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Interrupt Controller</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Interval Timer Circuit</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>System Control Processor</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>COM1 Serial Port</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>COM2 Serial Port</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Parallel Port (378H)</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Parallel Port (278H)</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>CPU Crystal</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Interval Timer Crystal</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Interrupt Control Circuit</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>PS/2 Mouse Circuit</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Video Controller</td>
+                  <td>1. Video Board</td>
+                </tr>
+                <tr>
+                  <td>Video Memory</td>
+                  <td>1. Video Board</td>
+                </tr>
+                <tr>
+                  <td>Hard Drive Controller (0)</td>
+                  <td>1. Hard Drive 2. Video Board</td>
+                </tr>
+                <tr>
+                  <td>Hard Drive (0)</td>
+                  <td>1. Hard Drive 2. Video Board</td>
+                </tr>
+                <tr>
+                  <td>Floppy Drive Controller</td>
+                  <td>1. Video Board</td>
+                </tr>
+                <tr>
+                  <td>Floppy Drive</td>
+                  <td>1. Diskette Drive</td>
+                </tr>
+                <tr>
+                  <td>Parity</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Cache Circuity</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Cache Data RAM</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Cache Tag RAM</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Base Memory</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Extended Memory</td>
+                  <td>1. Memory Module 2. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Configuration RAM</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Modem</td>
+                  <td>1. Modem 2. Video Board</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <article class="doc-section" id="status-indicators">
+          <h3 class="doc-section-title">
+            Status Indicators <a class="anchor-link"
+    href="#status-indicators"
+    aria-label="Permalink to Status Indicators">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              Light       State              Status Indicated
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <pre class="data-table"><img alt="d2na1019" src="/static/images/parts/df426534227d.gif" /> 
+             Green              Battery pack is full.
+             Amber              Battery pack is being fast charged.
+             Amber (flashing)   Battery pack temperature is out of operational range.
+             Red                Problem in battery circuit.
+             Off                Computer is operating from battery pack.
+                                Battery pack is removed from computer.
+                                Computer is off.
+                                Computer is using external power (car battery or AC power).
+ ------------------------------------------------------------------------------------------  </pre>
+            <p>
+              <img alt="d2na1001" src="/static/images/parts/149f4dbd5585.gif" /> 
+              <br />
+                           On                 Computer is attached to AC power
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1003" src="/static/images/parts/cd3e8bde2325.gif" /> 
+              <br />
+                           On                 Standby mode is active
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1005" src="/static/images/parts/651cafcfd57d.gif" /> 
+              <br />
+                           On                 Computer is operating from battery
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1010" src="/static/images/parts/6a2f377a1c93.gif" /> 
+              <br />
+                           On                 Hard disk drive is active
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1013" src="/static/images/parts/de72f398a89d.gif" /> 
+              <br />
+                           On                 Diskette drive is active
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1015" src="/static/images/parts/e576e0e36c52.gif" /> 
+              <br />
+                           On                 Port replicator is attached
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1020" src="/static/images/parts/510acc5bfd94.gif" /> 
+              <br />
+                           On                 External video is enabled
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1025" src="/static/images/parts/f52d7cf0334e.gif" /> 
+              <br />
+                           On                 Modem is enabled
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1030" src="/static/images/parts/c4efa00f365f.gif" /> 
+              <br />
+                           On                 LAN controller is enabled
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1033" src="/static/images/parts/c65869a16175.gif" /> 
+              <br />
+                           On                 Speaker is enabled
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1035" src="/static/images/parts/d78e31828852.gif" /> 
+              <br />
+                           On                 Keyboard is in Num Lock mode
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1040" src="/static/images/parts/c0aa112aeb61.gif" /> 
+              <br />
+                           On                 Keyboard is in Caps Lock mode
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1050" src="/static/images/parts/8a81ae3ef526.gif" /> 
+              <br />
+                           On                 Keyboard is in Scroll Lock mode
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+            <p>
+              <img alt="d2na1045" src="/static/images/parts/95fd6cdcf412.gif" /> 
+              <br />
+                           On                 Imbedded keypad is locked on
+              <br />
+               ------------------------------------------------------------------------------------------
+            </p>
+          </div>
+        </article>
+        <article class="doc-section" id="prep-hard-disk-low-level-format">
+          <h3 class="doc-section-title">
+            PREP - Hard Disk Low Level Format <a class="anchor-link"
+    href="#prep-hard-disk-low-level-format"
+    aria-label="Permalink to PREP - Hard Disk Low Level Format">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              The PREP utility initializes and prepares the hard
+              disk surface for the storage of data. It performs a low-level
+              format, then checks for bad sectors. If any bad sectors
+              are found, they are marked in a way that prevents data from
+              being stored in them.
+            </p>
+            <p>There are two situations where PREP is used.</p>
+            <ul>
+              <li>
+                To prepare the hard disk drive surface for formatting when
+                 installing a new hard disk drive.
+              </li>
+              <li>
+                To exclude sectors of the hard disk that have become
+                 unusable, indicated by intermittent or continuous hard
+                 disk drive read failures.
+              </li>
+            </ul>
+            <p>
+              <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+              PREP <strong>erases all data</strong> on the hard disk.
+            </p>
+            <p>
+              If at all possible, always back up the data on the hard disk to diskettes
+              before running PREP.
+            </p>
+          </div>
+        </article>
+      </section>
+      <section class="doc-group" id="group-addl-mechanical-and-diagrams">
+        <article class="doc-section" id="using-the-advanced-utilities">
+          <h3 class="doc-section-title">
+            Using the Advanced Utilities <a class="anchor-link"
+    href="#using-the-advanced-utilities"
+    aria-label="Permalink to Using the Advanced Utilities">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              To use the advanced utilities, select Advanced Utilities
+              from the Run Tests menu. Use the arrow keys to move the highlight
+              to the proper utility. Instructions are provided on the
+              screens when the utilities are selected.
+            </p>
+          </div>
+        </article>
+        <article class="doc-section" id="read-or-set-lan-id-set-eeprom">
+          <h3 class="doc-section-title">
+            Read or Set - LAN ID / Set EEPROM <a class="anchor-link"
+    href="#read-or-set-lan-id-set-eeprom"
+    aria-label="Permalink to Read or Set - LAN ID / Set EEPROM">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <strong>Read LAN ID</strong>
+            </p>
+            <p>
+              Select this field to read the current LAN ID
+              number that is programmed into the main board.
+            </p>
+            <p>
+              <strong>Set LAN ID</strong>
+            </p>
+            <p>
+              Select this field to program a new LAN ID number into
+              the main board.
+            </p>
+            <p>
+              <strong>Set EEPROM</strong>
+            </p>
+            <p>
+              Select this field to program the EEPROM. It allows
+              you to set LCD display type (monochrome or color) and
+              enable or disable the LAN option, if installed.
+            </p>
+          </div>
+        </article>
+        <article class="doc-section" id="bios-update-procedure">
+          <h3 class="doc-section-title">
+            BIOS Update Procedure <a class="anchor-link"
+    href="#bios-update-procedure"
+    aria-label="Permalink to BIOS Update Procedure">#</a>
+          </h3>
+          <div class="callouts">
+            <p class="callout">
+              <strong>Note:</strong> Always operate the computer on AC power when updating the BIOS.
+            </p>
+          </div>
+          <div class="page-body">
+            <p>
+              Use this procedure to reprogram the computer's BIOS. The
+              computer contains the latest version of BIOS available
+              when manufactured, but later revisions might be available.
+              There are two reasons for replacing the BIOS.
+            </p>
+            <ol>
+              <li>
+                To have a more recent version of BIOS that adds features
+                 that enhance the computer's performance.
+              </li>
+              <li>
+                To reinstall the BIOS on a computer in which the BIOS
+                 has become corrupt.
+              </li>
+            </ol>
+            <p>
+              After you select this option, the current BIOS version will
+              be displayed. You will be asked if you want to overwrite the
+              current BIOS version. If you answer Yes, the computer
+              will look for the BIOS image file on drive A and install it.
+            </p>
+            <p>
+              <strong>NOTE:</strong> Always operate the computer on AC power when updating the BIOS.
+            </p>
+          </div>
+        </article>
+        <article class="doc-section" id="screw-size-chart">
+          <h3 class="doc-section-title">
+            Screw Size Chart <a class="anchor-link"
+    href="#screw-size-chart"
+    aria-label="Permalink to Screw Size Chart">#</a>
+          </h3>
+          <div class="page-body">
+            <p>Use the chart to match the size and shape of the screws in the computer you are servicing.</p>
+            <p>
+              <img alt="screws1" src="/static/images/parts/a5e31de8e55e.gif" />
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+{% endraw %}
+{% endblock %}

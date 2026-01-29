@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found - OldThinkPad{% endblock %}
+{% block content %}
+  <section class="error-page">
+    <div class="error-content">
+      <h1>404</h1>
+      <h2>ThinkPad Not Found</h2>
+      <p>The page you're looking for doesn't exist. Perhaps it's an unreleased prototype?</p>
+      <div class="error-illustration">
+        <div class="bsod">
+          <pre>
+A problem has been detected and Windows has been
+shut down to prevent damage to your computer.
+
+PAGE_NOT_IN_THINKPAD_DATABASE
+
+Technical information:
+
+*** STOP: 0x00000404 (Page could not be located)
+
+If this is the first time you've seen this screen,
+try returning to the <a href="/">home page</a>.
+          </pre>
+        </div>
+      </div>
+      <a href="/" class="btn btn-primary">Return to Home</a>
+    </div>
+  </section>
+{% endblock %}

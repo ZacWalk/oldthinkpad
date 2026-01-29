@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Document Library - OldThinkPad{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <h1>📚 Document Library</h1>
+    <p class="subtitle">
+      Historical IBM and Lenovo ThinkPad documentation, hardware maintenance
+      manuals, and marketing materials &mdash; <strong>{{ total_count }}</strong>
+      document{{ '' if total_count == 1 else 's' }} in total.
+    </p>
+  </div>
+  <div id="library-content">
+    {% for category, docs in grouped_documents %}
+      <section class="library-category" data-category="{{ category }}">
+        <h2 class="library-category-heading">
+          {{ category }}
+          <span class="library-category-count">({{ docs|length }})</span>
+        </h2>
+        <div class="search-results">
+          {% for doc in docs %}
+            <div class="search-result-item library-doc"
+                 data-filename="{{ doc.filename | lower }}"
+                 data-title="{{ doc.title | lower }}"
+                 data-description="{{ (doc.description or '') | lower }}">
+              <h3>
+                <a href="{{ doc.url }}" target="_blank" rel="noopener">{{ doc.title }}</a>
+              </h3>
+              {% if doc.description %}<p class="result-excerpt">{{ doc.description }}</p>{% endif %}
+              <p class="result-path">
+                {% if doc.pages %}<span>{{ doc.pages }} pages</span> &middot;{% endif %}
+                <span class="library-filename">{{ doc.filename }}</span>
+              </p>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+{% endblock %}
+{% block head %}
+  <style>
+.library-category {
+    margin-bottom: var(--spacing-xxl);
+}
+
+.library-category-heading {
+    border-bottom: 1px solid var(--keyboard-gray);
+    padding-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-primary);
+}
+
+.library-category-count {
+    color: var(--text-muted);
+    font-weight: normal;
+    font-size: 0.85em;
+    margin-left: var(--spacing-sm);
+}
+
+.library-filename {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--text-muted);
+}
+
+.result-category {
+    background: var(--bezel-gray, var(--keyboard-gray));
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+}
+  </style>
+{% endblock %}

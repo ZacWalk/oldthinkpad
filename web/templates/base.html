@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      {% block title %}OldThinkPad &ndash; A field guide to the IBM ThinkPad era (1991&ndash;1999){% endblock %}
+    </title>
+    {% block meta_description %}
+      <meta name="description" content="A field guide to the IBM and early Lenovo ThinkPad era (1991&ndash;1999): service references, hardware maintenance manuals, and brochures for the original black-box ThinkPads.">
+    {% endblock %}
+    <link rel="canonical" href="https://oldthinkpad.com{{ request.path }}">
+    <meta property="og:site_name" content="OldThinkPad">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://oldthinkpad.com{{ request.path }}">
+    {% block og_tags %}
+      <meta property="og:title" content="OldThinkPad">
+      <meta property="og:description" content="A field guide to the IBM ThinkPad era (1991&ndash;1999): service references, manuals, and brochures.">
+    {% endblock %}
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/thinkpad.css') }}">
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <!-- ThinkPad-style header with red accent stripe -->
+    <header class="thinkpad-header">
+      <div class="header-stripe"></div>
+      <nav class="main-nav">
+        <a href="/" class="logo">
+          <span class="think">old</span><span class="pad">ThinkPad</span>
+          <span class="trackpoint"></span>
+        </a>
+        <ul class="nav-links">
+          <li>
+            <a href="/"
+               {% if request.endpoint == 'index' %}class="active"{% endif %}>Home</a>
+          </li>
+          <li>
+            <a href="/library"
+               {% if request.endpoint == 'library' %}class="active"{% endif %}>Library</a>
+          </li>
+          <li>
+            <a href="/about"
+               {% if request.endpoint == 'about' %}class="active"{% endif %}>About</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="main-content {% if request.endpoint == 'parts_machine' %}wide{% else %}narrow{% endif %}">
+      {% block content %}{% endblock %}
+    </main>
+    <!-- ThinkPad-style footer -->
+    <footer class="thinkpad-footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>OldThinkPad</h4>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2024 OldThinkPad &middot; oldthinkpad.com. IBM, Lenovo and ThinkPad are trademarks of their respective owners.
+        </p>
+      </div>
+    </footer>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

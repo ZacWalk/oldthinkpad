@@ -1,0 +1,2603 @@
+{% extends "base.html" %}
+{% block title %}ThinkPad SelectaDock I (MT 3547) – EPRM Service Reference{% endblock %}
+{% block content %}
+  {% if related_pdfs %}
+    <aside class="related-pdfs">
+      <h2>Related Service Manuals &amp; Brochures</h2>
+      <ul>
+        {% for d in related_pdfs %}
+          <li>
+            <a href="/static/pdf/{{ d.filename }}" target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>{{ d.title or d.filename }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </aside>
+  {% endif %}
+  {% raw %}
+    <div class="mt-layout">
+      <aside class="mt-toc-side" aria-label="Table of contents">
+        <nav class="mt-toc-nav" aria-label="Document contents">
+          <p class="mt-toc-heading">Contents</p>
+          <div class="toc-block">
+            <p>
+              <a href="#product-overview">Overview</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#checkout-guide">Checkout Guide</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#how-to-run-the-diagnostics">How to Run the Diagnostics</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#symptom-to-fru-index">Symptom-to-FRU Index</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#numeric-error-codes">Numeric Error Codes</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#fru-codes">FRU Codes</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#beep-symptoms">Beep Symptoms</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#removal-and-replacement">Removal and Replacement</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#selectadock-locations">SelectaDock - Locations</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#parts-listing">Parts Listing</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#power-supply">Power Supply</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#printer">Printer</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#checking-the-installed-devices-list">Checking the Installed Devices List</a>
+            </p>
+          </div>
+          <div class="toc-block">
+            <p>
+              <a href="#read-this-first">Read This First</a>
+            </p>
+          </div>
+        </nav>
+      </aside>
+      <main class="mt-doc">
+        <header class="mt-header">
+          <span class="mt-cat">Docking Stations</span>
+          <h1>ThinkPad SelectaDock I</h1>
+          <p class="mt-sub">
+            Machine Type <strong>3547</strong>
+            · 1995    · 45 sections
+          </p>
+          <p class="mt-blurb">SelectaDock I docking system.</p>
+          <div class="mt-docs">
+            <h3>Related Documents</h3>
+            <ul>
+              <li>
+                <a href="/static/pdf/sad2sup.pdf">Hardware Maintenance Manual: Service Agent Reference</a>
+              </li>
+            </ul>
+          </div>
+        </header>
+        <section class="doc-group" id="group-overview">
+          <article class="doc-section" id="product-overview">
+            <h3 class="doc-section-title">
+              Overview <a class="anchor-link"
+    href="#product-overview"
+    aria-label="Permalink to Overview">#</a>
+            </h3>
+            <div class="page-body">
+              <p class="custom-intro">
+                <strong>Introduction:</strong> The SelectaDock I is a robust docking station designed to enhance the expansion capabilities of compatible ThinkPad models.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-checkout">
+          <article class="doc-section" id="checkout-guide">
+            <h3 class="doc-section-title">
+              Checkout Guide <a class="anchor-link"
+    href="#checkout-guide"
+    aria-label="Permalink to Checkout Guide">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> The diagnostic tests are intended to test only IBM products.
+                Non-IBM products, prototype cards, or modified options can give
+                false errors and invalid system responses.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> To run the diagnostics, refer to <a href="#how-to-run-the-diagnostics">'How to Run the Diagnostics'</a>.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>Use the following procedure as a guide for computer problems.</p>
+              <p>
+                <strong>NOTE:</strong>
+                The diagnostic tests are intended to test only IBM products.
+                Non-IBM products, prototype cards, or modified options can give
+                false errors and invalid system responses.
+              </p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+                When the Problem Determination Procedure in the operation manual
+                that is supplied with the adapter or device says
+                “Have the system unit serviced“,
+                this means the computer and SelectaDock Docking System.
+              </p>
+              <ol>
+                <li>
+                  <p>
+                    Obtain the failing symptoms in as much detail as possible.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Verify the symptoms by attempting to recreate the failure by
+                     running the diagnostic test or by repeating the same operation.
+                  </p>
+                  <p>
+                    <strong>NOTE:</strong>
+                     To run the diagnostics, refer to <a href="#how-to-run-the-diagnostics">'How to Run the Diagnostics'</a>.
+                  </p>
+                  <ul>
+                    <li>
+                      Use the following table with the verified symptom to determine
+                       which page to go to. Search the symptoms column
+                       and find the description
+                       that best matches your symptom, then go to the page shown in the
+                      <strong>Go to</strong> column.
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Symptoms (Verified)</th>
+                    <th>Go to</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Power failure. (The power indicator does not go on or stay on.)</td>
+                    <td>
+                      <a href="#power-supply">'Power Supply'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>POST does not complete. No beeps/error code are indicated.</td>
+                    <td>
+                      <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>, and then use the 'No Beep Symptoms' table.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>POST beeps, but no error codes are displayed.</td>
+                    <td>
+                      <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>, and then use the 'Beep Symptoms'  table.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>POST detected an error and displayed numeric error codes.</td>
+                    <td>
+                      <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>, and then use the <a href="#numeric-error-codes">'Numeric Error Codes'</a> table.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The diagnostic test detected an error and displayed an FRU code.</td>
+                    <td>
+                      <a href="#diagnostic-error-codes">'Diagnostic Error Codes'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The configuration is not the same as the installed devices.</td>
+                    <td>
+                      <a href="#checking-the-installed-devices-list">'Checking the Installed Devices List'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Other symptoms (such as LCD display problems)</td>
+                    <td>
+                      <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>, and then use the <a href="#other-symptoms">other symptom table.</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Symptoms cannot be recreated. (Intermittent problems)</td>
+                    <td>
+                      Use the customer reported symptoms and go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-diagnostics">
+          <article class="doc-section" id="how-to-run-the-diagnostics">
+            <h3 class="doc-section-title">
+              How to Run the Diagnostics <a class="anchor-link"
+    href="#how-to-run-the-diagnostics"
+    aria-label="Permalink to How to Run the Diagnostics">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                Use either the TrackPoint III or the cursor move keys to interact
+                with the tests. The Enter key works the same as selecting the OK icon to
+                reply OK.
+              </p>
+              <ol>
+                <li>
+                  Press and hold the F1 key, then power-on the computer.
+                   Hold the F1 key down until the Easy-Setup screen appears.
+                </li>
+                <li>Select <strong>Test</strong> and press Enter.</li>
+                <li>Select a device and press Enter to run the test.</li>
+                <li>The test progress screen appears.</li>
+                <li><strong>OK</strong> appears when the test ends without any errors.</li>
+                <li>
+                  Start the <strong>Advanced Diagnostic test</strong> by pressing
+                  <strong>Ctrl+A</strong> on the basic diagnostic menu screen.
+                </li>
+                <li>Select <strong>Tool</strong> to install the tools.</li>
+                <li>
+                  Select a device, press the <strong>Spacebar</strong> and
+                   install the tool. Multiple devices can be selected by repeating
+                   this step. A <strong>OK</strong> mark appears beside the selected devices.
+                </li>
+                <li>
+                  Select <strong>OK</strong> and press Enter
+                   if the selection is OK.
+                </li>
+                <li>Select a device and press Enter to start the tests.</li>
+                <li>Select <strong>Test All</strong> to test all devices.</li>
+                <li>
+                  Select <strong>Loop Test</strong> to run the tests in a repeated loop.
+
+                  A loop option menu appears in which a device loop or all-device
+                  loop can be selected.
+                  Select a device and press the <strong>Spacebar</strong> to select
+                  a device. Repeat this step to select multiple devices.
+                  Press Enter to start the diagnostic loop. If no device is selected,
+                  all device tests are looped.
+                </li>
+                <li>
+                  To exit the loop,
+                    keep pressing <strong>Ctrl+Pause</strong> until the test exits.
+                    A beep sounds to notify
+                    that the exit interrupt is sensed
+                    by the test program.
+                </li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="running-diagnostics">
+            <h3 class="doc-section-title">
+              Running Diagnostics <a class="anchor-link"
+    href="#running-diagnostics"
+    aria-label="Permalink to Running Diagnostics">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The SelectaDock Docking System Options Diskette helps you troubleshoot the expansion unit,
+                SCSI adapter, and SCSI device problems through a series of menus.
+              </p>
+              <p>
+                Run the diagnostics after you have completed the installation of the
+                SelectaDock Docking System and SCSI devices to verify these devices work
+                correctly. Do the following:
+              </p>
+              <ol>
+                <li>Power-off the computer, the SelectaDock Docking System, and external SCSI devices.</li>
+                <li>Insert the Option Diskette into drive A.</li>
+                <li>
+                  Power-on all attached external SCSI devices,
+                   the computer, then the SelectaDock Docking System.
+                </li>
+                <li>The Logo Screen appears.</li>
+                <li>After a few seconds the Main Menu appears.</li>
+                <li>Select a device for testing and go to the respective section.</li>
+              </ol>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-symptom_to_fru">
+          <article class="doc-section" id="symptom-to-fru-index">
+            <h3 class="doc-section-title">
+              Symptom-to-FRU Index <a class="anchor-link"
+    href="#symptom-to-fru-index"
+    aria-label="Permalink to Symptom-to-FRU Index">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Replace the FRUs one at a time in the sequence shown in the
+                FRUs of the SelectaDock Docking System Sequence of Action column.
+                If a replaced part did not resolve the problem, put the original
+                part back in the SelectaDock Docking System. <em><strong>Do not replace non-defective parts.</strong></em>
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                The Symptom-to-FRU Index lists error symptoms and possible
+                causes. The most likely cause is listed first.
+              </p>
+              <p>
+                <strong>NOTE:</strong>
+                Replace the FRUs one at a time in the sequence shown in the
+                FRUs of the SelectaDock Docking System Sequence of Action column.
+                If a replaced part did not resolve the problem, put the original
+                part back in the SelectaDock Docking System. <strong><em>Do not replace non-defective parts.</em></strong>
+              </p>
+              <p>
+                Always begin with <a href="#general-preparation">'General Preparation'</a>
+                This index also can be used to help you decide which FRUs to have
+                available when servicing the SelectaDock Docking System.
+              </p>
+              <p>
+                Numeric error codes show the errors detected in the POST or
+                system operation.
+                <strong>X</strong>s, when included in the error code, can be any number.
+              </p>
+              <p>FRU codes are used for errors detected by diagnostic tests.</p>
+              <p>If no error codes are available, use narrative symptoms.</p>
+              <p>
+                If the symptom is not listed or you cannot correct the problem
+                using this index, go to <a href="#undetermined-problems">'Undetermined Problems'</a>.
+              </p>
+              <p>
+                If you cannot correct the problem using this index,
+                go to <a href="#undetermined-problems">'Undetermined Problems'</a>.
+              </p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+              </p>
+              <ol>
+                <li>
+                  Before replacing any SCSI device, verify
+                   that there are no duplicate SCSI ID settings.
+                </li>
+                <li>
+                  Make sure that there are no conflicts of hardware settings,
+                   such as, interrupt level, memory address, DMA channel,
+                   and I/O address.
+                </li>
+                <li>
+                  If you have both an error message and an
+                   incorrect audio response, diagnose the error message first.
+                </li>
+                <li>
+                  If you cannot run the advanced diagnostic tests, but did receive a
+                   POST error message, diagnose the POST error message.
+                </li>
+                <li>
+                  If you did not receive an error message,
+                   look for a description of your
+                   error symptoms in the first part of this index.
+                </li>
+                <li>
+                  Check all power supply voltages before you
+                   replace the main card, riser card, and audio card of the SelectaDock Docking System.
+                   (See 'Power Supply' .)
+                </li>
+              </ol>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-error_codes">
+          <article class="doc-section" id="numeric-error-codes">
+            <h3 class="doc-section-title">
+              Numeric Error Codes <a class="anchor-link"
+    href="#numeric-error-codes"
+    aria-label="Permalink to Numeric Error Codes">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>SelectaDock Docking System</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td></td>
+                    <td>FRUs Sequence of Actions</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>10X, 11X</strong>
+                    </td>
+                    <td>
+                      1. <strong>Adapter in slot (if used)</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>101: Interrupt failure.</td>
+                    <td>2. Riser card</td>
+                  </tr>
+                  <tr>
+                    <td>102: Timer failure.</td>
+                    <td>3. Main card</td>
+                  </tr>
+                  <tr>
+                    <td>103: Timer interrupt failure.</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>104</strong>.: Protected mode failure.
+                    </td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>105: Last 8042 command not accepted.</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>107: NMI test failure.</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>108: Timer bus test failure.</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>109: Low meg-chip select test.</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>195</td>
+                    <td>
+                      1. <strong>Do the following steps.</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>(The computer was docked to the</td>
+                    <td>a. Power-off and undock the system.</td>
+                  </tr>
+                  <tr>
+                    <td>SelectaDock Docking System while</td>
+                    <td>b. Power-on and shut down the system.</td>
+                  </tr>
+                  <tr>
+                    <td>in hibernation mode.)</td>
+                    <td>c. Power-off and dock the system.</td>
+                  </tr>
+                  <tr>
+                    <td>1XX</td>
+                    <td>
+                      1. <strong>See the Hardware Maintenance Manual</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>of the computer.</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>
+                      If the problem remains, go to <a href="#undetermined-problems">'Undetermined Problems'</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>2XX</td>
+                    <td>
+                      1. <strong>See the Hardware Maintenance Manual</strong>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>201</strong>: Memory data error.
+                    </td>
+                    <td>
+                      <strong>of the computer</strong>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>202: Memory line error 00-15.</td>
+                    <td>2. Main card</td>
+                  </tr>
+                  <tr>
+                    <td>203: Memory line error 16-23.</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>205: Memory test failure on on-board memory.</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>221: ROM to RAM remap error.</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>3XX</td>
+                    <td>
+                      1. <strong>See</strong> <a href="#external-keyboard">'External Keyboard'</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>6XX</td>
+                    <td>
+                      1. <strong>Before changing any devices,</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>run the diagnostic test.</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>
+                      (See the <a href="#how-to-run-the-diagnostics">'How to Run the Diagnostics'</a>)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>2. FDD external attachment kit</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>3. Diskette drive assembly</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>4. Riser card</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>11XX, 12XX</strong>
+                    </td>
+                    <td>
+                      1. <strong>Serial devices</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>2. Communication cable</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>3. Riser card</td>
+                  </tr>
+                  <tr>
+                    <td>17XX</td>
+                    <td>
+                      1. <strong>Hard disk drive</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>2. Main card</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>
+                      <strong>(2.5-inch ThinkPad hard disk drive)</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>24XX</td>
+                    <td>
+                      1. <strong>Main card</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>2. Riser card</td>
+                  </tr>
+                  <tr>
+                    <td>860X</td>
+                    <td>
+                      1. <strong>Mouse</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>2. External keyboard</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>3. Riser card</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>I9990301, I9990302</strong>
+                    </td>
+                    <td>
+                      1. <strong>See the Hardware Maintenance Manual</strong>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>I9990305</td>
+                    <td>
+                      <strong>of the computer</strong>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Not shown above</td>
+                    <td>
+                      1. <strong>See the Hardware Maintenance Manual</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>
+                      2. See <a href="#undetermined-problems">'Undetermined Problems'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td>
+                      <strong>of the computer</strong>.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="diagnostic-error-codes">
+            <h3 class="doc-section-title">
+              Diagnostic Error Codes <a class="anchor-link"
+    href="#diagnostic-error-codes"
+    aria-label="Permalink to Diagnostic Error Codes">#</a>
+            </h3>
+            <div class="page-body">
+              <p>If an error is detected, the following appears:</p>
+              <ul>
+                <li>Large X on the left side of the device icon.</li>
+                <li>Device ID (three digit)</li>
+                <li>Error code (two digit)</li>
+                <li>FRU Code (four digit)</li>
+              </ul>
+              <p>
+                <img alt="560_5" src="/static/images/parts/4a3178398908.gif" /> 
+              </p>
+              <p>
+                The device ID and error code are used to indicate the detail
+                portion of the FRU which caused the error.
+                If replacing a FRU does not correct the problem, see the device ID
+                or error code from the previous failure.
+                If they have changed, the cause might be because
+                the new FRU is detective or that the FRU was incorrectly installed.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-fru_codes">
+          <article class="doc-section" id="fru-codes">
+            <h3 class="doc-section-title">
+              FRU Codes <a class="anchor-link"
+    href="#fru-codes"
+    aria-label="Permalink to FRU Codes">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                If an error is detected by the diagnostic tests, a four-digit
+                FRU code is displayed.
+                The FRU code indicates two suspected FRUs.
+                Replace the FRU that is indicated by the <em>two leftmost
+                digits</em> first, then replace the FRU that
+                indicated <em>two rightmost digits.</em>
+                No FRU is assigned to code 00.
+                If only one FRU is suspected, the other FRU code is filled with zeros.
+                See the reference page before replacing the FRU.
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>FRU Code</th>
+                    <th>FRU</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>10</td>
+                    <td>1. System Board</td>
+                  </tr>
+                  <tr>
+                    <td>30</td>
+                    <td>Reserved</td>
+                  </tr>
+                  <tr>
+                    <td>32</td>
+                    <td>1. External Keyboard 2. Main Card 3. Riser Card</td>
+                  </tr>
+                  <tr>
+                    <td>33</td>
+                    <td>1. External Mouse 2. Main Card 3. Riser Card</td>
+                  </tr>
+                  <tr>
+                    <td>45</td>
+                    <td>External CRT</td>
+                  </tr>
+                  <tr>
+                    <td>51</td>
+                    <td>1. Reseat the Diskette Drive (FDD-2) 2. Diskette Drive (FDD-2) 3. Main Card 4. Riser Card</td>
+                  </tr>
+                  <tr>
+                    <td>61</td>
+                    <td>
+                      1. Reseat the Hard Disk Drive in SelectaDock Docking System (HDD-3) 2. Hard Disk Drive in SelectaDock Docking System (HDD-3) 3. Main Card
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>70</td>
+                    <td>PCMCIA-2 (Replicator)</td>
+                  </tr>
+                  <tr>
+                    <td>90</td>
+                    <td>CD-ROM Drive</td>
+                  </tr>
+                  <tr>
+                    <td>91</td>
+                    <td>CD-ROM Drive in SelectaDock</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                If the problem still remains after replacement of the FRUs,
+                go to <a href="#undetermined-problems">'Undetermined Problems'</a>.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-beep_symptoms">
+          <article class="doc-section" id="beep-symptoms">
+            <h3 class="doc-section-title">
+              Beep Symptoms <a class="anchor-link"
+    href="#beep-symptoms"
+    aria-label="Permalink to Beep Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>SelectaDock Docking System FRUs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td></td>
+                    <td>Sequence of Actions</td>
+                  </tr>
+                  <tr>
+                    <td>Beep sounds continuously.</td>
+                    <td>
+                      1. Security feature group
+                      <br />
+                      2. Main card
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-removal_replacement">
+          <article class="doc-section" id="removal-and-replacement">
+            <h3 class="doc-section-title">
+              Removal and Replacement <a class="anchor-link"
+    href="#removal-and-replacement"
+    aria-label="Permalink to Removal and Replacement">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                This section contains information on removals and replacements, and
+                locations.
+              </p>
+              <ul>
+                <li>
+                  The arrows in the removals and replacements show
+                   the direction of movement to remove a field replaceable unit (FRU), or
+                   to turn a screw to release
+                   the FRU. The arrows are marked in numeric order to
+                   show the correct sequence of removal.
+                </li>
+                <li>
+                  When other FRUs must be removed before removing the failing FRU,
+                   they are listed at the top of the page. Go
+                   to the removal procedure for each FRU listed, remove the FRU, and
+                   then continue with the removal of the failing FRU.
+                </li>
+                <li>
+                  To replace a FRU, reverse the removal procedure and follow any
+                   notes that pertain to replacement. See 'Locations' for internal
+                   cable connections and arrangement information.
+                </li>
+              </ul>
+              <p>
+                <img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" /> 
+                <br />
+                <strong>Before removing any FRU, power-off the ThinkPad Dock I and computer, unplug
+                  all power cords from electrical outlets, remove the battery pack, and
+                then disconnect any interconnecting cables.</strong>
+              </p>
+              <p>
+                <img alt="warn" src="/static/images/parts/475600df128f.gif" />
+                  The main board, adapters, and circuit boards on the drives are
+              </p>
+              <p>
+                sensitive to, and can be damaged by,
+                <img alt="esdpi" src="/static/images/parts/f1a24cb1ed2a.gif" />
+                  electrostatic
+                <br />
+                discharge. Establish personal grounding
+                by touching a ground point with one hand before touching these units.
+              </p>
+              <p>
+                <img alt="esdpi" src="/static/images/parts/f1a24cb1ed2a.gif" /> 
+              </p>
+              <p>
+                An electrostatic
+                <img alt="esdpi" src="/static/images/parts/f1a24cb1ed2a.gif" />
+                  discharge (ESD) strap must be used to establish
+                <br />
+                personal grounding.
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-locations">
+          <article class="doc-section" id="selectadock-locations">
+            <h3 class="doc-section-title">
+              SelectaDock - Locations <a class="anchor-link"
+    href="#selectadock-locations"
+    aria-label="Permalink to SelectaDock - Locations">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Locations</strong>
+              </p>
+              <p>
+                <em>SelectaDock Base Model I</em>
+              </p>
+              <p>
+                <em>SelectaDock I</em>
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-parts_catalog">
+          <article class="doc-section" id="parts-listing">
+            <h3 class="doc-section-title">
+              Parts Listing <a class="anchor-link"
+    href="#parts-listing"
+    aria-label="Permalink to Parts Listing">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <img alt="inletcat" src="/static/images/parts/858947cf7c24.gif" />
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-power-and-battery">
+          <article class="doc-section" id="power-supply">
+            <h3 class="doc-section-title">
+              Power Supply <a class="anchor-link"
+    href="#power-supply"
+    aria-label="Permalink to Power Supply">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                If the power-on indicator is not on and the power supply fan is not
+                 turning, check the power cord for continuity and correct installation.
+              </p>
+              <p>
+                If the power cord is not the problem, either the power supply is
+                defective, or another component is defective causing the power supply
+                to cut off. To verify that the power supply is operating correctly,
+                do the following:
+              </p>
+              <ol>
+                <li>Power-off the computer and disconnect the SelectaDock Docking System power cord.</li>
+                <li>Remove all internal and external devices, and the computer from
+                   the SelectaDock Docking System.</li>
+                <li>Undock the SelectaDock Docking System.</li>
+                <li>Remove <strong>power supply connector 1</strong> from the riser card.</li>
+                <li>Install jumpers between pins 1 and 10, and pins 3 and 8
+                   on the main card.
+                  <img alt="c78vl570" src="/static/images/parts/76aaeccffc71.gif" />
+                </li>
+                <li>Connect the power cord.</li>
+                <li>Check the voltages at <strong>connector 1</strong>.</li>
+                <li>Disconnect the power cord.</li>
+                <li>Remove <strong>power supply connector 2</strong> from the main card.</li>
+                <li>Install jumpers between pins 6 and 8, and pins 1 and 17
+                   <strong>of connector 2</strong>.</li>
+                <li>Reconnect the power cord.</li>
+                <li>Check the power supply voltages at <strong>connector 2</strong>.
+                  If the voltage is not correct, replace the power supply.
+                </li>
+              </ol>
+              <p>
+                If any voltages are not correct, replace the power supply.
+                If the problem remains, replace the main card.
+              </p>
+              <p>
+                <img alt="c78vlcon" src="/static/images/parts/da00a6f2cc83.gif" /> 
+              </p>
+              <p>
+                <strong>Power Supply Connector 1</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pin</th>
+                    <th>Signal</th>
+                    <th>Vdc Min.</th>
+                    <th>Vdc Max.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>CVCC</td>
+                    <td>+ 19</td>
+                    <td>+ 21</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>Ground</td>
+                    <td>-</td>
+                    <td>-</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>Power Supply Connector 2</strong>
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pin</th>
+                    <th>Signal</th>
+                    <th>Vdc Min.</th>
+                    <th>Vdc Max.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>-12 volts</td>
+                    <td>-11.4</td>
+                    <td>-13.2</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>-5 volts</td>
+                    <td>-4.53</td>
+                    <td>-5.5</td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td>+5 volts</td>
+                    <td>+4.75</td>
+                    <td>+5.25</td>
+                  </tr>
+                  <tr>
+                    <td>7</td>
+                    <td>SUB 12</td>
+                    <td>+11.4</td>
+                    <td>+12.6</td>
+                  </tr>
+                  <tr>
+                    <td>9</td>
+                    <td>+12 volts</td>
+                    <td>+11.4</td>
+                    <td>+12.6</td>
+                  </tr>
+                  <tr>
+                    <td>11 - 13</td>
+                    <td>+3.3</td>
+                    <td>+3.0</td>
+                    <td>+3.6</td>
+                  </tr>
+                  <tr>
+                    <td>17 - 19</td>
+                    <td>+5</td>
+                    <td>+4.75</td>
+                    <td>+5.25</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="power-related-symptoms">
+            <h3 class="doc-section-title">
+              Power-Related Symptoms <a class="anchor-link"
+    href="#power-related-symptoms"
+    aria-label="Permalink to Power-Related Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>SelectaDock Docking System FRUs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td></td>
+                    <td>Sequence of Actions</td>
+                  </tr>
+                  <tr>
+                    <td>Although the computer is turned off, the fan of the SelectaDock Docking System power supply is running.</td>
+                    <td>
+                      1. <strong>The fan is working correctly.</strong>
+                      <strong>To stop the fan, set the key lock</strong>
+                      <strong>to the external left position.</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <table>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>The power of SelectaDock Docking System</td>
+                    <td>
+                      See <a href="#undetermined-problems">'Undetermined Problems'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>cannot be turned off.</td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="1060-power-unit">
+            <h3 class="doc-section-title">
+              1060  Power Unit <a class="anchor-link"
+    href="#1060-power-unit"
+    aria-label="Permalink to 1060  Power Unit">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <img alt="inlet31" src="/static/images/parts/22eb54ef8f7a.gif" /> 
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Step</th>
+                    <th>Length (Quantity)</th>
+                    <th>Memo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>2</td>
+                    <td>M 3 x 5 mm (1)</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>M 2.6 x 5 mm (1)</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>4</td>
+                    <td>M 2.6 x 8 mm (1)</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>5</td>
+                    <td>M 2.6 x 4 mm (2)</td>
+                    <td></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <img alt="inlet32" src="/static/images/parts/4f2606b3a8a9.gif" />
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-peripherals-and-add-ons">
+          <article class="doc-section" id="printer">
+            <h3 class="doc-section-title">
+              Printer <a class="anchor-link" href="#printer" aria-label="Permalink to Printer">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> If the replaced parts did not resolve the problem,
+                 put the original parts back in the SelectaDock Docking System. Do not replace
+                 non-defective parts.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                Test the printer by connecting it to the computer before
+                testing it on the SelectaDock Docking System.
+              </p>
+              <ol>
+                <li>
+                  Make sure the printer is
+                   correctly connected and the power is turned on.
+                </li>
+                <li>Run the printer self-test.</li>
+              </ol>
+              <p>
+                If the printer self-test does not run correctly, the problem is in
+                the printer. Refer to the printer service manual.
+              </p>
+              <p>
+                If the printer self-test runs correctly, connect a wrap plug on the
+                parallel connector on the rear of SelectaDock Docking System and run the advanced
+                diagnostic tests to determine the failing FRU.
+              </p>
+              <p>
+                If the advanced diagnostic tests (with the wrap plug connected)
+                did not detect a failure, replace the printer cable.
+              </p>
+              <p>If the problem is not corrected, do one of the following:</p>
+              <ul>
+                <li>
+                  <p>
+                    If the printer is attached to the parallel connector of SelectaDock Docking System,
+                     replace the main card of SelectaDock Docking System.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    If the printer is attached to the parallel connector on the adapter,
+                     replace the
+                     FRUs in the following order one at a time
+                     until the problem is corrected:
+                  </p>
+                  <p>
+                    <strong>NOTE:</strong>If the replaced parts did not resolve the problem,
+                     put the original parts back in the SelectaDock Docking System. Do not replace
+                     non-defective parts.
+                  </p>
+                  <ol>
+                    <li>Adapter</li>
+                    <li>Main Card of SelectaDock Docking System</li>
+                  </ol>
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="external-display">
+            <h3 class="doc-section-title">
+              External Display <a class="anchor-link"
+    href="#external-display"
+    aria-label="Permalink to External Display">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> If the replaced parts did not resolve the problem,
+                put the original parts back in the SelectaDock Docking System. Do not replace
+                non-defective parts.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> If the replaced parts did not resolve the problem,
+                 put the original parts back in the SelectaDock Docking System. Do not replace
+                 non-defective parts.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                If the screen is rolling, replace the external display.
+                If the problem is not corrected, replace FRUs in the following
+                order one at a time until the problem is corrected:
+              </p>
+              <p>
+                <strong>NOTE:</strong> If the replaced parts did not resolve the problem,
+                put the original parts back in the SelectaDock Docking System. Do not replace
+                non-defective parts.
+              </p>
+              <ul>
+                <li>If the external display is attached to the SelectaDock Docking System:</li>
+              </ul>
+              <ol>
+                <li>Main Card of SelectaDock Docking System</li>
+              </ol>
+              <ul>
+                <li>
+                  <p>If the external display is attached to the display adapter:</p>
+                  <ol>
+                    <li>Display adapter</li>
+                    <li>Main card of SelectaDock Docking System</li>
+                    <li>Riser card</li>
+                  </ol>
+                </li>
+              </ul>
+              <p>
+                If the screen is not rolling, do the following to run the
+                display self-test:
+              </p>
+              <ol>
+                <li>Power-off SelectaDock Docking System and the external display.</li>
+                <li>Disconnect the external display signal cable from the SelectaDock Docking System.</li>
+                <li>Power-on the external display.</li>
+                <li>Turn the contrast control to its maximum position.</li>
+                <li>Turn the brightness control to its center position.</li>
+              </ol>
+              <p>Check for the following conditions:</p>
+              <ul>
+                <li>
+                  The screen should be white or light gray,
+                   with a black margin, see the appropriate display
+                   manuals for the correct self-test condition.
+                </li>
+                <li>
+                  The screen contrast and brightness controls should vary the
+                   intensity of the screen.
+                </li>
+              </ul>
+              <p>
+                If the external display does not meet these specifications, replace
+                the external display.
+              </p>
+              <p>
+                If the external display meets these specifications, replace
+                FRUs in the following order one at a time until the problem is corrected.
+              </p>
+              <p>
+                <strong>NOTE:</strong> If the replaced parts did not resolve the problem,
+                 put the original parts back in the SelectaDock Docking System. Do not replace
+                 non-defective parts.
+              </p>
+              <ul>
+                <li>If the external display is attached to SelectaDock Docking System:</li>
+              </ul>
+              <ol>
+                <li>Main card of SelectaDock Docking System</li>
+                <li>External display</li>
+              </ol>
+              <ul>
+                <li>
+                  <p>If the external display is attached to the display adapter:</p>
+                  <ol>
+                    <li>Display adapter</li>
+                    <li>Main card of SelectaDock Docking System</li>
+                    <li>Riser card</li>
+                    <li>External display</li>
+                  </ol>
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="external-keyboard">
+            <h3 class="doc-section-title">
+              External Keyboard <a class="anchor-link"
+    href="#external-keyboard"
+    aria-label="Permalink to External Keyboard">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong>
+                <ul>
+                  <li>
+                    If a mouse or other pointing device is attached, remove it
+                     and see if the error symptom goes away. If the symptom goes away,
+                     the mouse or other pointing device is defective.
+                  </li>
+                  <li>
+                    The computer keyboard does not work when an external keyboard
+                     is connected.
+                  </li>
+                </ul>
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> If the replaced parts did not resolve the problem,
+                 put the original parts back in the SelectaDock Docking System. <strong><em>*Do not replace
+                 non-defective parts.</em></strong>*
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>NOTE:</strong>
+              </p>
+              <ul>
+                <li>
+                  If a mouse or other pointing device is attached, remove it
+                   and see if the error symptom goes away. If the symptom goes away,
+                   the mouse or other pointing device is defective.
+                </li>
+                <li>
+                  The computer keyboard does not work when an external keyboard
+                   is connected.
+                </li>
+              </ul>
+              <ol>
+                <li>
+                  <p>
+                    Power-off the computer.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Disconnect the keyboard cable from the external keyboard.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Power-on the computer and check the keyboard cable connector
+                     for the following voltages. All voltages have a
+                     ±5% voltage tolerance.
+                  </p>
+                  <p>
+                    <img alt="d2ps0804" src="/static/images/parts/3b41ea8c81a4.gif" />
+                  </p>
+                  <ul>
+                    <li>If all voltages are correct, replace the external keyboard.</li>
+                    <li>If the voltages are not correct,
+                     replace the following FRUs one at a time until the
+                     problem is corrected.</li>
+                  </ul>
+                  <p>
+                    <strong>NOTE:</strong> If the replaced parts did not resolve the problem,
+                     put the original parts back in the SelectaDock Docking System. <strong>Do not replace
+                     non-defective parts.</strong>
+                  </p>
+                  <ol>
+                    <li>Keyboard cable</li>
+                    <li>Main card of SelectaDock Docking System</li>
+                  </ol>
+                </li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="how-to-run-the-keyboard-test">
+            <h3 class="doc-section-title">
+              How to Run the Keyboard Test <a class="anchor-link"
+    href="#how-to-run-the-keyboard-test"
+    aria-label="Permalink to How to Run the Keyboard Test">#</a>
+            </h3>
+            <div class="page-body">
+              <p>Use the following procedure to run the keyboard key test.</p>
+              <ol>
+                <li>Power-off the computer.</li>
+                <li>Remove the external keyboard, if one is attached.</li>
+                <li>Press and hold F1 key, then power-on the computer. Hold F1 until the Easy-Setup screen appears.</li>
+                <li>
+                  Select Test and press Enter . The basic
+                   diagnostic screen appears.
+                </li>
+                <li>Press Ctrl+A (to go to advanced diagnostic screen).</li>
+                <li>
+                  Press Ctrl+K (a keyboard picture appears
+                   on the screen).
+                </li>
+                <li>
+                  By pressing a key, the mark appears or disappears on
+                   the corresponding key position on the screen.
+                   Repeat this step for any keys that need to be tested.
+                </li>
+                <li>To exit the test, press Esc or select the cancel icon.</li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="pc-test-card-led">
+            <h3 class="doc-section-title">
+              PC Test Card LED <a class="anchor-link"
+    href="#pc-test-card-led"
+    aria-label="Permalink to PC Test Card LED">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                The green LED on the PC test card lights when the PCMCIA test
+                is running. If the LED does not go on, check that the card is installed
+                correctly by reseating the card. If it still does not light
+                after reseating, try using another slot for the test. If the LED still
+                does not go on and the test fails, replace the FRU shown in the
+                diagnostic error code.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="keyboard-related-symptoms">
+            <h3 class="doc-section-title">
+              Keyboard-Related Symptoms <a class="anchor-link"
+    href="#keyboard-related-symptoms"
+    aria-label="Permalink to Keyboard-Related Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>SelectaDock Docking System FRUs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td></td>
+                    <td>Sequence of Actions</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      One or more keys do not work on the external keyboard, but the SelectaDock Docking System is otherwise functional.
+                    </td>
+                    <td>
+                      <strong>Go to</strong> <a href="#external-keyboard">'External Keyboard'</a>.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-symptoms-and-troubleshooting">
+          <article class="doc-section" id="checking-the-installed-devices-list">
+            <h3 class="doc-section-title">
+              Checking the Installed Devices List <a class="anchor-link"
+    href="#checking-the-installed-devices-list"
+    aria-label="Permalink to Checking the Installed Devices List">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                If a device is installed but the icon appears in a gray shade rather
+                than a dark shade on the basic diagnostics screen,
+                the device is defective. Reseat the device connectors.
+                If the symptom remains, replace the device or the system board.
+                If needed, adjust the contrast control to clearly
+                distinguish the shades of the icon.
+              </p>
+              <p>
+                If a device that is
+                not installed appears in a dark shade (for example, FDD-2
+                appears in a dark shade when <em>NO</em>
+                second FDD is installed), do the following:
+              </p>
+              <ol>
+                <li>Replace the first device in the configuration, such as an FDD-1, HDD-1, or PCMCIA-1.</li>
+                <li>If the problem remains, replace the system board.</li>
+              </ol>
+              <p>
+                The PCMCIA-1, Parallel, and Serial icons
+                are always displayed in a dark shade because the
+                icons represent subsystems of the system board and
+                not the attachment of the devices.
+              </p>
+              <p>
+                The FDD-1, HDD-1, or PCMCIA-1 icons represent the <strong>first</strong>
+                drive in the system configuration for each type of device.
+                Similarly, the HDD-3, FDD-2, or
+                PCMCIA-2 icons represent the <strong>second</strong> drive, usually attached
+                through a port replicator or an expansion unit.
+                The HDD-2 icon represents the hard disk drive in the UltraBay.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="error-log">
+            <h3 class="doc-section-title">
+              Error Log <a class="anchor-link"
+    href="#error-log"
+    aria-label="Permalink to Error Log">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                Diagnostic errors are printed
+                on the printer that is attached to parallel port when the
+                error is detected.
+                The error is also logged in the system memory.
+              </p>
+              <p>Use the following procedure to display the errors.</p>
+              <ol>
+                <li>End the test, if it is running.</li>
+                <li>Press Ctrl+A to select the advanced diagnostic mode.</li>
+                <li>Press Ctrl+E .</li>
+                <li>The error log appears.</li>
+                <li>To exit the screen, select the cancel icon or press Esc .</li>
+              </ol>
+              <p>The error log is not saved when system power is turned off.</p>
+            </div>
+          </article>
+          <article class="doc-section" id="errors-during-the-post">
+            <h3 class="doc-section-title">
+              Errors During the POST <a class="anchor-link"
+    href="#errors-during-the-post"
+    aria-label="Permalink to Errors During the POST">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                If the POST detects an error, a three- to eight-digit
+                error code is displayed.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="memory-errors">
+            <h3 class="doc-section-title">
+              Memory Errors <a class="anchor-link"
+    href="#memory-errors"
+    aria-label="Permalink to Memory Errors">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                If the POST detects a memory error in the first 640KB of
+                system memory, all of the first bank memory is de-allocated and
+                the test continues with the second 640KB of the second bank memory.
+                If the total amount of error
+                free memory becomes less than
+                2MB, a 2XX POST error occurs and the system stops.
+                All of the remaining
+                memory is used as system memory.
+                When the POST memory test has completed,
+                the usable memory size is compared
+                with the configuration data and if a mismatch is detected, a 2XX error
+                code occurs.
+                The user can continue with
+                system operation by pressing Esc, and F1 after restart
+                and call for service at a later time.
+              </p>
+              <p>
+                The memory sizes that are de-allocated because of
+                the POST process is kept by the hibernation
+                or suspend functions. To test this memory, it must
+                be re-configured as part of
+                the original memory size. The memory re-configuring
+                is done by turning power off and on.
+              </p>
+              <p>
+                De-allocation support is done only by the POST for memory errors.
+                All unrecoverable memory errors that occur during normal operation cause
+                an interrupt to the operating system.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="testing-the-expansion-unit">
+            <h3 class="doc-section-title">
+              Testing the Expansion Unit <a class="anchor-link"
+    href="#testing-the-expansion-unit"
+    aria-label="Permalink to Testing the Expansion Unit">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>
+                  The <strong>Test Selection Menu</strong> appears when you select
+                  <strong>Test Expansion Unit</strong> on the <strong>Main Menu</strong>.
+                </li>
+              </ol>
+              <p>
+                <img alt="c78jbsc3" src="/static/images/parts/163edfbcec57.gif" />
+              </p>
+              <ul>
+                <li>
+                  Select an item on the screen and follow the instructions that
+                   appear on the screen.
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="testing-the-scsi-subsystem">
+            <h3 class="doc-section-title">
+              Testing the SCSI Subsystem <a class="anchor-link"
+    href="#testing-the-scsi-subsystem"
+    aria-label="Permalink to Testing the SCSI Subsystem">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> If a SCSI adapter is installed in an PCI adapter card
+                slot, remove it before
+                running the SCSI diagnostic program.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                <strong>NOTE:</strong> If a SCSI adapter is installed in an PCI adapter card
+                slot, remove it before
+                running the SCSI diagnostic program.
+              </p>
+              <ol>
+                <li>
+                  When you select <strong>Test SCSI Subsystem</strong> on the <strong>Main
+                   Menu</strong>, the diagnostics program checks the system configuration for
+                   SCSI devices and displays the following if no SCSI controller is found.
+                </li>
+              </ol>
+              <p>
+                If a SCSI controller is found, the computer goes on to initialize the
+                 SCSI devices and displays the following.
+              </p>
+              <p>
+                <img alt="c78jbsc5" src="/static/images/parts/f34915122022.gif" />
+              </p>
+              <ul>
+                <li>
+                  If the initialization fails, the following screen appears.
+                  <p><img alt="c78jbsc6" src="/static/images/parts/22ec16bdf799.gif" /></p>
+                </li>
+                <li>
+                  If the initialization ends successfully, the following screen
+                   appears. Select an item.
+                  <p><img alt="c78jbsc7" src="/static/images/parts/f7fc3d88578b.gif" /></p>
+                </li>
+                <li>
+                  The <strong>SCSI Devices Test Menu</strong> appears.
+                   Select one of the devices.
+                  <p><img alt="c78jbsc8" src="/static/images/parts/cfe09ba1cc12.gif" /></p>
+                  <p>The device name may be any of the following:</p>
+                  <ul>
+                    <li>SCSI Hard Disk</li>
+                    <li>SCSI Tape Drive</li>
+                    <li>SCSI CD-ROM</li>
+                    <li>SCSI Optical Drive</li>
+                    <li>or No Device</li>
+                  </ul>
+                  <p>The SelectaDock Docking System SCSI controller appears as ID7 on the screen.</p>
+                </li>
+                <li>
+                  If a SCSI device exists and a test media is required to test
+                   the SCSI device, the following pop-up menu appears
+                   (shows the case of a SCSI tape drive).
+                  <p><img alt="c78jbsc9" src="/static/images/parts/47cbc1c6ef09.gif" /></p>
+                </li>
+                <li>
+                  Insert the requested media and wait for approximately 30 seconds
+                   until the media is loaded.
+                </li>
+                <li>
+                  Press any key. If no SCSI devices are found, a pop-up menu appears.
+                  <p><img alt="c78jbs10" src="/static/images/parts/38e07cb6bc64.gif" /></p>
+                </li>
+                <li>
+                  The test begins and the following pop-up menu appears.
+                  <p><img alt="c78jbs11" src="/static/images/parts/41780cd75e5f.gif" /></p>
+                </li>
+                <li>
+                  If the test is successful, the following appears.
+                  <p><img alt="c78jbs12" src="/static/images/parts/3ff71fd50280.gif" /></p>
+                </li>
+                <li>
+                  If the test is unsuccessful, the following appears.
+                  <p><img alt="c78jbs13" src="/static/images/parts/cf61723d9aab.gif" /></p>
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="indicator-related-symptoms">
+            <h3 class="doc-section-title">
+              Indicator-Related Symptoms <a class="anchor-link"
+    href="#indicator-related-symptoms"
+    aria-label="Permalink to Indicator-Related Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>SelectaDock Docking System FRUs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td></td>
+                    <td>Sequence of Actions</td>
+                  </tr>
+                  <tr>
+                    <td>Power-good light does not turn on, fan does not run, and the computer is not functional.</td>
+                    <td>
+                      <strong>See</strong> <a href="#undetermined-problems">'Undetermined Problems'</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Computer is functional and the fan runs, but the power on indicator does not turn on.</td>
+                    <td>
+                      1. <strong>Check the connector of LCD Group</strong>
+                      <br />
+                      2. Main Card
+                      <br />
+                      3. Go to <a href="#power-supply">'Power Supply'</a>.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>LCD (SelectaDock Docking System) for the hard disk drive stays on.</td>
+                    <td>
+                      1. <strong>2.5-inch hard disk drive</strong>
+                      <strong>in the UltraBay of the</strong>
+                      <strong>SelectaDock Docking System</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      LCD (SelectaDock Docking System) for the hard disk drive is not working, but the SelectaDock Docking System is functional.
+                    </td>
+                    <td>
+                      1. <strong>Check the connector of LCD Group</strong>
+                      <br />
+                      2. LCD Circuit Board Group
+                      <br />
+                      3. Main card
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="peripheral-device-related-symptoms">
+            <h3 class="doc-section-title">
+              Peripheral-Device-Related Symptoms <a class="anchor-link"
+    href="#peripheral-device-related-symptoms"
+    aria-label="Permalink to Peripheral-Device-Related Symptoms">#</a>
+            </h3>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>SelectaDock Docking System FRUs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td></td>
+                    <td>Sequence of Actions</td>
+                  </tr>
+                  <tr>
+                    <td>External display screen changes colors.</td>
+                    <td>
+                      <strong>Go to</strong> <a href="#external-display">'External Display'</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="other-symptoms">
+            <h3 class="doc-section-title">
+              Other Symptoms <a class="anchor-link"
+    href="#other-symptoms"
+    aria-label="Permalink to Other Symptoms">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> The HDD-3 icon indicates the  a. Install the second
+                2.5-inch ThinkPad hard disk drive  hard disk drive on
+                installed in SelectaDock  the computer.
+                Docking System.  b. Remove the hard disk
+                password.
+              </p>
+            </div>
+            <div class="page-body">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>SelectaDock Docking System FRUs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td></td>
+                    <td>Sequence of Actions</td>
+                  </tr>
+                  <tr>
+                    <td>Computer does not work, the power-on indicator does not turn on, but the fan runs.</td>
+                    <td>
+                      <strong>See</strong> <a href="#undetermined-problems">'Undetermined Problems'</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Program-load error during remote IPL from the file servicer.</td>
+                    <td>
+                      <strong>Network Adapter</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Intermittent failures.</td>
+                    <td>
+                      <strong>Do the loop test.</strong>
+                      See <a href="#how-to-run-the-diagnostics">'How to Run the Diagnostics'</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>The HDD-3 is not recognized and no error codes appear on the screen. (The password of the HDD-3 is still set.)</td>
+                    <td>
+                      1. <strong>Remove the hard disk</strong>
+                      <strong>password for the</strong>
+                      <strong>ThinkPad hard disk</strong>
+                      <strong>as follows:</strong>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>NOTE:</strong> The HDD-3 icon indicates the
+                      2.5-inch ThinkPad hard disk drive installed in SelectaDock Docking System.
+                    </td>
+                    <td>a. Install the second hard disk drive on the computer. b. Remove the hard disk password.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="undetermined-problems">
+            <h3 class="doc-section-title">
+              Undetermined Problems <a class="anchor-link"
+    href="#undetermined-problems"
+    aria-label="Permalink to Undetermined Problems">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Removing an adapter or device may cause configuration errors.
+                 Ignore error code 174.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> If a replaced part did not resolve the problem,
+                 put the original part back in the SelectaDock Docking System. Do not replace non-defective
+                 parts.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                Use the following procedure when the
+                diagnostic tests do not identify
+                the failing adapter or device.
+              </p>
+              <p>
+                Check that all cables, wires, and connectors
+                are connected so that they do not cause a short circuit.
+                If any problems are found, reconnect or replace them.
+              </p>
+              <p>
+                Check the power supply for correct operation
+                (see <a href="#power-supply">'Power Supply'</a>).
+                If the power supply is operating correctly, return here and continue
+                with the following procedures.
+              </p>
+              <ol>
+                <li>
+                  <p>
+                    Power-off the computer.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    Remove or disconnect one at a time the following adapters or devices
+                     from SelectaDock Docking System.
+                     (Do not isolate adapters or devices that are known to be good.)
+                  </p>
+                  <ol>
+                    <li>Non-IBM devices.</li>
+                    <li>A modem, printer, mouse, external keyboard, external display,
+                       external diskette drive, numeric keypad, or other external devices.</li>
+                    <li>Any adapter.
+                      <p><strong>NOTE:</strong> Removing an adapter or device may cause configuration errors.
+                       Ignore error code 174.</p>
+                    </li>
+                    <li>SCSI device.</li>
+                    <li>Hard disk drive.</li>
+                  </ol>
+                </li>
+                <li>
+                  <p>
+                    Power-on the system and check if the problem has changed.
+                  </p>
+                  <ul>
+                    <li>
+                      If the symptom remains, repeat Steps 1 through 3 until you find
+                         the failing adapter or device,
+                         or until all adapters or devices have been removed.
+                    </li>
+                    <li>
+                      <p>
+                        If all adapters or devices have been removed and the problem remains,
+                         replace the following SelectaDock Docking System FRUs one at a time.
+                      </p>
+                      <p>
+                        <strong>NOTE:</strong>
+                          If a replaced part did not resolve the problem,
+                         put the original part back in the SelectaDock Docking System. Do not replace non-defective
+                         parts.
+                      </p>
+                      <ol>
+                        <li>Riser card</li>
+                        <li>Main card</li>
+                        <li>SelectaDock Docking System audio card</li>
+                      </ol>
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+              <p>
+                If the problem goes away when you remove an adapter,
+                but replacing the adapter does not correct the problem,
+                replace the main card of SelectaDock Docking System.
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="system-status-indicators">
+            <h3 class="doc-section-title">
+              System Status Indicators <a class="anchor-link"
+    href="#system-status-indicators"
+    aria-label="Permalink to System Status Indicators">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>Docked</li>
+                <li>Power On</li>
+                <li>Suspend Mode</li>
+                <li>Diskette Drive In-use</li>
+                <li>Hard Disk In-use</li>
+                <li>Attention</li>
+              </ol>
+              <p>
+                <img alt="c78vl320" src="/static/images/parts/459489235e3a.gif" />
+              </p>
+            </div>
+          </article>
+        </section>
+        <section class="doc-group" id="group-addl-mechanical-and-diagrams">
+          <article class="doc-section" id="read-this-first">
+            <h3 class="doc-section-title">
+              Read This First <a class="anchor-link"
+    href="#read-this-first"
+    aria-label="Permalink to Read This First">#</a>
+            </h3>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> <strong>If the following symptoms are present, they might indicate
+                damage caused by non-warranted activity:</strong>
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                Before you go to the checkout guide,
+                be sure to read this section.
+              </p>
+              <p>
+                <strong>Important NOTEs:</strong>
+              </p>
+              <ul>
+                <li>
+                  Only certified, trained personnel
+                   should service the computer .
+                </li>
+                <li>Read FRU service procedures before replacing any FRUs.</li>
+                <li>
+                  Be extremely careful during write operations
+                   such as copying, saving, or formatting. Drives
+                   in the computer that you are servicing
+                   might have been rearranged or the drive startup
+                   sequence might have been altered.
+                   If you select an incorrect drive,
+                   data or programs can be written over.
+                </li>
+                <li>
+                  Use only the correct FRUs. When you replace a FRU, make sure the model of the machine
+                   and FRU part number are correct by referring to the parts listing.
+                </li>
+                <li>
+                  FRUs should not be replaced because of a single, un-reproducible
+                   failure. Single failures can occur from a variety of reasons
+                   that have nothing to do with a hardware defect such as:
+                   cosmic radiation, electrostatic discharge, or software errors.
+                   FRU replacement should only be considered when
+                   a recurring problem exists.
+                   If this is suspected, clear the error log and run the test again.
+                   Do not replace any FRUs if log errors do not reappear.
+                </li>
+                <li>Be careful not to replace a non-defective FRU.</li>
+              </ul>
+              <p>
+                <strong>How to Use Error Messages</strong>
+              </p>
+              <p>
+                Use the error codes displayed on the screen to diagnose failures.
+                If more than one error code is displayed, begin the diagnosis with
+                the first error code.
+                The cause of the first error code can result in false error codes being
+                displayed. If no error code is displayed, see if the error symptom is
+                listed in the <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>
+              </p>
+              <p>
+                <strong>How to Diagnose Multiple FRUs</strong>
+              </p>
+              <p>
+                When the adapter or device has more than one FRU, the error code
+                could be caused by either FRU.
+                Before replacing multiple FRUs, try removing or
+                exchanging each FRU,
+                one by one in the designated sequence, to see if the symptoms change.
+              </p>
+              <p>
+                <strong>What to Do First</strong>
+              </p>
+              <p>
+                The servicer must include the following in the
+                parts exchange form or part return form that is attached to the
+                returned FRU.
+              </p>
+              <ol>
+                <li>Name and phone number of servicer.</li>
+                <li>Date of service.</li>
+                <li>Date when part failed.</li>
+                <li>Date of purchase.</li>
+                <li>
+                  Failure symptoms, error codes appearing on display,
+                   and beep symptoms.
+                </li>
+                <li>Procedure index and page number in which failing FRU was detected.</li>
+                <li>Failing FRU name and part number.</li>
+                <li>Machine type, model number, and serial number.</li>
+                <li>Customer's name and address.</li>
+              </ol>
+              <p>
+                Before servicing with the computer,
+                determine if the warranty applies
+                by referring to the following:
+              </p>
+              <p>
+                <strong>Warranty NOTE:</strong>
+                During the warranty period, the customer may be responsible for
+                repair costs if the computer damage was caused by misuse, accident,
+                modification, unsuitable physical or operating environment, or
+                improper maintenance by the customer.
+                The following list provides
+                some common items that are not covered under warranty and some
+                symptoms that might indicate the system was subjected to stresses beyond
+                normal use:
+              </p>
+              <p>
+                <strong>The following is not covered under warranty:</strong>
+              </p>
+              <ul>
+                <li>LCD panel cracked by applying excessive force or by being dropped.</li>
+                <li>Scratched (cosmetic) parts.</li>
+                <li>
+                  Cracked or broken plastic parts, broken
+                   latches, broken pins,
+                   or broken connectors caused by excessive force.
+                </li>
+                <li>Damage caused by liquid spilled into the system.</li>
+                <li>
+                  Damage caused by improperly inserting a PCMCIA card or installation
+                   of an incompatible card.
+                </li>
+                <li>Damage caused by foreign material in the FDD or UltraBay.</li>
+                <li>
+                  Diskette drive damage caused by pressing the
+                   diskette drive cover or
+                   inserting diskettes with multiple labels.
+                </li>
+                <li>Damaged or bent diskette eject button.</li>
+                <li>
+                  CD-ROM drive damage caused by excessive forces shock, or by
+                   being dropped.
+                </li>
+                <li>Fuses blown by attaching a non-supported device.</li>
+                <li>
+                  Forgotten computer or hard disk password.
+                   (making computer or hard disk unusable.)
+                </li>
+              </ul>
+              <p>
+                <strong>NOTE:</strong>
+                <strong>If the following symptoms are present, they might indicate
+                damage caused by non-warranted activity:</strong>
+              </p>
+              <ul>
+                <li>
+                  Missing parts might be a symptom of unauthorized service or
+                   modification.
+                </li>
+                <li>
+                  HDD spindles can become noisy if subjected to
+                   excessive force or by being dropped.
+                </li>
+                <li>
+                  I9990303 errors
+                   can be caused by exposure to strong magnetic fields.
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="doc-section" id="general-preparation">
+            <h3 class="doc-section-title">
+              General Preparation <a class="anchor-link"
+    href="#general-preparation"
+    aria-label="Permalink to General Preparation">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                In this manual, SelectaDock Docking System means that
+                SelectaDock Base Model I and SelectaDock I together when docked as one unit.
+              </p>
+              <ol>
+                <li>
+                  Check that the SelectaDock Base Model I is correctly docked (connected) to the SelectaDock I.
+                </li>
+                <li>
+                  Check that the computer is correctly docked (connected) to the SelectaDock Docking System.
+                </li>
+                <li>
+                  Dock a working computer to the SelectaDock Base Model I only,
+                   and verify there are no problems.
+                   If there are any problems, replace the SelectaDock Base Model I.
+                </li>
+                <li>
+                  If possible, make sure there are no hardware
+                   setting conflicts, such as in interrupt levels,
+                   memory addresses, DMA channels, and I/O addresses.
+                </li>
+                <li>Check that the SCSI ID is set correctly.</li>
+                <li>
+                  Test and correct any computer problems before you test
+                   it with SelectaDock Docking System. Use the computer documentation to
+                   resolve any computer problems.
+                </li>
+                <li>
+                  Test the computer with the external keyboard, external display,
+                   mouse, and parallel and serial device connectors.
+                   (Use the keyboard/mouse
+                   connector to test the external keyboard and mouse.)
+                   If no problems are found, connect the external keyboard,
+                   mouse, parallel and serial devices to SelectaDock Docking System, then
+                   connect SelectaDock Docking System to the computer and test it.
+                </li>
+                <li>
+                  If external devices are attached to SelectaDock Docking System,
+                   such as an audio amplifier, check the device by referring to the
+                   manual shipped with the device.
+                </li>
+                <li>
+                  If the user did not bring the computer with SelectaDock Docking System for service,
+                   use a computer that works correctly with SelectaDock Docking System.
+                </li>
+              </ol>
+            </div>
+          </article>
+          <article class="doc-section" id="device-id">
+            <h3 class="doc-section-title">
+              Device ID <a class="anchor-link"
+    href="#device-id"
+    aria-label="Permalink to Device ID">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                If an error is detected by the diagnostic tests, a three digits
+                device ID is displayed.
+                The device ID indicates suspected device.
+              </p>
+              <p>
+                <strong>Icon                Device ID      Suspected Device</strong>
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <pre class="data-table"><img alt="sysb" src="/static/images/parts/2bc56d9d8706.gif" /> 
+                      
+                     001            System Board
+                     003            Keyboard
+                     007            Math Coprocessor
+                     086            Pointing Device
+ ----------------------------------------------------------------------              System Board
+                      
+                     001            System Board
+                     003            Keyboard
+                     007            Math Coprocessor
+                     086            Pointing Device
+ ----------------------------------------------------------------------              Keyboard
+                      
+                     001            System Board
+                     003            Keyboard
+                     007            Math Coprocessor
+                     086            Pointing Device
+ ----------------------------------------------------------------------              Math Coprocessor
+                      
+                     001            System Board
+                     003            Keyboard
+                     007            Math Coprocessor
+                     086            Pointing Device
+ ----------------------------------------------------------------------              Pointing Device
+ ----------------------------------------------------------------------  </pre>
+              <p>
+                <img alt="mem" src="/static/images/parts/c5b67e1bd0e5.gif" /> 
+                <br />
+                     
+                                     002            Memory
+                            Memory
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <pre class="data-table"><img alt="disp" src="/static/images/parts/f557783ee28e.gif" /> 
+                      
+                     050            Display
+                     051            Enhanced Video
+                     052            MPEG
+ ----------------------------------------------------------------------              Display
+                      
+                     050            Display
+                     051            Enhanced Video
+                     052            MPEG
+ ----------------------------------------------------------------------              Enhanced Video
+                      
+                     050            Display
+                     051            Enhanced Video
+                     052            MPEG
+ ----------------------------------------------------------------------              MPEG
+ ----------------------------------------------------------------------  </pre>
+              <p>
+                <img alt="hdd1" src="/static/images/parts/aacb33afaec6.gif" /> 
+                <br />
+                     
+                                     017            Hard Disk Drive
+                            Hard Disk Drive
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="hdd2" src="/static/images/parts/8dab0c62379c.gif" /> 
+                <br />
+                                     <strong>151</strong>            Hard Disk in UltraBay
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="hdd3" src="/static/images/parts/8d0782749aa7.gif" /> 
+                <br />
+                     
+                                     067            External Hard Disk Drive
+                            External Hard Disk Drive
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="fdd1" src="/static/images/parts/67fee767be4e.gif" /> 
+                <br />
+                     
+                                     006            Diskette Drive
+                            Diskette Drive
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="fdd2" src="/static/images/parts/6c44673a8ca9.gif" /> 
+                <br />
+                     
+                                     066            External Diskette Drive
+                            External Diskette Drive
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="pcm1" src="/static/images/parts/411f71eacada.gif" /> 
+                <br />
+                     
+                                     080            PCMCIA
+                            PCMCIA
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="pcm2" src="/static/images/parts/c9fdf958069a.gif" /> 
+                <br />
+                     
+                                     088            External PCMCIA
+                            External PCMCIA
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="para" src="/static/images/parts/14bb5d80e678.gif" /> 
+                <br />
+                     
+                                     009            Parallel
+                            Parallel
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="seri" src="/static/images/parts/c81e1ea45671.gif" /> 
+                <br />
+                     
+                                     011, 012       Serial
+                , 
+                                     011, 012       Serial
+                       Serial
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="dsp" src="/static/images/parts/e5f7aa924bde.gif" /> 
+                <br />
+                                     <strong>113</strong>            DSP
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="cd1" src="/static/images/parts/16e6b94fae8b.gif" /> 
+                <br />
+                                     215            CD-ROM
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="cd2" src="/static/images/parts/ce9922df38a1.gif" /> 
+                <br />
+                                     216            External CD-ROM
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="ir" src="/static/images/parts/b1a3b273c2b1.gif" /> 
+                <br />
+                                     103            IR
+                <br />
+                 ----------------------------------------------------------------------
+              </p>
+              <p>
+                <img alt="audio" src="/static/images/parts/6a95ff098d2b.gif" /> 
+                <br />
+                                     <strong>150</strong>            Audio (ESS)
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="1010-selectadock-i">
+            <h3 class="doc-section-title">
+              1010  SelectaDock I <a class="anchor-link"
+    href="#1010-selectadock-i"
+    aria-label="Permalink to 1010  SelectaDock I">#</a>
+            </h3>
+            <div class="page-body">
+              <ul>
+                <li>Make sure the security key is in the unlock position.</li>
+              </ul>
+              <p>
+                <img alt="c78vk403" src="/static/images/parts/91aa75605c86.gif" />
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="1020-rear-panel-option-card-cover">
+            <h3 class="doc-section-title">
+              1020  Rear Panel / Option Card Cover (Option) <a class="anchor-link"
+    href="#1020-rear-panel-option-card-cover"
+    aria-label="Permalink to 1020  Rear Panel / Option Card Cover (Option)">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <strong>Rear Panel</strong>
+              </p>
+              <p>
+                <img alt="c78vl540" src="/static/images/parts/791012b8b323.gif" /> 
+              </p>
+              <p>
+                <strong>Option Card Cover (If installed)</strong>
+              </p>
+              <p>
+                <img alt="c78vl539" src="/static/images/parts/2d97d8df5959.gif" /> 
+              </p>
+              <p>
+                <img alt="inlet011" src="/static/images/parts/1c1faf93cfb4.gif" /> 
+              </p>
+              <p>
+                <img alt="inlet01" src="/static/images/parts/066e4d4b3909.gif" />
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="1030-upper-cover">
+            <h3 class="doc-section-title">
+              1030  Upper Cover <a class="anchor-link"
+    href="#1030-upper-cover"
+    aria-label="Permalink to 1030  Upper Cover">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <img alt="inlet20" src="/static/images/parts/ea454275db38.gif" /> 
+              </p>
+              <p>
+                <img alt="inlet21" src="/static/images/parts/2e49c962e272.gif" /> 
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Step</th>
+                    <th>Length (Quantity)</th>
+                    <th>Memo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>M 2.6 x 5 mm (2)</td>
+                    <td>Self tap, Black</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>M 2.6 x 5 mm (1)</td>
+                    <td>Self tap</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td>M 2.6 x 8 mm (3)</td>
+                    <td>Black</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="1040-fan-assembly">
+            <h3 class="doc-section-title">
+              1040  Fan Assembly <a class="anchor-link"
+    href="#1040-fan-assembly"
+    aria-label="Permalink to 1040  Fan Assembly">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <img alt="inlet02" src="/static/images/parts/ef9b23fe7aea.gif" /> 
+              </p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Step</th>
+                    <th>Length (Quantity)</th>
+                    <th>Memo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>M 2.6 x 5 mm (3)</td>
+                    <td>Self tap</td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>M 2.6 x 5 mm (2)</td>
+                    <td>Self tap</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="doc-section" id="1050-lcd-panel">
+            <h3 class="doc-section-title">
+              1050  LCD Panel <a class="anchor-link"
+    href="#1050-lcd-panel"
+    aria-label="Permalink to 1050  LCD Panel">#</a>
+            </h3>
+            <div class="page-body">
+              <p>
+                <img alt="inlet22" src="/static/images/parts/1c6bc47cbd55.gif" />
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="front-view">
+            <h3 class="doc-section-title">
+              Front View — 1 <a class="anchor-link"
+    href="#front-view"
+    aria-label="Permalink to Front View — 1">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>Security Lock</li>
+                <li>Lock Indicator</li>
+                <li>PC Card Lock</li>
+                <li>Right-Hand Hole</li>
+                <li>Computer Catch Slit</li>
+                <li>Computer Lock</li>
+                <li>Left-Hand Hole</li>
+                <li>Ejector</li>
+                <li>Docking Connector</li>
+              </ol>
+              <p>
+                <img alt="c78vl300" src="/static/images/parts/eb84da1d7adf.gif" />
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="rear-view">
+            <h3 class="doc-section-title">
+              Rear View — 1 <a class="anchor-link"
+    href="#rear-view"
+    aria-label="Permalink to Rear View — 1">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>Mouse/Pointing Device Connector</li>
+                <li>Keyboard/Numeric Keypad Connector</li>
+                <li>Kensington Lock Keyhole</li>
+                <li>Parallel Connector</li>
+                <li>Power Jack</li>
+                <li>Line-Out Jack</li>
+                <li>Serial Connector</li>
+                <li>External Display Connector</li>
+                <li>External Diskette Drive Connector</li>
+                <li>Expansion Connector</li>
+              </ol>
+              <p>
+                <img alt="c78vl305" src="/static/images/parts/1e87551def4b.gif" />
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="front-view-2">
+            <h3 class="doc-section-title">
+              Front View — 2 <a class="anchor-link"
+    href="#front-view-2"
+    aria-label="Permalink to Front View — 2">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>PCMCIA Slot</li>
+                <li>PC Card Lock Slide</li>
+                <li>SelectaDock Base Model I Lock</li>
+                <li>UltraBay Connector 1</li>
+                <li>UltraBay Connector 2</li>
+                <li>Feature Jumper</li>
+                <li>Blank Bezel</li>
+                <li>Status Indicator</li>
+                <li>Docking Guide</li>
+                <li>Docking Connector</li>
+              </ol>
+              <p>
+                <img alt="c78vk300" src="/static/images/parts/1b9e5868432e.gif" />
+              </p>
+            </div>
+          </article>
+          <article class="doc-section" id="rear-view-2">
+            <h3 class="doc-section-title">
+              Rear View — 2 <a class="anchor-link"
+    href="#rear-view-2"
+    aria-label="Permalink to Rear View — 2">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>Power Connector</li>
+                <li>MIDI/Joystick Jack</li>
+                <li>SCSI Connector</li>
+                <li>Line-Out Jack</li>
+                <li>ISA Adapter Card Slot</li>
+                <li>PCI Adapter Card Slot</li>
+              </ol>
+              <p>
+                <img alt="c78vl310" src="/static/images/parts/272f52f38624.gif" />
+              </p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  {% endraw %}
+{% endblock %}

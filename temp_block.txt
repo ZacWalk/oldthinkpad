@@ -1,0 +1,38 @@
+Press and hold the <strong>F1</strong> key,
+                   then power-on the computer.
+                   Hold the <strong>F1</strong> key down until the Easy-Setup screen appears.- Select <strong>Test</strong> and press <strong>Enter</strong>.- Select a device and press <strong>Enter</strong> to run the test.- The test progress screen appears.- <em>OK</em> appears when the test ends without any errors.- Start the Advanced Diagnostic test by pressing
+                  <strong>Ctrl+A</strong> on the basic diagnostic menu screen.- Select <strong>Tool</strong> to install the tools.<strong>NOTE:</strong>
+         The following tools are required.
+       - FDD: Erasable 2HD diskette- Parallel: Wrap plug (P/N 72X8546)- Serial: Wrap plug (P/N 72X8546)- PCMCIA: PC Test Card (P/N 35G4703)- CDROM: Any CD (data CD is recommended)
+
+       - Select a device, press the <strong>Spacebar</strong>, and
+          install the tool. Multiple devices can be selected by repeating
+          this step.
+
+          A <strong>OK</strong> mark appears beside the selected devices.
+
+         - Select <strong>OK</strong> and press <strong>Enter</strong>
+            if the selection is OK.- Select a device and press <strong>Enter</strong> to start the tests.
+
+             <strong>NOTE:</strong>
+               Don't touch the keyboard and
+              pointing device when the system board test
+              in running. This may cause an error.
+
+             - Select <strong>Test All</strong> to test all devices.- Select <strong>Loop Test</strong> to run the tests in a repeated loop.
+
+                  A loop option menu appears where you can select
+                  a device loop or all-device loop.
+                  Select a device by pressing the <strong>Spacebar</strong>.
+                  Repeat this step to select multiple devices.
+                  Press <strong>Enter</strong> to start the diagnostic loop.
+                  If no device is selected,
+                  all device tests are looped.
+
+                 - To exit the loop,
+                    keep pressing <strong>Ctrl+Pause</strong> until the test exits.
+                    A beep sounds to notify
+                    that the exit interrupt is sensed
+                    by the test program.
+                </li>
+              </ol>
