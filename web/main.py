@@ -15,7 +15,25 @@ from xml.sax.saxutils import escape as xml_escape
 
 app = Flask(__name__)
 
-SITE_URL = "https://oldthinkpad.com"
+SITE_URL = os.environ.get("SITE_URL", "https://oldthinkpad.com")
+
+_IS_PROD = os.getenv("GAE_ENV", "").startswith("standard")
+
+
+@app.after_request
+def _security_headers(response):
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault(
+        "Permissions-Policy",
+        "geolocation=(), microphone=(), camera=(), payment=()",
+    )
+    if _IS_PROD:
+        response.headers.setdefault(
+            "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+        )
+    return response
 
 # ---------------------------------------------------------------------------
 # Paths
@@ -68,11 +86,19 @@ def load_parts_pdf_links():
     """MT-code -> [pdf filenames] mapping (best-effort, optional)."""
     global _parts_pdf_links_cache
     if _parts_pdf_links_cache is None:
+        data = {}
         if os.path.exists(PARTS_PDF_LINKS_PATH):
-            with open(PARTS_PDF_LINKS_PATH, "r", encoding="utf-8") as f:
-                _parts_pdf_links_cache = json.load(f)
-        else:
-            _parts_pdf_links_cache = {}
+            try:
+                with open(PARTS_PDF_LINKS_PATH, "r", encoding="utf-8") as f:
+                    loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    data = {
+                        str(k): list(v) for k, v in loaded.items()
+                        if isinstance(v, (list, tuple))
+                    }
+            except (OSError, ValueError):
+                pass
+        _parts_pdf_links_cache = data
     return _parts_pdf_links_cache
 
 
