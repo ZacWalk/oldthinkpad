@@ -10,3 +10,6 @@ venv/
 .vscode/
 .idea/
 tools/
+
+# README screenshot (docs only)
+screenshot.png

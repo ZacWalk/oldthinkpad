@@ -50,9 +50,30 @@ function Invoke-Deploy {
 
     Push-Location $webDir
     try {
-        $project = "oldthinkpad"
-        Write-Host "Running: gcloud app deploy app.yaml --project $project" -ForegroundColor Green
-        & gcloud app deploy app.yaml --project $project
+        # Hard-pinned: this repo is the oldthinkpad project. Never deploy
+        # anywhere else, even if `gcloud config set project ...` points at
+        # another project on this machine.
+        $TARGET_PROJECT = "oldthinkpad"
+
+        # Verify the target project actually exists and is accessible to the
+        # active gcloud account. Without this check, `gcloud app deploy
+        # --project=...` will fail with a confusing error and the operator
+        # may not notice the deploy never happened.
+        $describe = gcloud projects describe $TARGET_PROJECT --format="value(projectId)" 2>&1
+        if ($LASTEXITCODE -ne 0 -or $describe -ne $TARGET_PROJECT) {
+            Write-Host "[FAIL] Target project '$TARGET_PROJECT' is not accessible to the active gcloud account." -ForegroundColor Red
+            Write-Host "       gcloud said: $describe" -ForegroundColor DarkGray
+            Write-Host "       Run 'gcloud auth login' and ensure you have access to the $TARGET_PROJECT project." -ForegroundColor Yellow
+            exit 1
+        }
+
+        $current = (gcloud config get-value project 2>$null).Trim()
+        if ($current -ne $TARGET_PROJECT) {
+            Write-Host "Note: gcloud active project is '$current'; this deploy will use '--project=$TARGET_PROJECT' regardless." -ForegroundColor Yellow
+        }
+
+        Write-Host "Running: gcloud app deploy app.yaml --project $TARGET_PROJECT" -ForegroundColor Green
+        & gcloud app deploy app.yaml --project $TARGET_PROJECT
         if ($LASTEXITCODE -ne 0) {
             Write-Host "Deployment failed (exit code $LASTEXITCODE)." -ForegroundColor Red
             exit $LASTEXITCODE
