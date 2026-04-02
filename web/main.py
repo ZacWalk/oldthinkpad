@@ -60,7 +60,11 @@ def load_library_documents():
         try:
             with open(LIBRARY_DOCS_PATH, "r", encoding="utf-8") as f:
                 data = json.load(f)
-                doc_map = {d["filename"]: d for d in data.get("documents", [])}
+                doc_map = {
+                    d["filename"]: d
+                    for d in data.get("documents", [])
+                    if "filename" in d
+                }
         except (OSError, ValueError):
             pass
 
