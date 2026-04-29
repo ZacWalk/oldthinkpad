@@ -7,17 +7,19 @@
       {% block title %}OldThinkPad &ndash; A field guide to the IBM ThinkPad era (1991&ndash;1999){% endblock %}
     </title>
     {% block meta_description %}
-      <meta name="description" content="A field guide to the IBM and early Lenovo ThinkPad era (1991&ndash;1999): service references, hardware maintenance manuals, and brochures for the original black-box ThinkPads.">
+      <meta name="description" content="A field guide to the IBM ThinkPad era (1991&ndash;1999): service references, hardware maintenance manuals, and brochures for the original black-box ThinkPads.">
     {% endblock %}
-    <link rel="canonical" href="https://oldthinkpad.com{{ request.path }}">
+    <link rel="canonical" href="{{ site_url }}{{ request.path }}">
     <meta property="og:site_name" content="OldThinkPad">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://oldthinkpad.com{{ request.path }}">
+    <meta property="og:url" content="{{ site_url }}{{ request.path }}">
     {% block og_tags %}
       <meta property="og:title" content="OldThinkPad">
       <meta property="og:description" content="A field guide to the IBM ThinkPad era (1991&ndash;1999): service references, manuals, and brochures.">
     {% endblock %}
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="{{ site_url }}{{ url_for('static', filename='images/thinkpad-701c-title.png') }}">
+    <meta property="og:image:alt" content="IBM ThinkPad 701C with its expanding TrackWrite keyboard">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/thinkpad.css') }}">
     {% block head %}{% endblock %}
@@ -54,12 +56,12 @@
     <footer class="thinkpad-footer">
       <div class="footer-content">
         <div class="footer-section">
-          <h4>OldThinkPad</h4>
+          <p class="footer-brand">OldThinkPad</p>
         </div>
       </div>
       <div class="footer-bottom">
         <p>
-          &copy; 2024 OldThinkPad &middot; oldthinkpad.com. IBM, Lenovo and ThinkPad are trademarks of their respective owners.
+          &copy; 2024&ndash;{{ current_year }} OldThinkPad &middot; oldthinkpad.com. IBM, Lenovo and ThinkPad are trademarks of their respective owners.
         </p>
       </div>
     </footer>

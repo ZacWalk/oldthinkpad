@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}IBM PS/2 Note N33 SX &amp; N51 SX (MT 8551) – EPRM Service Reference{% endblock %}
+{% block title %}IBM PS/2 Note N33 SX &amp; N51 SX (MT 8533 / 8551) – EPRM Service Reference{% endblock %}
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -48,17 +48,19 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <img class="mt-header-image" src="/static/images/ibm-ps2-n33.png" alt="IBM PS/2 Note N33">
           <span class="mt-cat">Pre-ThinkPad IBM Portables</span>
           <h1>IBM PS/2 Note N33 SX &amp; N51 SX</h1>
           <p class="mt-sub">
-            Machine Type <strong>8551</strong>
+            Machine Types <strong>8533 / 8551</strong>
             · 1991-93
+            · <strong>5</strong> sections
           </p>
           <p class="mt-blurb">The AT-bus N33 SX and MCA-bus N51 SX notebooks from IBM's PS/2 Note line.</p>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -157,7 +159,7 @@
             </div>
           </article>
         </section>
-      </main>
+      </div>
     </div>
   {% endraw %}
 {% endblock %}

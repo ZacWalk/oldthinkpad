@@ -336,9 +336,10 @@ img {
     gap: var(--spacing-xl);
 }
 
-.footer-section h4 {
+.footer-brand {
     color: var(--text-primary);
     margin-bottom: var(--spacing-md);
+    font-weight: 700;
 }
 
 .footer-section p {
@@ -969,7 +970,7 @@ img {
     background: var(--thinkpad-black); border: 1px solid var(--bezel-gray);
     border-radius: var(--border-radius-lg);
 }
-.related-pdfs h2 {
+.related-pdfs-heading {
     font-size: .85rem; text-transform: uppercase; letter-spacing: .1em;
     color: var(--text-secondary); margin: 0 0 .6rem; font-weight: 700;
 }
@@ -990,7 +991,7 @@ img {
 .mt-docs {
     margin-top: 1.5rem; margin-bottom: 2rem;
 }
-.mt-docs h3 {
+.mt-docs h2 {
     font-size: .85rem; text-transform: uppercase; letter-spacing: .1em;
     color: var(--text-secondary); margin: 0 0 .8rem; font-weight: 700;
 }
@@ -1013,6 +1014,13 @@ img {
     background: var(--bezel-gray);
     border-color: var(--highlight-gray);
     color: white;
+}
+
+.doc-content-heading {
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--trackpoint-red);
+    font-size: 1.4rem;
 }
 
 /* Overview styling for h4 and h5 */

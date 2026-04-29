@@ -1,6 +1,6 @@
 """
 OldThinkPad - Flask Application
-A field guide to the IBM and early Lenovo ThinkPad era (1991-1999),
+A field guide to the IBM ThinkPad era (1991-1999),
 served as a small static-ish site of pre-rendered service-reference pages.
 https://oldthinkpad.com
 """
@@ -18,6 +18,11 @@ app = Flask(__name__)
 SITE_URL = os.environ.get("SITE_URL", "https://oldthinkpad.com")
 
 _IS_PROD = os.getenv("GAE_ENV", "").startswith("standard")
+
+
+@app.context_processor
+def inject_site_context():
+    return {"current_year": date.today().year, "site_url": SITE_URL.rstrip("/")}
 
 
 @app.after_request
@@ -74,6 +79,8 @@ def load_library_documents():
             if not filename.lower().endswith(".pdf"):
                 continue
             meta = doc_map.get(filename, {})
+            if meta.get("alias_of"):
+                continue
             documents.append({
                 "filename": filename,
                 "title": meta.get("title", filename.replace(".pdf", "").replace("_", " ")),

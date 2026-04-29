@@ -3,7 +3,7 @@
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -103,16 +103,17 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <span class="mt-cat">ThinkPad Laptops</span>
           <h1>ThinkPad 360</h1>
           <p class="mt-sub">
             Machine Type <strong>2620</strong>
-            · 1994    · 120 sections
+            · 1994    · 107 sections
           </p>
           <p class="mt-blurb">ThinkPad 360 series, including 360P/PE pen tablets.</p>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -569,7 +570,7 @@
                     If a FRU did not solve the problem, put the original
                     part back in the computer.
                   </p>
-                  <p class="callout">
+                  <div class="callout">
                     <strong>Note:</strong>
                     <ul>
                       <li>
@@ -582,7 +583,7 @@
                          see <a href="#pen-and-digitizer-checkout">'Digitizer Adjustment'</a> to adjust the pen-point pressure.
                       </li>
                     </ul>
-                  </p>
+                  </div>
                 </div>
                 <div class="page-body">
                   <p>This section provides information about the following:</p>
@@ -3104,7 +3105,7 @@
     aria-label="Permalink to Checking the Battery Pack">#</a>
               </h3>
               <div class="callouts">
-                <p class="callout">
+                <div class="callout">
                   <strong>Note:</strong>
                   <ol>
                     <li>
@@ -3117,7 +3118,7 @@
                        check the following:
                     </li>
                   </ol>
-                </p>
+                </div>
                 <p class="callout">
                   <strong>Note:</strong> The following figure hows the battery for the Model 370C,
                    750x, 755C, and 755Cs.
@@ -3274,7 +3275,7 @@
     aria-label="Permalink to 1020  Battery Pack">#</a>
               </h3>
               <div class="callouts">
-                <p class="callout">
+                <div class="callout">
                   <strong>Note:</strong>
                   <ol>
                     <li>
@@ -3285,7 +3286,7 @@
                       Check that the keyboard latch springs are in place.
                     </li>
                   </ol>
-                </p>
+                </div>
               </div>
               <div class="page-body">
                 <p>
@@ -3310,7 +3311,7 @@
     aria-label="Permalink to 2020  Battery Pack">#</a>
               </h3>
               <div class="callouts">
-                <p class="callout">
+                <div class="callout">
                   <strong>Note:</strong>
                   <ol>
                     <li>
@@ -3328,7 +3329,7 @@
                       Check that the keyboard latch springs are in place.
                     </li>
                   </ol>
-                </p>
+                </div>
               </div>
               <div class="page-body">
                 <p>
@@ -7226,7 +7227,7 @@
     aria-label="Permalink to ThinkPad Common / Option   FRU P/N">#</a>
                 </h3>
                 <div class="callouts">
-                  <p class="callout">
+                  <div class="callout">
                     <strong>Note:</strong>
                     <ul>
                       <li>
@@ -7237,7 +7238,7 @@
                         The 30/40W cord is 1.8m (6 ft.) long, the 35W cord is 0.15m (6-Inch).
                       </li>
                     </ul>
-                  </p>
+                  </div>
                 </div>
                 <div class="page-body">
                   <p>
@@ -8419,7 +8420,7 @@
     aria-label="Permalink to 1120  System Board Assembly">#</a>
                 </h3>
                 <div class="callouts">
-                  <p class="callout">
+                  <div class="callout">
                     <strong>Note:</strong>
                     <ol>
                       <li>
@@ -8440,7 +8441,7 @@
                         Do not pull the PCMCIA slot assembly while removing the system board.
                       </li>
                     </ol>
-                  </p>
+                  </div>
                   <p class="callout">
                     <strong>Note:</strong> Make sure you use the correct screw. <a href="#screw-size-chart">Screw Size Chart</a>
                   </p>
@@ -8516,7 +8517,7 @@
     aria-label="Permalink to 1130  PCMCIA Slot Assembly">#</a>
                 </h3>
                 <div class="callouts">
-                  <p class="callout">
+                  <div class="callout">
                     <strong>Note:</strong>
                     <ol>
                       <li>
@@ -8532,7 +8533,7 @@
                          the slot. Do not replace the slot without the screw stand.
                       </li>
                     </ol>
-                  </p>
+                  </div>
                   <p class="callout">
                     <strong>Note:</strong> Make sure you use the correct screw. <a href="#screw-size-chart">Screw Size Chart</a>
                   </p>
@@ -8721,7 +8722,7 @@
     aria-label="Permalink to 2055  DIMM and DIMM Adapter (755Cs)">#</a>
                 </h3>
                 <div class="callouts">
-                  <p class="callout">
+                  <div class="callout">
                     <strong>Note:</strong>
                     <ol>
                       <li>
@@ -8737,7 +8738,7 @@
                         Raise the rear portion of the plate <strong>3</strong> and remove it.
                       </li>
                     </ol>
-                  </p>
+                  </div>
                 </div>
                 <div class="page-body">
                   <p>Press both locks at the same time and remove the DIMM.</p>
@@ -8909,7 +8910,7 @@
     aria-label="Permalink to 2120  System Board Assembly">#</a>
                 </h3>
                 <div class="callouts">
-                  <p class="callout">
+                  <div class="callout">
                     <strong>Note:</strong>
                     <ol>
                       <li>
@@ -8941,7 +8942,7 @@
                         Do not pull the PCMCIA slot assembly while removing the system board.
                       </li>
                     </ol>
-                  </p>
+                  </div>
                   <p class="callout">
                     <strong>Note:</strong> Make sure you use the correct screw. <a href="#screw-size-chart">Screw Size Chart</a>
                   </p>
@@ -9127,7 +9128,7 @@
                 </div>
               </article>
             </section>
-          </main>
+          </div>
         </div>
       {% endraw %}
     {% endblock %}

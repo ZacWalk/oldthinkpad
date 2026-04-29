@@ -3,7 +3,7 @@
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -83,17 +83,17 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <span class="mt-cat">ThinkPad Laptops</span>
           <h1>ThinkPad 390 / 390E</h1>
           <p class="mt-sub">
             Machine Type <strong>2626</strong>
-            · 1998-99    · 52 sections
+            · 1998-99    · 51 sections
           </p>
           <p class="mt-blurb">ThinkPad 390 and 390E mainstream notebooks.</p>
           <div class="mt-docs">
-            <h3>Related Documents</h3>
+            <h2>Related Documents</h2>
             <ul>
               <li>
                 <a href="/static/pdf/37l5153.pdf">Hardware Maintenance Manual: 37L5153</a>
@@ -104,6 +104,7 @@
             </ul>
           </div>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -4736,7 +4737,7 @@
           </div>
         </article>
       </section>
-    </main>
+    </div>
   </div>
 {% endraw %}
 {% endblock %}

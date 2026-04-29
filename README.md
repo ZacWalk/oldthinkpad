@@ -10,7 +10,7 @@ A website dedicated to vintage IBM ThinkPad laptops and the earliest IBM portabl
 
 - **Model pages** — per-machine reference pages for each early ThinkPad and IBM portable (machine types under `web/templates/parts/`), covering specs, history, and notable details.
 - **Document library** — a searchable index of original IBM service manuals, hardware maintenance guides, brochures, and reference material (`web/templates/library.html`, backed by `web/data/library_documents.json` and PDFs under `web/static/pdf/`).
-- **Parts imagery** — photos and scans of the hardware under `web/static/parts/img/`.
+- **Parts imagery** — photos and scans of the hardware under `web/static/images/parts/`.
 
 ## Project layout
 

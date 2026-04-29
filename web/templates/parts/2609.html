@@ -3,7 +3,7 @@
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -33,7 +33,7 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <span class="mt-cat">ThinkPad Laptops</span>
           <h1>ThinkPad 240</h1>
@@ -43,6 +43,7 @@
           </p>
           <p class="mt-blurb">Ultraportable subnotebook with a near full-size ThinkPad keyboard, weighing under 3 lb.</p>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -147,7 +148,7 @@
             </div>
           </article>
         </section>
-      </main>
+      </div>
     </div>
   {% endraw %}
 {% endblock %}

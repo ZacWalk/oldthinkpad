@@ -3,7 +3,7 @@
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -103,27 +103,25 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <span class="mt-cat">ThinkPad Laptops</span>
           <h1>ThinkPad 340 / 345</h1>
           <p class="mt-sub">
             Machine Type <strong>2610</strong>
-            · 1994-95    · 73 sections
+            · 1994-95    · 70 sections
           </p>
           <p class="mt-blurb">ThinkPad 340, 340CSE, 345C, 345CS subnotebooks.</p>
           <div class="mt-docs">
-            <h3>Related Documents</h3>
+            <h2>Related Documents</h2>
             <ul>
-              <li>
-                <a href="/static/pdf/ibm-service-manual-pee.pdf" target="_blank">IBM Service Manual - Vol 2 (ThinkPad 340-755)</a>
-              </li>
               <li>
                 <a href="/static/pdf/tpvol2.pdf" target="_blank">Hardware Maintenance Manual: System PSREF Volume 2</a>
               </li>
             </ul>
           </div>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -2812,13 +2810,13 @@
     aria-label="Permalink to Keyboard / Auxiliary Input Device Checkout">#</a>
             </h3>
             <div class="callouts">
-              <p class="callout">
+              <div class="callout">
                 <strong>Note:</strong>
                 <ul>
                   <li>When a Fn key is pressed, a black square briefly appears.</li>
                   <li>Press the Esc key to return to the diagnostic menu.</li>
                 </ul>
-              </p>
+              </div>
             </div>
             <div class="page-body">
               <p>Remove the external keyboard if the internal keyboard is to be tested.</p>
@@ -3153,7 +3151,7 @@
     aria-label="Permalink to 1080  Keyboard Unit">#</a>
               </h3>
               <div class="callouts">
-                <p class="callout">
+                <div class="callout">
                   <strong>Note:</strong>
                   <ol>
                     <li>
@@ -3165,7 +3163,7 @@
                        the cables when you open the keyboard and to remove them.
                     </li>
                   </ol>
-                </p>
+                </div>
               </div>
               <div class="page-body">
                 <p>
@@ -5089,7 +5087,7 @@
           </div>
         </article>
       </section>
-    </main>
+    </div>
   </div>
 {% endraw %}
 {% endblock %}

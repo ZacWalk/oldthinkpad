@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}ThinkPad <strong>700</strong> / <strong>720</strong> (MT 9552) – EPRM Service Reference{% endblock %}
+{% block title %}ThinkPad 700 / 720 (MT 9552) – EPRM Service Reference{% endblock %}
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -83,7 +83,7 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <img class="mt-header-image" src="/static/images/thinkpad-700c.png" alt="IBM ThinkPad 700C">
           <span class="mt-cat">ThinkPad Laptops</span>
@@ -92,13 +92,13 @@
           </h1>
           <p class="mt-sub">
             Machine Type <strong>9552</strong>
-            · 1992-93    · 59 sections
+            · 1992-93    · 56 sections
           </p>
           <p class="mt-blurb">
             The original ThinkPad 700C (1992) and follow-up <strong>720</strong>/720C.
           </p>
           <div class="mt-docs">
-            <h3>Related Documents</h3>
+            <h2>Related Documents</h2>
             <ul>
               <li>
                 <a href="/static/pdf/ibm-thinkpad-factsandfeatures.pdf" target="_blank">IBM ThinkPad Facts and Features</a>
@@ -109,12 +109,10 @@
               <li>
                 <a href="/static/pdf/ibm-thinkpad700xps2.pdf" target="_blank">IBM ThinkPad 700 &amp; 700C PS/2</a>
               </li>
-              <li>
-                <a href="/static/pdf/ibm-thinkpadfact&amp;fectures.pdf" target="_blank">IBM ThinkPad Facts &amp; Features</a>
-              </li>
             </ul>
           </div>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -3249,7 +3247,7 @@
     aria-label="Permalink to Japanese Model Diskette Drive and Diskette">#</a>
                 </h3>
                 <div class="callouts">
-                  <p class="callout">
+                  <div class="callout">
                     <strong>Note:</strong>
                     <ol>
                       <li>
@@ -3262,7 +3260,7 @@
                          format.
                       </li>
                     </ol>
-                  </p>
+                  </div>
                 </div>
                 <div class="page-body">
                   <p>
@@ -3298,7 +3296,7 @@
     aria-label="Permalink to 1080  Keyboard Unit">#</a>
                 </h3>
                 <div class="callouts">
-                  <p class="callout">
+                  <div class="callout">
                     <strong>Note:</strong>
                     <ol>
                       <li>
@@ -3313,7 +3311,7 @@
                          the cables when you open the keyboard and to remove them.
                       </li>
                     </ol>
-                  </p>
+                  </div>
                 </div>
                 <div class="page-body">
                   <p>
@@ -4011,13 +4009,13 @@
     aria-label="Permalink to Keyboard / Auxiliary Input Device Checkout">#</a>
                 </h3>
                 <div class="callouts">
-                  <p class="callout">
+                  <div class="callout">
                     <strong>Note:</strong>
                     <ul>
                       <li>When a Fn key is pressed, a black square briefly appears.</li>
                       <li>Press the Esc key to return to the diagnostic menu.</li>
                     </ul>
-                  </p>
+                  </div>
                 </div>
                 <div class="page-body">
                   <p>Remove the external keyboard if the internal keyboard is to be tested.</p>
@@ -5083,7 +5081,7 @@
     aria-label="Permalink to Replacing the Hard Disk Drive">#</a>
                 </h3>
                 <div class="callouts">
-                  <p class="callout">
+                  <div class="callout">
                     <strong>Note:</strong>
                     <ol>
                       <li>
@@ -5104,7 +5102,7 @@
                          diskette icon will appear on the screen.
                       </li>
                     </ol>
-                  </p>
+                  </div>
                 </div>
                 <div class="page-body">
                   <p>
@@ -5541,7 +5539,7 @@
     aria-label="Permalink to Checking the Voltage Converter — 2">#</a>
                 </h3>
                 <div class="callouts">
-                  <p class="callout">
+                  <div class="callout">
                     <strong>Note:</strong>
                     <ol>
                       <li>
@@ -5554,7 +5552,7 @@
                          signal names.
                       </li>
                     </ol>
-                  </p>
+                  </div>
                 </div>
                 <div class="page-body">
                   <p>
@@ -5742,7 +5740,7 @@
                 </div>
               </article>
             </section>
-          </main>
+          </div>
         </div>
       {% endraw %}
     {% endblock %}

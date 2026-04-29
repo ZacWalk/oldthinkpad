@@ -3,7 +3,7 @@
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -88,16 +88,17 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <span class="mt-cat">ThinkPad Laptops</span>
           <h1>ThinkPad 510Cs</h1>
           <p class="mt-sub">
             Machine Type <strong>2604</strong>
-            · 1994    · 35 sections
+            · 1994    · 33 sections
           </p>
           <p class="mt-blurb">Color subnotebook successor to the ThinkPad 500.</p>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -2094,7 +2095,7 @@ which might affect the diagnostic tests from being loaded into memory.
   </div>
 </article>
 </section>
-</main>
+</div>
 </div>
 {% endraw %}
 {% endblock %}

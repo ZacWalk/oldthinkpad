@@ -3,7 +3,7 @@
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -83,17 +83,17 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <span class="mt-cat">ThinkPad Laptops</span>
           <h1>ThinkPad 300</h1>
           <p class="mt-sub">
             Machine Type <strong>2615</strong>
-            · 1992    · 21 sections
+            · 1992    · 19 sections
           </p>
           <p class="mt-blurb">First-generation business notebook (mono/color variants).</p>
           <div class="mt-docs">
-            <h3>Related Documents</h3>
+            <h2>Related Documents</h2>
             <ul>
               <li>
                 <a href="/static/pdf/Thinkpad_Online_Reference.pdf">Thinkpad Online Reference</a>
@@ -104,12 +104,10 @@
               <li>
                 <a href="/static/pdf/ibm-thinkpad300notebook.pdf">IBM ThinkPad 300 Notebook</a>
               </li>
-              <li>
-                <a href="/static/pdf/ibm-thinkpadfact&amp;features.pdf">IBM ThinkPad Facts &amp; Features</a>
-              </li>
             </ul>
           </div>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -1271,7 +1269,7 @@
           </div>
         </article>
       </section>
-    </main>
+    </div>
   </div>
 {% endraw %}
 {% endblock %}

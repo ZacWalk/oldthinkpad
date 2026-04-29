@@ -2,7 +2,7 @@
 
 Scope: **1991–1999** — IBM PS/2 L40 SX (1991, immediate ThinkPad predecessor) through the ThinkPad 770 / 770Z (1999), plus pre-ThinkPad IBM portable lineage.
 
-Anything outside this window has been removed. New additions must fit the same scope or update this file.
+Later ThinkPad material is outside this catalogue. Earlier documents are retained only when they cover IBM portable lineage or relevant company history. New additions must fit that scope or update this file.
 
 Last pruned: 2026-04-29 — reduced to **58 PDFs**.
 
@@ -23,7 +23,7 @@ Last pruned: 2026-04-29 — reduced to **58 PDFs**.
 | File | Notes |
 | --- | --- |
 | `tpvol1.pdf` | Mobile Systems HMM Vol. 1 |
-| `tpvol2.pdf` | Mobile Systems HMM Vol. 2 |
+| `tpvol2.pdf` | Mobile Systems HMM Vol. 2; byte-identical to `ibm-service-manual-pee.pdf` |
 | `tpvol3.pdf` | Mobile Systems HMM Vol. 3 |
 | `vol4hmm.pdf` | Mobile Systems HMM Vol. 4 |
 
@@ -40,13 +40,13 @@ Last pruned: 2026-04-29 — reduced to **58 PDFs**.
 | `560xhmm.pdf` | ThinkPad 560X |
 | `56zhmm.pdf` | ThinkPad 560Z |
 | `37l5192.pdf` | ThinkPad 600 series |
-| `37l5152.pdf` | ThinkPad 600/600E supplement |
+| `37l5152.pdf` | Duplicate filename for `ibm-service-manual-thinkpad770series.pdf`; retained as an alias |
 | `37l5153.pdf` | ThinkPad 600/600E supplement |
 | `37l2095.pdf` | ThinkPad 770-era service supplement |
-| `ibm-service-manual-thinkpad770series.pdf` | ThinkPad 770 / 770E / 770ED / 770X / 770Z |
+| `ibm-service-manual-thinkpad770series.pdf` | ThinkPad 770 / 770E / 770ED / 770X / 770Z; byte-identical to `37l5152.pdf` |
 | `ibm-service-manual-770x.pdf` | ThinkPad 770X (focused supplement) |
 | `ibm-service-manual-thinkpad310315.pdf` | ThinkPad 310 / 315 |
-| `ibm-service-manual-pee.pdf` | IBM portable / early ThinkPad service supplement |
+| `ibm-service-manual-pee.pdf` | Duplicate filename for `tpvol2.pdf`; retained as an alias |
 | `sad2sup.pdf` | Service supplement (IBM-era ThinkPad) |
 
 ## Marketing & brochures

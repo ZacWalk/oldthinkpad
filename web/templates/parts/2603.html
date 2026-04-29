@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}ThinkPad <strong>500</strong> (MT <strong>2603</strong>) – EPRM Service Reference{% endblock %}
+{% block title %}ThinkPad 500 (MT 2603) – EPRM Service Reference{% endblock %}
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -83,7 +83,7 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <span class="mt-cat">ThinkPad Laptops</span>
           <h1>
@@ -91,11 +91,11 @@
           </h1>
           <p class="mt-sub">
             Machine Type <strong>2603</strong>
-            · <strong>1993</strong>    · 26 sections
+            · <strong>1993</strong>    · 24 sections
           </p>
           <p class="mt-blurb">Compact subnotebook ThinkPad with 486SLC2 CPU.</p>
           <div class="mt-docs">
-            <h3>Related Documents</h3>
+            <h2>Related Documents</h2>
             <ul>
               <li>
                 <a href="/static/pdf/ibm-anothercluchperformanceatindy.pdf">IBM Another Clutch Performance At Indy</a>
@@ -103,6 +103,7 @@
             </ul>
           </div>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -2301,7 +2302,7 @@
           </div>
         </article>
       </section>
-    </main>
+    </div>
   </div>
 {% endraw %}
 {% endblock %}

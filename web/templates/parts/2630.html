@@ -3,7 +3,7 @@
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -108,18 +108,18 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <img class="mt-header-image" src="/static/images/thinkpad-701c-title.png" alt="IBM ThinkPad 701C 'Butterfly'">
           <span class="mt-cat">ThinkPad Laptops</span>
           <h1>ThinkPad 701 'Butterfly'</h1>
           <p class="mt-sub">
             Machine Type <strong>2630</strong>
-            · 1995    · 75 sections
+            · 1995    · 72 sections
           </p>
           <p class="mt-blurb">Iconic ThinkPad 701C/701CS with the TrackWrite expanding keyboard.</p>
           <div class="mt-docs">
-            <h3>Related Documents</h3>
+            <h2>Related Documents</h2>
             <ul>
               <li>
                 <a href="/static/pdf/IBM_ThinkPad_701_HMM.pdf">IBM Hardware Maintenance Manual: Ibm Thinkpad 701</a>
@@ -127,6 +127,7 @@
             </ul>
           </div>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -527,7 +528,7 @@
     aria-label="Permalink to Symptom-to-FRU Index">#</a>
             </h3>
             <div class="callouts">
-              <p class="callout">
+              <div class="callout">
                 <strong>Note:</strong>
                 <ol>
                   <li>
@@ -543,7 +544,7 @@
                      before replacing any FRU.
                   </li>
                 </ol>
-              </p>
+              </div>
               <p class="callout">
                 <strong>Note:</strong> For IBM devices not supported by diagnostics codes of ThinkPad 701C / 701CS,
                 see the manual for those devices.
@@ -1460,7 +1461,7 @@
     aria-label="Permalink to Common / Option Parts List 701C / 701CS">#</a>
           </h3>
           <div class="callouts">
-            <p class="callout">
+            <div class="callout">
               <strong>Note:</strong>
               <ol>
                 <li>
@@ -1472,7 +1473,7 @@
                    The warranty for the system unit does not apply to all options.
                 </li>
               </ol>
-            </p>
+            </div>
           </div>
           <div class="page-body">
             <p>
@@ -5113,7 +5114,7 @@
     </div>
   </article>
 </section>
-</main>
+</div>
 </div>
 {% endraw %}
 {% endblock %}

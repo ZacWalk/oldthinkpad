@@ -9,6 +9,16 @@
       document{{ '' if total_count == 1 else 's' }} in total.
     </p>
   </div>
+  <div class="library-filter" role="search">
+    <label for="library-search">Search the document library</label>
+    <input id="library-search"
+           type="search"
+           placeholder="Title, filename, or description"
+           autocomplete="off">
+    <p id="library-result-count" class="library-result-count" aria-live="polite">
+      Showing {{ total_count }} documents
+    </p>
+  </div>
   <div id="library-content">
     {% for category, docs in grouped_documents %}
       <section class="library-category" data-category="{{ category }}">
@@ -35,12 +45,53 @@
         </div>
       </section>
     {% endfor %}
+    <p id="library-empty" class="library-empty" hidden>No documents match your search.</p>
   </div>
 {% endblock %}
 {% block head %}
   <style>
 .library-category {
     margin-bottom: var(--spacing-xxl);
+}
+
+.library-filter {
+  margin: 0 0 var(--spacing-xl);
+  padding: var(--spacing-lg) 0;
+  border-top: 1px solid var(--keyboard-gray);
+  border-bottom: 1px solid var(--keyboard-gray);
+}
+
+.library-filter label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 700;
+}
+
+.library-filter input {
+  width: min(100%, 42rem);
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--keyboard-gray);
+  border-radius: 3px;
+  background: var(--surface, #fff);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.library-filter input:focus-visible {
+  outline: 3px solid var(--accent-red);
+  outline-offset: 2px;
+}
+
+.library-result-count,
+.library-empty {
+  margin: var(--spacing-sm) 0 0;
+  color: var(--text-muted);
+}
+
+.library-doc[hidden],
+.library-category[hidden],
+.library-empty[hidden] {
+  display: none;
 }
 
 .library-category-heading {
@@ -69,4 +120,43 @@
     font-size: 0.8rem;
 }
   </style>
+{% endblock %}
+{% block scripts %}
+  <script>
+    (() => {
+      const input = document.querySelector('#library-search');
+      const categories = [...document.querySelectorAll('.library-category')];
+      const documents = [...document.querySelectorAll('.library-doc')];
+      const resultCount = document.querySelector('#library-result-count');
+      const emptyState = document.querySelector('#library-empty');
+
+      input.addEventListener('input', () => {
+        const query = input.value.trim().toLocaleLowerCase();
+        let visibleTotal = 0;
+
+        for (const category of categories) {
+          const categoryDocuments = [...category.querySelectorAll('.library-doc')];
+          let visibleInCategory = 0;
+
+          for (const documentItem of categoryDocuments) {
+            const searchableText = [
+              documentItem.dataset.title,
+              documentItem.dataset.filename,
+              documentItem.dataset.description,
+            ].join(' ');
+            const matches = !query || searchableText.includes(query);
+            documentItem.hidden = !matches;
+            visibleInCategory += Number(matches);
+          }
+
+          category.hidden = visibleInCategory === 0;
+          category.querySelector('.library-category-count').textContent = `(${visibleInCategory})`;
+          visibleTotal += visibleInCategory;
+        }
+
+        resultCount.textContent = `Showing ${visibleTotal} of ${documents.length} documents`;
+        emptyState.hidden = visibleTotal !== 0;
+      });
+    })();
+  </script>
 {% endblock %}

@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}ThinkPad 760 / 765 (MT 9546) – EPRM Service Reference{% endblock %}
+{% block title %}ThinkPad 760 / 765 (MT 9546 / 9547) – EPRM Service Reference{% endblock %}
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -98,18 +98,18 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <img class="mt-header-image" src="/static/images/thinkpad-760el.png" alt="IBM ThinkPad 760EL">
           <span class="mt-cat">ThinkPad Laptops</span>
           <h1>ThinkPad 760 / 765</h1>
           <p class="mt-sub">
-            Machine Type <strong>9546</strong>
-            · 1995-97    · <strong>133</strong> sections
+            Machine Types <strong>9546 / 9547</strong>
+            · 1995-97    · <strong>121</strong> sections
           </p>
           <p class="mt-blurb">ThinkPad 760 and 765 high-end notebooks.</p>
           <div class="mt-docs">
-            <h3>Related Documents</h3>
+            <h2>Related Documents</h2>
             <ul>
               <li>
                 <a href="/static/pdf/ibm-thinkpad760notebook.pdf" target="_blank">IBM ThinkPad 760 Notebook</a>
@@ -123,6 +123,7 @@
             </ul>
           </div>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -5875,7 +5876,7 @@
     aria-label="Permalink to Power Management Features">#</a>
         </h3>
         <div class="callouts">
-          <p class="callout">
+          <div class="callout">
             <strong>Note:</strong>
             <ol>
               <li>
@@ -5892,8 +5893,8 @@
                  mode:
               </li>
             </ol>
-          </p>
-          <p class="callout">
+          </div>
+          <div class="callout">
             <strong>Note:</strong>
             <ol>
               <li>
@@ -5903,7 +5904,7 @@
               <li>The computer cannot enter hibernation mode when:
               </li>
             </ol>
-          </p>
+          </div>
         </div>
         <div class="page-body">
           <p>
@@ -9670,7 +9671,7 @@
     aria-label="Permalink to LCD Unit, 12.1 SVGA (P N 29H9226 ASM P N 73H6599)">#</a>
         </h3>
         <div class="callouts">
-          <p class="callout">
+          <div class="callout">
             <strong>Note:</strong>
             <ol>
               <li>
@@ -9683,7 +9684,7 @@
                  Be careful not to break the latches.
               </li>
             </ol>
-          </p>
+          </div>
           <p class="callout">
             <strong>Note:</strong> Make sure you use the correct screw when replacing.
           </p>
@@ -10070,7 +10071,7 @@
     aria-label="Permalink to LCD Unit, 10.4 VGA (P N 46H5355)">#</a>
         </h3>
         <div class="callouts">
-          <p class="callout">
+          <div class="callout">
             <strong>Note:</strong>
             <ol>
               <li>
@@ -10083,7 +10084,7 @@
                  Be careful not to break the latches.
               </li>
             </ol>
-          </p>
+          </div>
           <p class="callout">
             <strong>Note:</strong> Make sure you use the correct screw when replacing.
           </p>
@@ -10276,7 +10277,7 @@
     aria-label="Permalink to LCD Unit, 11.3 DSTN (P N 39H6232)">#</a>
         </h3>
         <div class="callouts">
-          <p class="callout">
+          <div class="callout">
             <strong>Note:</strong>
             <ol>
               <li>
@@ -10289,7 +10290,7 @@
                  Be careful not to break the latches.
               </li>
             </ol>
-          </p>
+          </div>
           <p class="callout">
             <strong>Note:</strong> Make sure you use the correct screw when replacing.
           </p>
@@ -10833,7 +10834,7 @@
         </div>
       </article>
     </section>
-  </main>
+  </div>
 </div>
 {% endraw %}
 {% endblock %}

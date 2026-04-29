@@ -9,6 +9,10 @@ Invariants checked (per page):
   E3  Every TOC link text matches its target article's cleaned heading text.
   E4  No TOC id matches a known legacy/model-suffixed pattern.
   E5  Every intra-page <a href="#x"> in the body resolves to an article id.
+    E6  The template does not nest a second <main> inside base.html's <main>.
+    E7  Block content is not nested inside a callout paragraph.
+    E8  The browser-title block contains text only.
+    E9  The displayed section count matches the extracted article count.
 """
 from __future__ import annotations
 import argparse
@@ -55,13 +59,69 @@ def _heading_text(article) -> str:
     return clean_heading_text(hcopy.get_text(" ", strip=True))
 
 
+def _line_number(text: str, offset: int) -> int:
+    return text.count("\n", 0, offset) + 1
+
+
+def _template_checks(path: Path, text: str, article_count: int) -> list[str]:
+    errors: list[str] = []
+
+    main_match = re.search(r"<main\b[^>]*\bclass=[\"'][^\"']*\bmt-doc\b", text, re.IGNORECASE)
+    if main_match:
+        errors.append(
+            f"{path.name}:{_line_number(text, main_match.start())}: "
+            "E6 nested <main class='mt-doc'>; base.html already provides <main>"
+        )
+
+    callout_pattern = re.compile(
+        r"<p\b[^>]*\bclass=[\"'][^\"']*\bcallout\b[^\"']*[\"'][^>]*>"
+        r"(?:(?!</p>).)*<(?:ul|ol|div|table)\b",
+        re.IGNORECASE | re.DOTALL,
+    )
+    for match in callout_pattern.finditer(text):
+        errors.append(
+            f"{path.name}:{_line_number(text, match.start())}: "
+            "E7 block content nested inside <p class='callout'>"
+        )
+
+    title_match = re.search(r"{%\s*block\s+title\s*%}(.*?){%\s*endblock\s*%}", text, re.DOTALL)
+    if title_match and re.search(r"<[^>]+>", title_match.group(1)):
+        errors.append(
+            f"{path.name}:{_line_number(text, title_match.start(1))}: "
+            "E8 HTML markup in browser-title block"
+        )
+
+    header_match = re.search(
+        r"<header\b[^>]*\bclass=[\"'][^\"']*\bmt-header\b[^\"']*[\"'][^>]*>(.*?)</header>",
+        text,
+        re.IGNORECASE | re.DOTALL,
+    )
+    count_match = re.search(r"\b(\d+)\s+sections?\b", header_match.group(1)) if header_match else None
+    if count_match and int(count_match.group(1)) != article_count:
+        errors.append(
+            f"{path.name}:{_line_number(text, count_match.start())}: E9 displayed section count "
+            f"{count_match.group(1)} does not match {article_count} extracted articles"
+        )
+
+    return errors
+
+
+def heading_outline(path: Path) -> list[str]:
+    text = path.read_text(encoding="utf-8")
+    soup = BeautifulSoup(text, "html.parser")
+    outline: list[str] = []
+    for heading in soup.find_all(re.compile(r"^h[1-6]$")):
+        outline.append(f"H{heading.name[1]} {clean_heading_text(heading.get_text(' ', strip=True))}")
+    return outline
+
+
 def check_file(path: Path) -> list[str]:
     text = path.read_text(encoding="utf-8")
     if "{% raw %}" not in text or "{% endraw %}" not in text:
         return [f"{path.name}: missing {{% raw %}} block"]
     _, inner, _ = _split_raw_block(text)
     soup = BeautifulSoup(inner, "html.parser")
-    errors: list[str] = []
+    errors = _template_checks(path, text, len(soup.find_all("article", class_="doc-section")))
 
     articles = soup.find_all("article", class_="doc-section")
     article_ids: list[str] = []
@@ -119,6 +179,11 @@ def check_file(path: Path) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("files", nargs="*", help="restrict to specific file basenames")
+    p.add_argument(
+        "--outline",
+        action="store_true",
+        help="print each page's heading hierarchy before validation results",
+    )
     args = p.parse_args(argv)
 
     paths = sorted(PARTS_DIR.glob("*.html"))
@@ -129,6 +194,10 @@ def main(argv: list[str] | None = None) -> int:
     total_err = 0
     files_with_err = 0
     for path in paths:
+        if args.outline:
+            print(f"\n{path}:")
+            for heading in heading_outline(path):
+                print(f"  {heading}")
         errs = check_file(path)
         if errs:
             files_with_err += 1

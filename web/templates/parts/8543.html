@@ -3,7 +3,7 @@
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -83,18 +83,18 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <img class="mt-header-image" src="/static/images/ibm-ps2-l40sx.png" alt="IBM PS/2 L40 SX">
           <span class="mt-cat">Pre-ThinkPad IBM Portables</span>
           <h1>IBM L40 SX</h1>
           <p class="mt-sub">
             Machine Type <strong>8543</strong>
-            · 1991    · 26 sections
+            · 1991    · 24 sections
           </p>
           <p class="mt-blurb">IBM PS/2 L40 SX - the laptop that immediately predates the ThinkPad line.</p>
           <div class="mt-docs">
-            <h3>Related Documents</h3>
+            <h2>Related Documents</h2>
             <ul>
               <li>
                 <a href="/static/pdf/ibm-ps2modell40sx.pdf">IBM PS/2 Model L40SX</a>
@@ -105,6 +105,7 @@
             </ul>
           </div>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -1933,7 +1934,7 @@
           </div>
         </article>
       </section>
-    </main>
+    </div>
   </div>
 {% endraw %}
 {% endblock %}

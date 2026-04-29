@@ -1,11 +1,9 @@
 {% extends "base.html" %}
-{% block title %}
-  ThinkPad 380 / 385 (MT 2635) – EPRM Service Reference
-{% endblock %}
+{% block title %}ThinkPad 380 / 385 (MT 2635) – EPRM Service Reference{% endblock %}
 {% block content %}
   {% if related_pdfs %}
     <aside class="related-pdfs">
-      <h2>Related Service Manuals &amp; Brochures</h2>
+      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
       <ul>
         {% for d in related_pdfs %}
           <li>
@@ -95,7 +93,7 @@
           </div>
         </nav>
       </aside>
-      <main class="mt-doc">
+      <div class="mt-doc">
         <header class="mt-header">
           <span class="mt-cat">ThinkPad Laptops</span>
           <h1>
@@ -103,13 +101,13 @@
           </h1>
           <p class="mt-sub">
             Machine Type <strong>2635</strong>
-            · <strong>1996</strong>-98    · <strong>100</strong> sections
+            · <strong>1996</strong>-98    · <strong>89</strong> sections
           </p>
           <p class="mt-blurb">
             ThinkPad <strong>380</strong> and <strong>385</strong> series mainstream notebooks.
           </p>
           <div class="mt-docs">
-            <h3>Related Documents</h3>
+            <h2>Related Documents</h2>
             <ul>
               <li>
                 <a href="/static/pdf/38xhmm.pdf">Hardware Maintenance Manual: 38Xhmm</a>
@@ -120,6 +118,7 @@
             </ul>
           </div>
         </header>
+        <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
           <article class="doc-section" id="product-overview">
             <h3 class="doc-section-title">
@@ -3071,7 +3070,7 @@
     aria-label="Permalink to Power Management Features (XD)">#</a>
             </h3>
             <div class="callouts">
-              <p class="callout">
+              <div class="callout">
                 <strong>Note:</strong>
                 <ul>
                   <li>
@@ -3089,7 +3088,7 @@
                      while a communication link is running.
                   </li>
                 </ul>
-              </p>
+              </div>
               <p class="callout">
                 <strong>Note:</strong> The computer cannot enter hibernation mode when the computer is
                 powered with ac power and a communication PC card is used.
@@ -7753,7 +7752,7 @@ for the life of the product.
   </div>
 </article>
 </section>
-</main>
+</div>
 </div>
 {% endraw %}
 {% endblock %}
