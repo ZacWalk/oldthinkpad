@@ -1,0 +1,136 @@
+{
+  "mt": "2630",
+  "model": "ThinkPad 701C / 701CS 'Butterfly'",
+  "year": 1995,
+  "units": "mm",
+  "page": "/parts/2630",
+  "confidence": {
+    "chassis": "published-vs-measured-unreconciled",
+    "lid": "derived-from-screen-size",
+    "featurePlacement": "estimated"
+  },
+  "calibration": {
+    "published": { "width": 245, "depth": 210, "heightClosed": 44 },
+    "measuredStl": {
+      "source": "tmp/models/ibm_tp701_case_bot.stl (polymatt, Printables 894024, CC BY-NC 4.0)",
+      "case_bot": [248.0, 200.0, 32.5],
+      "case_top_body": [248.0, 202.6, 20.8],
+      "case_top_bezel_c": [248.0, 200.5, 13.2],
+      "case_top_bezel_cs": [248.0, 200.5, 13.2]
+    },
+    "note": "Published and measured disagree on depth (210 vs 200) and stack height. Reconciling these is the Tier A calibration step; values below are provisional."
+  },
+  "chassis": {
+    "label": "Base cover assembly",
+    "width": 247,
+    "depth": 205,
+    "height": 40,
+    "cornerRadius": 6,
+    "bevel": 1.6
+  },
+  "lid": {
+    "label": "LCD assembly",
+    "section": "replacing-the-lcd-assembly",
+    "order": 60,
+    "width": 247,
+    "height": 197,
+    "thickness": 13,
+    "cornerRadius": 5,
+    "hingeDrop": 5,
+    "hingeOffset": 9,
+    "defaultAngle": 105,
+    "bezel": { "left": 18, "right": 18, "top": 12, "bottom": 26 },
+    "screen": { "diagonalIn": 10.4, "aspect": [4, 3], "type": "TFT (701C) / DSTN (701CS)" },
+    "variants": {
+      "701C": { "meshRef": "ibm_tp701_case_top_bezel_c.stl" },
+      "701CS": { "meshRef": "ibm_tp701_case_top_bezel_cs.stl" }
+    },
+    "features": [
+      { "id": "lcd-latch", "label": "LCD Latch", "type": "latch", "options": { "width": 16, "height": 5 }, "u": 0.5, "v": 0.02 }
+    ]
+  },
+  "deck": {
+    "palmrestDepth": 50,
+    "keyboard": {
+      "id": "keyboard-assembly",
+      "label": "TrackWrite Keyboard Assembly",
+      "section": "disassembling-the-thinkpad-701c-701cs",
+      "order": 30,
+      "width": 292,
+      "keyPitch": 19.05,
+      "clickButtons": 2,
+      "meshRef": "ibm_tp701_case_keyboard_cover.stl",
+      "explode": [0, 1, 0],
+      "distance": 90,
+      "note": "Authored at deployed width (292 mm, full 19.05 mm pitch); the butterfly rig draws the halves inward when the lid closes."
+    }
+  },
+  "mechanisms": [
+    {
+      "type": "butterfly",
+      "driver": "lidAngle",
+      "stowOffset": 24,
+      "stowSlide": 6,
+      "stowRotate": 2.5,
+      "source": "TrackWrite expanding keyboard; deployed 292 mm vs 247 mm chassis"
+    }
+  ],
+  "features": [
+    { "id": "power-jack", "label": "Power Jack", "callout": 1, "view": "left", "section": "system-2", "type": "jack-power", "face": "left", "u": 0.158, "v": 0.5, "placement": "diagram" },
+    { "id": "power-switch", "label": "Power Switch", "callout": 2, "view": "left", "section": "system-2", "type": "switch", "options": { "width": 12, "height": 6 }, "face": "left", "u": 0.256, "v": 0.5, "placement": "diagram" },
+    { "id": "parallel-diskette-connector", "label": "Parallel/Diskette Drive Connector", "callout": 3, "view": "left", "section": "system-2", "type": "port-parallel", "face": "left", "u": 0.503, "v": 0.5, "placement": "diagram" },
+    { "id": "microphone-in-jack", "label": "Microphone-In Jack", "callout": 4, "view": "left", "section": "system-2", "type": "jack-audio", "face": "left", "u": 0.712, "v": 0.5, "placement": "diagram" },
+    { "id": "line-in-jack", "label": "Line-In Jack", "callout": 5, "view": "left", "section": "system-2", "type": "jack-audio", "face": "left", "u": 0.788, "v": 0.5, "placement": "diagram" },
+    { "id": "headphone-jack", "label": "Headphone-/Speaker-Out Jack", "callout": 6, "view": "left", "section": "system-2", "type": "jack-audio", "face": "left", "u": 0.863, "v": 0.5, "placement": "diagram" },
+
+    { "id": "battery-pack-bay", "label": "Battery Pack", "callout": 1, "view": "right", "section": "system-3", "type": "door", "options": { "width": 60, "height": 22 }, "meshRef": "ibm_tp701_battery_cap.stl", "face": "right", "u": 0.128, "v": 0.5, "placement": "diagram" },
+    { "id": "hard-disk-drive-bay", "label": "Hard Disk Drive", "callout": 2, "view": "right", "section": "hard-disk-drive-checkout", "type": "door", "options": { "width": 76, "height": 22 }, "face": "right", "u": 0.437, "v": 0.5, "placement": "diagram" },
+    { "id": "pcmcia-access-port", "label": "PCMCIA Access Port", "callout": 3, "view": "right", "section": "pcmcia-checkout", "type": "pcmcia-slot", "options": { "count": 2 }, "face": "right", "u": 0.79, "v": 0.5, "placement": "diagram" },
+    { "id": "kensington-slot", "label": "Slot for Kensington Lock", "callout": 4, "view": "right", "section": "system-3", "type": "keyhole", "face": "right", "u": 0.948, "v": 0.5, "placement": "diagram" },
+
+    { "id": "rear-latches", "label": "Latches", "callout": 1, "view": "rear", "section": "system-4", "type": "latch", "face": "rear", "u": 0.2, "v": 0.75, "placement": "estimated" },
+    { "id": "system-expansion-connector", "label": "System Expansion Connector", "callout": 2, "view": "rear", "section": "system-4", "type": "port-expansion", "options": { "width": 96, "height": 11 }, "face": "rear", "u": 0.5, "v": 0.45, "placement": "estimated" },
+    { "id": "docking-door", "label": "Docking Door", "callout": 3, "view": "rear", "section": "system-4", "type": "door", "options": { "width": 104, "height": 16 }, "meshRef": "ibm_tp701_case_dock_shield.stl", "face": "rear", "u": 0.5, "v": 0.72, "placement": "estimated" },
+
+    { "id": "status-indicators", "label": "Status Indicators", "callout": 7, "view": "front", "section": "system", "type": "led-panel", "options": { "width": 66, "height": 11, "count": 7 }, "face": "top", "u": 0.5, "v": 0.06, "placement": "estimated" },
+
+    { "id": "ram-cmos-door", "label": "RAM / CMOS Battery Door", "section": "removing-and-replacing-the-so-dimm-card", "type": "door", "options": { "width": 54, "height": 84 }, "meshRef": "ibm_tp701_case_door.stl", "face": "bottom", "u": 0.32, "v": 0.6, "placement": "estimated" },
+    { "id": "sleep-battery-cover", "label": "Sleep Battery Cover", "section": "checking-the-standby-battery", "type": "door", "options": { "width": 24, "height": 24 }, "meshRef": "ibm_tp701_sleepcover.stl", "face": "bottom", "u": 0.7, "v": 0.7, "placement": "estimated" }
+  ],
+  "placementProvenance": {
+    "diagram": "u taken from the callout marker directly beneath the feature in the HMM elevation drawing, via tools/reconcile_parts/placements.py",
+    "uOrigin": "as-drawn",
+    "unverified": "Whether a side view is drawn rear-left or front-left is assumed, not established. Check against a real machine before trusting left/right u values.",
+    "corrected": "An earlier hand-written version of this spec put serial and video connectors on the rear. The 701 has no such ports: its I/O is on the left side per #system-2."
+  },
+  "parts": [
+    { "id": "so-dimm", "name": "SO-DIMM Card", "order": 10, "section": "removing-and-replacing-the-so-dimm-card", "material": "board", "at": [-52, 22, 30], "size": [67, 6, 38], "explode": [0, -1, 0], "distance": 80 },
+    { "id": "pcmcia-cards", "name": "PCMCIA Cards", "order": 20, "section": "removing-pcmcia-cards", "material": "drive", "at": [-58, 16, -30], "size": [54, 10, 86], "explode": [-1, 0, 0], "distance": 120 },
+    { "id": "top-system-board", "name": "Top System Board", "order": 40, "section": "replacing-the-top-system-board", "material": "board", "at": [0, 25, -22], "size": [214, 4, 120], "explode": [0, 1, 0], "distance": 95 },
+    { "id": "microphone-sleeve", "name": "Microphone and Sleeve", "order": 50, "section": "replacing-the-microphone-and-sleeve", "at": [86, 28, -74], "size": [24, 8, 16], "explode": [0, 1, 0], "distance": 70 },
+    { "id": "bottom-system-board", "name": "Bottom System Board", "order": 70, "section": "bottom-system-board", "material": "board", "at": [0, 10, -14], "size": [224, 4, 150], "explode": [0, -1, 0], "distance": 110 }
+  ],
+  "meshLibrary": {
+    "licence": "CC BY-NC 4.0",
+    "attribution": "IBM ThinkPad 701C Full Case by polymatt (Printables 894024); keyboard cover initial model by Karl Buchka",
+    "location": "tmp/models/",
+    "note": "Not yet wired into the generator. Tier A will strip interior shells, decimate and export glTF. Non-commercial use only.",
+    "parts": [
+      "ibm_tp701_case_bot.stl",
+      "ibm_tp701_case_top_body.stl",
+      "ibm_tp701_case_top_bezel_c.stl",
+      "ibm_tp701_case_top_bezel_cs.stl",
+      "ibm_tp701_case_top_latch.stl",
+      "ibm_tp701_case_top_nubs.stl",
+      "ibm_tp701_case_keyboard_cover.stl",
+      "ibm_tp701_case_door.stl",
+      "ibm_tp701_case_dock_shield.stl",
+      "ibm_tp701_sleepcover.stl",
+      "ibm_tp701_battery_cap.stl"
+    ]
+  },
+  "sources": [
+    { "kind": "corpus", "ref": "/parts/2630", "note": "701C / 701CS service reference" },
+    { "kind": "pdf", "ref": "/static/pdf/IBM_ThinkPad_701_HMM.pdf", "note": "701C / 701CS HMM" }
+  ]
+}

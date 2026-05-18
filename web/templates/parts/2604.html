@@ -1,90 +1,103 @@
 {% extends "base.html" %}
 {% block title %}ThinkPad 510Cs (MT 2604) – EPRM Service Reference{% endblock %}
 {% block content %}
-  {% if related_pdfs %}
-    <aside class="related-pdfs">
-      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
-      <ul>
-        {% for d in related_pdfs %}
-          <li>
-            <a href="/static/pdf/{{ d.filename }}" target="_blank" rel="noopener">
-              <span class="pdf-icon">PDF</span>
-              <span>{{ d.title or d.filename }}</span>
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    </aside>
-  {% endif %}
   {% raw %}
     <div class="mt-layout">
       <aside class="mt-toc-side" aria-label="Table of contents">
         <nav class="mt-toc-nav" aria-label="Document contents">
           <p class="mt-toc-heading">Contents</p>
           <div class="toc-block">
-            <p>
-              <a href="#product-overview">Product Overview</a>
-            </p>
+            <p>Overview</p>
+            <ul>
+              <li><a href="#product-overview">Product Overview</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#general-checkout">General Checkout</a>
-            </p>
+            <p>Start Here</p>
+            <ul>
+              <li><a href="#general-checkout">General Checkout</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#advanced-diagnostics-diskette">Advanced Diagnostics Diskette</a>
-            </p>
+            <p>Checkout Procedures</p>
+            <ul>
+              <li><a href="#trackpoint-ii-checkout">TrackPoint II Checkout</a></li>
+              <li><a href="#memory-checkout">Memory Checkout</a></li>
+              <li><a href="#pcmcia-test-card">PCMCIA Test Card</a></li>
+              <li><a href="#checking-the-installed-devices-list">Checking the Installed Devices List</a></li>
+              <li><a href="#starting-the-test">Starting the Test</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#symptom-to-fru-index">Symptom-to-FRU Index</a>
-            </p>
+            <p>Power &amp; Batteries</p>
+            <ul>
+              <li><a href="#power-systems-checkout">Power Systems Checkout</a></li>
+              <li><a href="#power-management-features">Power Management Features</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#numeric-error-codes">Numeric Error Codes</a>
-            </p>
+            <p>Diagnostics</p>
+            <ul>
+              <li><a href="#advanced-diagnostics-diskette">Advanced Diagnostics Diskette</a></li>
+              <li><a href="#loading-the-diagnostics">Loading the Diagnostics</a></li>
+              <li><a href="#power-on-self-test">Power-On Self Test (POST)</a></li>
+              <li><a href="#external-display-self-test">External Display Self-Test</a></li>
+              <li><a href="#accessing-the-diagnostic-tests">Accessing the Diagnostic Tests</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#beep-symptoms">Beep Symptoms</a>
-            </p>
+            <p>Symptom to FRU</p>
+            <ul>
+              <li><a href="#symptom-to-fru-index">Symptom-to-FRU Index</a></li>
+              <li><a href="#displaying-the-error-log">Displaying the Error Log</a></li>
+              <li><a href="#miscellaneous-symptoms">Miscellaneous Symptoms</a></li>
+              <li><a href="#undetermined-problems">Undetermined Problems</a></li>
+              <li><a href="#formatting-the-hard-disk-drive">Formatting the Hard Disk Drive</a></li>
+              <li><a href="#error-log">Error Log</a></li>
+              <li><a href="#creating-the-error-log">Creating the Error Log</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#fru-removals-and-replacements">FRU Removals and Replacements</a>
-            </p>
+            <p>Error Codes</p>
+            <ul>
+              <li><a href="#numeric-error-codes">Numeric Error Codes</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#locations">Locations</a>
-            </p>
+            <p>Beep Symptoms</p>
+            <ul>
+              <li><a href="#beep-symptoms">Beep Symptoms</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#parts-listing">Parts Listing</a>
-            </p>
+            <p>Removals &amp; Replacements</p>
+            <ul>
+              <li><a href="#fru-removals-and-replacements">FRU Removals and Replacements</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#power-systems-checkout">Power Systems Checkout</a>
-            </p>
+            <p>Locations &amp; Diagrams</p>
+            <ul>
+              <li><a href="#locations">Locations</a></li>
+              <li><a href="#thinkpad-510">ThinkPad 510</a></li>
+              <li><a href="#system-board-connectors">System Board Connectors</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#trackpoint-ii-checkout">TrackPoint II Checkout</a>
-            </p>
+            <p>Setup, BIOS &amp; Passwords</p>
+            <ul>
+              <li><a href="#power-on-password-override">Power-On Password Override</a></li>
+              <li><a href="#restoring-the-tp-510-system-files">Restoring the TP 510 System Files</a></li>
+              <li><a href="#setup-options">Setup Options</a></li>
+              <li><a href="#starting-setup">Starting Setup</a></li>
+              <li><a href="#utilities">Utilities</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#memory-checkout">Memory Checkout</a>
-            </p>
-          </div>
-          <div class="toc-block">
-            <p>
-              <a href="#thinkpad-510">ThinkPad 510</a>
-            </p>
+            <p>Parts Catalog</p>
+            <ul>
+              <li><a href="#parts-listing">Parts Listing</a></li>
+            </ul>
           </div>
         </nav>
       </aside>
@@ -96,107 +109,152 @@
             Machine Type <strong>2604</strong>
             · 1994    · 33 sections
           </p>
-          <p class="mt-blurb">Color subnotebook successor to the ThinkPad 500.</p>
+          <p class="mt-blurb">The ThinkPad 510Cs, a colour subnotebook improving on the earlier 500 in performance and display. An external diskette drive and cable shipped with the machine.</p>
+          <div class="mt-docs">
+            <h2>Related Documents</h2>
+            <ul>
+              <li><a href="/static/pdf/tpvol2.pdf" target="_blank" rel="noopener">Hardware Maintenance Manual Volume 2: ThinkPad Computers</a></li>
+              <li><a href="/static/pdf/tpvol1.pdf" target="_blank" rel="noopener">ThinkPad PSREF Volume 1</a></li>
+              <li><a href="/static/pdf/Thinkpad_Online_Reference.pdf" target="_blank" rel="noopener">ThinkPad Reference Manual</a></li>
+            </ul>
+          </div>
         </header>
+        <nav class="mt-triage" aria-label="Where to start">
+          <p class="mt-triage-heading">Start Here</p>
+          <ul class="mt-triage-list">
+            <li><span class="mt-triage-symptom">Not sure where to start</span><a href="#general-checkout">General Checkout</a></li>
+            <li><span class="mt-triage-symptom">Won't power on / no lights</span><a href="#power-systems-checkout">Power Systems Checkout</a></li>
+            <li><span class="mt-triage-symptom">Beeps on startup</span><a href="#beep-symptoms">Beep Symptoms</a></li>
+            <li><span class="mt-triage-symptom">Error code on screen</span><a href="#numeric-error-codes">Numeric Error Codes</a></li>
+            <li><span class="mt-triage-symptom">Blank or faulty display</span><a href="#external-display-self-test">External Display Self-Test</a></li>
+            <li><span class="mt-triage-symptom">Keyboard or TrackPoint fault</span><a href="#trackpoint-ii-checkout">TrackPoint II Checkout</a></li>
+            <li><span class="mt-triage-symptom">Symptom not listed</span><a href="#symptom-to-fru-index">Symptom-to-FRU Index</a></li>
+            <li><span class="mt-triage-symptom">Taking it apart</span><a href="#fru-removals-and-replacements">FRU Removals and Replacements</a></li>
+            <li><span class="mt-triage-symptom">Need a part number</span><a href="#parts-listing">Parts Listing</a></li>
+          </ul>
+        </nav>
         <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
-          <article class="doc-section" id="product-overview">
-            <h3 class="doc-section-title">
-              Product Overview <a class="anchor-link"
-    href="#product-overview"
-    aria-label="Permalink to Product Overview">#</a>
-            </h3>
-            <div class="callouts">
-              <p class="callout">
-                <strong>Note:</strong> An external diskette drive and cable are provided with this model.
-              </p>
-            </div>
-            <div class="page-body">
-              <p class="custom-intro">
-                The ThinkPad 510Cs is a color subnotebook offering improved performance and display capabilities over the earlier 500.
-              </p>
-              <table class="data-table">
+        <article class="doc-section" id="product-overview">
+          <h3 class="doc-section-title">
+            Product Overview <a class="anchor-link"
+          href="#product-overview"
+          aria-label="Permalink to Product Overview">#</a>
+          </h3>
+          <div class="page-body">
+            <p class="custom-intro">
+              What this machine shipped with, from a teardown-level survey and IBM's own product records. Use it to check a candidate machine before ordering parts.
+            </p>
+            <div class="table-scroll">
+              <table class="data-table spec-matrix">
                 <thead>
                   <tr>
-                    <th>Feature</th>
-                    <th>Description</th>
+                    <th scope="col">Spec</th>
+                    <th scope="col">ThinkPad 510CS</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Processor (MHz)</td>
-                    <td>486BL2-50 25/50-MHz</td>
+                    <th scope="row">Processor</th>
+                    <td>CPU Type: Soldered QFP<br />IBM 486BL2 @50MHz</td>
                   </tr>
                   <tr>
-                    <td>Bus Architecture</td>
+                    <th scope="row">Chipset</th>
+                    <td>Western Digital WD8110LV</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bus</th>
                     <td>AT Bus</td>
                   </tr>
                   <tr>
-                    <td>Memory (Standard)</td>
-                    <td>4MB</td>
+                    <th scope="row">Memory</th>
+                    <td>Type: IC DRAM<br />Standard: 4MB<br />Maximum: 20MB</td>
                   </tr>
                   <tr>
-                    <td>Memory (Maximum)</td>
-                    <td>20MB</td>
-                  </tr>
-                  <tr>
-                    <td>CMOS RAM</td>
+                    <th scope="row">CMOS RAM</th>
                     <td>256 bytes</td>
                   </tr>
                   <tr>
-                    <td>Video</td>
-                    <td>VGA (with 1MB VRAM)</td>
+                    <th scope="row">Storage</th>
+                    <td>2.5" IDE<br />Standard: 200MB</td>
                   </tr>
                   <tr>
-                    <td>Diskette Drive</td>
-                    <td>3.5-inch</td>
+                    <th scope="row">Display</th>
+                    <td>7.7" Passive Matrix Color LCD @640x480</td>
                   </tr>
                   <tr>
-                    <td>Hard Drive</td>
-                    <td>200MB, 2.5-inch</td>
+                    <th scope="row">Graphics</th>
+                    <td>Western Digital WD90C24<br />VRAM: 1MB</td>
                   </tr>
                   <tr>
-                    <td>Audio Subsystem</td>
-                    <td>Yes (Standard AT Audio)</td>
+                    <th scope="row">Audio</th>
+                    <td>PC Speaker</td>
                   </tr>
                   <tr>
-                    <td>PCMCIA</td>
-                    <td>One Type-II slot</td>
+                    <th scope="row">Main battery</th>
+                    <td>NiMH</td>
                   </tr>
                   <tr>
-                    <td>Keyboard</td>
-                    <td>TrackPoint II</td>
+                    <th scope="row">CMOS battery</th>
+                    <td>Soldered Lithium Coin Cell</td>
                   </tr>
                   <tr>
-                    <td>ThinkPad MultiPort</td>
-                    <td>
-                      Provides connections for the following options:
-                      <ul>
-                        <li>External Keyboard</li>
-                        <li>External Mouse</li>
-                        <li>External Diskette Drive</li>
-                        <li>External Display</li>
-                        <li>External Serial Device</li>
-                        <li>External Parallel Device</li>
-                      </ul>
-                    </td>
+                    <th scope="row">Power supply</th>
+                    <td>Barrel Jack</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Media drives</th>
+                    <td>None, external FDD supported</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PC Cards</th>
+                    <td>1x PCMCIA Slot (Type II)<br />Ricoh RF5C366C Controller</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Networking</th>
+                    <td>None</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Ports</th>
+                    <td>1x Parallel<br />1x External Floppy<br />1x Port Replicator Connector</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">BIOS</th>
+                    <td>Phoenix</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pointing device</th>
+                    <td>TrackPoint</td>
                   </tr>
                 </tbody>
               </table>
-              <p>
-                <strong>NOTE:</strong>
-                An external diskette drive and cable are provided with this model.
-              </p>
             </div>
-          </article>
+            <details class="model-codes">
+              <summary>IBM model codes &mdash; 3 models of machine type 2604</summary>
+              <table class="data-table">
+                <thead>
+                  <tr><th scope="col">Variant</th><th scope="col">Model codes</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Variant not recorded</th><td>2604-C2A, 2604-C2C, 2604-C2U</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </article>
         </section>
-        <section class="doc-group" id="group-checkout">
-          <article class="doc-section" id="general-checkout">
+        <section class="doc-group" id="group-overview">
+        </section>
+                <section class="doc-group" id="group-overview">
+        </section>
+        <section class="doc-group" id="group-triage">
+<article class="doc-section" id="general-checkout">
             <h3 class="doc-section-title">
               General Checkout <a class="anchor-link"
     href="#general-checkout"
     aria-label="Permalink to General Checkout">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=35" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.35</a></p>
             <div class="callouts">
               <p class="callout">
                 <strong>Note:</strong> The following two steps are important because they prevent programs
@@ -212,7 +270,7 @@
                 The ThinkPad 510Cs is a color subnotebook offering improved performance and display capabilities over the earlier 500.
               </p>
               <p>
-                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+                <a class="img-full" href="/static/images/parts/475600df128f.gif" target="_blank" rel="noopener"><img alt="warn" src="/static/images/parts/475600df128f.gif" /></a> 
                 The Advanced Diagnostics program is shipped on the hard disk drive. An
                 external
                 diskette drive must be attached to the computer to run the diagnostics
@@ -284,6 +342,7 @@ which might affect the diagnostic tests from being loaded into memory.
                    <a href="#undetermined-problems">'Undetermined Problems'</a>.
                 </li>
               </ol>
+              <div class="table-scroll">
               <table class="data-table">
                 <thead>
                   <tr>
@@ -324,6 +383,7 @@ which might affect the diagnostic tests from being loaded into memory.
                   </tr>
                 </tbody>
               </table>
+              </div>
               <p>
                 <strong>NOTE:</strong>
                 For information about diagnostics, error messages, passwords,
@@ -332,13 +392,437 @@ which might affect the diagnostic tests from being loaded into memory.
             </div>
           </article>
         </section>
+        <section class="doc-group" id="group-checkout">
+<article class="doc-section" id="trackpoint-ii-checkout">
+            <h3 class="doc-section-title">
+              TrackPoint II Checkout <a class="anchor-link"
+    href="#trackpoint-ii-checkout"
+    aria-label="Permalink to TrackPoint II Checkout">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=214" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.214</a></p>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> TrackPoint II automatically compensates to adjust
+                 the pointer sensor. This causes the pointer to move slightly on
+                 the screen and then stop. Pointer
+                 movement might occur when
+                 a slight, steady pressure is applied to the TrackPoint II pointer when
+                 the computer is powered-on or running, or
+                 when exceeded temperature range requires re-adjustment.
+              </p>
+            </div>
+            <div class="page-body">
+              <ul>
+                <li>
+                  If the TrackPoint II
+                   does not work, check the configuration.
+                   If the configuration of the TrackPoint II is set to <strong>Disabled</strong> or
+                  <strong>Off</strong>, change it to <strong>Enable</strong> or <strong>On</strong>.
+                </li>
+              </ul>
+              <p>If the problem remains, continue.</p>
+              <p>
+                <strong>NOTE:</strong> TrackPoint II automatically compensates to adjust
+                 the pointer sensor. This causes the pointer to move slightly on
+                 the screen and then stop. Pointer
+                 movement might occur when
+                 a slight, steady pressure is applied to the TrackPoint II pointer when
+                 the computer is powered-on or running, or
+                 when exceeded temperature range requires re-adjustment.
+              </p>
+              <ul>
+                <li>
+                  <p>
+                    If the cursor floats or moves erratically, power-off and disconnect the
+                     mouse. Power-on the computer. If the
+                     problem goes away, replace the mouse. If the problem remains, replace the
+                     keyboard.
+                  </p>
+                </li>
+                <li>
+                  <p>For click button or pointing stick problems:</p>
+                  <ol>
+                    <li>Go to the Easy-Setup screen.</li>
+                    <li>Select an item with the pointing stick.</li>
+                    <li>Press either left or right click button.</li>
+                    <li>Verify that both buttons work correctly.</li>
+                  </ol>
+                  <p>
+                    If the pointing stick or the click button does not work,
+                     do the following.
+                  </p>
+                  <ol>
+                    <li>Reseat the keyboard cables.</li>
+                    <li>Replace the keyboard.</li>
+                    <li>Replace the interposer card (355x, 360x, 750x, 755x).</li>
+                    <li>Replace keyboard control card (720).</li>
+                    <li>Replace the system board.</li>
+                  </ol>
+                </li>
+              </ul>
+            </div>
+          </article>
+<article class="doc-section" id="memory-checkout">
+            <h3 class="doc-section-title">
+              Memory Checkout <a class="anchor-link"
+    href="#memory-checkout"
+    aria-label="Permalink to Memory Checkout">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=36" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.36</a></p>
+            <div class="callouts">
+              <div class="callout ascii-flow">
+                <p>
+                  <strong>Note:</strong> Ignore a <strong>199</strong> error.
+                </p>
+                <ul>
+                  <li>
+                    Press <strong>0 (RUN TESTS ONE TIME)</strong>, then press <strong>Enter</strong>.
+                  </li>
+                  <li>
+                    Press <strong>2 (MEMORY)</strong>, then press <strong>Enter</strong>.
+                  </li>
+                </ul>
+                <p>DID YOU RECEIVE A 2XX ERROR OR FAILURE SYMPTOM?</p>
+                <ul>
+                  <li>
+                    <strong>No:</strong> Go to Step 011
+                  </li>
+                  <li>
+                    <strong>Yes:</strong> Go to Step 003
+                  </li>
+                </ul>
+                <hr />
+                <p>
+                  <strong>Step 011</strong>
+                </p>
+                <p>DID THE SYSTEM CHECKOUT MENU APPEAR AT THE END OF TEST?</p>
+                <ul>
+                  <li>
+                    <strong>No:</strong> You might have a power source problem; go to <a href="#power-systems-checkout">'Power Systems Checkout'</a>.
+                  </li>
+                  <li>
+                    <strong>Yes:</strong> The advanced diagnostics tests finished without detecting a failure. If you suspect an intermittent problem, start an error log. If you need instructions, refer to <a href="#error-log">'Error Log'</a>.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="page-body">
+              <div class="ascii-flow">
+                <p>
+                  <strong>Step 001</strong>
+                </p>
+                <ul>
+                  <li>
+                    Always start with <a href="#general-checkout">'General Checkout'</a>
+                  </li>
+                  <li>
+                    Power-off (<strong>O</strong>) the computer and wait 10 seconds.
+                  </li>
+                  <li>Reseat the DRAM card.</li>
+                  <li>
+                    Run the advanced diagnostics; if necessary refer to <a href="#loading-the-diagnostics">'Loading the Diagnostics'</a>
+                  </li>
+                  <li>Make a note of any error code you receive.</li>
+                </ul>
+                <p>DID YOU RECEIVE A 20X XXXXXXXX XXXXXXXX OR 02XX POST ERROR OR FAILURE SYMPTOM?</p>
+                <ul>
+                  <li>
+                    <strong>No:</strong> Go to Step 006.
+                  </li>
+                  <li>
+                    <strong>Yes:</strong> Go to Step 003.
+                  </li>
+                </ul>
+                <hr />
+                <p>
+                  <strong>Step 003</strong>
+                </p>
+                <p>IS A DRAM CARD INSTALLED?</p>
+                <ul>
+                  <li>
+                    <strong>No:</strong> Replace the system board. Press <strong>Ctrl+Alt+F3</strong> to set the time and date to remove the 16X errors.
+                  </li>
+                  <li>
+                    <strong>Yes:</strong> Replace the DRAM card. If the error remains, replace the system board. Press <strong>Ctrl+Alt+F3</strong> after POST to set the time and date and remove the 16X errors.
+                  </li>
+                </ul>
+                <hr />
+                <p>
+                  <strong>Step 006</strong>
+                </p>
+                <ul>
+                  <li>
+                    If you need to bypass an error, press <strong>Esc</strong> or <strong>F1</strong>.
+                  </li>
+                  <li>
+                    If you cannot continue, you might have a keyboard problem; go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>
+                  </li>
+                </ul>
+                <p>DID THE ADVANCED DIAGNOSTICS MENU APPEAR?</p>
+                <ul>
+                  <li>
+                    <strong>No:</strong> You might have a diskette drive problem; go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>
+                  </li>
+                  <li>
+                    <strong>Yes:</strong>
+                  </li>
+                </ul>
+                <ul>
+                  <li>
+                    Press <strong>0 (SYSTEM CHECKOUT)</strong>, then press <strong>Enter</strong>.
+                  </li>
+                  <li>Follow the screen instructions.</li>
+                </ul>
+                <p>
+                  <strong>NOTE:</strong> Ignore a <strong>199</strong> error.
+                </p>
+                <ul>
+                  <li>
+                    Press <strong>0 (RUN TESTS ONE TIME)</strong>, then press <strong>Enter</strong>.
+                  </li>
+                  <li>
+                    Press <strong>2 (MEMORY)</strong>, then press <strong>Enter</strong>.
+                  </li>
+                </ul>
+                <p>DID YOU RECEIVE A 2XX ERROR OR FAILURE SYMPTOM?</p>
+                <ul>
+                  <li>
+                    <strong>No:</strong> Go to Step 011
+                  </li>
+                  <li>
+                    <strong>Yes:</strong> Go to Step 003
+                  </li>
+                </ul>
+                <hr />
+                <p>
+                  <strong>Step 011</strong>
+                </p>
+                <p>DID THE SYSTEM CHECKOUT MENU APPEAR AT THE END OF TEST?</p>
+                <ul>
+                  <li>
+                    <strong>No:</strong> You might have a power source problem; go to <a href="#power-systems-checkout">'Power Systems Checkout'</a>.
+                  </li>
+                  <li>
+                    <strong>Yes:</strong> The advanced diagnostics tests finished without detecting a failure. If you suspect an intermittent problem, start an error log. If you need instructions, refer to <a href="#error-log">'Error Log'</a>.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+<article class="doc-section" id="pcmcia-test-card">
+            <h3 class="doc-section-title">
+              PCMCIA Test Card <a class="anchor-link"
+    href="#pcmcia-test-card"
+    aria-label="Permalink to PCMCIA Test Card">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=280" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.280</a></p>
+            <div class="page-body">
+              <p>
+                The green LED on the PCMCIA test card lights when the PCMCIA test is
+                running. If the LED does not go on, check that the card is installed
+                correctly by reseating the card. (For the docking station, if it still does
+                not light after reseating, try using another slot for the test.) If the LED
+                still does not go on and the test fails, replace the FRU shown in the
+                diagnostic error code.
+              </p>
+            </div>
+          </article>
+<article class="doc-section" id="checking-the-installed-devices-list">
+            <h3 class="doc-section-title">
+              Checking the Installed Devices List <a class="anchor-link"
+    href="#checking-the-installed-devices-list"
+    aria-label="Permalink to Checking the Installed Devices List">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=56" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.56</a></p>
+            <div class="page-body">
+              <p>
+                If an adapter or device is missing from the Installed
+                Devices list and you are able to add it to the list, do so and continue with
+                the diagnostic tests.
+              </p>
+              <p>
+                If an adapter or device is missing from the installed devices list and you
+                cannot add it to the list, you might have one of the following conditions:
+              </p>
+              <ul>
+                <li>
+                  The diagnostic code for the missing device is not on your Advanced
+                   Diagnostics diskette.
+                </li>
+                <li>
+                  The missing device is a 3.5-Inch External Diskette Drive Adapter, or
+                   another unrecognizable adapter.
+                </li>
+                <li>The missing device is defective.</li>
+                <li>The adapter or device is not an IBM product.</li>
+              </ul>
+              <p>
+                If the number of drives installed in the computer differs from the
+                number
+                shown in the installed devices list, an error can occur during the diagnostic
+                tests. Restart the computer and correct the drive information in the
+                Set Configuration menu before running the diagnostic tests.
+              </p>
+            </div>
+          </article>
+<article class="doc-section" id="starting-the-test">
+                <h3 class="doc-section-title">
+                  Starting the Test <a class="anchor-link"
+    href="#starting-the-test"
+    aria-label="Permalink to Starting the Test">#</a>
+                </h3>
+                <div class="callouts">
+                  <p class="callout">
+                    <strong>Note:</strong> Do not press any keys during the keyboard test.
+                  </p>
+                </div>
+                <div class="page-body">
+                  <ol>
+                    <li>
+                      Press <strong>1</strong> <strong>(RUN TESTS MULTIPLE TIMES)</strong>, then
+                       press <strong>Enter</strong>.
+                    </li>
+                    <li>
+                      Select the device you suspect has a failure,
+                       then press <strong>Enter</strong>.
+                    </li>
+                    <li>
+                      Select the number of times to run the test;
+                       then press <strong>Enter</strong>.
+                    </li>
+                    <li>
+                      Press <strong>N</strong> <strong>(WAIT EACH TIME AN ERROR OCCURS (Y/N)?)</strong>,
+                       then press <strong>Enter</strong>.
+                    </li>
+                    <li>
+                      Follow any instructions on the display
+                       and select all available tests.
+                      <p><strong>NOTE:</strong> Do not press any keys during the keyboard test.</p>
+                    </li>
+                    <li>
+                      To end <strong>(RUN TEST CONTINUOUSLY)</strong>, press and hold
+     <strong>Ctrl</strong>; then press <strong>Pause</strong>. The computer
+      completes testing and returns to the Installed Devices menu.
+                    </li>
+                  </ol>
+                </div>
+              </article>
+        </section>
+        <section class="doc-group" id="group-power">
+<article class="doc-section" id="power-systems-checkout">
+            <h3 class="doc-section-title">
+              Power Systems Checkout <a class="anchor-link"
+    href="#power-systems-checkout"
+    aria-label="Permalink to Power Systems Checkout">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=39" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.39</a></p>
+            <div class="page-body">
+              <p>To check the system power, do the following.</p>
+              <ol>
+                <li>Power-off the computer.</li>
+                <li>Remove the battery from the computer.</li>
+                <li>
+                  Check the battery voltage. The voltage should be a minimum of 10.8
+                   Vdc. If the voltage is not correct, try recharging the battery
+                   pack. If the voltage is correct, continue with the next step to
+                   test the AC adapter voltage.
+                </li>
+                <li>Unplug the AC adapter from the computer.</li>
+                <li>Measure the voltage at the points shown.</li>
+              </ol>
+              <p>
+                <a class="img-full" href="/static/images/parts/137faac069af.gif" target="_blank" rel="noopener"><img alt="d2na0705" src="/static/images/parts/137faac069af.gif" /></a> 
+              </p>
+              <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Vdc</th>
+                    <th>+ Lead</th>
+                    <th>- Lead</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>+16.6</td>
+                    <td>2</td>
+                    <td>1</td>
+                  </tr>
+                </tbody>
+              </table>
+              </div>
+              <p>
+                If the voltage <strong>is not</strong> correct, replace the AC adapter.
+              </p>
+              <p>
+                If the voltage <strong>is</strong> correct, go to <a href="#undetermined-problems">'Undetermined Problems'</a>.
+              </p>
+            </div>
+          </article>
+<article class="doc-section" id="power-management-features">
+            <h3 class="doc-section-title">
+              Power Management Features <a class="anchor-link"
+    href="#power-management-features"
+    aria-label="Permalink to Power Management Features">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=43" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.43</a></p>
+            <div class="page-body">
+              <p>
+                Press <strong>Func+F3</strong> to select Power Management setup (any time
+                after the computer is powered-on).
+              </p>
+              <p>
+                <a class="img-full" href="/static/images/parts/475600df128f.gif" target="_blank" rel="noopener"><img alt="warn" src="/static/images/parts/475600df128f.gif" /></a> 
+                Before using the power saving features, be sure to read and observe the
+                following precautions:
+              </p>
+              <ul>
+                <li>
+                  <p>
+                    If you enter Suspend or Hibernate mode with a diskette inserted in
+                     the diskette drive, the same diskette must be installed in the drive
+                     before attempting to resume normal operation.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    If you enter Suspend or Hibernate mode with a PCMCIA
+                     card inserted in the PCMCIA slot, the same PCMCIA card must be installed
+                     in the slot before attempting to resume normal operation.
+                  </p>
+                  <p>
+                    Hibernate mode does not save/restore the status of PCMCIA cards. When
+                     you resume normal operation from Hibernate mode, the PCMCIA card is no
+                     longer configured and will not be recognized by the computer.
+                  </p>
+                  <ul>
+                    <li>
+                      If the computer is connected to a Local Area Network (LAN) that
+                       periodically polls for station activity, the LAN-connection might be
+                       terminated while the computer is in Suspend or Hibernate mode. Any further
+                       attempt to access the network results in a brief delay and the computer
+                       appears to hang (up to 1 minute, depending on the network). After the
+                       delay, an error is displayed. Follow the instructions on the screen to
+                       restore normal operation.
+                    </li>
+                    <li>
+                      Any software program that was running over the LAN is not re-entered
+                       when you resume normal operation from Hibernate or Suspend modes.
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </section>
         <section class="doc-group" id="group-diagnostics">
-          <article class="doc-section" id="advanced-diagnostics-diskette">
+<article class="doc-section" id="advanced-diagnostics-diskette">
             <h3 class="doc-section-title">
               Advanced Diagnostics Diskette <a class="anchor-link"
     href="#advanced-diagnostics-diskette"
     aria-label="Permalink to Advanced Diagnostics Diskette">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=228" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.228</a></p>
             <div class="page-body">
               <p>
                 The Advanced Diagnostics diskette
@@ -349,12 +833,13 @@ which might affect the diagnostic tests from being loaded into memory.
               </p>
             </div>
           </article>
-          <article class="doc-section" id="loading-the-diagnostics">
+<article class="doc-section" id="loading-the-diagnostics">
             <h3 class="doc-section-title">
               Loading the Diagnostics <a class="anchor-link"
     href="#loading-the-diagnostics"
     aria-label="Permalink to Loading the Diagnostics">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=282" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.282</a></p>
             <div class="callouts">
               <p class="callout">
                 <strong>Note:</strong> Some programs cause the diagnostic tests to give inaccurate results.
@@ -426,14 +911,144 @@ which might affect the diagnostic tests from being loaded into memory.
               </ol>
             </div>
           </article>
+<article class="doc-section" id="power-on-self-test">
+            <h3 class="doc-section-title">
+              Power-On Self Test (POST) <a class="anchor-link"
+    href="#power-on-self-test"
+    aria-label="Permalink to Power-On Self Test (POST)">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=228" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.228</a></p>
+            <div class="page-body">
+              <p>
+                Each time you power-on the computer, the POST is initiated.
+                The POST takes up to 15 seconds
+                to complete, depending on the options installed.
+              </p>
+              <p>
+                The POST checks the following: system board,
+                memory, display, keyboard, hard disk drive,
+                parallel port, and serial port.
+              </p>
+              <p>
+                To start the POST, power-on the computer. You hear one short beep
+                when the POST successfully ends.
+              </p>
+              <p>
+                If the POST cannot be completed successfully, an invalid configuration
+                error message appears. If <strong>F1</strong> is pressed, the system
+                bypasses the error and attempts to complete POST. Press <strong>F1</strong> to
+                continue or Press <strong>F2</strong> to go to Setup.
+              </p>
+            </div>
+          </article>
+<article class="doc-section" id="external-display-self-test">
+            <h3 class="doc-section-title">
+              External Display Self-Test <a class="anchor-link"
+    href="#external-display-self-test"
+    aria-label="Permalink to External Display Self-Test">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=480" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.480</a></p>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> Before you replace a display, check the following list to see if it is
+                connected correctly.
+              </p>
+              <p class="callout">
+                <strong>Note:</strong> The location of the test margin varies with the type of display. The
+                 test margin might be on the top, bottom, or one or both sides.
+              </p>
+            </div>
+            <div class="page-body">
+              <p>
+                If the display problem occurs only when using an external display, use the
+                following instructions to correct the problem.
+              </p>
+              <p>
+                <strong>Note:</strong>
+                Before you replace a display, check the following list to see if it is
+                connected correctly.
+              </p>
+              <ul>
+                <li>
+                  8506 and 8508 displays must be connected to an Image Adapter/A or an
+                   Image-I Adapter/A.
+                </li>
+                <li>63XX and 85XX systems support either 63XX or 85XX displays.</li>
+                <li>85XX systems with an XGA-2 adapter support 95XX displays.</li>
+                <li>95XX systems support either 63XX, 85XX, or 95XX displays.</li>
+                <li>ThinkPad models support either 85XX or 95XX displays.</li>
+              </ul>
+              <p>
+                If the screen is rolling, replace the display assembly. If that
+                does not correct the problem, replace
+                FRUs in the following order until the problem goes away:
+              </p>
+              <ol>
+                <li>Video card</li>
+                <li>Display adapter (any type)</li>
+                <li>System board</li>
+                <li>Bus adapter (if used)</li>
+              </ol>
+              <p>If the screen is not rolling, run the display self-test as follows:</p>
+              <ol>
+                <li>Power-off the computer and display.</li>
+                <li>Disconnect the display signal cable.</li>
+                <li>Power-on the display.</li>
+                <li>Set the contrast to its maximum position.</li>
+                <li>Set the brightness control to the center detent position.</li>
+              </ol>
+              <p>Check for the following conditions:</p>
+              <ul>
+                <li>
+                  You should be able to vary the screen intensity by adjusting the contrast
+                   and brightness controls.
+                </li>
+                <li>
+                  The screen should be white or light gray,
+                   with a black margin (test margin) on the screen. NOTE: The location of the test margin varies with the type of display. The
+                   test margin might be on the top, bottom, or one or both sides.
+                </li>
+              </ul>
+              <p>
+                If you do not see a test margin on the screen, replace the
+                display. If there is a test margin on the screen, replace the system board.
+              </p>
+              <p>On ThinkPad Models 700, 700C, 720C, 720C, do the following:</p>
+              <ol>
+                <li>Video card</li>
+                <li>System board</li>
+              </ol>
+            </div>
+          </article>
+<article class="doc-section" id="accessing-the-diagnostic-tests">
+                <h3 class="doc-section-title">
+                  Accessing the Diagnostic Tests <a class="anchor-link"
+    href="#accessing-the-diagnostic-tests"
+    aria-label="Permalink to Accessing the Diagnostic Tests">#</a>
+                </h3>
+                <div class="page-body">
+                  <p>
+                    To access diagnostic tests from the SELECT AN OPTION Menu, do the
+                    following.
+                  </p>
+                  <ol>
+                    <li>Select 0 (SYSTEM CHECKOUT) , then press Enter .</li>
+                    <li>At the Installed Devices menu, press ( Y ), then press Enter .</li>
+                    <li>The SYSTEM CHECKOUT menu is then displayed.</li>
+                    <li>Select 0 or 1 from the SYSTEM CHECKOUT menu.</li>
+                    <li>Select the device to be tested.</li>
+                  </ol>
+                </div>
+              </article>
         </section>
         <section class="doc-group" id="group-symptom_to_fru">
-          <article class="doc-section" id="symptom-to-fru-index">
+<article class="doc-section" id="symptom-to-fru-index">
             <h3 class="doc-section-title">
               Symptom-to-FRU Index <a class="anchor-link"
     href="#symptom-to-fru-index"
     aria-label="Permalink to Symptom-to-FRU Index">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=44" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.44</a></p>
             <div class="callouts">
               <p class="callout">
                 <strong>Note:</strong> For IBM devices not supported by the ThinkPad diagnostic code, refer
@@ -457,15 +1072,354 @@ which might affect the diagnostic tests from being loaded into memory.
               </p>
             </div>
           </article>
+<article class="doc-section" id="displaying-the-error-log">
+            <h3 class="doc-section-title">
+              Displaying the Error Log <a class="anchor-link"
+    href="#displaying-the-error-log"
+    aria-label="Permalink to Displaying the Error Log">#</a>
+            </h3>
+            <div class="page-body">
+              <ol>
+                <li>
+                  Depending on the options installed in the
+                   computer, questions about attached devices might
+                   appear on the display. Answer as required; then press Enter .
+                </li>
+                <li>
+                  Press Y or N (IS THE LIST CORRECT (Y/N)?) , then
+                   press Enter .
+                </li>
+                <li>
+                  Press 2 (LOG UTILITIES) , then
+                   press Enter .
+                </li>
+                <li>
+                  Press 2 (DISPLAY LOG) , then
+                   press Enter .
+                </li>
+                <li>
+                  Press A (ENTER THE DRIVE ID FOR ERROR LOG?) ,
+                   then press Enter .
+                </li>
+                <li>
+                  If no errors occurred, the Log Utilities menu
+                   appears. If errors are displayed, go to 'Symptom-to-FRU Index' .
+                </li>
+              </ol>
+            </div>
+          </article>
+<article class="doc-section" id="miscellaneous-symptoms">
+            <h3 class="doc-section-title">
+              Miscellaneous Symptoms <a class="anchor-link"
+    href="#miscellaneous-symptoms"
+    aria-label="Permalink to Miscellaneous Symptoms">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=99" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.99</a></p>
+            <div class="page-body">
+              <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>
+                      <strong>Symptom/Error</strong>
+                    </th>
+                    <th>FRU/Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Blank screen</td>
+                    <td>
+                      1. <strong>Battery</strong>
+                      <br />
+                      2. AC Adapter
+                      <br />
+                      3. DRAM Card
+                      <br />
+                      4. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Display problems (For external displays, see
+                      <a href="#external-display-self-test">'External Display Self-Test'</a>
+                      before replacing FRUs.)
+                    </td>
+                    <td>
+                      1. <strong>External Display, if installed</strong>
+                      <br />
+                      2. External Display Power Cord
+                      <br />
+                      3. LCD Assembly
+                      <br />
+                      4. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>LCD contrast not adjustable</td>
+                    <td>
+                      1. <strong>LCD Assembly</strong>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Keyboard problems</td>
+                    <td>
+                      1. <strong>Reseat cables</strong>
+                      <br />
+                      2. Keyboard
+                      <br />
+                      3. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Mouse problems</td>
+                    <td>
+                      1. <strong>Reseat cable</strong>
+                      <br />
+                      2. Mouse
+                      <br />
+                      3. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Diagnostic tests hang</td>
+                    <td>
+                      1. <strong>Battery</strong>
+                      <br />
+                      2. AC Adapter
+                      <br />
+                      3. DRAM Card
+                      <br />
+                      4. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Blinking cursor only</td>
+                    <td>
+                      1. <strong>Diskette Drive</strong>
+                      <br />
+                      2. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Diskette drive bypassed</td>
+                    <td>
+                      1. <strong>Reseat DASD/Serial Cable</strong>
+                      <br />
+                      2. ThinkPad MultiPort
+                      <br />
+                      3. Diskette Drive
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Cannot read diskette</td>
+                    <td>
+                      1. <strong>Diskette Drive</strong>
+                      <br />
+                      2. Diskette Drive Cable
+                      <br />
+                      3. Diskette
+                      <br />
+                      4. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Hard disk drive problem</td>
+                    <td>
+                      1. <strong>Hard Disk Drive</strong>
+                      <br />
+                      2. Hard Disk Drive Cable
+                      <br />
+                      3. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Printer problem</td>
+                    <td>
+                      1. <strong>Check Configuration</strong>
+                      <br />
+                      2. ThinkPad MultiPort
+                      <br />
+                      3. Parallel Port
+                      <br />
+                      4. System Board
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Communication or plotter problem</td>
+                    <td>
+                      1. <strong>Check Configuration</strong>
+                      <br />
+                      2. ThinkPad MultiPort
+                      <br />
+                      3. Serial Port
+                      <br />
+                      4. PCMCIA Device
+                      <br />
+                      5. System Board
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              </div>
+            </div>
+          </article>
+<article class="doc-section" id="undetermined-problems">
+            <h3 class="doc-section-title">
+              Undetermined Problems <a class="anchor-link"
+    href="#undetermined-problems"
+    aria-label="Permalink to Undetermined Problems">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=52" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.52</a></p>
+            <div class="page-body">
+              <p>
+                If you have not already done so, go to <a href="#power-systems-checkout">'Power Systems Checkout'</a> and check the
+                AC adapter and battery voltages.
+              </p>
+              <p>
+                If the AC adapter and battery voltages are correct and the
+                problem remains, do the following.
+              </p>
+              <ol>
+                <li>Power-off the computer.</li>
+                <li>
+                  <p>Remove or disconnect one of the following devices:</p>
+                  <ul>
+                    <li>Any external device or cable</li>
+                    <li>Any PCMCIA device</li>
+                  </ul>
+                  <ul>
+                    <li>Power-on the computer.</li>
+                    <li>
+                      If the symptom remains, repeat steps 1, 2, and 3 until you find
+                       the failing adapter or device.
+                    </li>
+                    <li>If the problem remains, replace the Power Card.</li>
+                    <li>If this does not solve the problem, replace the system board.</li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+          </article>
+<article class="doc-section" id="formatting-the-hard-disk-drive">
+            <h3 class="doc-section-title">
+              Formatting the Hard Disk Drive <a class="anchor-link"
+    href="#formatting-the-hard-disk-drive"
+    aria-label="Permalink to Formatting the Hard Disk Drive">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=229" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.229</a></p>
+            <div class="page-body">
+              <p>
+                Hard disk drives normally contain tracks in excess of their
+                stated capacity to allow for defective tracks. The user is notified by
+                a diagnostic message when the defect limit has been
+                reached and service is recommended.
+              </p>
+              <p>
+                <strong>The Advanced Diagnostics Format program is
+                  different from the operating system format
+                program.</strong>
+              </p>
+              <p>
+                <a class="img-full" href="/static/images/parts/475600df128f.gif" target="_blank" rel="noopener"><img alt="warn" src="/static/images/parts/475600df128f.gif" /></a> 
+                All data on the selected hard disk drive is
+                destroyed during a format operation or surface analysis.
+              </p>
+              <p>
+                Before the customer can transfer information from the
+                backup diskettes to the hard disk drive,
+                the hard disk drive must be formatted using the operating system
+                format program. Have the customer refer to the operating system manual
+                for a description of the hard disk preparation commands.
+              </p>
+              <p>
+                After formatting the hard disk drive, copy the System files from the
+                Advanced Diagnostics diskette to the hard disk drive.
+              </p>
+            </div>
+          </article>
+<article class="doc-section" id="error-log">
+            <h3 class="doc-section-title">
+              Error Log <a class="anchor-link"
+    href="#error-log"
+    aria-label="Permalink to Error Log">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=55" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.55</a></p>
+            <div class="callouts">
+              <p class="callout">
+                <strong>Note:</strong> The errors must be logged to a diskette drive or to a printer.
+                If recording errors on a diskette, use a copy of
+                the Advanced Diagnostics diskette that is not write-protected.
+                <strong>Do not run any diskette tests
+                  when logging to a diskette drive</strong>.
+                  <strong>Do not run a parallel port test when logging to a printer</strong>.
+                </p>
+              </div>
+              <div class="page-body">
+                <p>
+                  Use the following steps to create an
+                  error log, run the diagnostic tests, and
+                  automatically record any error messages in an error log.
+                  This procedure is normally used to diagnose an intermittent problem.
+                </p>
+                <p>
+                  <strong>NOTE:</strong>
+                  The errors must be logged to a diskette drive or to a printer.
+                  If recording errors on a diskette, use a copy of
+                  the Advanced Diagnostics diskette that is not write-protected.
+                  <strong>Do not run any diskette tests
+                    when logging to a diskette drive</strong>.
+                    <strong>Do not run a parallel port test when logging to a printer</strong>.
+                  </p>
+                </div>
+              </article>
+<article class="doc-section" id="creating-the-error-log">
+                <h3 class="doc-section-title">
+                  Creating the Error Log <a class="anchor-link"
+    href="#creating-the-error-log"
+    aria-label="Permalink to Creating the Error Log">#</a>
+                </h3>
+                <div class="page-body">
+                  <ol>
+                    <li>Insert the Advanced Diagnostics diskette into the diskette drive.</li>
+                    <li>Press 0 (SYSTEM CHECKOUT) , then press Enter .</li>
+                    <li>
+                      Depending on the options installed in the
+                       computer, questions about attached devices might
+                       appear on the display. Answer as required; then press Enter .
+                    </li>
+                    <li>
+                      Press Y or N (IS THE LIST
+                       CORRECT (Y/N)?) , then press Enter .
+                    </li>
+                    <li>Press 2 (LOG UTILITIES) , then press Enter .</li>
+                    <li>Press 0 (START ERROR LOG) , then press Enter .</li>
+                    <li>
+                      Press 0 or 1 (LOG TO DISKETTE, OR PRINTER
+                       (0/1)?) , then press Enter .
+                    </li>
+                    <li>
+                      If you are logging to diskette,
+                       press A (ENTER THE DRIVE ID FOR ERROR LOG?) ,
+                       then press Enter .
+                    </li>
+                    <li>Press 9 (END LOG UTILITIES) , then press Enter .</li>
+                  </ol>
+                </div>
+              </article>
         </section>
         <section class="doc-group" id="group-error_codes">
-          <article class="doc-section" id="numeric-error-codes">
+<article class="doc-section" id="numeric-error-codes">
             <h3 class="doc-section-title">
               Numeric Error Codes <a class="anchor-link"
     href="#numeric-error-codes"
     aria-label="Permalink to Numeric Error Codes">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=45" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.45</a></p>
             <div class="page-body">
+              <div class="table-scroll">
               <table class="data-table">
                 <thead>
                   <tr>
@@ -644,17 +1598,20 @@ which might affect the diagnostic tests from being loaded into memory.
                   </tr>
                 </tbody>
               </table>
+              </div>
             </div>
           </article>
         </section>
         <section class="doc-group" id="group-beep_symptoms">
-          <article class="doc-section" id="beep-symptoms">
+<article class="doc-section" id="beep-symptoms">
             <h3 class="doc-section-title">
               Beep Symptoms <a class="anchor-link"
     href="#beep-symptoms"
     aria-label="Permalink to Beep Symptoms">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=48" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.48</a></p>
             <div class="page-body">
+              <div class="table-scroll">
               <table class="data-table">
                 <thead>
                   <tr>
@@ -739,19 +1696,21 @@ which might affect the diagnostic tests from being loaded into memory.
                   </tr>
                 </tbody>
               </table>
+              </div>
             </div>
           </article>
         </section>
         <section class="doc-group" id="group-removal_replacement">
-          <article class="doc-section" id="fru-removals-and-replacements">
+<article class="doc-section" id="fru-removals-and-replacements">
             <h3 class="doc-section-title">
               FRU Removals and Replacements <a class="anchor-link"
     href="#fru-removals-and-replacements"
     aria-label="Permalink to FRU Removals and Replacements">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=59" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.59</a></p>
             <div class="page-body">
               <p>
-                <img alt="reminpi" src="/static/images/parts/121a8417155c.gif" />
+                <a class="img-full" href="/static/images/parts/121a8417155c.gif" target="_blank" rel="noopener"><img alt="reminpi" src="/static/images/parts/121a8417155c.gif" /></a>
                   <strong>FRU Removals and Replacements</strong>
               </p>
               <p>
@@ -784,7 +1743,7 @@ which might affect the diagnostic tests from being loaded into memory.
                     <strong>Remove Keyboard</strong>
                   </p>
                   <p>
-                    <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+                    <a class="img-full" href="/static/images/parts/475600df128f.gif" target="_blank" rel="noopener"><img alt="warn" src="/static/images/parts/475600df128f.gif" /></a> 
                       Be careful not to scratch the LEDs or LCD display when removing the
                      keyboard
                   </p>
@@ -813,7 +1772,7 @@ which might affect the diagnostic tests from being loaded into memory.
                      and Cable Attached)</strong>
                   </p>
 
-     <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+     <a class="img-full" href="/static/images/parts/475600df128f.gif" target="_blank" rel="noopener"><img alt="warn" src="/static/images/parts/475600df128f.gif" /></a> 
        When removing the bottom cover, be careful not to damage the PCMCIA test
                      card.
 
@@ -856,7 +1815,7 @@ which might affect the diagnostic tests from being loaded into memory.
           </article>
         </section>
         <section class="doc-group" id="group-locations">
-          <article class="doc-section" id="locations">
+<article class="doc-section" id="locations">
             <h3 class="doc-section-title">
               Locations <a class="anchor-link"
     href="#locations"
@@ -876,139 +1835,107 @@ which might affect the diagnostic tests from being loaded into memory.
                 <li>Status Indicator LEDs</li>
               </ol>
               <p>
-                <img alt="d3kb2010" src="/static/images/parts/5bd652bc5f8a.gif" />
+                <a class="img-full" href="/static/images/parts/5bd652bc5f8a.gif" target="_blank" rel="noopener"><img alt="d3kb2010" src="/static/images/parts/5bd652bc5f8a.gif" /></a>
               </p>
             </div>
           </article>
+<article class="doc-section" id="thinkpad-510">
+                <h3 class="doc-section-title">
+                  ThinkPad 510 <a class="anchor-link"
+    href="#thinkpad-510"
+    aria-label="Permalink to ThinkPad 510">#</a>
+                </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=269" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.269</a></p>
+                <div class="page-body">
+                  <p>
+                    <a href="#general-checkout"><strong>General Checkout</strong></a>
+                    <a class="img-full" href="/static/images/parts/e212eca0a2ff.gif" target="_blank" rel="noopener"><img alt="startpi" src="/static/images/parts/e212eca0a2ff.gif" /></a> 
+                  </p>
+                  <p>
+                    <a href="#memory-checkout">Memory Checkout</a>
+                  </p>
+                  <p>
+                    <a href="#power-systems-checkout">Power Systems Checkout</a>
+                  </p>
+                  <p>
+                    <a href="#power-management-features">Power Management Features</a>
+                  </p>
+                  <p>
+                    <a class="img-full" href="/static/images/parts/fb1c5c06ecba.gif" target="_blank" rel="noopener"><img alt="symptpi" src="/static/images/parts/fb1c5c06ecba.gif" /></a>
+                    <a href="#symptom-to-fru-index"><strong>Symptom-to-FRU Index</strong></a>
+                </p>
+                <p>
+                  <a class="img-full" href="/static/images/parts/5a0f17aaeab8.gif" target="_blank" rel="noopener"><img alt="errorpi" src="/static/images/parts/5a0f17aaeab8.gif" /></a>
+                  <a href="#numeric-error-codes"><strong>Numeric Error Codes</strong></a>
+              </p>
+              <p>
+                <a class="img-full" href="/static/images/parts/13d433be6c3c.gif" target="_blank" rel="noopener"><img alt="passpi" src="/static/images/parts/13d433be6c3c.gif" /></a>
+                <a href="#power-on-password-override"><strong>Power-On Password Override</strong></a>
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/3a7aa4aaaac2.gif" target="_blank" rel="noopener"><img alt="specpi" src="/static/images/parts/3a7aa4aaaac2.gif" /></a>
+              <a href="#product-overview"><strong>Product Overview</strong></a>
+          </p>
+          <p>
+            <a class="img-full" href="/static/images/parts/121a8417155c.gif" target="_blank" rel="noopener"><img alt="reminpi" src="/static/images/parts/121a8417155c.gif" /></a>
+            <a href="#fru-removals-and-replacements"><strong>FRU Removals and Replacements</strong></a>
+        </p>
+        <p>
+          <a class="img-full" href="/static/images/parts/23f868e6121e.gif" target="_blank" rel="noopener"><img alt="locpi" src="/static/images/parts/23f868e6121e.gif" /></a>
+          <a href="#locations"><strong>Locations</strong></a>
+      </p>
+      <p>
+        <a class="img-full" href="/static/images/parts/03e8e4754789.gif" target="_blank" rel="noopener"><img alt="boardpi" src="/static/images/parts/03e8e4754789.gif" /></a>
+        <a href="#system-board-connectors"><strong>System Board Connectors</strong></a>
+    </p>
+    <p>
+      <a class="img-full" href="/static/images/parts/1e6b10bc7352.gif" target="_blank" rel="noopener"><img alt="partpi" src="/static/images/parts/1e6b10bc7352.gif" /></a>
+      <a href="#parts-listing"><strong>Parts Listing</strong></a>
+  </p>
+</div>
+</article>
+<article class="doc-section" id="system-board-connectors">
+  <h3 class="doc-section-title">
+    System Board Connectors <a class="anchor-link"
+    href="#system-board-connectors"
+    aria-label="Permalink to System Board Connectors">#</a>
+  </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=293" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.293</a></p>
+  <div class="page-body">
+    <ol>
+      <li>Pointing device connector</li>
+      <li>Hard disk drive connector</li>
+      <li>Keyboard connector</li>
+      <li>LED connector</li>
+      <li>Keyboard connector</li>
+      <li>Parallel port connector</li>
+      <li>Keyboard connector</li>
+      <li>Power card connector</li>
+      <li>LCD color connector</li>
+      <li>PCMCIA connector</li>
+      <li>IC DRAM card connector</li>
+      <li>PAD1 and PAD2</li>
+      <li>Multiport replicator connector</li>
+      <li>LCD power connector</li>
+      <li>LCD data connector</li>
+    </ol>
+    <p>
+      <a class="img-full" href="/static/images/parts/98b576ccbcf9.gif" target="_blank" rel="noopener"><img alt="d3kb2007" src="/static/images/parts/98b576ccbcf9.gif" /></a>
+    </p>
+  </div>
+</article>
         </section>
-        <section class="doc-group" id="group-parts_catalog">
-          <article class="doc-section" id="parts-listing">
-            <h3 class="doc-section-title">
-              Parts Listing <a class="anchor-link"
-    href="#parts-listing"
-    aria-label="Permalink to Parts Listing">#</a>
-            </h3>
-            <div class="page-body">
-              <p>
-                <img alt="d3kb2021" src="/static/images/parts/808043968c12.gif" /> 
-              </p>
-              <p>
-                <img alt="d3kb2201" src="/static/images/parts/cc2b6c14d43b.gif" />
-              </p>
-            </div>
-          </article>
-        </section>
-        <section class="doc-group" id="group-addl-power-and-battery">
-          <article class="doc-section" id="power-systems-checkout">
-            <h3 class="doc-section-title">
-              Power Systems Checkout <a class="anchor-link"
-    href="#power-systems-checkout"
-    aria-label="Permalink to Power Systems Checkout">#</a>
-            </h3>
-            <div class="page-body">
-              <p>To check the system power, do the following.</p>
-              <ol>
-                <li>Power-off the computer.</li>
-                <li>Remove the battery from the computer.</li>
-                <li>
-                  Check the battery voltage. The voltage should be a minimum of 10.8
-                   Vdc. If the voltage is not correct, try recharging the battery
-                   pack. If the voltage is correct, continue with the next step to
-                   test the AC adapter voltage.
-                </li>
-                <li>Unplug the AC adapter from the computer.</li>
-                <li>Measure the voltage at the points shown.</li>
-              </ol>
-              <p>
-                <img alt="d2na0705" src="/static/images/parts/137faac069af.gif" /> 
-              </p>
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Vdc</th>
-                    <th>+ Lead</th>
-                    <th>- Lead</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>+16.6</td>
-                    <td>2</td>
-                    <td>1</td>
-                  </tr>
-                </tbody>
-              </table>
-              <p>
-                If the voltage <strong>is not</strong> correct, replace the AC adapter.
-              </p>
-              <p>
-                If the voltage <strong>is</strong> correct, go to <a href="#undetermined-problems">'Undetermined Problems'</a>.
-              </p>
-            </div>
-          </article>
-          <article class="doc-section" id="power-management-features">
-            <h3 class="doc-section-title">
-              Power Management Features <a class="anchor-link"
-    href="#power-management-features"
-    aria-label="Permalink to Power Management Features">#</a>
-            </h3>
-            <div class="page-body">
-              <p>
-                Press <strong>Func+F3</strong> to select Power Management setup (any time
-                after the computer is powered-on).
-              </p>
-              <p>
-                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
-                Before using the power saving features, be sure to read and observe the
-                following precautions:
-              </p>
-              <ul>
-                <li>
-                  <p>
-                    If you enter Suspend or Hibernate mode with a diskette inserted in
-                     the diskette drive, the same diskette must be installed in the drive
-                     before attempting to resume normal operation.
-                  </p>
-                </li>
-                <li>
-                  <p>
-                    If you enter Suspend or Hibernate mode with a PCMCIA
-                     card inserted in the PCMCIA slot, the same PCMCIA card must be installed
-                     in the slot before attempting to resume normal operation.
-                  </p>
-                  <p>
-                    Hibernate mode does not save/restore the status of PCMCIA cards. When
-                     you resume normal operation from Hibernate mode, the PCMCIA card is no
-                     longer configured and will not be recognized by the computer.
-                  </p>
-                  <ul>
-                    <li>
-                      If the computer is connected to a Local Area Network (LAN) that
-                       periodically polls for station activity, the LAN-connection might be
-                       terminated while the computer is in Suspend or Hibernate mode. Any further
-                       attempt to access the network results in a brief delay and the computer
-                       appears to hang (up to 1 minute, depending on the network). After the
-                       delay, an error is displayed. Follow the instructions on the screen to
-                       restore normal operation.
-                    </li>
-                    <li>
-                      Any software program that was running over the LAN is not re-entered
-                       when you resume normal operation from Hibernate or Suspend modes.
-                    </li>
-                  </ul>
-                </li>
-              </ul>
-            </div>
-          </article>
-          <article class="doc-section" id="power-on-password-override">
+        <section class="doc-group" id="group-setup_config">
+<article class="doc-section" id="power-on-password-override">
             <h3 class="doc-section-title">
               Power-On Password Override <a class="anchor-link"
     href="#power-on-password-override"
     aria-label="Permalink to Power-On Password Override">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=280" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.280</a></p>
             <div class="page-body">
               <p>
-                <img alt="passpi" src="/static/images/parts/13d433be6c3c.gif" />
+                <a class="img-full" href="/static/images/parts/13d433be6c3c.gif" target="_blank" rel="noopener"><img alt="passpi" src="/static/images/parts/13d433be6c3c.gif" /></a>
                   <strong>Power-On Password Override</strong>
               </p>
               <p>To override a password, do the following.</p>
@@ -1044,840 +1971,13 @@ which might affect the diagnostic tests from being loaded into memory.
               </ol>
             </div>
           </article>
-          <article class="doc-section" id="power-on-self-test">
-            <h3 class="doc-section-title">
-              Power-On Self Test (POST) <a class="anchor-link"
-    href="#power-on-self-test"
-    aria-label="Permalink to Power-On Self Test (POST)">#</a>
-            </h3>
-            <div class="page-body">
-              <p>
-                Each time you power-on the computer, the POST is initiated.
-                The POST takes up to 15 seconds
-                to complete, depending on the options installed.
-              </p>
-              <p>
-                The POST checks the following: system board,
-                memory, display, keyboard, hard disk drive,
-                parallel port, and serial port.
-              </p>
-              <p>
-                To start the POST, power-on the computer. You hear one short beep
-                when the POST successfully ends.
-              </p>
-              <p>
-                If the POST cannot be completed successfully, an invalid configuration
-                error message appears. If <strong>F1</strong> is pressed, the system
-                bypasses the error and attempts to complete POST. Press <strong>F1</strong> to
-                continue or Press <strong>F2</strong> to go to Setup.
-              </p>
-            </div>
-          </article>
-        </section>
-        <section class="doc-group" id="group-addl-peripherals-and-add-ons">
-          <article class="doc-section" id="trackpoint-ii-checkout">
-            <h3 class="doc-section-title">
-              TrackPoint II Checkout <a class="anchor-link"
-    href="#trackpoint-ii-checkout"
-    aria-label="Permalink to TrackPoint II Checkout">#</a>
-            </h3>
-            <div class="callouts">
-              <p class="callout">
-                <strong>Note:</strong> TrackPoint II automatically compensates to adjust
-                 the pointer sensor. This causes the pointer to move slightly on
-                 the screen and then stop. Pointer
-                 movement might occur when
-                 a slight, steady pressure is applied to the TrackPoint II pointer when
-                 the computer is powered-on or running, or
-                 when exceeded temperature range requires re-adjustment.
-              </p>
-            </div>
-            <div class="page-body">
-              <ul>
-                <li>
-                  If the TrackPoint II
-                   does not work, check the configuration.
-                   If the configuration of the TrackPoint II is set to <strong>Disabled</strong> or
-                  <strong>Off</strong>, change it to <strong>Enable</strong> or <strong>On</strong>.
-                </li>
-              </ul>
-              <p>If the problem remains, continue.</p>
-              <p>
-                <strong>NOTE:</strong> TrackPoint II automatically compensates to adjust
-                 the pointer sensor. This causes the pointer to move slightly on
-                 the screen and then stop. Pointer
-                 movement might occur when
-                 a slight, steady pressure is applied to the TrackPoint II pointer when
-                 the computer is powered-on or running, or
-                 when exceeded temperature range requires re-adjustment.
-              </p>
-              <ul>
-                <li>
-                  <p>
-                    If the cursor floats or moves erratically, power-off and disconnect the
-                     mouse. Power-on the computer. If the
-                     problem goes away, replace the mouse. If the problem remains, replace the
-                     keyboard.
-                  </p>
-                </li>
-                <li>
-                  <p>For click button or pointing stick problems:</p>
-                  <ol>
-                    <li>Go to the Easy-Setup screen.</li>
-                    <li>Select an item with the pointing stick.</li>
-                    <li>Press either left or right click button.</li>
-                    <li>Verify that both buttons work correctly.</li>
-                  </ol>
-                  <p>
-                    If the pointing stick or the click button does not work,
-                     do the following.
-                  </p>
-                  <ol>
-                    <li>Reseat the keyboard cables.</li>
-                    <li>Replace the keyboard.</li>
-                    <li>Replace the interposer card (355x, 360x, 750x, 755x).</li>
-                    <li>Replace keyboard control card (720).</li>
-                    <li>Replace the system board.</li>
-                  </ol>
-                </li>
-              </ul>
-            </div>
-          </article>
-          <article class="doc-section" id="external-display-self-test">
-            <h3 class="doc-section-title">
-              External Display Self-Test <a class="anchor-link"
-    href="#external-display-self-test"
-    aria-label="Permalink to External Display Self-Test">#</a>
-            </h3>
-            <div class="callouts">
-              <p class="callout">
-                <strong>Note:</strong> Before you replace a display, check the following list to see if it is
-                connected correctly.
-              </p>
-              <p class="callout">
-                <strong>Note:</strong> The location of the test margin varies with the type of display. The
-                 test margin might be on the top, bottom, or one or both sides.
-              </p>
-            </div>
-            <div class="page-body">
-              <p>
-                If the display problem occurs only when using an external display, use the
-                following instructions to correct the problem.
-              </p>
-              <p>
-                <strong>Note:</strong>
-                Before you replace a display, check the following list to see if it is
-                connected correctly.
-              </p>
-              <ul>
-                <li>
-                  8506 and 8508 displays must be connected to an Image Adapter/A or an
-                   Image-I Adapter/A.
-                </li>
-                <li>63XX and 85XX systems support either 63XX or 85XX displays.</li>
-                <li>85XX systems with an XGA-2 adapter support 95XX displays.</li>
-                <li>95XX systems support either 63XX, 85XX, or 95XX displays.</li>
-                <li>ThinkPad models support either 85XX or 95XX displays.</li>
-              </ul>
-              <p>
-                If the screen is rolling, replace the display assembly. If that
-                does not correct the problem, replace
-                FRUs in the following order until the problem goes away:
-              </p>
-              <ol>
-                <li>Video card</li>
-                <li>Display adapter (any type)</li>
-                <li>System board</li>
-                <li>Bus adapter (if used)</li>
-              </ol>
-              <p>If the screen is not rolling, run the display self-test as follows:</p>
-              <ol>
-                <li>Power-off the computer and display.</li>
-                <li>Disconnect the display signal cable.</li>
-                <li>Power-on the display.</li>
-                <li>Set the contrast to its maximum position.</li>
-                <li>Set the brightness control to the center detent position.</li>
-              </ol>
-              <p>Check for the following conditions:</p>
-              <ul>
-                <li>
-                  You should be able to vary the screen intensity by adjusting the contrast
-                   and brightness controls.
-                </li>
-                <li>
-                  The screen should be white or light gray,
-                   with a black margin (test margin) on the screen. NOTE: The location of the test margin varies with the type of display. The
-                   test margin might be on the top, bottom, or one or both sides.
-                </li>
-              </ul>
-              <p>
-                If you do not see a test margin on the screen, replace the
-                display. If there is a test margin on the screen, replace the system board.
-              </p>
-              <p>On ThinkPad Models 700, 700C, 720C, 720C, do the following:</p>
-              <ol>
-                <li>Video card</li>
-                <li>System board</li>
-              </ol>
-            </div>
-          </article>
-          <article class="doc-section" id="displaying-the-error-log">
-            <h3 class="doc-section-title">
-              Displaying the Error Log <a class="anchor-link"
-    href="#displaying-the-error-log"
-    aria-label="Permalink to Displaying the Error Log">#</a>
-            </h3>
-            <div class="page-body">
-              <ol>
-                <li>
-                  Depending on the options installed in the
-                   computer, questions about attached devices might
-                   appear on the display. Answer as required; then press Enter .
-                </li>
-                <li>
-                  Press Y or N (IS THE LIST CORRECT (Y/N)?) , then
-                   press Enter .
-                </li>
-                <li>
-                  Press 2 (LOG UTILITIES) , then
-                   press Enter .
-                </li>
-                <li>
-                  Press 2 (DISPLAY LOG) , then
-                   press Enter .
-                </li>
-                <li>
-                  Press A (ENTER THE DRIVE ID FOR ERROR LOG?) ,
-                   then press Enter .
-                </li>
-                <li>
-                  If no errors occurred, the Log Utilities menu
-                   appears. If errors are displayed, go to 'Symptom-to-FRU Index' .
-                </li>
-              </ol>
-            </div>
-          </article>
-        </section>
-        <section class="doc-group" id="group-addl-symptoms-and-troubleshooting">
-          <article class="doc-section" id="memory-checkout">
-            <h3 class="doc-section-title">
-              Memory Checkout <a class="anchor-link"
-    href="#memory-checkout"
-    aria-label="Permalink to Memory Checkout">#</a>
-            </h3>
-            <div class="callouts">
-              <div class="callout ascii-flow">
-                <p>
-                  <strong>Note:</strong> Ignore a <strong>199</strong> error.
-                </p>
-                <ul>
-                  <li>
-                    Press <strong>0 (RUN TESTS ONE TIME)</strong>, then press <strong>Enter</strong>.
-                  </li>
-                  <li>
-                    Press <strong>2 (MEMORY)</strong>, then press <strong>Enter</strong>.
-                  </li>
-                </ul>
-                <p>DID YOU RECEIVE A 2XX ERROR OR FAILURE SYMPTOM?</p>
-                <ul>
-                  <li>
-                    <strong>No:</strong> Go to Step 011
-                  </li>
-                  <li>
-                    <strong>Yes:</strong> Go to Step 003
-                  </li>
-                </ul>
-                <hr />
-                <p>
-                  <strong>Step 011</strong>
-                </p>
-                <p>DID THE SYSTEM CHECKOUT MENU APPEAR AT THE END OF TEST?</p>
-                <ul>
-                  <li>
-                    <strong>No:</strong> You might have a power source problem; go to <a href="#power-systems-checkout">'Power Systems Checkout'</a>.
-                  </li>
-                  <li>
-                    <strong>Yes:</strong> The advanced diagnostics tests finished without detecting a failure. If you suspect an intermittent problem, start an error log. If you need instructions, refer to <a href="#error-log">'Error Log'</a>.
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div class="page-body">
-              <div class="ascii-flow">
-                <p>
-                  <strong>Step 001</strong>
-                </p>
-                <ul>
-                  <li>
-                    Always start with <a href="#general-checkout">'General Checkout'</a>
-                  </li>
-                  <li>
-                    Power-off (<strong>O</strong>) the computer and wait 10 seconds.
-                  </li>
-                  <li>Reseat the DRAM card.</li>
-                  <li>
-                    Run the advanced diagnostics; if necessary refer to <a href="#loading-the-diagnostics">'Loading the Diagnostics'</a>
-                  </li>
-                  <li>Make a note of any error code you receive.</li>
-                </ul>
-                <p>DID YOU RECEIVE A 20X XXXXXXXX XXXXXXXX OR 02XX POST ERROR OR FAILURE SYMPTOM?</p>
-                <ul>
-                  <li>
-                    <strong>No:</strong> Go to Step 006.
-                  </li>
-                  <li>
-                    <strong>Yes:</strong> Go to Step 003.
-                  </li>
-                </ul>
-                <hr />
-                <p>
-                  <strong>Step 003</strong>
-                </p>
-                <p>IS A DRAM CARD INSTALLED?</p>
-                <ul>
-                  <li>
-                    <strong>No:</strong> Replace the system board. Press <strong>Ctrl+Alt+F3</strong> to set the time and date to remove the 16X errors.
-                  </li>
-                  <li>
-                    <strong>Yes:</strong> Replace the DRAM card. If the error remains, replace the system board. Press <strong>Ctrl+Alt+F3</strong> after POST to set the time and date and remove the 16X errors.
-                  </li>
-                </ul>
-                <hr />
-                <p>
-                  <strong>Step 006</strong>
-                </p>
-                <ul>
-                  <li>
-                    If you need to bypass an error, press <strong>Esc</strong> or <strong>F1</strong>.
-                  </li>
-                  <li>
-                    If you cannot continue, you might have a keyboard problem; go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>
-                  </li>
-                </ul>
-                <p>DID THE ADVANCED DIAGNOSTICS MENU APPEAR?</p>
-                <ul>
-                  <li>
-                    <strong>No:</strong> You might have a diskette drive problem; go to <a href="#symptom-to-fru-index">'Symptom-to-FRU Index'</a>
-                  </li>
-                  <li>
-                    <strong>Yes:</strong>
-                  </li>
-                </ul>
-                <ul>
-                  <li>
-                    Press <strong>0 (SYSTEM CHECKOUT)</strong>, then press <strong>Enter</strong>.
-                  </li>
-                  <li>Follow the screen instructions.</li>
-                </ul>
-                <p>
-                  <strong>NOTE:</strong> Ignore a <strong>199</strong> error.
-                </p>
-                <ul>
-                  <li>
-                    Press <strong>0 (RUN TESTS ONE TIME)</strong>, then press <strong>Enter</strong>.
-                  </li>
-                  <li>
-                    Press <strong>2 (MEMORY)</strong>, then press <strong>Enter</strong>.
-                  </li>
-                </ul>
-                <p>DID YOU RECEIVE A 2XX ERROR OR FAILURE SYMPTOM?</p>
-                <ul>
-                  <li>
-                    <strong>No:</strong> Go to Step 011
-                  </li>
-                  <li>
-                    <strong>Yes:</strong> Go to Step 003
-                  </li>
-                </ul>
-                <hr />
-                <p>
-                  <strong>Step 011</strong>
-                </p>
-                <p>DID THE SYSTEM CHECKOUT MENU APPEAR AT THE END OF TEST?</p>
-                <ul>
-                  <li>
-                    <strong>No:</strong> You might have a power source problem; go to <a href="#power-systems-checkout">'Power Systems Checkout'</a>.
-                  </li>
-                  <li>
-                    <strong>Yes:</strong> The advanced diagnostics tests finished without detecting a failure. If you suspect an intermittent problem, start an error log. If you need instructions, refer to <a href="#error-log">'Error Log'</a>.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </article>
-          <article class="doc-section" id="miscellaneous-symptoms">
-            <h3 class="doc-section-title">
-              Miscellaneous Symptoms <a class="anchor-link"
-    href="#miscellaneous-symptoms"
-    aria-label="Permalink to Miscellaneous Symptoms">#</a>
-            </h3>
-            <div class="page-body">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>
-                      <strong>Symptom/Error</strong>
-                    </th>
-                    <th>FRU/Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Blank screen</td>
-                    <td>
-                      1. <strong>Battery</strong>
-                      <br />
-                      2. AC Adapter
-                      <br />
-                      3. DRAM Card
-                      <br />
-                      4. System Board
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      Display problems (For external displays, see
-                      <a href="#external-display-self-test">'External Display Self-Test'</a>
-                      before replacing FRUs.)
-                    </td>
-                    <td>
-                      1. <strong>External Display, if installed</strong>
-                      <br />
-                      2. External Display Power Cord
-                      <br />
-                      3. LCD Assembly
-                      <br />
-                      4. System Board
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>LCD contrast not adjustable</td>
-                    <td>
-                      1. <strong>LCD Assembly</strong>
-                      <br />
-                      2. System Board
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Keyboard problems</td>
-                    <td>
-                      1. <strong>Reseat cables</strong>
-                      <br />
-                      2. Keyboard
-                      <br />
-                      3. System Board
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Mouse problems</td>
-                    <td>
-                      1. <strong>Reseat cable</strong>
-                      <br />
-                      2. Mouse
-                      <br />
-                      3. System Board
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Diagnostic tests hang</td>
-                    <td>
-                      1. <strong>Battery</strong>
-                      <br />
-                      2. AC Adapter
-                      <br />
-                      3. DRAM Card
-                      <br />
-                      4. System Board
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Blinking cursor only</td>
-                    <td>
-                      1. <strong>Diskette Drive</strong>
-                      <br />
-                      2. System Board
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Diskette drive bypassed</td>
-                    <td>
-                      1. <strong>Reseat DASD/Serial Cable</strong>
-                      <br />
-                      2. ThinkPad MultiPort
-                      <br />
-                      3. Diskette Drive
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Cannot read diskette</td>
-                    <td>
-                      1. <strong>Diskette Drive</strong>
-                      <br />
-                      2. Diskette Drive Cable
-                      <br />
-                      3. Diskette
-                      <br />
-                      4. System Board
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Hard disk drive problem</td>
-                    <td>
-                      1. <strong>Hard Disk Drive</strong>
-                      <br />
-                      2. Hard Disk Drive Cable
-                      <br />
-                      3. System Board
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Printer problem</td>
-                    <td>
-                      1. <strong>Check Configuration</strong>
-                      <br />
-                      2. ThinkPad MultiPort
-                      <br />
-                      3. Parallel Port
-                      <br />
-                      4. System Board
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Communication or plotter problem</td>
-                    <td>
-                      1. <strong>Check Configuration</strong>
-                      <br />
-                      2. ThinkPad MultiPort
-                      <br />
-                      3. Serial Port
-                      <br />
-                      4. PCMCIA Device
-                      <br />
-                      5. System Board
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
-          <article class="doc-section" id="undetermined-problems">
-            <h3 class="doc-section-title">
-              Undetermined Problems <a class="anchor-link"
-    href="#undetermined-problems"
-    aria-label="Permalink to Undetermined Problems">#</a>
-            </h3>
-            <div class="page-body">
-              <p>
-                If you have not already done so, go to <a href="#power-systems-checkout">'Power Systems Checkout'</a> and check the
-                AC adapter and battery voltages.
-              </p>
-              <p>
-                If the AC adapter and battery voltages are correct and the
-                problem remains, do the following.
-              </p>
-              <ol>
-                <li>Power-off the computer.</li>
-                <li>
-                  <p>Remove or disconnect one of the following devices:</p>
-                  <ul>
-                    <li>Any external device or cable</li>
-                    <li>Any PCMCIA device</li>
-                  </ul>
-                  <ul>
-                    <li>Power-on the computer.</li>
-                    <li>
-                      If the symptom remains, repeat steps 1, 2, and 3 until you find
-                       the failing adapter or device.
-                    </li>
-                    <li>If the problem remains, replace the Power Card.</li>
-                    <li>If this does not solve the problem, replace the system board.</li>
-                  </ul>
-                </li>
-              </ol>
-            </div>
-          </article>
-          <article class="doc-section" id="pcmcia-test-card">
-            <h3 class="doc-section-title">
-              PCMCIA Test Card <a class="anchor-link"
-    href="#pcmcia-test-card"
-    aria-label="Permalink to PCMCIA Test Card">#</a>
-            </h3>
-            <div class="page-body">
-              <p>
-                The green LED on the PCMCIA test card lights when the PCMCIA test is
-                running. If the LED does not go on, check that the card is installed
-                correctly by reseating the card. (For the docking station, if it still does
-                not light after reseating, try using another slot for the test.) If the LED
-                still does not go on and the test fails, replace the FRU shown in the
-                diagnostic error code.
-              </p>
-            </div>
-          </article>
-          <article class="doc-section" id="checking-the-installed-devices-list">
-            <h3 class="doc-section-title">
-              Checking the Installed Devices List <a class="anchor-link"
-    href="#checking-the-installed-devices-list"
-    aria-label="Permalink to Checking the Installed Devices List">#</a>
-            </h3>
-            <div class="page-body">
-              <p>
-                If an adapter or device is missing from the Installed
-                Devices list and you are able to add it to the list, do so and continue with
-                the diagnostic tests.
-              </p>
-              <p>
-                If an adapter or device is missing from the installed devices list and you
-                cannot add it to the list, you might have one of the following conditions:
-              </p>
-              <ul>
-                <li>
-                  The diagnostic code for the missing device is not on your Advanced
-                   Diagnostics diskette.
-                </li>
-                <li>
-                  The missing device is a 3.5-Inch External Diskette Drive Adapter, or
-                   another unrecognizable adapter.
-                </li>
-                <li>The missing device is defective.</li>
-                <li>The adapter or device is not an IBM product.</li>
-              </ul>
-              <p>
-                If the number of drives installed in the computer differs from the
-                number
-                shown in the installed devices list, an error can occur during the diagnostic
-                tests. Restart the computer and correct the drive information in the
-                Set Configuration menu before running the diagnostic tests.
-              </p>
-            </div>
-          </article>
-          <article class="doc-section" id="formatting-the-hard-disk-drive">
-            <h3 class="doc-section-title">
-              Formatting the Hard Disk Drive <a class="anchor-link"
-    href="#formatting-the-hard-disk-drive"
-    aria-label="Permalink to Formatting the Hard Disk Drive">#</a>
-            </h3>
-            <div class="page-body">
-              <p>
-                Hard disk drives normally contain tracks in excess of their
-                stated capacity to allow for defective tracks. The user is notified by
-                a diagnostic message when the defect limit has been
-                reached and service is recommended.
-              </p>
-              <p>
-                <strong>The Advanced Diagnostics Format program is
-                  different from the operating system format
-                program.</strong>
-              </p>
-              <p>
-                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
-                All data on the selected hard disk drive is
-                destroyed during a format operation or surface analysis.
-              </p>
-              <p>
-                Before the customer can transfer information from the
-                backup diskettes to the hard disk drive,
-                the hard disk drive must be formatted using the operating system
-                format program. Have the customer refer to the operating system manual
-                for a description of the hard disk preparation commands.
-              </p>
-              <p>
-                After formatting the hard disk drive, copy the System files from the
-                Advanced Diagnostics diskette to the hard disk drive.
-              </p>
-            </div>
-          </article>
-          <article class="doc-section" id="error-log">
-            <h3 class="doc-section-title">
-              Error Log <a class="anchor-link"
-    href="#error-log"
-    aria-label="Permalink to Error Log">#</a>
-            </h3>
-            <div class="callouts">
-              <p class="callout">
-                <strong>Note:</strong> The errors must be logged to a diskette drive or to a printer.
-                If recording errors on a diskette, use a copy of
-                the Advanced Diagnostics diskette that is not write-protected.
-                <strong>Do not run any diskette tests
-                  when logging to a diskette drive</strong>.
-                  <strong>Do not run a parallel port test when logging to a printer</strong>.
-                </p>
-              </div>
-              <div class="page-body">
-                <p>
-                  Use the following steps to create an
-                  error log, run the diagnostic tests, and
-                  automatically record any error messages in an error log.
-                  This procedure is normally used to diagnose an intermittent problem.
-                </p>
-                <p>
-                  <strong>NOTE:</strong>
-                  The errors must be logged to a diskette drive or to a printer.
-                  If recording errors on a diskette, use a copy of
-                  the Advanced Diagnostics diskette that is not write-protected.
-                  <strong>Do not run any diskette tests
-                    when logging to a diskette drive</strong>.
-                    <strong>Do not run a parallel port test when logging to a printer</strong>.
-                  </p>
-                </div>
-              </article>
-              <article class="doc-section" id="accessing-the-diagnostic-tests">
-                <h3 class="doc-section-title">
-                  Accessing the Diagnostic Tests <a class="anchor-link"
-    href="#accessing-the-diagnostic-tests"
-    aria-label="Permalink to Accessing the Diagnostic Tests">#</a>
-                </h3>
-                <div class="page-body">
-                  <p>
-                    To access diagnostic tests from the SELECT AN OPTION Menu, do the
-                    following.
-                  </p>
-                  <ol>
-                    <li>Select 0 (SYSTEM CHECKOUT) , then press Enter .</li>
-                    <li>At the Installed Devices menu, press ( Y ), then press Enter .</li>
-                    <li>The SYSTEM CHECKOUT menu is then displayed.</li>
-                    <li>Select 0 or 1 from the SYSTEM CHECKOUT menu.</li>
-                    <li>Select the device to be tested.</li>
-                  </ol>
-                </div>
-              </article>
-              <article class="doc-section" id="creating-the-error-log">
-                <h3 class="doc-section-title">
-                  Creating the Error Log <a class="anchor-link"
-    href="#creating-the-error-log"
-    aria-label="Permalink to Creating the Error Log">#</a>
-                </h3>
-                <div class="page-body">
-                  <ol>
-                    <li>Insert the Advanced Diagnostics diskette into the diskette drive.</li>
-                    <li>Press 0 (SYSTEM CHECKOUT) , then press Enter .</li>
-                    <li>
-                      Depending on the options installed in the
-                       computer, questions about attached devices might
-                       appear on the display. Answer as required; then press Enter .
-                    </li>
-                    <li>
-                      Press Y or N (IS THE LIST
-                       CORRECT (Y/N)?) , then press Enter .
-                    </li>
-                    <li>Press 2 (LOG UTILITIES) , then press Enter .</li>
-                    <li>Press 0 (START ERROR LOG) , then press Enter .</li>
-                    <li>
-                      Press 0 or 1 (LOG TO DISKETTE, OR PRINTER
-                       (0/1)?) , then press Enter .
-                    </li>
-                    <li>
-                      If you are logging to diskette,
-                       press A (ENTER THE DRIVE ID FOR ERROR LOG?) ,
-                       then press Enter .
-                    </li>
-                    <li>Press 9 (END LOG UTILITIES) , then press Enter .</li>
-                  </ol>
-                </div>
-              </article>
-              <article class="doc-section" id="starting-the-test">
-                <h3 class="doc-section-title">
-                  Starting the Test <a class="anchor-link"
-    href="#starting-the-test"
-    aria-label="Permalink to Starting the Test">#</a>
-                </h3>
-                <div class="callouts">
-                  <p class="callout">
-                    <strong>Note:</strong> Do not press any keys during the keyboard test.
-                  </p>
-                </div>
-                <div class="page-body">
-                  <ol>
-                    <li>
-                      Press <strong>1</strong> <strong>(RUN TESTS MULTIPLE TIMES)</strong>, then
-                       press <strong>Enter</strong>.
-                    </li>
-                    <li>
-                      Select the device you suspect has a failure,
-                       then press <strong>Enter</strong>.
-                    </li>
-                    <li>
-                      Select the number of times to run the test;
-                       then press <strong>Enter</strong>.
-                    </li>
-                    <li>
-                      Press <strong>N</strong> <strong>(WAIT EACH TIME AN ERROR OCCURS (Y/N)?)</strong>,
-                       then press <strong>Enter</strong>.
-                    </li>
-                    <li>
-                      Follow any instructions on the display
-                       and select all available tests.
-                      <p><strong>NOTE:</strong> Do not press any keys during the keyboard test.</p>
-                    </li>
-                    <li>
-                      To end <strong>(RUN TEST CONTINUOUSLY)</strong>, press and hold
-     <strong>Ctrl</strong>; then press <strong>Pause</strong>. The computer
-      completes testing and returns to the Installed Devices menu.
-                    </li>
-                  </ol>
-                </div>
-              </article>
-            </section>
-            <section class="doc-group" id="group-addl-mechanical-and-diagrams">
-              <article class="doc-section" id="thinkpad-510">
-                <h3 class="doc-section-title">
-                  ThinkPad 510 <a class="anchor-link"
-    href="#thinkpad-510"
-    aria-label="Permalink to ThinkPad 510">#</a>
-                </h3>
-                <div class="page-body">
-                  <p>
-                    <a href="#general-checkout"><strong>General Checkout</strong></a>
-                    <img alt="startpi" src="/static/images/parts/e212eca0a2ff.gif" /> 
-                  </p>
-                  <p>
-                    <a href="#memory-checkout">Memory Checkout</a>
-                  </p>
-                  <p>
-                    <a href="#power-systems-checkout">Power Systems Checkout</a>
-                  </p>
-                  <p>
-                    <a href="#power-management-features">Power Management Features</a>
-                  </p>
-                  <p>
-                    <img alt="symptpi" src="/static/images/parts/fb1c5c06ecba.gif" />
-                    <a href="#symptom-to-fru-index"><strong>Symptom-to-FRU Index</strong></a>
-                </p>
-                <p>
-                  <img alt="errorpi" src="/static/images/parts/5a0f17aaeab8.gif" />
-                  <a href="#numeric-error-codes"><strong>Numeric Error Codes</strong></a>
-              </p>
-              <p>
-                <img alt="passpi" src="/static/images/parts/13d433be6c3c.gif" />
-                <a href="#power-on-password-override"><strong>Power-On Password Override</strong></a>
-            </p>
-            <p>
-              <img alt="specpi" src="/static/images/parts/3a7aa4aaaac2.gif" />
-              <a href="#product-overview"><strong>Product Overview</strong></a>
-          </p>
-          <p>
-            <img alt="reminpi" src="/static/images/parts/121a8417155c.gif" />
-            <a href="#fru-removals-and-replacements"><strong>FRU Removals and Replacements</strong></a>
-        </p>
-        <p>
-          <img alt="locpi" src="/static/images/parts/23f868e6121e.gif" />
-          <a href="#locations"><strong>Locations</strong></a>
-      </p>
-      <p>
-        <img alt="boardpi" src="/static/images/parts/03e8e4754789.gif" />
-        <a href="#system-board-connectors"><strong>System Board Connectors</strong></a>
-    </p>
-    <p>
-      <img alt="partpi" src="/static/images/parts/1e6b10bc7352.gif" />
-      <a href="#parts-listing"><strong>Parts Listing</strong></a>
-  </p>
-</div>
-</article>
 <article class="doc-section" id="restoring-the-tp-510-system-files">
   <h3 class="doc-section-title">
     Restoring the TP 510 System Files <a class="anchor-link"
     href="#restoring-the-tp-510-system-files"
     aria-label="Permalink to Restoring the TP 510 System Files">#</a>
   </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=283" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.283</a></p>
   <div class="page-body">
     <p>
       The subdirectory C:\THINKPAD\DIAGS on the hard disk drive
@@ -1889,7 +1989,7 @@ which might affect the diagnostic tests from being loaded into memory.
       to restore the diagnostic programs.
     </p>
     <p>
-      <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+      <a class="img-full" href="/static/images/parts/475600df128f.gif" target="_blank" rel="noopener"><img alt="warn" src="/static/images/parts/475600df128f.gif" /></a> 
       The following is required to complete this procedure:
     </p>
     <ul>
@@ -1925,6 +2025,7 @@ which might affect the diagnostic tests from being loaded into memory.
     href="#setup-options"
     aria-label="Permalink to Setup Options">#</a>
   </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=256" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.256</a></p>
   <div class="page-body">
     <p>
       The computer has two setup options that allow you to specify how the
@@ -1952,8 +2053,10 @@ which might affect the diagnostic tests from being loaded into memory.
     href="#starting-setup"
     aria-label="Permalink to Starting Setup">#</a>
   </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=256" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.256</a></p>
   <div class="page-body">
     <p>Press the key combination for the setup program you want to start.</p>
+    <div class="table-scroll">
     <table class="data-table">
       <thead>
         <tr>
@@ -1965,10 +2068,6 @@ which might affect the diagnostic tests from being loaded into memory.
       </thead>
       <tbody>
         <tr>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
           <td>
             <strong>Ctrl</strong>+<strong>Alt</strong>+<strong>F3</strong>
           </td>
@@ -1977,10 +2076,6 @@ which might affect the diagnostic tests from being loaded into memory.
         <tr>
           <td></td>
           <td>(Must be started at the DOS prompt or the Diagnostic Menu.)</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td></td>
         </tr>
         <tr>
           <td>
@@ -1998,6 +2093,7 @@ which might affect the diagnostic tests from being loaded into memory.
         </tr>
       </tbody>
     </table>
+    </div>
     <p>
       Press <strong>Esc</strong> to display the Exit Menu.
     </p>
@@ -2049,7 +2145,7 @@ which might affect the diagnostic tests from being loaded into memory.
       the hard disk drive to save data before the computer enters Hibernation mode.
     </p>
     <p>
-      <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+      <a class="img-full" href="/static/images/parts/475600df128f.gif" target="_blank" rel="noopener"><img alt="warn" src="/static/images/parts/475600df128f.gif" /></a> 
       Running this utility causes loss of data on the hard disk drive.
       It is important that the customer backup all data prior to
       using this utility.
@@ -2065,36 +2161,25 @@ which might affect the diagnostic tests from being loaded into memory.
     </p>
   </div>
 </article>
-<article class="doc-section" id="system-board-connectors">
-  <h3 class="doc-section-title">
-    System Board Connectors <a class="anchor-link"
-    href="#system-board-connectors"
-    aria-label="Permalink to System Board Connectors">#</a>
-  </h3>
-  <div class="page-body">
-    <ol>
-      <li>Pointing device connector</li>
-      <li>Hard disk drive connector</li>
-      <li>Keyboard connector</li>
-      <li>LED connector</li>
-      <li>Keyboard connector</li>
-      <li>Parallel port connector</li>
-      <li>Keyboard connector</li>
-      <li>Power card connector</li>
-      <li>LCD color connector</li>
-      <li>PCMCIA connector</li>
-      <li>IC DRAM card connector</li>
-      <li>PAD1 and PAD2</li>
-      <li>Multiport replicator connector</li>
-      <li>LCD power connector</li>
-      <li>LCD data connector</li>
-    </ol>
-    <p>
-      <img alt="d3kb2007" src="/static/images/parts/98b576ccbcf9.gif" />
-    </p>
-  </div>
-</article>
-</section>
+        </section>
+        <section class="doc-group" id="group-parts_catalog">
+<article class="doc-section" id="parts-listing">
+            <h3 class="doc-section-title">
+              Parts Listing <a class="anchor-link"
+    href="#parts-listing"
+    aria-label="Permalink to Parts Listing">#</a>
+            </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=72" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.72</a></p>
+            <div class="page-body">
+              <p>
+                <a class="img-full" href="/static/images/parts/808043968c12.gif" target="_blank" rel="noopener"><img alt="d3kb2021" src="/static/images/parts/808043968c12.gif" /></a> 
+              </p>
+              <p>
+                <a class="img-full" href="/static/images/parts/cc2b6c14d43b.gif" target="_blank" rel="noopener"><img alt="d3kb2201" src="/static/images/parts/cc2b6c14d43b.gif" /></a>
+              </p>
+            </div>
+          </article>
+        </section>
 </div>
 </div>
 {% endraw %}

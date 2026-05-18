@@ -1,50 +1,25 @@
 {% extends "base.html" %}
 {% block title %}IBM PS/2 Note N33 SX &amp; N51 SX (MT 8533 / 8551) – EPRM Service Reference{% endblock %}
 {% block content %}
-  {% if related_pdfs %}
-    <aside class="related-pdfs">
-      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
-      <ul>
-        {% for d in related_pdfs %}
-          <li>
-            <a href="/static/pdf/{{ d.filename }}" target="_blank" rel="noopener">
-              <span class="pdf-icon">PDF</span>
-              <span>{{ d.title or d.filename }}</span>
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    </aside>
-  {% endif %}
   {% raw %}
     <div class="mt-layout">
       <aside class="mt-toc-side" aria-label="Table of contents">
         <nav class="mt-toc-nav" aria-label="Document contents">
           <p class="mt-toc-heading">Contents</p>
           <div class="toc-block">
-            <p>
-              <a href="#product-overview">Product Overview</a>
-            </p>
+            <p>Overview</p>
+            <ul>
+              <li><a href="#product-overview">Product Overview</a></li>
+              <li><a href="#n33sx">PS/2 Note N33 SX</a></li>
+              <li><a href="#n51sx">PS/2 Note N51 SX</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#n33sx">PS/2 Note N33 SX</a>
-            </p>
-          </div>
-          <div class="toc-block">
-            <p>
-              <a href="#n51sx">PS/2 Note N51 SX</a>
-            </p>
-          </div>
-          <div class="toc-block">
-            <p>
-              <a href="#system-board">N51 System Board (Top View)</a>
-            </p>
-          </div>
-          <div class="toc-block">
-            <p>
-              <a href="#system-board-2">N51 System Board (Bottom View)</a>
-            </p>
+            <p>Locations &amp; Diagrams</p>
+            <ul>
+              <li><a href="#system-board">N51 System Board (Top View)</a></li>
+              <li><a href="#system-board-2">N51 System Board (Bottom View)</a></li>
+            </ul>
           </div>
         </nav>
       </aside>
@@ -58,27 +33,147 @@
             · 1991-93
             · <strong>5</strong> sections
           </p>
-          <p class="mt-blurb">The AT-bus N33 SX and MCA-bus N51 SX notebooks from IBM's PS/2 Note line.</p>
+          <p class="mt-blurb">The AT-bus N33 SX and MCA-bus N51 SX from IBM's PS/2 Note line, announced March 1992 &mdash; half a year before the first ThinkPad &mdash; and modelled on the PS/55 Note IBM had released in Japan in April 1991.</p>
+          <div class="mt-docs">
+            <h2>Related Documents</h2>
+            <ul>
+              <li><a href="/static/pdf/tpvol1.pdf" target="_blank" rel="noopener">ThinkPad PSREF Volume 1</a></li>
+            </ul>
+          </div>
         </header>
+        <nav class="mt-triage" aria-label="Where to start">
+          <p class="mt-triage-heading">Start Here</p>
+          <p class="mt-triage-empty">This machine has no service checkout sections on file. The documents listed above are the best starting point.</p>
+        </nav>
         <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
-          <article class="doc-section" id="product-overview">
-            <h3 class="doc-section-title">
-              Product Overview <a class="anchor-link"
-    href="#product-overview"
-    aria-label="Permalink to Product Overview">#</a>
-            </h3>
-            <div class="page-body">
-              <p>
-                The IBM PS/2 Note series was a line of notebooks from the PS/2 family announced in March 1992, half a year prior to the release of the first ThinkPad, the IBM ThinkPad 700. The notebooks were modeled after the PS/55 Note which was released by IBM in Japan in April 1991.
-              </p>
-              <h4>Background</h4>
-              <p>
-                After the departure of Bob Lawten from IBM, the team at IBM had little development direction after the IBM PS/2 L40 SX. James Cannavino pushed for the new notebook series, which fell behind schedule. During this time there was a distinction between notebooks and laptops, where the former are A4 sized and the latter are larger.
-              </p>
+        <article class="doc-section" id="product-overview">
+          <h3 class="doc-section-title">
+            Product Overview <a class="anchor-link"
+          href="#product-overview"
+          aria-label="Permalink to Product Overview">#</a>
+          </h3>
+          <div class="page-body">
+            <p class="custom-intro">
+              4 variants of this machine type, side by side. A cell spanning several columns is shared by those models, so the narrow cells are the differences &mdash; memory type, battery chemistry and panel are what usually change across a range.
+            </p>
+            <div class="table-scroll">
+              <table class="data-table spec-matrix">
+                <thead>
+                  <tr>
+                    <th scope="col">Spec</th>
+                    <th scope="col">PS/2 Note N33 SX (12MHz)</th>
+                    <th scope="col">PS/2 Note N33 SX (16MHz)</th>
+                    <th scope="col">PS/2 Note N51 SLC</th>
+                    <th scope="col">PS/2 Note N51 SX</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Released</th>
+                    <td colspan="2">June 1991</td>
+                    <td colspan="2">March 1992</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Processor</th>
+                    <td>CPU Type: Soldered QFP<br />Intel 386SX @12MHz</td>
+                    <td>CPU Type: Soldered QFP<br />Intel 386SX @16MHz</td>
+                    <td>IBM 386SLC @16MHz</td>
+                    <td>Intel 386SX @16MHz</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Chipset</th>
+                    <td colspan="2">Western Digital WD76C10</td>
+                    <td colspan="2">&mdash;</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bus</th>
+                    <td colspan="2">AT Bus</td>
+                    <td colspan="2">Micro Channel</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Memory</th>
+                    <td>Type: 1x 72-pin SIMM slot<br />Standard: 2MB Soldered<br />Maximum: 6MB</td>
+                    <td>Type: 1x 72-pin SIMM slot<br />Standard: 2MB<br />Maximum: 6MB</td>
+                    <td colspan="2">Type: SIMM<br />Standard: 2MB<br />Maximum: 10MB</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Storage</th>
+                    <td>2.5" IDE<br />Standard: Optional</td>
+                    <td>2.5" IDE<br />Standard: 40 or 80MB</td>
+                    <td>2.5" ESDI<br />Standard: 80MB</td>
+                    <td>2.5" ESDI<br />Standard: 40MB</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Display</th>
+                    <td>9.5" Passive Matrix Grayscale LCD @640x480</td>
+                    <td colspan="3">9.5" Passive Matrix Grayscale (16 shades) LCD @640x480</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Graphics</th>
+                    <td colspan="2">Western Digital WD90C20</td>
+                    <td>VRAM: 256KB</td>
+                    <td>&mdash;</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Audio</th>
+                    <td colspan="4" class="spec-common">PC Speaker</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Main battery</th>
+                    <td colspan="2">NiCad</td>
+                    <td>2x NiMH Batteries</td>
+                    <td>2x NiCad Batteries</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CMOS battery</th>
+                    <td>Lithium CMOS Battery (Barrel)<br />NiCad Reserve Battery (Stick)</td>
+                    <td>&mdash;</td>
+                    <td colspan="2">Proprietary Lithium CMOS Battery<br />NiCad Reserve Battery</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Power supply</th>
+                    <td>Barrel Jack</td>
+                    <td colspan="3">&mdash;</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Media drives</th>
+                    <td>Internal 3.5" 1.44MB Floppy Drive on models with no hard drive, otherwise external</td>
+                    <td colspan="3">3.5" 1.44MB Floppy Drive</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PC Cards</th>
+                    <td colspan="4" class="spec-common">None</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Networking</th>
+                    <td colspan="2">None</td>
+                    <td colspan="2">Modem (Optional)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Ports</th>
+                    <td>1x Parallel<br />1x Serial<br />1x PS/2<br />1x Expansion Bus Port</td>
+                    <td>1x Parallel<br />1x Serial<br />1x VGA Out<br />1x PS/2<br />1x Expansion Connector</td>
+                    <td colspan="2">1x Parallel<br />1x Serial<br />1x VGA Out<br />1x PS/2<br />1x Microchannel Expansion Bus Port</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">BIOS</th>
+                    <td colspan="4" class="spec-common">IBM</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pointing device</th>
+                    <td colspan="4" class="spec-common">None</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-          </article>
-          <article class="doc-section" id="n33sx">
+          </div>
+        </article>
+        </section>
+        <section class="doc-group" id="group-overview">
+        </section>
+                <section class="doc-group" id="group-overview">
+<article class="doc-section" id="n33sx">
             <h3 class="doc-section-title">
               PS/2 Note N33 SX <a class="anchor-link"
     href="#n33sx"
@@ -98,7 +193,7 @@
               </ul>
             </div>
           </article>
-          <article class="doc-section" id="n51sx">
+<article class="doc-section" id="n51sx">
             <h3 class="doc-section-title">
               PS/2 Note N51 SX <a class="anchor-link"
     href="#n51sx"
@@ -111,8 +206,8 @@
             </div>
           </article>
         </section>
-        <section class="doc-group" id="group-addl-mechanical-and-diagrams">
-          <article class="doc-section" id="system-board">
+        <section class="doc-group" id="group-locations">
+<article class="doc-section" id="system-board">
             <h3 class="doc-section-title">
               N51 System Board (Top View) <a class="anchor-link"
     href="#system-board"
@@ -128,11 +223,11 @@
                 <li>LCD Interface Connector</li>
               </ol>
               <p>
-                <img alt="d2na0330" src="/static/images/parts/017bd3bc7b2f.gif" />
+                <a class="img-full" href="/static/images/parts/017bd3bc7b2f.gif" target="_blank" rel="noopener"><img alt="d2na0330" src="/static/images/parts/017bd3bc7b2f.gif" /></a>
               </p>
             </div>
           </article>
-          <article class="doc-section" id="system-board-2">
+<article class="doc-section" id="system-board-2">
             <h3 class="doc-section-title">
               N51 System Board (Bottom View) <a class="anchor-link"
     href="#system-board-2"
@@ -154,7 +249,7 @@
                 <li>I/O Panel Connector</li>
               </ol>
               <p>
-                <img alt="d2na0335" src="/static/images/parts/634865f1f4fb.gif" />
+                <a class="img-full" href="/static/images/parts/634865f1f4fb.gif" target="_blank" rel="noopener"><img alt="d2na0335" src="/static/images/parts/634865f1f4fb.gif" /></a>
               </p>
             </div>
           </article>

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}3D Models &ndash; OldThinkPad{% endblock %}
+{% block meta_description %}
+  <meta name="description" content="Experimental 3D models of IBM ThinkPads, generated from the service-manual location diagrams and FRU removal order.">
+{% endblock %}
+{% block og_tags %}
+  <meta property="og:title" content="3D Models &ndash; OldThinkPad">
+  <meta property="og:description" content="Experimental rotatable ThinkPad models with working lid, keyboard mechanisms and disassembly order.">
+{% endblock %}
+
+{% block head %}
+<style>
+  .mw-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1rem; align-items: start; }
+  #viewport { height: 78vh; min-height: 520px; border: 1px solid #333; border-radius: 4px; overflow: hidden; background: #15171a; }
+  #viewport canvas { display: block; width: 100%; height: 100%; }
+  .mw-panel { font-size: .86rem; display: flex; flex-direction: column; gap: .9rem; }
+  .mw-card { border: 1px solid #333; border-radius: 4px; padding: .7rem .8rem; }
+  .mw-card h3 { margin: 0 0 .5rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: #b8bec6; }
+  .mw-card label { display: block; margin-bottom: .45rem; }
+  .mw-card input[type=range] { width: 100%; }
+  .mw-row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  .muted { color: #8b939c; }
+  #part-list { list-style: none; margin: 0; padding: 0; max-height: 34vh; overflow-y: auto; }
+  #part-list li { display: flex; align-items: center; gap: .5rem; padding: .15rem .2rem; border-radius: 3px; }
+  #part-list li.selected { background: #21344b; }
+  .part-name { flex: 1; text-align: left; background: none; border: 0; color: inherit; cursor: pointer; font: inherit; padding: 0; }
+  .part-name:hover { text-decoration: underline; }
+  .part-order { color: #8b939c; font-variant-numeric: tabular-nums; }
+  #selection dl { margin: 0; display: grid; grid-template-columns: 8.5em 1fr; gap: .15rem .5rem; }
+  #selection dt { color: #8b939c; }
+  #selection dd { margin: 0; overflow-wrap: anywhere; }
+  .mw-note { font-size: .78rem; line-height: 1.45; }
+  .mw-experimental {
+    border: 1px solid var(--trackpoint-red);
+    background: rgba(228, 0, 43, 0.08);
+    border-radius: var(--border-radius);
+    padding: .75rem 1rem;
+    margin: 0 0 1.25rem;
+  }
+  .mw-experimental .mw-tag {
+    display: inline-block;
+    background: var(--trackpoint-red);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .15rem .5rem;
+    border-radius: 3px;
+    margin-right: .6rem;
+    vertical-align: 2px;
+  }
+  .mw-experimental p { margin: .5rem 0 0; font-size: .88rem; line-height: 1.5; }
+  @media (max-width: 900px) { .mw-wrap { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>3D Models</h1>
+
+<div class="mw-experimental">
+  <span class="mw-tag">Experimental</span><strong>This is a work in progress.</strong>
+  <p>
+    These models are generated from each machine's service-manual data &mdash; the
+    Locations diagrams give the ports and controls, and the FRU removal numbering
+    drives the disassembly order. Proportions and port positions are approximate,
+    only two machines are modelled so far, and plenty of detail is missing.
+    Expect it to look rough and to change.
+  </p>
+</div>
+
+<p class="muted">
+  Drag to rotate, scroll to zoom. Open the lid to see the keyboard mechanism work,
+  or pull the disassembly slider to take the machine apart in service order. Click
+  any part to jump to its removal procedure.
+</p>
+
+<div class="mw-wrap">
+  <div id="viewport"></div>
+
+  <div class="mw-panel">
+    <div class="mw-card">
+      <h3>Machine</h3>
+      <select id="machine">
+        {% for m in machines %}
+          <option value="{{ m.mt }}" {% if loop.first %}selected{% endif %}>{{ m.model }} (MT {{ m.mt }})</option>
+        {% endfor %}
+      </select>
+      <p id="spec-meta" style="margin:.6rem 0 0"></p>
+    </div>
+
+    <div class="mw-card">
+      <h3>Rig</h3>
+      <label>
+        <span class="mw-row"><span>Lid angle</span><span id="lid-value">105&deg;</span></span>
+        <input type="range" id="lid" min="0" max="140" step="1" value="105">
+      </label>
+      <label>
+        <span class="mw-row"><span>Disassembly</span><span id="explode-value">0%</span></span>
+        <input type="range" id="explode" min="0" max="100" step="1" value="0">
+      </label>
+      <p class="muted mw-note">Mechanisms: <span id="mechanisms">&ndash;</span></p>
+    </div>
+
+    <div class="mw-card">
+      <h3>View</h3>
+      <div class="mw-row"><label><input type="checkbox" id="wireframe"> Wireframe</label>
+      <label><input type="checkbox" id="show-features" checked> Features</label></div>
+      <div class="mw-row"><label><input type="checkbox" id="grid" checked> Grid</label>
+      <button type="button" id="reframe">Reframe</button></div>
+    </div>
+
+    <div class="mw-card">
+      <h3>Parts (<span id="part-count">0</span>) &mdash; removal order</h3>
+      <ul id="part-list"></ul>
+    </div>
+
+    <div class="mw-card">
+      <h3>Selection</h3>
+      <div id="selection"><p class="muted">Click a part in the viewport or the list.</p></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="importmap">
+{
+  "imports": {
+    "three": "{{ url_for('static', filename='js/vendor/three.module.js') }}"
+  }
+}
+</script>
+<script type="module" src="{{ url_for('static', filename='js/model/viewer.js') }}"></script>
+{% endblock %}

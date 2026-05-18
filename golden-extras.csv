@@ -1,0 +1,61 @@
+designator,bus_architecture,cmos_ram,evidence
+710T,AT Bus,,2523 Product Overview (PSREF Vol 1 p.50)
+510CS,AT Bus,256 bytes,2604 Product Overview (HMM Vol 2 p.58)
+340,,128 bytes,2610 Product Overview (HMM Vol 2 p.58)
+340CSE,,128 bytes,2610 Product Overview (HMM Vol 2 p.58)
+300,AT Bus,,2615 Product Overview (HMM Vol 2 p.58)
+300C,AT Bus,,2615 Product Overview (HMM Vol 2 p.58)
+355,AT Bus | VESA local bus for video,128 bytes,"2619 Product Overview, ""Models 355x, 360x"""
+355C,AT Bus | VESA local bus for video,128 bytes,"2619 Product Overview, ""Models 355x, 360x"""
+360,AT Bus | VESA local bus for video,128 bytes,"2619 Product Overview, ""Models 355x, 360x"""
+360CS,AT Bus | VESA local bus for video,128 bytes,"2619 Product Overview, ""Models 355x, 360x"""
+360C,AT Bus | VESA local bus for video,128 bytes,"2619 Product Overview, ""Models 355x, 360x"""
+360P,AT Bus | VESA local bus for video,128 bytes,"2619 Product Overview, ""Models 355x, 360x"""
+360CSE,AT Bus | VESA local bus for video,128 bytes,"2619 Product Overview, ""Models 355x, 360x"""
+360CE,AT Bus | VESA local bus for video,128 bytes,"2619 Product Overview, ""Models 355x, 360x"""
+360PE,AT Bus | VESA local bus for video,128 bytes,"2619 Product Overview, ""Models 355x, 360x"""
+365CS,AT/ISA Bus,128 bytes,2625 Product Overview (HMM Vol 3 p.70)
+365C,AT/ISA Bus,128 bytes,2625 Product Overview (HMM Vol 3 p.70)
+365CSD,AT/ISA Bus,128 bytes,2625 Product Overview (HMM Vol 3 p.70)
+365CD,AT/ISA Bus,128 bytes,2625 Product Overview (HMM Vol 3 p.70)
+365E,AT/ISA Bus,128 bytes,2625 Product Overview (365E / 365ED)
+365ED,AT/ISA Bus,128 bytes,2625 Product Overview (365E / 365ED)
+365X,AT/ISA Bus,128 bytes,2625 Product Overview (HMM Vol 3 p.70)
+365XD,AT/ISA Bus,128 bytes,2625 Product Overview (HMM Vol 3 p.70)
+390,PCI Bus,114 bytes + 4 KB,2626 Product Overview (390E HMM p.32)
+390E,PCI Bus,114 bytes + 4 KB,2626 Product Overview (390E HMM p.32)
+701CS,Local bus for hard disk and video | ISA Bus,128 bytes,2630 Product Overview (701C/701CS)
+701C,Local bus for hard disk and video | ISA Bus,128 bytes,2630 Product Overview (701C/701CS)
+380,PCI Bus,,2635 Product Overview (380XD/385XD HMM p.31)
+380D,PCI Bus,,2635 Product Overview (380XD/385XD HMM p.31)
+380E,PCI Bus,,2635 Product Overview (380XD/385XD HMM p.31)
+380ED,PCI Bus,,2635 Product Overview (380XD/385XD HMM p.31)
+380XD,PCI Bus,242 bytes,2635 Product Overview (380XD/385XD HMM p.31)
+380Z,PCI Bus,,2635 Product Overview (380XD/385XD HMM p.31)
+385D,PCI Bus,,2635 Product Overview (380XD/385XD HMM p.31)
+385CD,PCI Bus,,2635 Product Overview (380XD/385XD HMM p.31)
+385ED,PCI Bus,,2635 Product Overview (380XD/385XD HMM p.31)
+385XD,PCI Bus,242 bytes,2635 Product Overview (380XD/385XD HMM p.31)
+IBMPS/2L40SX,AT Bus,,8543 Product Overview (PSREF Vol 1 p.50)
+N33SX(12MHZ),AT Bus,,8551 page introduction
+N33SX(16MHZ),AT Bus,,8551 page introduction
+N51SLC,Micro Channel,,8551 page introduction
+N51SX,Micro Channel,,8551 page introduction
+IBMPS/2CL57SX,Micro Channel,,8554 Product Overview (PSREF Vol 1 p.50)
+750,AT Bus | VESA local bus for video,256 bytes,"9545 Product Overview, ""Model 750x"""
+750CS,AT Bus | VESA local bus for video,256 bytes,"9545 Product Overview, ""Model 750x"""
+750C,AT Bus | VESA local bus for video,256 bytes,"9545 Product Overview, ""Model 750x"""
+750P,AT Bus | VESA local bus for video,256 bytes,"9545 Product Overview, ""Model 750x"""
+750CE,AT Bus | VESA local bus for video,256 bytes,"9545 Product Overview, ""Model 750x"""
+755CS,AT Bus | VESA local bus for video,128 bytes,"9545 Product Overview, ""Models 755C, 755Cs"""
+755C,AT Bus | VESA local bus for video,128 bytes,"9545 Product Overview, ""Models 755C, 755Cs"""
+760C,AT Bus | VESA local bus for video,114 bytes,"9546 Product Overview, ""Model 760C or 760CD"""
+760CD,AT Bus | VESA local bus for video,114 bytes,"9546 Product Overview, ""Model 760C or 760CD"""
+760E,PCI Bus | VESA local bus for video,114 bytes + 4 KB,"9546 Product Overview, ""Model 760E or 760ED"""
+760ED,PCI Bus | VESA local bus for video,114 bytes + 4 KB,"9546 Product Overview, ""Model 760E or 760ED"""
+760ELD,PCI Bus | VESA local bus for video,114 bytes + 4 KB,"9546 Product Overview, ""Model 760EL or 760ELD"""
+760XD,PCI Bus | VESA local bus for video,114 bytes + 4 KB,"9546 Product Overview, ""Model 760XL or 760XD"""
+700PS/2,Micro Channel,8 KB,9552 Product Overview (HMM Vol 2 p.58)
+700CPS/2,Micro Channel,8 KB,9552 Product Overview (HMM Vol 2 p.58)
+720,Micro Channel,8 KB,9552 Product Overview (HMM Vol 2 p.58)
+720C,Micro Channel,8 KB,9552 Product Overview (HMM Vol 2 p.58)

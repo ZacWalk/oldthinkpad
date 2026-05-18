@@ -43,13 +43,17 @@
                {% if request.endpoint == 'library' %}class="active"{% endif %}>Library</a>
           </li>
           <li>
+            <a href="/models"
+               {% if request.endpoint == 'models_workbench' %}class="active"{% endif %}>3D</a>
+          </li>
+          <li>
             <a href="/about"
                {% if request.endpoint == 'about' %}class="active"{% endif %}>About</a>
           </li>
         </ul>
       </nav>
     </header>
-    <main class="main-content {% if request.endpoint == 'parts_machine' %}wide{% else %}narrow{% endif %}">
+    <main class="main-content {% if request.endpoint in ['parts_machine', 'models_workbench'] %}wide{% else %}narrow{% endif %}">
       {% block content %}{% endblock %}
     </main>
     <!-- ThinkPad-style footer -->

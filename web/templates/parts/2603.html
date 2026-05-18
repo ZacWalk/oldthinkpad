@@ -1,38 +1,90 @@
 {% extends "base.html" %}
 {% block title %}ThinkPad 500 (MT 2603) – EPRM Service Reference{% endblock %}
 {% block content %}
-  {% if related_pdfs %}
-    <aside class="related-pdfs">
-      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
-      <ul>
-        {% for d in related_pdfs %}
-          <li>
-            <a href="/static/pdf/{{ d.filename }}" target="_blank" rel="noopener">
-              <span class="pdf-icon">PDF</span>
-              <span>{{ d.title or d.filename }}</span>
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    </aside>
-  {% endif %}
   {% raw %}
     <div class="mt-layout">
       <aside class="mt-toc-side" aria-label="Table of contents">
         <nav class="mt-toc-nav" aria-label="Document contents">
           <p class="mt-toc-heading">Contents</p>
-          <div class="toc-block"><p><a href="#product-overview">Product Overview</a></p></div>
-          <div class="toc-block"><p><a href="#general-checkout">General Checkout</a></p></div>
-          <div class="toc-block"><p><a href="#how-to-run-the-diagnostics">How to Run the Diagnostics</a></p></div>
-          <div class="toc-block"><p><a href="#symptom-to-fru-index">Symptom-to-FRU Index</a></p></div>
-          <div class="toc-block"><p><a href="#fru-removals-and-replacements">FRU Removals and Replacements</a></p></div>
-          <div class="toc-block"><p><a href="#locations">Locations</a></p></div>
-          <div class="toc-block"><p><a href="#parts-listing">Parts Listing</a></p></div>
-          <div class="toc-block"><p><a href="#safety-notice-8">Safety Notice 8</a></p></div>
-          <div class="toc-block"><p><a href="#power-systems-checkout">Power Systems Checkout</a></p></div>
-          <div class="toc-block"><p><a href="#external-keyboard-auxiliary-input-device-checkout">External Keyboard / Auxiliary Input Device Checkout</a></p></div>
-          <div class="toc-block"><p><a href="#memory-checkout">Memory Checkout</a></p></div>
-          <div class="toc-block"><p><a href="#screw-size-chart">Screw Size Chart</a></p></div>
+          <div class="toc-block">
+            <p>Overview</p>
+            <ul>
+              <li><a href="#product-overview">Product Overview</a></li>
+            </ul>
+          </div>
+          <div class="toc-block">
+            <p>Start Here</p>
+            <ul>
+              <li><a href="#general-checkout">General Checkout</a></li>
+            </ul>
+          </div>
+          <div class="toc-block">
+            <p>Checkout Procedures</p>
+            <ul>
+              <li><a href="#external-keyboard-auxiliary-input-device-checkout">External Keyboard / Auxiliary Input Device Checkout</a></li>
+              <li><a href="#printer-checkout">Printer Checkout</a></li>
+              <li><a href="#fax-modem-checkout">Fax/Modem Checkout</a></li>
+              <li><a href="#memory-checkout">Memory Checkout</a></li>
+              <li><a href="#checking-installed-devices">Checking Installed Devices</a></li>
+            </ul>
+          </div>
+          <div class="toc-block">
+            <p>Power &amp; Batteries</p>
+            <ul>
+              <li><a href="#power-systems-checkout">Power Systems Checkout</a></li>
+              <li><a href="#testing-the-ac-adapter">Testing the AC Adapter</a></li>
+              <li><a href="#testing-the-rechargeable-battery">Testing the Rechargeable Battery</a></li>
+              <li><a href="#testing-the-backup-battery">Testing the Backup Battery</a></li>
+              <li><a href="#testing-the-standby-battery">Testing the Standby Battery</a></li>
+              <li><a href="#testing-the-quick-charger">Testing the Quick Charger</a></li>
+            </ul>
+          </div>
+          <div class="toc-block">
+            <p>Diagnostics</p>
+            <ul>
+              <li><a href="#how-to-run-the-diagnostics">How to Run the Diagnostics</a></li>
+              <li><a href="#external-display-self-test">External Display Self-Test</a></li>
+            </ul>
+          </div>
+          <div class="toc-block">
+            <p>Symptom to FRU</p>
+            <ul>
+              <li><a href="#symptom-to-fru-index">Symptom-to-FRU Index</a></li>
+              <li><a href="#undetermined-problems">Undetermined Problems</a></li>
+            </ul>
+          </div>
+          <div class="toc-block">
+            <p>Removals &amp; Replacements</p>
+            <ul>
+              <li><a href="#fru-removals-and-replacements">FRU Removals and Replacements</a></li>
+              <li><a href="#screw-size-chart">Screw Size Chart</a></li>
+            </ul>
+          </div>
+          <div class="toc-block">
+            <p>Locations &amp; Diagrams</p>
+            <ul>
+              <li><a href="#locations">Locations</a></li>
+            </ul>
+          </div>
+          <div class="toc-block">
+            <p>Setup, BIOS &amp; Passwords</p>
+            <ul>
+              <li><a href="#power-on-password">Power-On Password</a></li>
+            </ul>
+          </div>
+          <div class="toc-block">
+            <p>Parts Catalog</p>
+            <ul>
+              <li><a href="#parts-listing">Parts Listing</a></li>
+            </ul>
+          </div>
+          <div class="toc-block">
+            <p>Safety Notices</p>
+            <ul>
+              <li><a href="#safety-notice-8">Safety Notice 8</a></li>
+              <li><a href="#safety-notice-1">Safety Notice 1</a></li>
+            </ul>
+          </div>
         </nav>
       </aside>
       <div class="mt-doc">
@@ -43,74 +95,135 @@
             Machine Type <strong>2603</strong>
             · <strong>1993</strong>    · 24 sections
           </p>
-          <p class="mt-blurb">Compact subnotebook ThinkPad with 486SLC2 CPU.</p>
+          <p class="mt-blurb">The ThinkPad 500, one of IBM's earliest fully-functional miniaturised ThinkPads and a highly portable subnotebook.</p>
           <div class="mt-docs">
             <h2>Related Documents</h2>
             <ul>
-              <li><a href="/static/pdf/ibm-anothercluchperformanceatindy.pdf">IBM Another Clutch Performance At Indy</a></li>
+              <li><a href="/static/pdf/tpvol2.pdf" target="_blank" rel="noopener">Hardware Maintenance Manual Volume 2: ThinkPad Computers</a></li>
+              <li><a href="/static/pdf/tpvol3.pdf" target="_blank" rel="noopener">Hardware Maintenance Manual Volume 3: ThinkPad Computers</a></li>
+              <li><a href="/static/pdf/vol4hmm.pdf" target="_blank" rel="noopener">Hardware Maintenance Manual Volume 4: ThinkPad Computers</a></li>
+              <li><a href="/static/pdf/tpvol1.pdf" target="_blank" rel="noopener">ThinkPad PSREF Volume 1</a></li>
+              <li><a href="/static/pdf/Thinkpad_Online_Reference.pdf" target="_blank" rel="noopener">ThinkPad Reference Manual</a></li>
+              <li><a href="/static/pdf/twbook.pdf" target="_blank" rel="noopener">ThinkPad Personal Systems Reference (PSREF) - Withdrawn Systems</a></li>
+              <li><a href="/static/pdf/ibm-anothercluchperformanceatindy.pdf" target="_blank" rel="noopener">IBM Another Clutch Performance At Indy</a></li>
             </ul>
           </div>
         </header>
+        <nav class="mt-triage" aria-label="Where to start">
+          <p class="mt-triage-heading">Start Here</p>
+          <ul class="mt-triage-list">
+            <li><span class="mt-triage-symptom">Not sure where to start</span><a href="#general-checkout">General Checkout</a></li>
+            <li><span class="mt-triage-symptom">Won't power on / no lights</span><a href="#power-systems-checkout">Power Systems Checkout</a></li>
+            <li><span class="mt-triage-symptom">Blank or faulty display</span><a href="#external-display-self-test">External Display Self-Test</a></li>
+            <li><span class="mt-triage-symptom">Keyboard or TrackPoint fault</span><a href="#external-keyboard-auxiliary-input-device-checkout">External Keyboard / Auxiliary Input Device Checkout</a></li>
+            <li><span class="mt-triage-symptom">Symptom not listed</span><a href="#symptom-to-fru-index">Symptom-to-FRU Index</a></li>
+            <li><span class="mt-triage-symptom">Taking it apart</span><a href="#fru-removals-and-replacements">FRU Removals and Replacements</a></li>
+            <li><span class="mt-triage-symptom">Need a part number</span><a href="#parts-listing">Parts Listing</a></li>
+          </ul>
+        </nav>
         <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
-          <article class="doc-section" id="product-overview">
-            <h3 class="doc-section-title">
-              Product Overview <a class="anchor-link"
-    href="#product-overview"
-    aria-label="Permalink to Product Overview">#</a>
-            </h3>
-            <div class="page-body">
-              <p class="custom-intro">
-                The ThinkPad 500 is a highly portable subnotebook known for being one of IBM's earliest miniaturized fully-functional ThinkPads.
-              </p>
-              <table class="data-table">
+        <article class="doc-section" id="product-overview">
+          <h3 class="doc-section-title">
+            Product Overview <a class="anchor-link"
+          href="#product-overview"
+          aria-label="Permalink to Product Overview">#</a>
+          </h3>
+          <div class="page-body">
+            <p class="custom-intro">
+              What this machine shipped with, from a teardown-level survey and IBM's own product records. Use it to check a candidate machine before ordering parts.
+            </p>
+            <div class="table-scroll">
+              <table class="data-table spec-matrix">
                 <thead>
                   <tr>
-                    <th>Feature</th>
-                    <th>Description</th>
+                    <th scope="col">Spec</th>
+                    <th scope="col">ThinkPad 500</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Processor (MHz)</td>
-                    <td>386SX 20-MHz</td>
+                    <th scope="row">Processor</th>
+                    <td>CPU Type: Soldered QFP<br />IBM 486SLC2 @50MHz</td>
                   </tr>
                   <tr>
-                    <td>Bus Architecture</td>
-                    <td>AT Bus</td>
+                    <th scope="row">Chipset</th>
+                    <td>Western Digital WD7855LV</td>
                   </tr>
                   <tr>
-                    <td>Memory (Standard)</td>
-                    <td>2MB</td>
+                    <th scope="row">Memory</th>
+                    <td>Type: IC DRAM, 1 slot<br />Standard: 4MB<br />Maximum: 12MB</td>
                   </tr>
                   <tr>
-                    <td>Memory (Maximum)</td>
-                    <td>18MB</td>
+                    <th scope="row">Storage</th>
+                    <td>2.5" IDE<br />Requires Adapter: Yes<br />Standard: 85 or 170MB</td>
                   </tr>
                   <tr>
-                    <td>Video</td>
-                    <td>VGA</td>
+                    <th scope="row">Display</th>
+                    <td>7.4" Passive Matrix Grayscale (64 shades) LCD @640x480</td>
                   </tr>
                   <tr>
-                    <td>Diskette Drive</td>
-                    <td>3.5-inch</td>
+                    <th scope="row">Graphics</th>
+                    <td>Western Digital WD90C26<br />VRAM: 512KB</td>
                   </tr>
                   <tr>
-                    <td>Hard Drive</td>
-                    <td>60MB</td>
+                    <th scope="row">Audio</th>
+                    <td>PC Speaker</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Main battery</th>
+                    <td>Sealed Lead Acid (Standard)<br />NiMH (Optional, later became standard)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CMOS battery</th>
+                    <td>Soldered Lithium coin cell</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Power supply</th>
+                    <td>Barrel Jack (16.3v, 1.84A, Center Negative)<br />IBM 59G7988 AC Adapter</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Media drives</th>
+                    <td>None, supports external floppy drive</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PC Cards</th>
+                    <td>1x PCMCIA Slot (Type II)<br />Intel SE82365SL Controller</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Networking</th>
+                    <td>None</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Ports</th>
+                    <td>1x Parallel<br />1x VGA Out (requires dongle)<br />1x External Floppy/Serial Port</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">BIOS</th>
+                    <td>Phoenix</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pointing device</th>
+                    <td>TrackPoint II</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-          </article>
+          </div>
+        </article>
         </section>
-        <section class="doc-group" id="group-checkout">
-          <article class="doc-section" id="general-checkout">
+        <section class="doc-group" id="group-overview">
+        </section>
+                <section class="doc-group" id="group-overview">
+        </section>
+        <section class="doc-group" id="group-triage">
+<article class="doc-section" id="general-checkout">
             <h3 class="doc-section-title">
               General Checkout <a class="anchor-link"
     href="#general-checkout"
     aria-label="Permalink to General Checkout">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=35" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.35</a></p>
             <div class="callouts">
               <ul>
                 <li>
@@ -206,8 +319,715 @@
             </div>
           </article>
         </section>
+        <section class="doc-group" id="group-checkout">
+<article class="doc-section"
+                 id="external-keyboard-auxiliary-input-device-checkout">
+          <h3 class="doc-section-title">
+            External Keyboard / Auxiliary Input Device Checkout <a class="anchor-link"
+    href="#external-keyboard-auxiliary-input-device-checkout"
+    aria-label="Permalink to External Keyboard / Auxiliary Input Device Checkout">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              The following auxiliary input devices may be available for
+              IBM ThinkPad models.
+            </p>
+            <ul>
+              <li>Numeric keypad</li>
+              <li>Mouse (PS/2 compatible)</li>
+              <li>External keyboard (with Keyboard/Miniature Mouse cable)</li>
+              <li>
+                <p>
+                  If you suspect a problem with any of the auxiliary input devices
+                   (listed above), replace the device.
+                </p>
+              </li>
+            </ul>
+            <p>
+              If the problem is not corrected, replace the following FRUs one
+               at a time to correct the problem.
+            </p>
+            <ul>
+              <li>Keyboard control card</li>
+              <li>System board</li>
+              <li>
+                <p>
+                  If the computer receives an incorrect keyboard response,
+                   remove other external devices, check the keyboard connections, and recheck
+                   the keyboard responses. If the problem remains, replace the following FRUs
+                   one at a time to correct the problem.
+                </p>
+                <ul>
+                  <li>Keyboard</li>
+                  <li>Keyboard control card</li>
+                  <li>System board</li>
+                  <li>
+                    <p>
+                      If a <strong>000</strong><strong>30100</strong> error message appears,
+                       power-off the computer and the external devices.
+                       Then power-on the computer before you power-on the external devices.
+                    </p>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </article>
+<article class="doc-section" id="printer-checkout">
+          <h3 class="doc-section-title">
+            Printer Checkout <a class="anchor-link"
+    href="#printer-checkout"
+    aria-label="Permalink to Printer Checkout">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=484" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.484</a></p>
+          <div class="page-body">
+            <ol>
+              <li>Make sure the printer is correctly connected and is powered-on.</li>
+              <li>Run the printer self-test.</li>
+            </ol>
+            <p>
+              If the printer self-test does not run correctly, the problem is in
+              the printer. Refer to the printer service manual.
+            </p>
+            <p>If the printer self-test runs correctly, do the following.</p>
+            <ol>
+              <li>Verify the port settings in configuration.</li>
+              <li>
+                Install a wrap plug on the port (indicated in configuration)
+                 and run the advanced diagnostic tests.
+              </li>
+              <li>
+                If the advanced diagnostic tests (with the wrap plug installed)
+                 do not detect a failure, replace the printer cable. If the problem is not corrected, replace the system board.
+              </li>
+            </ol>
+          </div>
+        </article>
+<article class="doc-section" id="fax-modem-checkout">
+          <h3 class="doc-section-title">
+            Fax/Modem Checkout <a class="anchor-link"
+    href="#fax-modem-checkout"
+    aria-label="Permalink to Fax/Modem Checkout">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=482" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.482</a></p>
+          <div class="callouts">
+            <p class="callout">
+              <strong>Note:</strong> PCMCIA cards can be inserted and removed while the system is powered on.
+            </p>
+          </div>
+          <div class="page-body">
+            <div class="flowchart-steps">
+              <div class="flowchart-step">
+                <strong>001</strong>
+                <ul>
+                  <li>Power-off the computer.</li>
+                  <li>Ensure that the modem is installed correctly.</li>
+                  <li>If the modem never worked in customer mode, ensure that all drivers are loaded correctly onto the computer.</li>
+                  <li>Ensure that the communication program is supported on the computer.</li>
+                  <li>Ensure that the public switch telephone network (PSTN) cable and the data access arrangement (DAA) cable, if installed, are connected correctly.</li>
+                  <li>Power-on the system.</li>
+                  <li>Insert the IBM Data/FAX Modem diskette into the default diskette drive.</li>
+                  <li>If you are servicing a High Speed Internal Data/Fax Modem (Models FC3632 and FC3650), at the DOS prompt type <strong>IBMDIAG</strong>, then press Enter.</li>
+                  <li>If you are servicing a PCMCIA Data/FAX Modem (Models FC3634 and FC3635), at the DOS prompt type <strong>ESTDIAG</strong>, then press Enter.</li>
+                  <li>Follow the instructions on the screen. (If you need help, press F1.)</li>
+                </ul>
+                <p>If you need to correct one of the above conditions, do so now, then continue.</p>
+                <p class="flowchart-question">Did the diagnostic tests detect an error?</p>
+                <p class="flowchart-branch">
+                  <strong>No</strong> &rarr; the tests completed successfully; if you still suspect a problem, go to step 004 (step 002).
+                  <strong>Yes</strong> &rarr; continue to step 003.
+                </p>
+              </div>
+              <div class="flowchart-step">
+                <strong>003</strong>
+                <p>Go to the <a href="#symptom-to-fru-index">Symptom-to-FRU Index</a> for the computer you are servicing.</p>
+              </div>
+              <div class="flowchart-step">
+                <strong>004</strong>
+                <ul>
+                  <li>Check the PSTN cable and the DAA cable, if installed, for continuity.</li>
+                </ul>
+                <p class="flowchart-question">Is the cable (or cables) good?</p>
+                <p class="flowchart-branch">
+                  <strong>No</strong> &rarr; replace the defective cable(s) (step 005).
+                  <strong>Yes</strong> &rarr; continue to step 006.
+                </p>
+              </div>
+              <div class="flowchart-step">
+                <strong>006</strong>
+                <ul>
+                  <li>Have the customer transmit a call.</li>
+                </ul>
+                <p class="flowchart-question">Was the call transmitted successfully?</p>
+                <p class="flowchart-branch">
+                  <strong>No</strong> &rarr; go to step 011 (step 007).
+                  <strong>Yes</strong> &rarr; continue to step 008.
+                </p>
+              </div>
+              <div class="flowchart-step">
+                <strong>008</strong>
+                <ul>
+                  <li>Have the customer receive an incoming call on the modem.</li>
+                </ul>
+                <p class="flowchart-question">Was the incoming call received?</p>
+                <p class="flowchart-branch">
+                  <strong>No</strong> &rarr; go to step 014 (step 009).
+                  <strong>Yes</strong> &rarr; continue to step 010.
+                </p>
+              </div>
+              <div class="flowchart-step">
+                <strong>010</strong>
+                <p>The diagnostic tests have completed successfully. If you still suspect a problem that is not software related, replace the External DAA, then replace the modem.</p>
+              </div>
+              <div class="flowchart-step">
+                <strong>011</strong>
+                <ul>
+                  <li>Have the customer transmit a call at a lower speed.</li>
+                </ul>
+                <p class="flowchart-question">Was the call transmitted successfully?</p>
+                <p class="flowchart-branch">
+                  <strong>No</strong> &rarr; if installed, replace the external DAA; if you do not have one, or replacing it does not correct the problem, replace the modem (step 012).
+                  <strong>Yes</strong> &rarr; continue to step 013.
+                </p>
+              </div>
+              <div class="flowchart-step">
+                <strong>013</strong>
+                <p>Have the telephone line checked.</p>
+              </div>
+              <div class="flowchart-step">
+                <strong>014</strong>
+                <ul>
+                  <li>Have the customer receive an incoming call on the modem at a lower speed.</li>
+                </ul>
+                <p class="flowchart-question">Was the incoming call received?</p>
+                <p class="flowchart-branch">
+                  <strong>No</strong> &rarr; if installed, replace the external DAA; if you do not have one, or replacing it does not correct the problem, replace the modem (step 015).
+                  <strong>Yes</strong> &rarr; continue to step 016.
+                </p>
+              </div>
+              <div class="flowchart-step">
+                <strong>016</strong>
+                <p>Have the telephone line checked.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+<article class="doc-section" id="memory-checkout">
+          <h3 class="doc-section-title">
+            Memory Checkout <a class="anchor-link"
+    href="#memory-checkout"
+    aria-label="Permalink to Memory Checkout">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=36" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.36</a></p>
+          <div class="page-body">
+            <ol>
+              <li>Power-off the computer before removing or replacing any parts.</li>
+              <li>
+                Run AUTOMATIC CONFIGURATION after removing or replacing memory modules.
+                 (If you have to run configuration with your own diskette, be sure the
+                 customer has all the correct option diskettes available.)
+              </li>
+              <li>
+                Disregard <strong>164</strong> Memory-Size Errors. (Model L40 does not work with the combination of two 4MB memory modules
+                 installed.)
+              </li>
+            </ol>
+            <ul>
+              <li>Remove the memory module kits in connectors 1 and 2 if installed.</li>
+              <li>Note which memory module kit is in connector 1.</li>
+              <li>Run the memory tests.</li>
+              <li>Use the RUN TESTS ONE TIME option.</li>
+              <li>DID THE MEMORY TESTS END WITHOUT AN ERROR ?
+              <ul>
+                <li>
+                  <strong>If Yes:</strong> proceed to next step
+                </li>
+                <li>
+                  <strong>If No:</strong> Replace the system board.
+                </li>
+                
+                
+                <li>DID YOU REMOVE THE MEMORY MODULE KIT IN CONNECTOR 1 ?
+                <ul>
+                  <li>
+                    <strong>If Yes:</strong> proceed to next step
+                  </li>
+                  <li>
+                    <strong>If No:</strong> Go to Step <strong>007</strong>
+                  </li>
+                  
+                  
+                  <li>Reinstall the memory module in connector 1.</li>
+                  <li>Run the memory test.</li>
+                  <li>Use the RUN TESTS ONE TIME option.</li>
+                  <li>DID THE MEMORY TESTS END WITHOUT AN ERROR ?
+                  <ul>
+                    <li>
+                      <strong>If Yes:</strong> proceed to next step
+                    </li>
+                    <li>
+                      <strong>If No:</strong> Replace the memory module in connector 1.
+                    </li>
+                    <li>If that does not correct the problem,</li>
+                    <li>replace the system board.</li>
+                    <li>DID YOU REMOVE THE MEMORY MODULE KIT IN CONNECTOR 2 ?
+                    <ul>
+                      <li>
+                        <strong>If Yes:</strong> proceed to next step
+                      </li>
+                      <li>
+                        <strong>If No:</strong> Go to Step 11
+                      </li>
+                      
+                      
+                      <li>Reinstall the memory module in connector 2.</li>
+                      <li>Run the memory test.</li>
+                      <li>Use the RUN TESTS ONE TIME option.</li>
+                      <li>DID THE MEMORY TESTS END WITHOUT AN ERROR ?
+                      <ul>
+                        <li>
+                          <strong>If Yes:</strong> proceed to next step
+                        </li>
+                        <li>
+                          <strong>If No:</strong> Replace the memory module in connector 2.
+                        </li>
+                        <li>If that does not correct the problem,</li>
+                        <li>replace the system board.</li>
+                        <li>Check if the actual memory size of the memory module is different</li>
+                        <li>from the displayed memory size on the screen.</li>
+                        <li>If the problem occurs intermittently, run the memory test</li>
+                        <li>multiple times to have an error log.</li>
+                      </ul></li>
+                    </ul></li>
+                  </ul></li>
+                </ul></li>
+              </ul></li>
+            </ul>
+          </div>
+        </article>
+<article class="doc-section" id="checking-installed-devices">
+          <h3 class="doc-section-title">
+            Checking Installed Devices <a class="anchor-link"
+    href="#checking-installed-devices"
+    aria-label="Permalink to Checking Installed Devices">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=167" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.167</a></p>
+          <div class="page-body">
+            <p>
+              The Installed Devices List shows the presence of devices
+              in the computer.
+              If an adapter or device is missing from the list, you might have one
+              of the following conditions.
+            </p>
+            <ul>
+              <li>An adapter or device is defective.</li>
+              <li>
+                The device missing from the list is an unrecognizable drive or
+                 adapter.
+              </li>
+              <li>
+                The device missing from the list requires an additional diskette.
+                 (See the device service manual.)
+              </li>
+              <li>A power supply voltage is incorrect (see 'Power Systems Checkout' .).</li>
+            </ul>
+            <p>
+              If the adapter is on the list, run the adapter diagnostics tests.
+              If the list contains an adapter or device that is not installed,
+              go to <a href="#undetermined-problems">'Undetermined Problem'</a>
+            </p>
+          </div>
+        </article>
+        </section>
+        <section class="doc-group" id="group-power">
+<article class="doc-section" id="power-systems-checkout">
+          <h3 class="doc-section-title">
+            Power Systems Checkout <a class="anchor-link"
+    href="#power-systems-checkout"
+    aria-label="Permalink to Power Systems Checkout">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=39" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.39</a></p>
+          <div class="callouts">
+            <p class="callout">
+              <strong>Note:</strong> One or all of the batteries can discharge if there is a short circuit in the computer.
+            </p>
+          </div>
+          <div class="page-body">
+            <p>
+              <strong>NOTE:</strong> One or all of the batteries can discharge if there is a short circuit in the computer.
+            </p>
+            <ol>
+              <li>Replace the failing FRU if the power supply problem is caused by a short circuit.</li>
+              <li>
+                Determine if one (or all) of the batteries have become discharged.
+                 Replace a discharged battery with a known-good spare (or recharge the main or standby battery.)
+              </li>
+            </ol>
+            <p>The test procedures for each power supply are found on the following pages.</p>
+            <p>None of the above? Follow the steps below.</p>
+            <ul>
+              <li>DID THE PROBLEM OCCUR ONLY WHEN USING THE AC ADAPTER ?
+              <ul>
+                <li>
+                  <strong>If Yes:</strong> proceed to next step
+                </li>
+                <li>
+                  <strong>If No:</strong> Go to Step <strong>004</strong>
+                </li>
+                
+                
+                <li>
+                  Go to <a href="#testing-the-ac-adapter">'Testing the AC Adapter'</a>. If that does not correct the problem, replace the system board.
+                </li>
+                <li>DID THE PROBLEM OCCUR ONLY WHEN USING THE BATTERY ?
+                <ul>
+                  <li>
+                    <strong>If Yes:</strong> proceed to next step
+                  </li>
+                  <li>
+                    <strong>If No:</strong> Go to Step <strong>011</strong>
+                  </li>
+                  
+                  
+                  <li>DOES A FULLY-CHARGED BATTERY DISCHARGE QUICKLY ?
+                  <ul>
+                    <li>
+                      <strong>If Yes:</strong> proceed to next step
+                    </li>
+                    <li>
+                      <strong>If No:</strong> Go to Step <strong>010</strong>
+                    </li>
+                    
+                    
+                    <li>Run advanced diagnostics for all devices using the AC adapter.</li>
+                    <li>
+                      Use the <strong>RUN TEST ONE TIME</strong> option.
+                    </li>
+                    <li>DID ALL THE TESTS END WITHOUT AN ERROR ?
+                    <ul>
+                      <li>
+                        <strong>If Yes:</strong> proceed to next step
+                      </li>
+                      <li>
+                        <strong>If No:</strong> Follow the instructions on the screen.
+                      </li>
+                      <li>If the instructions do not appear or do not correct the problem, replace the system board.</li>
+                      <li>
+                        Go to <a href="#testing-the-rechargeable-battery">'Testing the Rechargeable Battery'</a>. If that does not correct the problem, replace the system board.
+                      </li>
+                      <li>Remove the following if installed:</li>
+                      <li>Rechargeable battery</li>
+                      <li>Standby battery</li>
+                      <li>Backup battery</li>
+                      <li>Memory module kits in connectors 1 and 2</li>
+                      <li>Internal Data/Fax Modem adapter</li>
+                      <li>Serial adapter</li>
+                      <li>Numeric keypad</li>
+                      <li>TrackPoint</li>
+                      <li>Mouse</li>
+                      <li>External keyboard</li>
+                      <li>External CRT display</li>
+                      <li>Cables to the hard disk drive</li>
+                      <li>Cables to the diskette drive</li>
+                      <li>Power cable to the LCD</li>
+                      <li>Signal cables to the LCD</li>
+                      <li>Connect the AC adapter and power-on the computer.</li>
+                      <li>DID YOU HEAR ONE LONG OR TWO SHORT BEEPS?
+                      <ul>
+                        <li>
+                          <strong>If Yes:</strong> proceed to next step
+                        </li>
+                        <li>
+                          <strong>If No:</strong> Replace the system-status display to verify the fix.
+                        </li>
+                        <li>If the problem still remains, put back the original system-status display, then replace the system board.</li>
+                        <li>Suspect one of the options or devices.</li>
+                        <li>Reinstall each of the options or devices to the computer one at a time, and power-on the computer to see if the original problem occurs.</li>
+                        <li>Replace the last installed option or device when the problem occurs.</li>
+                      </ul></li>
+                    </ul></li>
+                  </ul></li>
+                </ul></li>
+              </ul></li>
+            </ul>
+          </div>
+        </article>
+<article class="doc-section" id="testing-the-ac-adapter">
+          <h3 class="doc-section-title">
+            Testing the AC Adapter <a class="anchor-link"
+    href="#testing-the-ac-adapter"
+    aria-label="Permalink to Testing the AC Adapter">#</a>
+          </h3>
+          <div class="page-body">
+            <ol>
+              <li>
+                If a noise can be heard from the AC adapter when it is
+                 plugged into line voltage, replace
+                 the AC adapter.
+              </li>
+            </ol>
+            <p>
+              If a noise still comes from the AC adapter, suspect
+               the computer.
+            </p>
+            <p>
+              If not, the AC adapter has a problem. Replace the AC adapter with
+               the original one, then go to the next step.
+            </p>
+            <p>
+              Measure the output voltage at the plug of the AC adapter cable.
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/137faac069af.gif" target="_blank" rel="noopener"><img alt="d2na0705" src="/static/images/parts/137faac069af.gif" /></a> 
+            </p>
+            <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pin</th>
+                  <th>Voltage (Vdc)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>+14.3 to +15.8</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Ground</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+            <p>If the voltage is not correct, replace the AC adapter.</p>
+          </div>
+        </article>
+<article class="doc-section" id="testing-the-rechargeable-battery">
+          <h3 class="doc-section-title">
+            Testing the Rechargeable Battery <a class="anchor-link"
+    href="#testing-the-rechargeable-battery"
+    aria-label="Permalink to Testing the Rechargeable Battery">#</a>
+          </h3>
+          <div class="page-body">
+            <ol>
+              <li>
+                <p>
+                  Remove the keyboard.
+                </p>
+                <p>
+                  Set the rechargeable battery in place without
+                   connecting any external power devices.
+                </p>
+                <p>
+                  Measure the voltage between terminals 1 (+) and 2
+                   (-) and note the voltage.
+                </p>
+                <p>
+                  <a class="img-full" href="/static/images/parts/b5864e5e0b97.gif" target="_blank" rel="noopener"><img alt="d2na0775" src="/static/images/parts/b5864e5e0b97.gif" /></a>
+                </p>
+                <ul>
+                  <li>
+                    <p>
+                      Using the AC adapter, apply external power to the computer.
+                       Make sure that a charge arrow appears in the system-status display.
+                    </p>
+                    <p>
+                      Measure the voltage again between terminals
+                    </p>
+                    <p>1 (+) and 2 (-).</p>
+                    <p>
+                      If the voltage is not greater than the one measured in Step 3,
+                       replace the AC adapter.
+                    </p>
+                    <p>
+                      If the voltage is greater than
+                       the one measured in Step 3, go to the next step.
+                    </p>
+                    <p>
+                      Remove the rechargeable battery from the computer.
+                    </p>
+                    <p>
+                      Measure the voltage at the battery terminals.
+                    </p>
+                    <a class="img-full" href="/static/images/parts/b19e046d4b15.gif" target="_blank" rel="noopener"><img alt="d2na0776" src="/static/images/parts/b19e046d4b15.gif" /></a>
+
+   <div class="table-scroll">
+   <table class="data-table">
+<thead>
+<tr>
+  <th>Pin</th>
+  <th>Voltage (Vdc)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>+8.5 to +12.6</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>Ground</td>
+</tr>
+</tbody>
+</table>
+   </div>
+
+    If the voltage is not correct, the rechargeable battery is
+    discharged or defective. If the voltage is correct, go to the next step.
+
+    Using a low-power ohm meter, measure the resistance at the
+      battery terminals between
+
+      2 (T) and 3 (-).
+
+       The resistance must be 4 kilohms to 30 kilohms.
+
+      If the resistance is out of range, replace the rechargeable battery.
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </article>
+<article class="doc-section" id="testing-the-backup-battery">
+          <h3 class="doc-section-title">
+            Testing the Backup Battery <a class="anchor-link"
+    href="#testing-the-backup-battery"
+    aria-label="Permalink to Testing the Backup Battery">#</a>
+          </h3>
+          <div class="page-body">
+            <ol>
+              <li>Remove the keyboard and the top cover.</li>
+              <li>Measure the voltage at the connectors of the backup battery.</li>
+            </ol>
+            <p>
+              <a class="img-full" href="/static/images/parts/4de0c882e4b3.gif" target="_blank" rel="noopener"><img alt="d2na0787" src="/static/images/parts/4de0c882e4b3.gif" /></a> 
+            </p>
+            <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pin</th>
+                  <th>Voltage (Vdc)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>+2.8 to +3.2</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Ground</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+            <p>
+              If the voltage is not correct, the backup battery is discharged
+              by a short circuit or is defective.
+            </p>
+          </div>
+        </article>
+<article class="doc-section" id="testing-the-standby-battery">
+          <h3 class="doc-section-title">
+            Testing the Standby Battery <a class="anchor-link"
+    href="#testing-the-standby-battery"
+    aria-label="Permalink to Testing the Standby Battery">#</a>
+          </h3>
+          <div class="callouts">
+            <p class="callout">
+              <strong>Note:</strong> The charging time required is 48 hours.
+            </p>
+          </div>
+          <div class="page-body">
+            <p>
+              <strong>NOTE:</strong> The charging time required is 48 hours.
+            </p>
+            <ol>
+              <li>
+                <p>
+                  Remove the keyboard and the top cover.
+                </p>
+                <p>
+                  Connect the AC adapter to the computer.
+                </p>
+                <p>
+                  Disconnect the standby battery connector from the system board and
+                   measure the voltage at the connector of the standby battery as shown.
+                </p>
+                <p>
+                  <a class="img-full" href="/static/images/parts/da74ff5bfe3b.gif" target="_blank" rel="noopener"><img alt="d2na0794" src="/static/images/parts/da74ff5bfe3b.gif" /></a> 
+                </p>
+                <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Pin</th>
+                      <th>Voltage (Vdc)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>+3.0 to +4.5</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Ground</td>
+                    </tr>
+                  </tbody>
+                </table>
+                </div>
+                <p>
+                  If the voltage is correct, perform the failing operation with a
+                   fully-charged standby battery to isolate the problem.
+                </p>
+                <p>If the voltage is not correct, continue.</p>
+                <p>Measure the output voltage at the connector on the system board.</p>
+                <a class="img-full" href="/static/images/parts/a5f5ff97c22b.gif" target="_blank" rel="noopener"><img alt="d2na0796" src="/static/images/parts/a5f5ff97c22b.gif" /></a>
+
+ If the voltage is higher than measured in Step 3,
+  the standby battery is discharged or is defective.
+
+ If the voltage is the same as measured
+  in Step 3. or less than +3.0 Vdc,
+  replace the standby battery.
+  If the problem remains, replace the system board.
+              </li>
+            </ol>
+          </div>
+        </article>
+<article class="doc-section" id="testing-the-quick-charger">
+          <h3 class="doc-section-title">
+            Testing the Quick Charger <a class="anchor-link"
+    href="#testing-the-quick-charger"
+    aria-label="Permalink to Testing the Quick Charger">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              If a noise can be heard from the operating quick charger,
+              replace it.
+            </p>
+            <ol>
+              <li>
+                Perform steps 6 through 8 in 'Testing the Rechargeable Battery' , to
+                 verify the rechargeable battery for correct operation.
+              </li>
+              <li>
+                Plug the quick charger into an electrical outlet. If the amber power indicator does not turn on, replace the quick charger.
+              </li>
+              <li>
+                Install the rechargeable battery. If the green charging indicator is not blinking, replace
+                 the quick charger.
+              </li>
+            </ol>
+          </div>
+        </article>
+        </section>
         <section class="doc-group" id="group-diagnostics">
-          <article class="doc-section" id="how-to-run-the-diagnostics">
+<article class="doc-section" id="how-to-run-the-diagnostics">
             <h3 class="doc-section-title">
               How to Run the Diagnostics <a class="anchor-link"
     href="#how-to-run-the-diagnostics"
@@ -223,14 +1043,96 @@
               </ol>
             </div>
           </article>
+<article class="doc-section" id="external-display-self-test">
+          <h3 class="doc-section-title">
+            External Display Self-Test <a class="anchor-link"
+    href="#external-display-self-test"
+    aria-label="Permalink to External Display Self-Test">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=480" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.480</a></p>
+          <div class="callouts">
+            <p class="callout">
+              <strong>Note:</strong> Before you replace a display, check the following list to see if it is
+              connected correctly.
+            </p>
+            <p class="callout">
+              <strong>Note:</strong> The location of the test margin varies with the type of display. The
+               test margin might be on the top, bottom, or one or both sides.
+            </p>
+          </div>
+          <div class="page-body">
+            <p>
+              If the display problem occurs only when using an external display, use the
+              following instructions to correct the problem.
+            </p>
+            <p>
+              <strong>Note:</strong>
+              Before you replace a display, check the following list to see if it is
+              connected correctly.
+            </p>
+            <ul>
+              <li>
+                <strong>8506</strong> and <strong>8508</strong> displays must be connected to an Image Adapter/A or an
+                 Image-I Adapter/A.
+              </li>
+              <li>63XX and 85XX systems support either 63XX or 85XX displays.</li>
+              <li>85XX systems with an XGA-2 adapter support 95XX displays.</li>
+              <li>95XX systems support either 63XX, 85XX, or 95XX displays.</li>
+              <li>ThinkPad models support either 85XX or 95XX displays.</li>
+            </ul>
+            <p>
+              If the screen is rolling, replace the display assembly. If that
+              does not correct the problem, replace
+              FRUs in the following order until the problem goes away:
+            </p>
+            <ol>
+              <li>Video card</li>
+              <li>Display adapter (any type)</li>
+              <li>System board</li>
+              <li>Bus adapter (if used)</li>
+            </ol>
+            <p>If the screen is not rolling, run the display self-test as follows:</p>
+            <ol>
+              <li>Power-off the computer and display.</li>
+              <li>Disconnect the display signal cable.</li>
+              <li>Power-on the display.</li>
+              <li>Set the contrast to its maximum position.</li>
+              <li>Set the brightness control to the center detent position.</li>
+            </ol>
+            <p>Check for the following conditions:</p>
+            <ul>
+              <li>
+                You should be able to vary the screen intensity by adjusting the contrast
+                 and brightness controls.
+              </li>
+              <li>
+                The screen should be white or light gray,
+                 with a black margin (test margin) on the screen. NOTE: The location of the test margin varies with the type of display. The
+                 test margin might be on the top, bottom, or one or both sides.
+              </li>
+            </ul>
+            <p>
+              If you do not see a test margin on the screen, replace the
+              display. If there is a test margin on the screen, replace the system board.
+            </p>
+            <p>
+              On ThinkPad Models <strong>700</strong>, 700C, 720C, 720C, do the following:
+            </p>
+            <ol>
+              <li>Video card</li>
+              <li>System board</li>
+            </ol>
+          </div>
+        </article>
         </section>
         <section class="doc-group" id="group-symptom_to_fru">
-          <article class="doc-section" id="symptom-to-fru-index">
+<article class="doc-section" id="symptom-to-fru-index">
             <h3 class="doc-section-title">
               Symptom-to-FRU Index <a class="anchor-link"
     href="#symptom-to-fru-index"
     aria-label="Permalink to Symptom-to-FRU Index">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=44" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.44</a></p>
             <div class="callouts">
               <p class="callout">
                 <strong>Note:</strong> If you have an IBM device
@@ -257,6 +1159,7 @@
                 with its own service manual or a device not supported by the advanced
                 diagnostics tests, refer to the manual for that device.
               </p>
+              <div class="table-scroll">
               <table class="data-table">
                 <thead>
                   <tr>
@@ -967,19 +1870,73 @@
                   </tr>
                 </tbody>
               </table>
+              </div>
             </div>
           </article>
+<article class="doc-section" id="undetermined-problems">
+          <h3 class="doc-section-title">
+            Undetermined Problems <a class="anchor-link"
+    href="#undetermined-problems"
+    aria-label="Permalink to Undetermined Problems">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=52" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.52</a></p>
+          <div class="page-body">
+            <p>
+              <strong>Undetermined Problems</strong>
+            </p>
+            <p>
+              You are here because the diagnostics tests did not identify the
+              failing FRU.
+            </p>
+            <p>
+              Check the power supply in use (see <a href="#power-systems-checkout">'Power Systems Checkout'</a>.).
+              If the power systems are operating correctly, return here and continue
+              with the following procedure.
+            </p>
+            <ol>
+              <li>
+                <p>
+                  Power-off the computer and remove the battery packs from the
+                   computer.
+                </p>
+                <p>
+                  Remove or disconnect one of the following devices or adapter
+                   (do not isolate FRUs that are known to be good).
+                </p>
+                <ol>
+                  <li>Non-IBM devices</li>
+                  <li>Modem, printer, mouse, or other external device</li>
+                  <li>IC DRAM card</li>
+                  <li>Hard disk drive (fixed disk drive) or diskette drive</li>
+                  <li>Any adapter and device.</li>
+                </ol>
+                <ul>
+                  <li>Power-on the computer and start the system program.</li>
+                  <li>
+                    If the symptom remains, repeat steps 2 and 3 until you find
+                     the failing FRU or until all FRUs have been removed.
+                  </li>
+                  <li>
+                    If all of the FRUs listed have been removed and the problem remains,
+                     replace the system board.
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </article>
         </section>
         <section class="doc-group" id="group-removal_replacement">
-          <article class="doc-section" id="fru-removals-and-replacements">
+<article class="doc-section" id="fru-removals-and-replacements">
             <h3 class="doc-section-title">
               FRU Removals and Replacements <a class="anchor-link"
     href="#fru-removals-and-replacements"
     aria-label="Permalink to FRU Removals and Replacements">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=59" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.59</a></p>
             <div class="page-body">
               <p>
-                <img alt="reminpi" src="/static/images/parts/121a8417155c.gif" />
+                <a class="img-full" href="/static/images/parts/121a8417155c.gif" target="_blank" rel="noopener"><img alt="reminpi" src="/static/images/parts/121a8417155c.gif" /></a>
                 <strong>FRU Removals and Replacements</strong>
               </p>
               <p>
@@ -990,7 +1947,7 @@
                 and size before replacing each screw.
               </p>
               <p>
-                <img alt="Warning" src="/static/images/parts/f6bbaae0a677.gif" />
+                <a class="img-full" href="/static/images/parts/f6bbaae0a677.gif" target="_blank" rel="noopener"><img alt="Warning" src="/static/images/parts/f6bbaae0a677.gif" /></a>
                 <strong>Safety notices:</strong>
                 <a href="#safety-notice-8">Safety 8</a> and
                 <a href="#safety-notice-1">Safety 1</a>.
@@ -1031,9 +1988,23 @@
               </ol>
             </div>
           </article>
-      </section>
-      <section class="doc-group" id="group-locations">
-        <article class="doc-section" id="locations">
+<article class="doc-section" id="screw-size-chart">
+          <h3 class="doc-section-title">
+            Screw Size Chart <a class="anchor-link"
+    href="#screw-size-chart"
+    aria-label="Permalink to Screw Size Chart">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=30" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.30</a></p>
+          <div class="page-body">
+            <p>Use the chart to match the size and shape of the screws in the computer you are servicing.</p>
+            <p>
+              <a class="img-full" href="/static/images/parts/a5e31de8e55e.gif" target="_blank" rel="noopener"><img alt="screws1" src="/static/images/parts/a5e31de8e55e.gif" /></a>
+            </p>
+          </div>
+        </article>
+        </section>
+        <section class="doc-group" id="group-locations">
+<article class="doc-section" id="locations">
           <h3 class="doc-section-title">
             Locations <a class="anchor-link"
     href="#locations"
@@ -1064,27 +2035,60 @@
               <li>Suspend/Resume Switch Connector</li>
             </ol>
             <p>
-              <img alt="d2na0355" src="/static/images/parts/b9734536240a.gif" />
+              <a class="img-full" href="/static/images/parts/b9734536240a.gif" target="_blank" rel="noopener"><img alt="d2na0355" src="/static/images/parts/b9734536240a.gif" /></a>
             </p>
           </div>
         </article>
-      </section>
-      <section class="doc-group" id="group-parts_catalog">
-        <article class="doc-section" id="parts-listing">
+        </section>
+        <section class="doc-group" id="group-setup_config">
+<article class="doc-section" id="power-on-password">
+          <h3 class="doc-section-title">
+            Power-On Password <a class="anchor-link"
+    href="#power-on-password"
+    aria-label="Permalink to Power-On Password">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=49" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.49</a></p>
+          <div class="page-body">
+            <p>
+              <a class="img-full" href="/static/images/parts/13d433be6c3c.gif" target="_blank" rel="noopener"><img alt="passpi" src="/static/images/parts/13d433be6c3c.gif" /></a>
+                <strong>Power-on Password</strong>
+            </p>
+            <p>
+              To service a computer with an active, unknown, power-on password, do
+              the following.
+            </p>
+            <ol>
+              <li>Power-off the computer and unplug the power cord.</li>
+              <li>Remove the system-unit cover.</li>
+              <li>
+                Move the password jumper J23 to connect the center pin and the pin on
+                 the opposite end of the connector.
+              </li>
+              <li>
+                Power-on the computer to erase the password. There is no need to move
+                 the jumper back to the previous position.
+              </li>
+            </ol>
+          </div>
+        </article>
+        </section>
+        <section class="doc-group" id="group-parts_catalog">
+<article class="doc-section" id="parts-listing">
           <h3 class="doc-section-title">
             Parts Listing <a class="anchor-link"
     href="#parts-listing"
     aria-label="Permalink to Parts Listing">#</a>
           </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=72" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.72</a></p>
           <div class="page-body">
             <p>
-              <img alt="d2na0180" src="/static/images/parts/e455584fc64f.gif" />
+              <a class="img-full" href="/static/images/parts/e455584fc64f.gif" target="_blank" rel="noopener"><img alt="d2na0180" src="/static/images/parts/e455584fc64f.gif" /></a>
             </p>
           </div>
         </article>
-      </section>
-      <section class="doc-group" id="group-safety">
-        <article class="doc-section" id="safety-notice-8">
+        </section>
+        <section class="doc-group" id="group-safety">
+<article class="doc-section" id="safety-notice-8">
           <h3 class="doc-section-title">
             Safety Notice 8 <a class="anchor-link"
     href="#safety-notice-8"
@@ -1092,7 +2096,7 @@
           </h3>
           <div class="page-body">
             <p>
-              <img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" />
+              <a class="img-full" href="/static/images/parts/f6bbaae0a677.gif" target="_blank" rel="noopener"><img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" /></a>
                <strong>Safety Notice 8</strong>
             </p>
             <p>
@@ -1129,7 +2133,7 @@
             </p>
           </div>
         </article>
-        <article class="doc-section" id="safety-notice-1">
+<article class="doc-section" id="safety-notice-1">
           <h3 class="doc-section-title">
             Safety Notice 1. <a class="anchor-link"
     href="#safety-notice-1"
@@ -1137,7 +2141,7 @@
           </h3>
           <div class="page-body">
             <p>
-              <img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" />
+              <a class="img-full" href="/static/images/parts/f6bbaae0a677.gif" target="_blank" rel="noopener"><img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" /></a>
                <strong>Safety Notice 1</strong>
             </p>
             <p>
@@ -1192,1029 +2196,7 @@
             </p>
           </div>
         </article>
-      </section>
-      <section class="doc-group" id="group-addl-power-and-battery">
-        <article class="doc-section" id="power-systems-checkout">
-          <h3 class="doc-section-title">
-            Power Systems Checkout <a class="anchor-link"
-    href="#power-systems-checkout"
-    aria-label="Permalink to Power Systems Checkout">#</a>
-          </h3>
-          <div class="callouts">
-            <p class="callout">
-              <strong>Note:</strong> One or all of the batteries can discharge if there is a short circuit in the computer.
-            </p>
-          </div>
-          <div class="page-body">
-            <p>
-              <strong>NOTE:</strong> One or all of the batteries can discharge if there is a short circuit in the computer.
-            </p>
-            <ol>
-              <li>Replace the failing FRU if the power supply problem is caused by a short circuit.</li>
-              <li>
-                Determine if one (or all) of the batteries have become discharged.
-                 Replace a discharged battery with a known-good spare (or recharge the main or standby battery.)
-              </li>
-            </ol>
-            <p>The test procedures for each power supply are found on the following pages.</p>
-            <p>None of the above? Follow the steps below.</p>
-            <ul>
-              <li>DID THE PROBLEM OCCUR ONLY WHEN USING THE AC ADAPTER ?
-              <ul>
-                <li>
-                  <strong>If Yes:</strong> proceed to next step
-                </li>
-                <li>
-                  <strong>If No:</strong> Go to Step <strong>004</strong>
-                </li>
-                
-                
-                <li>
-                  Go to <a href="#testing-the-ac-adapter">'Testing the AC Adapter'</a>.  If that does not correct the problem, replace the system board.
-                </li>
-                <li>DID THE PROBLEM OCCUR ONLY WHEN USING THE BATTERY ?
-                <ul>
-                  <li>
-                    <strong>If Yes:</strong> proceed to next step
-                  </li>
-                  <li>
-                    <strong>If No:</strong> Go to Step <strong>011</strong>
-                  </li>
-                  
-                  
-                  <li>DOES A FULLY-CHARGED BATTERY DISCHARGE QUICKLY ?
-                  <ul>
-                    <li>
-                      <strong>If Yes:</strong> proceed to next step
-                    </li>
-                    <li>
-                      <strong>If No:</strong> Go to Step <strong>010</strong>
-                    </li>
-                    
-                    
-                    <li>Run advanced diagnostics for all devices using the AC adapter.</li>
-                    <li>
-                      Use the <strong>RUN TEST ONE TIME</strong> option.
-                    </li>
-                    <li>DID ALL THE TESTS END WITHOUT AN ERROR ?
-                    <ul>
-                      <li>
-                        <strong>If Yes:</strong> proceed to next step
-                      </li>
-                      <li>
-                        <strong>If No:</strong> Follow the instructions on the screen.
-                      </li>
-                      <li>If the instructions do not appear or do not correct the problem, replace the system board.</li>
-                      <li>
-                        Go to <a href="#testing-the-rechargeable-battery">'Testing the Rechargeable Battery'</a>.  If that does not correct the problem, replace the system board.
-                      </li>
-                      <li>Remove the following if installed:</li>
-                      <li>Rechargeable battery</li>
-                      <li>Standby battery</li>
-                      <li>Backup battery</li>
-                      <li>Memory module kits in connectors 1 and 2</li>
-                      <li>Internal Data/Fax Modem adapter</li>
-                      <li>Serial adapter</li>
-                      <li>Numeric keypad</li>
-                      <li>TrackPoint</li>
-                      <li>Mouse</li>
-                      <li>External keyboard</li>
-                      <li>External CRT display</li>
-                      <li>Cables to the hard disk drive</li>
-                      <li>Cables to the diskette drive</li>
-                      <li>Power cable to the LCD</li>
-                      <li>Signal cables to the LCD</li>
-                      <li>Connect the AC adapter and power-on the computer.</li>
-                      <li>DID YOU HEAR ONE LONG OR TWO SHORT BEEPS?
-                      <ul>
-                        <li>
-                          <strong>If Yes:</strong> proceed to next step
-                        </li>
-                        <li>
-                          <strong>If No:</strong> Replace the system-status display to verify the fix.
-                        </li>
-                        <li>If the problem still remains, put back the original system-status display, then replace the system board.</li>
-                        <li>Suspect one of the options or devices.</li>
-                        <li>Reinstall each of the options or devices to the computer one at a time, and power-on the computer to see if the original problem occurs.</li>
-                        <li>Replace the last installed option or device when the problem occurs.</li>
-                      </ul></li>
-                    </ul></li>
-                  </ul></li>
-                </ul></li>
-              </ul></li>
-            </ul>
-          </div>
-        </article>
-        <article class="doc-section" id="power-on-password">
-          <h3 class="doc-section-title">
-            Power-On Password <a class="anchor-link"
-    href="#power-on-password"
-    aria-label="Permalink to Power-On Password">#</a>
-          </h3>
-          <div class="page-body">
-            <p>
-              <img alt="passpi" src="/static/images/parts/13d433be6c3c.gif" />
-                <strong>Power-on Password</strong>
-            </p>
-            <p>
-              To service a computer with an active, unknown, power-on password, do
-              the following.
-            </p>
-            <ol>
-              <li>Power-off the computer and unplug the power cord.</li>
-              <li>Remove the system-unit cover.</li>
-              <li>
-                Move the password jumper J23 to connect the center pin and the pin on
-                 the opposite end of the connector.
-              </li>
-              <li>
-                Power-on the computer to erase the password. There is no need to move
-                 the jumper back to the previous position.
-              </li>
-            </ol>
-          </div>
-        </article>
-        <article class="doc-section" id="testing-the-ac-adapter">
-          <h3 class="doc-section-title">
-            Testing the AC Adapter <a class="anchor-link"
-    href="#testing-the-ac-adapter"
-    aria-label="Permalink to Testing the AC Adapter">#</a>
-          </h3>
-          <div class="page-body">
-            <ol>
-              <li>
-                If a noise can be heard from the AC adapter when it is
-                 plugged into line voltage, replace
-                 the AC adapter.
-              </li>
-            </ol>
-            <p>
-              If a noise still comes from the AC adapter, suspect
-               the computer.
-            </p>
-            <p>
-              If not, the AC adapter has a problem. Replace the AC adapter with
-               the original one, then go to the next step.
-            </p>
-            <p>
-              Measure the output voltage at the plug of the AC adapter cable.
-            </p>
-            <p>
-              <img alt="d2na0705" src="/static/images/parts/137faac069af.gif" /> 
-            </p>
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Pin</th>
-                  <th>Voltage (Vdc)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>+14.3 to +15.8</td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>Ground</td>
-                </tr>
-              </tbody>
-            </table>
-            <p>If the voltage is not correct, replace the AC adapter.</p>
-          </div>
-        </article>
-        <article class="doc-section" id="testing-the-rechargeable-battery">
-          <h3 class="doc-section-title">
-            Testing the Rechargeable Battery <a class="anchor-link"
-    href="#testing-the-rechargeable-battery"
-    aria-label="Permalink to Testing the Rechargeable Battery">#</a>
-          </h3>
-          <div class="page-body">
-            <ol>
-              <li>
-                <p>
-                  Remove the keyboard.
-                </p>
-                <p>
-                  Set the rechargeable battery in place without
-                   connecting any external power devices.
-                </p>
-                <p>
-                  Measure the voltage between terminals 1 (+) and 2
-                   (-) and note the voltage.
-                </p>
-                <p>
-                  <img alt="d2na0775" src="/static/images/parts/b5864e5e0b97.gif" />
-                </p>
-                <ul>
-                  <li>
-                    <p>
-                      Using the AC adapter, apply external power to the computer.
-                       Make sure that a charge arrow appears in the system-status display.
-                    </p>
-                    <p>
-                      Measure the voltage again between terminals
-                    </p>
-                    <p>1 (+) and 2 (-).</p>
-                    <p>
-                      If the voltage is not greater than the one measured in Step 3,
-                       replace the AC adapter.
-                    </p>
-                    <p>
-                      If the voltage is greater than
-                       the one measured in Step 3, go to the next step.
-                    </p>
-                    <p>
-                      Remove the rechargeable battery from the computer.
-                    </p>
-                    <p>
-                      Measure the voltage at the battery terminals.
-                    </p>
-                    <img alt="d2na0776" src="/static/images/parts/b19e046d4b15.gif" />
-
-   <table class="data-table">
-<thead>
-<tr>
-  <th>Pin</th>
-  <th>Voltage (Vdc)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td>1</td>
-  <td>+8.5 to +12.6</td>
-</tr>
-<tr>
-  <td>3</td>
-  <td>Ground</td>
-</tr>
-</tbody>
-</table>
-
-    If the voltage is not correct, the rechargeable battery is
-    discharged or defective. If the voltage is correct, go to the next step.
-
-    Using a low-power ohm meter, measure the resistance at the
-      battery terminals between
-
-      2 (T) and 3 (-).
-
-       The resistance must be 4 kilohms to 30 kilohms.
-
-      If the resistance is out of range, replace the rechargeable battery.
-                  </li>
-                </ul>
-              </li>
-            </ol>
-          </div>
-        </article>
-        <article class="doc-section" id="testing-the-backup-battery">
-          <h3 class="doc-section-title">
-            Testing the Backup Battery <a class="anchor-link"
-    href="#testing-the-backup-battery"
-    aria-label="Permalink to Testing the Backup Battery">#</a>
-          </h3>
-          <div class="page-body">
-            <ol>
-              <li>Remove the keyboard and the top cover.</li>
-              <li>Measure the voltage at the connectors of the backup battery.</li>
-            </ol>
-            <p>
-              <img alt="d2na0787" src="/static/images/parts/4de0c882e4b3.gif" /> 
-            </p>
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Pin</th>
-                  <th>Voltage (Vdc)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>+2.8 to +3.2</td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td>Ground</td>
-                </tr>
-              </tbody>
-            </table>
-            <p>
-              If the voltage is not correct, the backup battery is discharged
-              by a short circuit or is defective.
-            </p>
-          </div>
-        </article>
-        <article class="doc-section" id="testing-the-standby-battery">
-          <h3 class="doc-section-title">
-            Testing the Standby Battery <a class="anchor-link"
-    href="#testing-the-standby-battery"
-    aria-label="Permalink to Testing the Standby Battery">#</a>
-          </h3>
-          <div class="callouts">
-            <p class="callout">
-              <strong>Note:</strong> The charging time required is 48 hours.
-            </p>
-          </div>
-          <div class="page-body">
-            <p>
-              <strong>NOTE:</strong> The charging time required is 48 hours.
-            </p>
-            <ol>
-              <li>
-                <p>
-                  Remove the keyboard and the top cover.
-                </p>
-                <p>
-                  Connect the AC adapter to the computer.
-                </p>
-                <p>
-                  Disconnect the standby battery connector from the system board and
-                   measure the voltage at the connector of the standby battery as shown.
-                </p>
-                <p>
-                  <img alt="d2na0794" src="/static/images/parts/da74ff5bfe3b.gif" /> 
-                </p>
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Pin</th>
-                      <th>Voltage (Vdc)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>1</td>
-                      <td>+3.0 to +4.5</td>
-                    </tr>
-                    <tr>
-                      <td>2</td>
-                      <td>Ground</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <p>
-                  If the voltage is correct, perform the failing operation with a
-                   fully-charged standby battery to isolate the problem.
-                </p>
-                <p>If the voltage is not correct, continue.</p>
-                <p>Measure the output voltage at the connector on the system board.</p>
-                <img alt="d2na0796" src="/static/images/parts/a5f5ff97c22b.gif" />
-
- If the voltage is higher than measured in Step 3,
-  the standby battery is discharged or is defective.
-
- If the voltage is the same as measured
-  in Step 3. or less than +3.0 Vdc,
-  replace the standby battery.
-  If the problem remains, replace the system board.
-              </li>
-            </ol>
-          </div>
-        </article>
-        <article class="doc-section" id="testing-the-quick-charger">
-          <h3 class="doc-section-title">
-            Testing the Quick Charger <a class="anchor-link"
-    href="#testing-the-quick-charger"
-    aria-label="Permalink to Testing the Quick Charger">#</a>
-          </h3>
-          <div class="page-body">
-            <p>
-              If a noise can be heard from the operating quick charger,
-              replace it.
-            </p>
-            <ol>
-              <li>
-                Perform steps 6 through 8 in 'Testing the Rechargeable Battery' , to
-                 verify the rechargeable battery for correct operation.
-              </li>
-              <li>
-                Plug the quick charger into an electrical outlet. If the amber power indicator does not turn on, replace the quick charger.
-              </li>
-              <li>
-                Install the rechargeable battery. If the green charging indicator is not blinking, replace
-                 the quick charger.
-              </li>
-            </ol>
-          </div>
-        </article>
-      </section>
-      <section class="doc-group" id="group-addl-peripherals-and-add-ons">
-        <article class="doc-section"
-                 id="external-keyboard-auxiliary-input-device-checkout">
-          <h3 class="doc-section-title">
-            External Keyboard / Auxiliary Input Device Checkout <a class="anchor-link"
-    href="#external-keyboard-auxiliary-input-device-checkout"
-    aria-label="Permalink to External Keyboard / Auxiliary Input Device Checkout">#</a>
-          </h3>
-          <div class="page-body">
-            <p>
-              The following auxiliary input devices may be available for
-              IBM ThinkPad models.
-            </p>
-            <ul>
-              <li>Numeric keypad</li>
-              <li>Mouse (PS/2 compatible)</li>
-              <li>External keyboard (with Keyboard/Miniature Mouse cable)</li>
-              <li>
-                <p>
-                  If you suspect a problem with any of the auxiliary input devices
-                   (listed above), replace the device.
-                </p>
-              </li>
-            </ul>
-            <p>
-              If the problem is not corrected, replace the following FRUs one
-               at a time to correct the problem.
-            </p>
-            <ul>
-              <li>Keyboard control card</li>
-              <li>System board</li>
-              <li>
-                <p>
-                  If the computer receives an incorrect keyboard response,
-                   remove other external devices, check the keyboard connections, and recheck
-                   the keyboard responses. If the problem remains, replace the following FRUs
-                   one at a time to correct the problem.
-                </p>
-                <ul>
-                  <li>Keyboard</li>
-                  <li>Keyboard control card</li>
-                  <li>System board</li>
-                  <li>
-                    <p>
-                      If a <strong>000</strong><strong>30100</strong> error message appears,
-                       power-off the computer and the external devices.
-                       Then power-on the computer before you power-on the external devices.
-                    </p>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-        </article>
-        <article class="doc-section" id="external-display-self-test">
-          <h3 class="doc-section-title">
-            External Display Self-Test <a class="anchor-link"
-    href="#external-display-self-test"
-    aria-label="Permalink to External Display Self-Test">#</a>
-          </h3>
-          <div class="callouts">
-            <p class="callout">
-              <strong>Note:</strong> Before you replace a display, check the following list to see if it is
-              connected correctly.
-            </p>
-            <p class="callout">
-              <strong>Note:</strong> The location of the test margin varies with the type of display. The
-               test margin might be on the top, bottom, or one or both sides.
-            </p>
-          </div>
-          <div class="page-body">
-            <p>
-              If the display problem occurs only when using an external display, use the
-              following instructions to correct the problem.
-            </p>
-            <p>
-              <strong>Note:</strong>
-              Before you replace a display, check the following list to see if it is
-              connected correctly.
-            </p>
-            <ul>
-              <li>
-                <strong>8506</strong> and <strong>8508</strong> displays must be connected to an Image Adapter/A or an
-                 Image-I Adapter/A.
-              </li>
-              <li>63XX and 85XX systems support either 63XX or 85XX displays.</li>
-              <li>85XX systems with an XGA-2 adapter support 95XX displays.</li>
-              <li>95XX systems support either 63XX, 85XX, or 95XX displays.</li>
-              <li>ThinkPad models support either 85XX or 95XX displays.</li>
-            </ul>
-            <p>
-              If the screen is rolling, replace the display assembly. If that
-              does not correct the problem, replace
-              FRUs in the following order until the problem goes away:
-            </p>
-            <ol>
-              <li>Video card</li>
-              <li>Display adapter (any type)</li>
-              <li>System board</li>
-              <li>Bus adapter (if used)</li>
-            </ol>
-            <p>If the screen is not rolling, run the display self-test as follows:</p>
-            <ol>
-              <li>Power-off the computer and display.</li>
-              <li>Disconnect the display signal cable.</li>
-              <li>Power-on the display.</li>
-              <li>Set the contrast to its maximum position.</li>
-              <li>Set the brightness control to the center detent position.</li>
-            </ol>
-            <p>Check for the following conditions:</p>
-            <ul>
-              <li>
-                You should be able to vary the screen intensity by adjusting the contrast
-                 and brightness controls.
-              </li>
-              <li>
-                The screen should be white or light gray,
-                 with a black margin (test margin) on the screen. NOTE: The location of the test margin varies with the type of display. The
-                 test margin might be on the top, bottom, or one or both sides.
-              </li>
-            </ul>
-            <p>
-              If you do not see a test margin on the screen, replace the
-              display. If there is a test margin on the screen, replace the system board.
-            </p>
-            <p>
-              On ThinkPad Models <strong>700</strong>, 700C, 720C, 720C, do the following:
-            </p>
-            <ol>
-              <li>Video card</li>
-              <li>System board</li>
-            </ol>
-          </div>
-        </article>
-        <article class="doc-section" id="printer-checkout">
-          <h3 class="doc-section-title">
-            Printer Checkout <a class="anchor-link"
-    href="#printer-checkout"
-    aria-label="Permalink to Printer Checkout">#</a>
-          </h3>
-          <div class="page-body">
-            <ol>
-              <li>Make sure the printer is correctly connected and is powered-on.</li>
-              <li>Run the printer self-test.</li>
-            </ol>
-            <p>
-              If the printer self-test does not run correctly, the problem is in
-              the printer. Refer to the printer service manual.
-            </p>
-            <p>If the printer self-test runs correctly, do the following.</p>
-            <ol>
-              <li>Verify the port settings in configuration.</li>
-              <li>
-                Install a wrap plug on the port (indicated in configuration)
-                 and run the advanced diagnostic tests.
-              </li>
-              <li>
-                If the advanced diagnostic tests (with the wrap plug installed)
-                 do not detect a failure, replace the printer cable. If the problem is not corrected, replace the system board.
-              </li>
-            </ol>
-          </div>
-        </article>
-        <article class="doc-section" id="fax-modem-checkout">
-          <h3 class="doc-section-title">
-            Fax/Modem Checkout <a class="anchor-link"
-    href="#fax-modem-checkout"
-    aria-label="Permalink to Fax/Modem Checkout">#</a>
-          </h3>
-          <div class="callouts">
-            <ul>
-              <li>
-                <strong>Note:</strong> PCMCIA cards can be inserted and removed while
-              </li>
-              <li>the system is powered on</li>
-              <li>Power-on the system.</li>
-              <li>Insert the IBM Data/FAX Modem diskette into the default</li>
-              <li>diskette drive.</li>
-              <li>If you are servicing a High Speed Internal Data/Fax Modem (Models</li>
-              <li>FC3632 and FC3650), at the DOS prompt (for example, A:), type</li>
-              <li>
-                <strong>IBMDIAG</strong>, then press <strong>Enter</strong>.
-              </li>
-              <li>If you are servicing a PCMCIA Data/FAX Modem (Models FC3634 and</li>
-              <li>
-                FC3635), at the DOS prompt (for example, A:), type <strong>ESTDIAG</strong>,
-              </li>
-              <li>
-                then press <strong>Enter</strong>.
-              </li>
-              <li>Follow the instructions on the screen.  (If you need help, press</li>
-              <li>
-                <strong>F1</strong>.)
-              </li>
-              <li>DID THE DIAGNOSTIC TESTS DETECT AN ERROR?
-              <ul>
-                <li>
-                  <strong>If Yes:</strong> proceed to next step
-                </li>
-                <li>
-                  <strong>If No:</strong>
-                </li>
-                
-                <li>The diagnostic tests have completed successfully.</li>
-                <li>
-                  If you suspect a problem, go to step <strong>004</strong>
-                </li>
-                <li>Go to the Symptom-to-FRU Index for the computer you are servicing.</li>
-                <li>------------------------------------------------------------------------</li>
-                <li>Check the PSTN cable and the DAA cable, if installed, for continuity.</li>
-                <li>IS THE CABLE(S) GOOD?
-                <ul>
-                  <li>
-                    <strong>If Yes:</strong> proceed to next step
-                  </li>
-                  <li>
-                    <strong>If No:</strong>
-                  </li>
-                  
-                  <li>Replace the defective cable(s).</li>
-                  <li>Have the customer transmit a call.</li>
-                  <li>WAS THE CALL TRANSMITTED SUCCESSFULLY?
-                  <ul>
-                    <li>
-                      <strong>If Yes:</strong> proceed to next step
-                    </li>
-                    <li>
-                      <strong>If No:</strong>
-                    </li>
-                    
-                    <li>
-                      Go to step <strong>011</strong>
-                    </li>
-                    <li>Have the customer receive an incoming call on the modem.</li>
-                    <li>WAS THE INCOMING CALL RECEIVED?
-                    <ul>
-                      <li>
-                        <strong>If Yes:</strong> proceed to next step
-                      </li>
-                      <li>
-                        <strong>If No:</strong>
-                      </li>
-                      
-                      <li>
-                        Go to step <strong>014</strong>
-                      </li>
-                      <li>The diagnostic tests have completed successfully.  If you still suspect</li>
-                      <li>a problem that is not software related, replace the External DAA, then</li>
-                      <li>replace the modem.</li>
-                      <li>------------------------------------------------------------------------</li>
-                      <li>Have the customer transmit a call at a lower speed.</li>
-                      <li>WAS THE CALL TRANSMITTED SUCCESSFULLY?
-                      <ul>
-                        <li>
-                          <strong>If Yes:</strong> proceed to next step
-                        </li>
-                        <li>
-                          <strong>If No:</strong>
-                        </li>
-                        
-                        <li>If installed, replace the external DAA.</li>
-                        <li>If you do not have an external DAA installed,</li>
-                        <li>or replacing the external DAA does not correct</li>
-                        <li>the problem, replace the modem.</li>
-                        <li>Have the telephone line checked.</li>
-                        <li>------------------------------------------------------------------------</li>
-                        <li>Have the customer receive an incoming call on the modem</li>
-                        <li>at a lower speed.</li>
-                        <li>WAS THE INCOMING CALL RECEIVED?
-                        <ul>
-                          <li>
-                            <strong>If Yes:</strong> proceed to next step
-                          </li>
-                          <li>
-                            <strong>If No:</strong>
-                          </li>
-                          
-                          <li>If installed, replace the external DAA.</li>
-                          <li>If you do not have an external DAA installed,</li>
-                          <li>or replacing the external DAA does not correct</li>
-                          <li>the problem, replace the modem.</li>
-                          <li>Have the telephone line checked.</li>
-                        </ul></li>
-                      </ul></li>
-                    </ul></li>
-                  </ul></li>
-                </ul></li>
-              </ul></li>
-            </ul>
-          </div>
-          <div class="page-body">
-            <ul>
-              <li>Power-off the computer.</li>
-              <li>Ensure that the modem is installed correctly.</li>
-              <li>If the modem never worked in customer mode, ensure that all</li>
-              <li>drivers are loaded correctly onto the computer.</li>
-              <li>Ensure that the communication program is supported on the computer.</li>
-              <li>Ensure that the public switch telephone network (PSTN) cable and the</li>
-              <li>data access arrangement (DAA) cable, if installed,</li>
-              <li>are connected correctly.</li>
-              <li>If you need to correct one of the above conditions, do so now,</li>
-              <li>then continue.</li>
-              <li>
-                <strong>NOTE:</strong> PCMCIA cards can be inserted and removed while
-              </li>
-              <li>the system is powered on</li>
-              <li>Power-on the system.</li>
-              <li>Insert the IBM Data/FAX Modem diskette into the default</li>
-              <li>diskette drive.</li>
-              <li>If you are servicing a High Speed Internal Data/Fax Modem (Models</li>
-              <li>FC3632 and FC3650), at the DOS prompt (for example, A:), type</li>
-              <li>
-                <strong>IBMDIAG</strong>, then press <strong>Enter</strong>.
-              </li>
-              <li>If you are servicing a PCMCIA Data/FAX Modem (Models FC3634 and</li>
-              <li>
-                FC3635), at the DOS prompt (for example, A:), type <strong>ESTDIAG</strong>,
-              </li>
-              <li>
-                then press <strong>Enter</strong>.
-              </li>
-              <li>Follow the instructions on the screen.  (If you need help, press</li>
-              <li>
-                <strong>F1</strong>.)
-              </li>
-              <li>DID THE DIAGNOSTIC TESTS DETECT AN ERROR?
-              <ul>
-                <li>
-                  <strong>If Yes:</strong> proceed to next step
-                </li>
-                <li>
-                  <strong>If No:</strong>
-                </li>
-                
-                <li>The diagnostic tests have completed successfully.</li>
-                <li>
-                  If you suspect a problem, go to step <strong>004</strong>
-                </li>
-                <li>Go to the Symptom-to-FRU Index for the computer you are servicing.</li>
-                <li>------------------------------------------------------------------------</li>
-                <li>Check the PSTN cable and the DAA cable, if installed, for continuity.</li>
-                <li>IS THE CABLE(S) GOOD?
-                <ul>
-                  <li>
-                    <strong>If Yes:</strong> proceed to next step
-                  </li>
-                  <li>
-                    <strong>If No:</strong>
-                  </li>
-                  
-                  <li>Replace the defective cable(s).</li>
-                  <li>Have the customer transmit a call.</li>
-                  <li>WAS THE CALL TRANSMITTED SUCCESSFULLY?
-                  <ul>
-                    <li>
-                      <strong>If Yes:</strong> proceed to next step
-                    </li>
-                    <li>
-                      <strong>If No:</strong>
-                    </li>
-                    
-                    <li>
-                      Go to step <strong>011</strong>
-                    </li>
-                    <li>Have the customer receive an incoming call on the modem.</li>
-                    <li>WAS THE INCOMING CALL RECEIVED?
-                    <ul>
-                      <li>
-                        <strong>If Yes:</strong> proceed to next step
-                      </li>
-                      <li>
-                        <strong>If No:</strong>
-                      </li>
-                      
-                      <li>
-                        Go to step <strong>014</strong>
-                      </li>
-                      <li>The diagnostic tests have completed successfully.  If you still suspect</li>
-                      <li>a problem that is not software related, replace the External DAA, then</li>
-                      <li>replace the modem.</li>
-                      <li>------------------------------------------------------------------------</li>
-                      <li>Have the customer transmit a call at a lower speed.</li>
-                      <li>WAS THE CALL TRANSMITTED SUCCESSFULLY?
-                      <ul>
-                        <li>
-                          <strong>If Yes:</strong> proceed to next step
-                        </li>
-                        <li>
-                          <strong>If No:</strong>
-                        </li>
-                        
-                        <li>If installed, replace the external DAA.</li>
-                        <li>If you do not have an external DAA installed,</li>
-                        <li>or replacing the external DAA does not correct</li>
-                        <li>the problem, replace the modem.</li>
-                        <li>Have the telephone line checked.</li>
-                        <li>------------------------------------------------------------------------</li>
-                        <li>Have the customer receive an incoming call on the modem</li>
-                        <li>at a lower speed.</li>
-                        <li>WAS THE INCOMING CALL RECEIVED?
-                        <ul>
-                          <li>
-                            <strong>If Yes:</strong> proceed to next step
-                          </li>
-                          <li>
-                            <strong>If No:</strong>
-                          </li>
-                          
-                          <li>If installed, replace the external DAA.</li>
-                          <li>If you do not have an external DAA installed,</li>
-                          <li>or replacing the external DAA does not correct</li>
-                          <li>the problem, replace the modem.</li>
-                          <li>Have the telephone line checked.</li>
-                        </ul></li>
-                      </ul></li>
-                    </ul></li>
-                  </ul></li>
-                </ul></li>
-              </ul></li>
-            </ul>
-          </div>
-        </article>
-      </section>
-      <section class="doc-group" id="group-addl-symptoms-and-troubleshooting">
-        <article class="doc-section" id="memory-checkout">
-          <h3 class="doc-section-title">
-            Memory Checkout <a class="anchor-link"
-    href="#memory-checkout"
-    aria-label="Permalink to Memory Checkout">#</a>
-          </h3>
-          <div class="page-body">
-            <ol>
-              <li>Power-off the computer before removing or replacing any parts.</li>
-              <li>
-                Run AUTOMATIC CONFIGURATION after removing or replacing memory modules.
-                 (If you have to run configuration with your own diskette, be sure the
-                 customer has all the correct option diskettes available.)
-              </li>
-              <li>
-                Disregard <strong>164</strong> Memory-Size Errors. (Model L40 does not work with the combination of two 4MB memory modules
-                 installed.)
-              </li>
-            </ol>
-            <ul>
-              <li>Remove the memory module kits in connectors 1 and 2 if installed.</li>
-              <li>Note which memory module kit is in connector 1.</li>
-              <li>Run the memory tests.</li>
-              <li>Use the RUN TESTS ONE TIME option.</li>
-              <li>DID THE MEMORY TESTS END WITHOUT AN ERROR ?
-              <ul>
-                <li>
-                  <strong>If Yes:</strong> proceed to next step
-                </li>
-                <li>
-                  <strong>If No:</strong> Replace the system board.
-                </li>
-                
-                
-                <li>DID YOU REMOVE THE MEMORY MODULE KIT IN CONNECTOR 1 ?
-                <ul>
-                  <li>
-                    <strong>If Yes:</strong> proceed to next step
-                  </li>
-                  <li>
-                    <strong>If No:</strong> Go to Step <strong>007</strong>
-                  </li>
-                  
-                  
-                  <li>Reinstall the memory module in connector 1.</li>
-                  <li>Run the memory test.</li>
-                  <li>Use the RUN TESTS ONE TIME option.</li>
-                  <li>DID THE MEMORY TESTS END WITHOUT AN ERROR ?
-                  <ul>
-                    <li>
-                      <strong>If Yes:</strong> proceed to next step
-                    </li>
-                    <li>
-                      <strong>If No:</strong> Replace the memory module in connector 1.
-                    </li>
-                    <li>If that does not correct the problem,</li>
-                    <li>replace the system board.</li>
-                    <li>DID YOU REMOVE THE MEMORY MODULE KIT IN CONNECTOR 2 ?
-                    <ul>
-                      <li>
-                        <strong>If Yes:</strong> proceed to next step
-                      </li>
-                      <li>
-                        <strong>If No:</strong> Go to Step 11
-                      </li>
-                      
-                      
-                      <li>Reinstall the memory module in connector 2.</li>
-                      <li>Run the memory test.</li>
-                      <li>Use the RUN TESTS ONE TIME option.</li>
-                      <li>DID THE MEMORY TESTS END WITHOUT AN ERROR ?
-                      <ul>
-                        <li>
-                          <strong>If Yes:</strong> proceed to next step
-                        </li>
-                        <li>
-                          <strong>If No:</strong> Replace the memory module in connector 2.
-                        </li>
-                        <li>If that does not correct the problem,</li>
-                        <li>replace the system board.</li>
-                        <li>Check if the actual memory size of the memory module is different</li>
-                        <li>from the displayed memory size on the screen.</li>
-                        <li>If the problem occurs intermittently, run the memory test</li>
-                        <li>multiple times to have an error log.</li>
-                      </ul></li>
-                    </ul></li>
-                  </ul></li>
-                </ul></li>
-              </ul></li>
-            </ul>
-          </div>
-        </article>
-        <article class="doc-section" id="undetermined-problems">
-          <h3 class="doc-section-title">
-            Undetermined Problems <a class="anchor-link"
-    href="#undetermined-problems"
-    aria-label="Permalink to Undetermined Problems">#</a>
-          </h3>
-          <div class="page-body">
-            <p>
-              <strong>Undetermined Problems</strong>
-            </p>
-            <p>
-              You are here because the diagnostics tests did not identify the
-              failing FRU.
-            </p>
-            <p>
-              Check the power supply in use (see <a href="#power-systems-checkout">'Power Systems Checkout'</a>.).
-              If the power systems are operating correctly, return here and continue
-              with the following procedure.
-            </p>
-            <ol>
-              <li>
-                <p>
-                  Power-off the computer and remove the battery packs from the
-                   computer.
-                </p>
-                <p>
-                  Remove or disconnect one of the following devices or adapter
-                   (do not isolate FRUs that are known to be good).
-                </p>
-                <ol>
-                  <li>Non-IBM devices</li>
-                  <li>Modem, printer, mouse, or other external device</li>
-                  <li>IC DRAM card</li>
-                  <li>Hard disk drive (fixed disk drive) or diskette drive</li>
-                  <li>Any adapter and device.</li>
-                </ol>
-                <ul>
-                  <li>Power-on the computer and start the system program.</li>
-                  <li>
-                    If the symptom remains, repeat steps 2 and 3 until you find
-                     the failing FRU or until all FRUs have been removed.
-                  </li>
-                  <li>
-                    If all of the FRUs listed have been removed and the problem remains,
-                     replace the system board.
-                  </li>
-                </ul>
-              </li>
-            </ol>
-          </div>
-        </article>
-        <article class="doc-section" id="checking-installed-devices">
-          <h3 class="doc-section-title">
-            Checking Installed Devices <a class="anchor-link"
-    href="#checking-installed-devices"
-    aria-label="Permalink to Checking Installed Devices">#</a>
-          </h3>
-          <div class="page-body">
-            <p>
-              The Installed Devices List shows the presence of devices
-              in the computer.
-              If an adapter or device is missing from the list, you might have one
-              of the following conditions.
-            </p>
-            <ul>
-              <li>An adapter or device is defective.</li>
-              <li>
-                The device missing from the list is an unrecognizable drive or
-                 adapter.
-              </li>
-              <li>
-                The device missing from the list requires an additional diskette.
-                 (See the device service manual.)
-              </li>
-              <li>A power supply voltage is incorrect (see 'Power Systems Checkout' .).</li>
-            </ul>
-            <p>
-              If the adapter is on the list, run the adapter diagnostics tests.
-              If the list contains an adapter or device that is not installed,
-              go to <a href="#undetermined-problems">'Undetermined Problem'</a>
-            </p>
-          </div>
-        </article>
-      </section>
-      <section class="doc-group" id="group-addl-mechanical-and-diagrams">
-        <article class="doc-section" id="screw-size-chart">
-          <h3 class="doc-section-title">
-            Screw Size Chart <a class="anchor-link"
-    href="#screw-size-chart"
-    aria-label="Permalink to Screw Size Chart">#</a>
-          </h3>
-          <div class="page-body">
-            <p>Use the chart to match the size and shape of the screws in the computer you are servicing.</p>
-            <p>
-              <img alt="screws1" src="/static/images/parts/a5e31de8e55e.gif" />
-            </p>
-          </div>
-        </article>
-      </section>
+        </section>
     </div>
   </div>
 {% endraw %}

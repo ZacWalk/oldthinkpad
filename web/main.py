@@ -45,16 +45,15 @@ def _security_headers(response):
 # ---------------------------------------------------------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
+MODELS_DIR = os.path.join(DATA_DIR, "models")
 PDF_DIR = os.path.join(BASE_DIR, "static", "pdf")
 PARTS_TEMPLATES_DIR = os.path.join(BASE_DIR, "templates", "parts")
 LIBRARY_DOCS_PATH = os.path.join(DATA_DIR, "library_documents.json")
-PARTS_PDF_LINKS_PATH = os.path.join(DATA_DIR, "parts_pdf_links.json")
 
 # ---------------------------------------------------------------------------
 # Data loaders (lazy + cached)
 # ---------------------------------------------------------------------------
 _library_docs_cache = None
-_parts_pdf_links_cache = None
 
 
 def load_library_documents():
@@ -93,24 +92,36 @@ def load_library_documents():
     return documents
 
 
-def load_parts_pdf_links():
-    """MT-code -> [pdf filenames] mapping (best-effort, optional)."""
-    global _parts_pdf_links_cache
-    if _parts_pdf_links_cache is None:
-        data = {}
-        if os.path.exists(PARTS_PDF_LINKS_PATH):
-            try:
-                with open(PARTS_PDF_LINKS_PATH, "r", encoding="utf-8") as f:
-                    loaded = json.load(f)
-                if isinstance(loaded, dict):
-                    data = {
-                        str(k): list(v) for k, v in loaded.items()
-                        if isinstance(v, (list, tuple))
-                    }
-            except (OSError, ValueError):
-                pass
-        _parts_pdf_links_cache = data
-    return _parts_pdf_links_cache
+def load_model_spec(code: str):
+    """Return one machine's 3D model spec, or None."""
+    if not re.fullmatch(r"[0-9]{4}", code):
+        return None
+    path = os.path.join(MODELS_DIR, f"{code}.json")
+    if not os.path.isfile(path):
+        return None
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def list_model_specs():
+    """Summaries of every available model spec, ordered by machine type."""
+    specs = []
+    if os.path.isdir(MODELS_DIR):
+        for fname in sorted(os.listdir(MODELS_DIR)):
+            m = re.fullmatch(r"([0-9]{4})\.json", fname)
+            if not m:
+                continue
+            spec = load_model_spec(m.group(1))
+            if spec:
+                specs.append({
+                    "mt": spec.get("mt", m.group(1)),
+                    "model": spec.get("model", m.group(1)),
+                    "year": spec.get("year"),
+                })
+    return specs
 
 
 # ---------------------------------------------------------------------------
@@ -167,16 +178,24 @@ def parts_machine(code: str):
     if not os.path.isfile(template_path):
         abort(404)
 
-    related_pdfs = []
-    for fname in load_parts_pdf_links().get(code, []):
-        if os.path.isfile(os.path.join(PDF_DIR, fname)):
-            meta = next(
-                (d for d in load_library_documents() if d["filename"] == fname),
-                {"filename": fname, "title": fname, "description": "", "pages": None},
-            )
-            related_pdfs.append(meta)
+    return render_template(f"parts/{code}.html")
 
-    return render_template(f"parts/{code}.html", related_pdfs=related_pdfs)
+
+@app.route("/models")
+def models_workbench():
+    """Manual test harness for the procedural model generator (unlinked)."""
+    machines = list_model_specs()
+    if not machines:
+        abort(404)
+    return render_template("models.html", machines=machines)
+
+
+@app.route("/api/models/<code>.json")
+def model_spec(code: str):
+    spec = load_model_spec(code)
+    if spec is None:
+        abort(404)
+    return Response(json.dumps(spec), mimetype="application/json")
 
 
 @app.errorhandler(404)
@@ -200,6 +219,7 @@ def sitemap_xml():
     urls = [
         (f"{SITE_URL}/", "1.0", "monthly"),
         (f"{SITE_URL}/library", "0.8", "monthly"),
+        (f"{SITE_URL}/models", "0.4", "monthly"),
         (f"{SITE_URL}/about", "0.5", "yearly"),
     ]
     if os.path.isdir(PARTS_TEMPLATES_DIR):

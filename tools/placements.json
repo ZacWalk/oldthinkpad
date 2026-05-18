@@ -1,0 +1,400 @@
+{
+  "resolved": [
+    {
+      "mt": "2523",
+      "section": "system-top-view",
+      "view": "top",
+      "face": "top",
+      "image": "1cc8e2efb0ff.gif",
+      "count": 10,
+      "placements": [
+        {
+          "index": 1,
+          "label": "Speaker Volume Control Buttons",
+          "u": 0.1392,
+          "markerV": 0.9646,
+          "source": "exact"
+        },
+        {
+          "index": 2,
+          "label": "Contrast Control Buttons",
+          "u": 0.2616,
+          "markerV": 0.9646,
+          "source": "exact"
+        },
+        {
+          "index": 3,
+          "label": "Brightness Control Buttons",
+          "u": 0.3724,
+          "markerV": 0.9646,
+          "source": "exact"
+        },
+        {
+          "index": 4,
+          "label": "Backlight ON/OFF Switch",
+          "u": 0.4549,
+          "markerV": 0.9646,
+          "source": "exact"
+        },
+        {
+          "index": 5,
+          "label": "Reverse Video Switch",
+          "u": 0.5284,
+          "markerV": 0.9646,
+          "source": "exact"
+        },
+        {
+          "index": 6,
+          "label": "Hard Disk Drive Indicator (HDD model)",
+          "u": 0.6727,
+          "markerV": 0.9646,
+          "source": "exact"
+        },
+        {
+          "index": 7,
+          "label": "Battery Status Indicator",
+          "u": 0.7191,
+          "markerV": 0.9646,
+          "source": "exact"
+        },
+        {
+          "index": 8,
+          "label": "Battery Charge Indicator",
+          "u": 0.7732,
+          "markerV": 0.9646,
+          "source": "exact"
+        },
+        {
+          "index": 9,
+          "label": "Suspend/Resume Switch",
+          "u": 0.8247,
+          "markerV": 0.9646,
+          "source": "exact"
+        },
+        {
+          "index": 10,
+          "label": "Suspend/Resume Indicator",
+          "u": 0.8943,
+          "markerV": 0.9646,
+          "source": "exact"
+        }
+      ]
+    },
+    {
+      "mt": "2630",
+      "section": "system-2",
+      "view": "left",
+      "face": "left",
+      "image": "ee2b42fbcfbb.gif",
+      "count": 6,
+      "placements": [
+        {
+          "index": 1,
+          "label": "Power Jack",
+          "u": 0.1582,
+          "markerV": 0.9099,
+          "source": "row"
+        },
+        {
+          "index": 2,
+          "label": "Power Switch",
+          "u": 0.256,
+          "markerV": 0.9099,
+          "source": "row"
+        },
+        {
+          "index": 3,
+          "label": "Parallel/Diskette Drive Connector",
+          "u": 0.5027,
+          "markerV": 0.9099,
+          "source": "row"
+        },
+        {
+          "index": 4,
+          "label": "Microphone-In Jack",
+          "u": 0.7118,
+          "markerV": 0.9099,
+          "source": "row"
+        },
+        {
+          "index": 5,
+          "label": "Line-In Jack",
+          "u": 0.7882,
+          "markerV": 0.9099,
+          "source": "row"
+        },
+        {
+          "index": 6,
+          "label": "Headphone-/Speaker-Out Jack",
+          "u": 0.8633,
+          "markerV": 0.9099,
+          "source": "row"
+        }
+      ]
+    },
+    {
+      "mt": "2630",
+      "section": "system-3",
+      "view": "right",
+      "face": "right",
+      "image": "e63978ab4905.gif",
+      "count": 4,
+      "placements": [
+        {
+          "index": 1,
+          "label": "Battery Pack",
+          "u": 0.1283,
+          "markerV": 0.8491,
+          "source": "exact"
+        },
+        {
+          "index": 2,
+          "label": "Hard Disk Drive",
+          "u": 0.4372,
+          "markerV": 0.8491,
+          "source": "exact"
+        },
+        {
+          "index": 3,
+          "label": "PCMCIA Access Port",
+          "u": 0.7901,
+          "markerV": 0.9095,
+          "source": "exact"
+        },
+        {
+          "index": 4,
+          "label": "Slot for Kensington Lock",
+          "u": 0.9479,
+          "markerV": 0.9095,
+          "source": "exact"
+        }
+      ]
+    },
+    {
+      "mt": "2630",
+      "section": "multiport-ii",
+      "view": "front",
+      "face": "top",
+      "image": "c313020f3021.gif",
+      "count": 1,
+      "placements": [
+        {
+          "index": 1,
+          "label": "Port Connector",
+          "u": 0.4638,
+          "markerV": 0.9265,
+          "source": "exact"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "mt": "2610",
+      "section": "locations-thinkpad-340x-345x-2",
+      "view": "front",
+      "face": "top",
+      "image": "80da50de9c66.gif",
+      "count": 11,
+      "reason": "markers span 5 rows"
+    },
+    {
+      "mt": "2610",
+      "section": "system",
+      "view": "rear",
+      "face": "rear",
+      "image": "136aa1aa510e.gif",
+      "count": 7,
+      "reason": "markers span 6 rows"
+    },
+    {
+      "mt": "2619",
+      "section": "locations-2",
+      "view": "front",
+      "face": "top",
+      "image": "5f96b087620d.gif",
+      "count": 14,
+      "reason": "markers span 8 rows"
+    },
+    {
+      "mt": "2619",
+      "section": "locations-3",
+      "view": "front",
+      "face": "top",
+      "image": "9958f6c1bae6.gif",
+      "count": 17,
+      "reason": "markers span 10 rows"
+    },
+    {
+      "mt": "2619",
+      "section": "system-rear-view-all-models",
+      "view": "rear",
+      "face": "rear",
+      "image": "d742168d93d7.gif",
+      "count": 12,
+      "reason": "markers span 7 rows"
+    },
+    {
+      "mt": "2620",
+      "section": "locations-2",
+      "view": "front",
+      "face": "top",
+      "image": "5f96b087620d.gif",
+      "count": 12,
+      "reason": "markers span 8 rows"
+    },
+    {
+      "mt": "2620",
+      "section": "locations-3",
+      "view": "front",
+      "face": "top",
+      "image": "9958f6c1bae6.gif",
+      "count": 17,
+      "reason": "markers span 10 rows"
+    },
+    {
+      "mt": "2620",
+      "section": "system-rear-view-all-models",
+      "view": "rear",
+      "face": "rear",
+      "image": "d742168d93d7.gif",
+      "count": 12,
+      "reason": "markers span 7 rows"
+    },
+    {
+      "mt": "2625",
+      "section": "system-front-view",
+      "view": "front",
+      "face": "top",
+      "image": "8ee9f299c8f4.gif",
+      "count": 19,
+      "reason": "markers span 14 rows"
+    },
+    {
+      "mt": "2625",
+      "section": "system-rear-view",
+      "view": "rear",
+      "face": "rear",
+      "image": "c358b6d079f0.gif",
+      "count": 15,
+      "reason": "markers span 6 rows"
+    },
+    {
+      "mt": "2630",
+      "section": "system",
+      "view": "front",
+      "face": "top",
+      "image": "81b2c525fca9.gif",
+      "count": 7,
+      "reason": "markers span 5 rows"
+    },
+    {
+      "mt": "2630",
+      "section": "system-4",
+      "view": "rear",
+      "face": "rear",
+      "image": "06f6449d2439.gif",
+      "count": 3,
+      "reason": "markers span 3 rows"
+    },
+    {
+      "mt": "2630",
+      "section": "inverter-card",
+      "view": "front",
+      "face": "top",
+      "image": "6b52a805cd5b.gif",
+      "count": 2,
+      "reason": "markers span 2 rows"
+    },
+    {
+      "mt": "2630",
+      "section": "inverter-card-2",
+      "view": "rear",
+      "face": "rear",
+      "image": "4b45b4c4f434.gif",
+      "count": 3,
+      "reason": "markers span 2 rows"
+    },
+    {
+      "mt": "2630",
+      "section": "multiport-ii-2",
+      "view": "rear",
+      "face": "rear",
+      "image": "b36d6cbef568.gif",
+      "count": 9,
+      "reason": "markers span 9 rows"
+    },
+    {
+      "mt": "2635",
+      "section": "front-view",
+      "view": "front",
+      "face": "top",
+      "image": "1ad943ad3831.gif",
+      "count": 19,
+      "reason": "markers span 13 rows"
+    },
+    {
+      "mt": "2635",
+      "section": "rear-view",
+      "view": "rear",
+      "face": "rear",
+      "image": "d775a09ebc46.gif",
+      "count": 12,
+      "reason": "markers span 4 rows"
+    },
+    {
+      "mt": "2635",
+      "section": "bottom-view",
+      "view": "bottom",
+      "face": "bottom",
+      "image": "4e3fd95ace45.gif",
+      "count": 7,
+      "reason": "markers span 6 rows"
+    },
+    {
+      "mt": "9545",
+      "section": "locations-2",
+      "view": "front",
+      "face": "top",
+      "image": "5f96b087620d.gif",
+      "count": 14,
+      "reason": "markers span 8 rows"
+    },
+    {
+      "mt": "9545",
+      "section": "locations-3",
+      "view": "front",
+      "face": "top",
+      "image": "9958f6c1bae6.gif",
+      "count": 17,
+      "reason": "markers span 10 rows"
+    },
+    {
+      "mt": "9545",
+      "section": "system-rear-view-all-models",
+      "view": "rear",
+      "face": "rear",
+      "image": "d742168d93d7.gif",
+      "count": 12,
+      "reason": "markers span 7 rows"
+    },
+    {
+      "mt": "9546",
+      "section": "rear-view",
+      "view": "rear",
+      "face": "rear",
+      "image": "b85ea0df5686.gif",
+      "count": 17,
+      "reason": "markers span 10 rows"
+    },
+    {
+      "mt": "9546",
+      "section": "front-view",
+      "view": "front",
+      "face": "top",
+      "image": "35c50b92aa0d.gif",
+      "count": 19,
+      "reason": "markers span 10 rows"
+    }
+  ]
+}

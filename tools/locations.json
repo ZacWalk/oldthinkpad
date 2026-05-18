@@ -1,0 +1,6336 @@
+{
+  "pages": [
+    {
+      "mt": "2523",
+      "model": "ThinkPad 710T",
+      "figures": [
+        {
+          "section": "system-top-view",
+          "title": "System Top View",
+          "caption": "",
+          "view": "top",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/1cc8e2efb0ff.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Speaker Volume Control Buttons"
+            },
+            {
+              "index": 2,
+              "label": "Contrast Control Buttons"
+            },
+            {
+              "index": 3,
+              "label": "Brightness Control Buttons"
+            },
+            {
+              "index": 4,
+              "label": "Backlight ON/OFF Switch"
+            },
+            {
+              "index": 5,
+              "label": "Reverse Video Switch"
+            },
+            {
+              "index": 6,
+              "label": "Hard Disk Drive Indicator (HDD model)"
+            },
+            {
+              "index": 7,
+              "label": "Battery Status Indicator"
+            },
+            {
+              "index": 8,
+              "label": "Battery Charge Indicator"
+            },
+            {
+              "index": 9,
+              "label": "Suspend/Resume Switch"
+            },
+            {
+              "index": 10,
+              "label": "Suspend/Resume Indicator"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board-connector",
+          "title": "System Board Connector (Top View)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/029fc5dcb801.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Power Switch Cable Connector"
+            },
+            {
+              "index": 2,
+              "label": "LCD Power Connector"
+            },
+            {
+              "index": 3,
+              "label": "Switch and LED Card Connector"
+            },
+            {
+              "index": 4,
+              "label": "Digitizer Cable Connector"
+            },
+            {
+              "index": 5,
+              "label": "LCD Cable Connector"
+            },
+            {
+              "index": 6,
+              "label": "Sub Battery Connector"
+            },
+            {
+              "index": 7,
+              "label": "Digitizer Cable Connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board-bottom-view",
+          "title": "System Board Bottom View (TPF Model)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/4e37572278ba.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Inverter Card Connector"
+            },
+            {
+              "index": 2,
+              "label": "SIMM Card Connector"
+            },
+            {
+              "index": 3,
+              "label": "DC/DC Card Connector"
+            },
+            {
+              "index": 4,
+              "label": "Speaker"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board-bottom-view-2",
+          "title": "System Board Bottom View (HDD Model)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/aab83ffb691b.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Inverter Card Connector"
+            },
+            {
+              "index": 2,
+              "label": "SIMM Card Connector"
+            },
+            {
+              "index": 3,
+              "label": "DC/DC Card Connector"
+            },
+            {
+              "index": 4,
+              "label": "HDD Connector"
+            },
+            {
+              "index": 5,
+              "label": "HDD Connector"
+            },
+            {
+              "index": 6,
+              "label": "Speaker"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "2524",
+      "model": "ThinkPad 730T / 730TE",
+      "figures": []
+    },
+    {
+      "mt": "2603",
+      "model": "ThinkPad 500",
+      "figures": [
+        {
+          "section": "locations",
+          "title": "Locations",
+          "caption": "System Board Locations",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/b9734536240a.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Suspend/Resume Switch"
+            },
+            {
+              "index": 2,
+              "label": "Backup Battery Connector"
+            },
+            {
+              "index": 3,
+              "label": "Battery Contacts"
+            },
+            {
+              "index": 4,
+              "label": "Standby-Battery Connector"
+            },
+            {
+              "index": 5,
+              "label": "Diskette-Drive Connectors"
+            },
+            {
+              "index": 6,
+              "label": "Display Power Connector"
+            },
+            {
+              "index": 7,
+              "label": "Math Coprocessor Connector"
+            },
+            {
+              "index": 8,
+              "label": "Memory-Module Connector 1"
+            },
+            {
+              "index": 9,
+              "label": "Memory-Module Connector 2"
+            },
+            {
+              "index": 10,
+              "label": "Speaker Connector"
+            },
+            {
+              "index": 11,
+              "label": "Keyboard Connectors"
+            },
+            {
+              "index": 12,
+              "label": "Password-Override Connector"
+            },
+            {
+              "index": 13,
+              "label": "Switch-Assembly Connector"
+            },
+            {
+              "index": 14,
+              "label": "System-Status Display Connector"
+            },
+            {
+              "index": 15,
+              "label": "Option Connector"
+            },
+            {
+              "index": 16,
+              "label": "Hard-Disk Drive Connectors"
+            },
+            {
+              "index": 17,
+              "label": "Display Signal Connectors"
+            },
+            {
+              "index": 18,
+              "label": "Suspend/Resume Switch Connector"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "2604",
+      "model": "ThinkPad 510Cs",
+      "figures": [
+        {
+          "section": "locations",
+          "title": "Locations",
+          "caption": "",
+          "view": "unspecified",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/5bd652bc5f8a.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Top Cover Release Latches"
+            },
+            {
+              "index": 2,
+              "label": "On/Off Switch"
+            },
+            {
+              "index": 3,
+              "label": "PCMCIA Eject Button"
+            },
+            {
+              "index": 4,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 5,
+              "label": "TrackPoint II"
+            },
+            {
+              "index": 6,
+              "label": "Right Button (pointing stick)"
+            },
+            {
+              "index": 7,
+              "label": "Memory Card Access Panel"
+            },
+            {
+              "index": 8,
+              "label": "Left Button (pointing stick)"
+            },
+            {
+              "index": 9,
+              "label": "Battery"
+            },
+            {
+              "index": 10,
+              "label": "Status Indicator LEDs"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board-connectors",
+          "title": "System Board Connectors",
+          "caption": "",
+          "view": "board",
+          "namedView": false,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/98b576ccbcf9.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Pointing device connector"
+            },
+            {
+              "index": 2,
+              "label": "Hard disk drive connector"
+            },
+            {
+              "index": 3,
+              "label": "Keyboard connector"
+            },
+            {
+              "index": 4,
+              "label": "LED connector"
+            },
+            {
+              "index": 5,
+              "label": "Keyboard connector"
+            },
+            {
+              "index": 6,
+              "label": "Parallel port connector"
+            },
+            {
+              "index": 7,
+              "label": "Keyboard connector"
+            },
+            {
+              "index": 8,
+              "label": "Power card connector"
+            },
+            {
+              "index": 9,
+              "label": "LCD color connector"
+            },
+            {
+              "index": 10,
+              "label": "PCMCIA connector"
+            },
+            {
+              "index": 11,
+              "label": "IC DRAM card connector"
+            },
+            {
+              "index": 12,
+              "label": "PAD1 and PAD2"
+            },
+            {
+              "index": 13,
+              "label": "Multiport replicator connector"
+            },
+            {
+              "index": 14,
+              "label": "LCD power connector"
+            },
+            {
+              "index": 15,
+              "label": "LCD data connector"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "2609",
+      "model": "ThinkPad 240",
+      "figures": []
+    },
+    {
+      "mt": "2610",
+      "model": "ThinkPad 340 / 345",
+      "figures": [
+        {
+          "section": "locations-thinkpad-340x-345x-2",
+          "title": "Locations - ThinkPad 340x/345x",
+          "caption": "System (Front View)",
+          "view": "front",
+          "namedView": true,
+          "shape": "strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/80da50de9c66.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "LCD"
+            },
+            {
+              "index": 2,
+              "label": "Contrast Control"
+            },
+            {
+              "index": 3,
+              "label": "Brightness Control"
+            },
+            {
+              "index": 4,
+              "label": "Status Indicator"
+            },
+            {
+              "index": 5,
+              "label": "Keyboard"
+            },
+            {
+              "index": 6,
+              "label": "LCD and Keyboard Latch"
+            },
+            {
+              "index": 7,
+              "label": "Click Button"
+            },
+            {
+              "index": 8,
+              "label": "Diskette-Eject Button"
+            },
+            {
+              "index": 9,
+              "label": "Diskette Drive"
+            },
+            {
+              "index": 10,
+              "label": "Fn Key"
+            },
+            {
+              "index": 11,
+              "label": "TrackPoint II/III"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system",
+          "title": "System (Rear View)",
+          "caption": "",
+          "view": "rear",
+          "namedView": true,
+          "shape": "strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/136aa1aa510e.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "External Display Connector"
+            },
+            {
+              "index": 2,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 3,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 4,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 5,
+              "label": "Reset Pushbutton"
+            },
+            {
+              "index": 6,
+              "label": "Power Jack"
+            },
+            {
+              "index": 7,
+              "label": "External Input Device connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-2",
+          "title": "System (Interior View)",
+          "caption": "",
+          "view": "unspecified",
+          "namedView": true,
+          "shape": "strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/72e31c138c0b.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Backup Battery"
+            },
+            {
+              "index": 2,
+              "label": "IC DRAM Card Slot"
+            },
+            {
+              "index": 3,
+              "label": "Standby Battery"
+            },
+            {
+              "index": 4,
+              "label": "Battery Pack"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board-2",
+          "title": "System Board — 2",
+          "caption": "",
+          "view": "board",
+          "namedView": false,
+          "shape": "strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/954048bee9ac.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Internal Modem Card connector"
+            },
+            {
+              "index": 2,
+              "label": "External Display Connector"
+            },
+            {
+              "index": 3,
+              "label": "Parallel Connector"
+            },
+            {
+              "index": 4,
+              "label": "LCD connectors"
+            },
+            {
+              "index": 5,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 6,
+              "label": "Indicator Card Connector"
+            },
+            {
+              "index": 7,
+              "label": "Reset Pushbutton"
+            },
+            {
+              "index": 8,
+              "label": "LCD Inverter Power Connector (340CSE)"
+            },
+            {
+              "index": 9,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 10,
+              "label": "Power Jack"
+            },
+            {
+              "index": 11,
+              "label": "External Input Device Connector"
+            },
+            {
+              "index": 12,
+              "label": "Keyboard Signal Connector"
+            },
+            {
+              "index": 13,
+              "label": "Hard Disk Drive Connector"
+            },
+            {
+              "index": 14,
+              "label": "Speaker Connector (340CSE only)"
+            },
+            {
+              "index": 15,
+              "label": "Keyboard TrackPoint II/III Connector"
+            },
+            {
+              "index": 16,
+              "label": "Battery Pack Terminal"
+            },
+            {
+              "index": 17,
+              "label": "POP Terminal"
+            },
+            {
+              "index": 18,
+              "label": "Standby Battery Connector"
+            },
+            {
+              "index": 19,
+              "label": "IC DRAM Card Connector"
+            },
+            {
+              "index": 20,
+              "label": "Diskette Drive Interface"
+            },
+            {
+              "index": 21,
+              "label": "Backup Battery Connector"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "2615",
+      "model": "ThinkPad 300",
+      "figures": [
+        {
+          "section": "locations",
+          "title": "Locations",
+          "caption": "",
+          "view": "unspecified",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/bf9e7b0cd200.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 2,
+              "label": "Parallel Connector"
+            },
+            {
+              "index": 3,
+              "label": "Port Replicator Connector"
+            },
+            {
+              "index": 4,
+              "label": "Memory Module Connectors"
+            },
+            {
+              "index": 5,
+              "label": "Math Coprocessor Connector"
+            },
+            {
+              "index": 6,
+              "label": "Keyboard Connector"
+            },
+            {
+              "index": 7,
+              "label": "Status Light Panel Connector"
+            },
+            {
+              "index": 8,
+              "label": "AC Adapter Connector"
+            },
+            {
+              "index": 9,
+              "label": "External Display Connector"
+            },
+            {
+              "index": 10,
+              "label": "LAN Connector"
+            },
+            {
+              "index": 11,
+              "label": "LCD Connectors"
+            },
+            {
+              "index": 12,
+              "label": "System Board Connectors"
+            },
+            {
+              "index": 13,
+              "label": "Modem Connector"
+            },
+            {
+              "index": 14,
+              "label": "Diskette Connector"
+            },
+            {
+              "index": 15,
+              "label": "Speaker Connector"
+            },
+            {
+              "index": 16,
+              "label": "Backup Battery Connector"
+            },
+            {
+              "index": 17,
+              "label": "Hard Disk Drive Connector"
+            },
+            {
+              "index": 18,
+              "label": "Battery Contacts"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "2619",
+      "model": "ThinkPad 355",
+      "figures": [
+        {
+          "section": "locations-2",
+          "title": "Locations (750Cx 755Cx)",
+          "caption": "System - Front View (750, 750Cx, 755Cx, 370C, 360x, 355x)",
+          "view": "front",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": true,
+          "maxNesting": 2,
+          "images": [
+            "/static/images/parts/5f96b087620d.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "LCD"
+            },
+            {
+              "index": 2,
+              "label": "Contrast Control"
+            },
+            {
+              "index": 3,
+              "label": "Brightness Control"
+            },
+            {
+              "index": 4,
+              "label": "Status Indicator"
+            },
+            {
+              "index": 5,
+              "label": "External Input Device Connector"
+            },
+            {
+              "index": 6,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 7,
+              "label": "PCMCIA Release Lever"
+            },
+            {
+              "index": 8,
+              "label": "Keyboard"
+            },
+            {
+              "index": 9,
+              "label": "LCD and Keyboard Latch"
+            },
+            {
+              "index": 10,
+              "label": "TrackPoint II"
+            },
+            {
+              "index": 11,
+              "label": "Click Button"
+            },
+            {
+              "index": 12,
+              "label": "Diskette-Eject Button"
+            },
+            {
+              "index": 13,
+              "label": "Diskette Drive"
+            },
+            {
+              "index": 14,
+              "label": "Fn Key"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "locations-3",
+          "title": "Locations (360PE)",
+          "caption": "System Front View - (750P, 360P, 360PE)",
+          "view": "front",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/9958f6c1bae6.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Convertible LCD"
+            },
+            {
+              "index": 2,
+              "label": "Contrast Control"
+            },
+            {
+              "index": 3,
+              "label": "Brightness Control"
+            },
+            {
+              "index": 4,
+              "label": "Status Indicator"
+            },
+            {
+              "index": 5,
+              "label": "External Input Device Connector"
+            },
+            {
+              "index": 6,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 7,
+              "label": "PCMCIA Release Lever"
+            },
+            {
+              "index": 8,
+              "label": "Keyboard"
+            },
+            {
+              "index": 9,
+              "label": "LCD and Keyboard Latch"
+            },
+            {
+              "index": 10,
+              "label": "Hard Disk Drive Compartment"
+            },
+            {
+              "index": 11,
+              "label": "Battery Compartment"
+            },
+            {
+              "index": 12,
+              "label": "Click Buttons"
+            },
+            {
+              "index": 13,
+              "label": "Diskette-Eject Button"
+            },
+            {
+              "index": 14,
+              "label": "Diskette Drive"
+            },
+            {
+              "index": 15,
+              "label": "Fn Key"
+            },
+            {
+              "index": 16,
+              "label": "TrackPoint II"
+            },
+            {
+              "index": 17,
+              "label": "Stylus Pen"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board",
+          "title": "System Board (Top View)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/3dd583c4ca40.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Power Switch"
+            },
+            {
+              "index": 2,
+              "label": "Modem Card Connector (355x, 360x)"
+            },
+            {
+              "index": 3,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 4,
+              "label": "Audio Card Connector"
+            },
+            {
+              "index": 5,
+              "label": "Speaker Connector (370C only)"
+            },
+            {
+              "index": 6,
+              "label": "Parallel Connector"
+            },
+            {
+              "index": 7,
+              "label": "Interposer Card Connector"
+            },
+            {
+              "index": 8,
+              "label": "External Display Connector"
+            },
+            {
+              "index": 9,
+              "label": "Reset Pushbutton"
+            },
+            {
+              "index": 10,
+              "label": "System Expansion Connector"
+            },
+            {
+              "index": 11,
+              "label": "External Input Device Connector"
+            },
+            {
+              "index": 12,
+              "label": "Hard Disk Drive Connector"
+            },
+            {
+              "index": 13,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 14,
+              "label": "DC / DC Card Connector"
+            },
+            {
+              "index": 15,
+              "label": "IC DRAM Card Connector"
+            },
+            {
+              "index": 16,
+              "label": "Diskette Drive Connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-rear-view-all-models",
+          "title": "System Rear View - All Models",
+          "caption": "",
+          "view": "rear",
+          "namedView": true,
+          "shape": "ol+strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/d742168d93d7.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Diskette Drive Cover"
+            },
+            {
+              "index": 2,
+              "label": "Power Switch"
+            },
+            {
+              "index": 3,
+              "label": "Microphone/Line-In Jack"
+            },
+            {
+              "index": 4,
+              "label": "Headphone Jack"
+            },
+            {
+              "index": 5,
+              "label": "Power Jack"
+            },
+            {
+              "index": 6,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 7,
+              "label": "Parallel Connector"
+            },
+            {
+              "index": 8,
+              "label": "External Display Connector"
+            },
+            {
+              "index": 9,
+              "label": "Reset Pushbutton"
+            },
+            {
+              "index": 10,
+              "label": "System Expansion Connector"
+            },
+            {
+              "index": 11,
+              "label": "Connector Door"
+            },
+            {
+              "index": 12,
+              "label": "Rear Door"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board-2",
+          "title": "System Board (Bottom View)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/17303e06b7ed.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Power-On Password Connector"
+            },
+            {
+              "index": 2,
+              "label": "Backup Battery Connector"
+            },
+            {
+              "index": 3,
+              "label": "Standby Battery Connector"
+            },
+            {
+              "index": 4,
+              "label": "IC DRAM Card Connector"
+            },
+            {
+              "index": 5,
+              "label": "Processor Card Connector (750Ce, 755C, 755Cs)"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "dc-dc-card-top-view",
+          "title": "DC / DC Card - Top View",
+          "caption": "DC/DC Card - Top View",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/0c1f01f7944a.gif",
+            "/static/images/parts/bb27a3a605be.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "External Power Jack"
+            },
+            {
+              "index": 2,
+              "label": "Battery Pack Terminal"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "interposer-card-all-models",
+          "title": "Interposer Card - All Models (Front View)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/f98f527113c5.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "LCD Connector, Color"
+            },
+            {
+              "index": 2,
+              "label": "LCD Connector, Pen"
+            },
+            {
+              "index": 3,
+              "label": "LCD Connector, Monochrome and Color"
+            },
+            {
+              "index": 4,
+              "label": "LCD Power Connector, Color"
+            },
+            {
+              "index": 5,
+              "label": "Status Indicator Connector"
+            },
+            {
+              "index": 6,
+              "label": "Keyboard TrackPoint II Connector"
+            },
+            {
+              "index": 7,
+              "label": "Keyboard Signal Connector"
+            },
+            {
+              "index": 8,
+              "label": "Keyboard Signal Connector"
+            },
+            {
+              "index": 9,
+              "label": "LCD Open Detect Switch"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "2620",
+      "model": "ThinkPad 360",
+      "figures": [
+        {
+          "section": "locations-2",
+          "title": "Locations (750Cx 755Cx)",
+          "caption": "System - Front View (750, 750Cx, 755Cx, 370C, 360x, 355x)",
+          "view": "front",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": true,
+          "maxNesting": 2,
+          "images": [
+            "/static/images/parts/5f96b087620d.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "LCD — Contrast Control"
+            },
+            {
+              "index": 2,
+              "label": "Brightness Control — Status Indicator"
+            },
+            {
+              "index": 3,
+              "label": "External Input Device Connector"
+            },
+            {
+              "index": 4,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 5,
+              "label": "PCMCIA Release Lever"
+            },
+            {
+              "index": 6,
+              "label": "Keyboard"
+            },
+            {
+              "index": 7,
+              "label": "LCD and Keyboard Latch"
+            },
+            {
+              "index": 8,
+              "label": "TrackPoint II"
+            },
+            {
+              "index": 9,
+              "label": "Click Button"
+            },
+            {
+              "index": 10,
+              "label": "Diskette-Eject Button"
+            },
+            {
+              "index": 11,
+              "label": "Diskette Drive"
+            },
+            {
+              "index": 12,
+              "label": "Fn Key"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "locations-3",
+          "title": "Locations (360PE)",
+          "caption": "System Front View - (750P, 360P, 360PE)",
+          "view": "front",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/9958f6c1bae6.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Convertible LCD"
+            },
+            {
+              "index": 2,
+              "label": "Contrast Control"
+            },
+            {
+              "index": 3,
+              "label": "Brightness Control"
+            },
+            {
+              "index": 4,
+              "label": "Status Indicator"
+            },
+            {
+              "index": 5,
+              "label": "External Input Device Connector"
+            },
+            {
+              "index": 6,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 7,
+              "label": "PCMCIA Release Lever"
+            },
+            {
+              "index": 8,
+              "label": "Keyboard"
+            },
+            {
+              "index": 9,
+              "label": "LCD and Keyboard Latch"
+            },
+            {
+              "index": 10,
+              "label": "Hard Disk Drive Compartment"
+            },
+            {
+              "index": 11,
+              "label": "Battery Compartment"
+            },
+            {
+              "index": 12,
+              "label": "Click Buttons"
+            },
+            {
+              "index": 13,
+              "label": "Diskette-Eject Button"
+            },
+            {
+              "index": 14,
+              "label": "Diskette Drive"
+            },
+            {
+              "index": 15,
+              "label": "Fn Key"
+            },
+            {
+              "index": 16,
+              "label": "TrackPoint II"
+            },
+            {
+              "index": 17,
+              "label": "Stylus Pen"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board",
+          "title": "System Board (Top View)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/3dd583c4ca40.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Power Switch"
+            },
+            {
+              "index": 2,
+              "label": "Modem Card Connector (355x, 360x)"
+            },
+            {
+              "index": 3,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 4,
+              "label": "Audio Card Connector"
+            },
+            {
+              "index": 5,
+              "label": "Speaker Connector (370C only)"
+            },
+            {
+              "index": 6,
+              "label": "Parallel Connector"
+            },
+            {
+              "index": 7,
+              "label": "Interposer Card Connector"
+            },
+            {
+              "index": 8,
+              "label": "External Display Connector"
+            },
+            {
+              "index": 9,
+              "label": "Reset Pushbutton"
+            },
+            {
+              "index": 10,
+              "label": "System Expansion Connector"
+            },
+            {
+              "index": 11,
+              "label": "External Input Device Connector"
+            },
+            {
+              "index": 12,
+              "label": "Hard Disk Drive Connector"
+            },
+            {
+              "index": 13,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 14,
+              "label": "DC / DC Card Connector"
+            },
+            {
+              "index": 15,
+              "label": "IC DRAM Card Connector"
+            },
+            {
+              "index": 16,
+              "label": "Diskette Drive Connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-rear-view-all-models",
+          "title": "System Rear View - All Models",
+          "caption": "",
+          "view": "rear",
+          "namedView": true,
+          "shape": "ol+strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/d742168d93d7.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Diskette Drive Cover"
+            },
+            {
+              "index": 2,
+              "label": "Power Switch"
+            },
+            {
+              "index": 3,
+              "label": "Microphone/Line-In Jack"
+            },
+            {
+              "index": 4,
+              "label": "Headphone Jack"
+            },
+            {
+              "index": 5,
+              "label": "Power Jack"
+            },
+            {
+              "index": 6,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 7,
+              "label": "Parallel Connector"
+            },
+            {
+              "index": 8,
+              "label": "External Display Connector"
+            },
+            {
+              "index": 9,
+              "label": "Reset Pushbutton"
+            },
+            {
+              "index": 10,
+              "label": "System Expansion Connector"
+            },
+            {
+              "index": 11,
+              "label": "Connector Door"
+            },
+            {
+              "index": 12,
+              "label": "Rear Door"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board-2",
+          "title": "System Board (Bottom View)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/17303e06b7ed.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Power-On Password Connector"
+            },
+            {
+              "index": 2,
+              "label": "Backup Battery Connector"
+            },
+            {
+              "index": 3,
+              "label": "Standby Battery Connector"
+            },
+            {
+              "index": 4,
+              "label": "IC DRAM Card Connector"
+            },
+            {
+              "index": 5,
+              "label": "Processor Card Connector (750Ce, 755C, 755Cs)"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "dc-dc-card-top-view",
+          "title": "DC / DC Card - Top View",
+          "caption": "DC/DC Card - Top View",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/0c1f01f7944a.gif",
+            "/static/images/parts/bb27a3a605be.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "External Power Jack"
+            },
+            {
+              "index": 2,
+              "label": "Battery Pack Terminal"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "interposer-card-all-models",
+          "title": "Interposer Card - All Models (Front View)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/f98f527113c5.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "LCD Connector, Color"
+            },
+            {
+              "index": 2,
+              "label": "LCD Connector, Pen"
+            },
+            {
+              "index": 3,
+              "label": "LCD Connector, Monochrome and Color"
+            },
+            {
+              "index": 4,
+              "label": "LCD Power Connector, Color"
+            },
+            {
+              "index": 5,
+              "label": "Status Indicator Connector"
+            },
+            {
+              "index": 6,
+              "label": "Keyboard TrackPoint II Connector"
+            },
+            {
+              "index": 7,
+              "label": "Keyboard Signal Connector"
+            },
+            {
+              "index": 8,
+              "label": "Keyboard Signal Connector"
+            },
+            {
+              "index": 9,
+              "label": "LCD Open Detect Switch"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "2625",
+      "model": "ThinkPad 365",
+      "figures": [
+        {
+          "section": "system-front-view",
+          "title": "System Front View",
+          "caption": "",
+          "view": "front",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/8ee9f299c8f4.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Color LCD Screen"
+            },
+            {
+              "index": 2,
+              "label": "Contrast Control"
+            },
+            {
+              "index": 3,
+              "label": "Brightness Control"
+            },
+            {
+              "index": 4,
+              "label": "Status Indicator"
+            },
+            {
+              "index": 5,
+              "label": "Built in Microphone"
+            },
+            {
+              "index": 6,
+              "label": "LCD Suspend Switch"
+            },
+            {
+              "index": 7,
+              "label": "PCMCIA Release Levers"
+            },
+            {
+              "index": 8,
+              "label": "PCMCIA Slots"
+            },
+            {
+              "index": 9,
+              "label": "Locking Device Keyhole"
+            },
+            {
+              "index": 10,
+              "label": "LCD and Keyboard Latch"
+            },
+            {
+              "index": 11,
+              "label": "Keyboard"
+            },
+            {
+              "index": 12,
+              "label": "Click Buttons"
+            },
+            {
+              "index": 13,
+              "label": "CD-ROM or Diskette Drive"
+            },
+            {
+              "index": 14,
+              "label": "Mechanical CD-ROM Eject Button"
+            },
+            {
+              "index": 15,
+              "label": "Electronic CD-ROM Eject Button"
+            },
+            {
+              "index": 16,
+              "label": "Fn Key"
+            },
+            {
+              "index": 17,
+              "label": "TrackPoint"
+            },
+            {
+              "index": 18,
+              "label": "Speaker Volume Control"
+            },
+            {
+              "index": 19,
+              "label": "Built in Speaker"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-rear-view",
+          "title": "System Rear View",
+          "caption": "",
+          "view": "rear",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/c358b6d079f0.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "LCD and Keyboard Latch"
+            },
+            {
+              "index": 2,
+              "label": "Power Switch"
+            },
+            {
+              "index": 3,
+              "label": "Microphone/Line-In Jack"
+            },
+            {
+              "index": 4,
+              "label": "Line-in Jack"
+            },
+            {
+              "index": 5,
+              "label": "Line-out Headphone Jack"
+            },
+            {
+              "index": 6,
+              "label": "Power Jack"
+            },
+            {
+              "index": 7,
+              "label": "MIDI/Joystick Port"
+            },
+            {
+              "index": 8,
+              "label": "External Diskette Drive Connector"
+            },
+            {
+              "index": 9,
+              "label": "Parallel Connector"
+            },
+            {
+              "index": 10,
+              "label": "Infrared (IR) Port"
+            },
+            {
+              "index": 11,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 12,
+              "label": "Rear Door"
+            },
+            {
+              "index": 13,
+              "label": "External Display Connector"
+            },
+            {
+              "index": 14,
+              "label": "External Keyboard/Mouse Connector"
+            },
+            {
+              "index": 15,
+              "label": "Port Replicator Connector"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "2626",
+      "model": "ThinkPad 390 / 390E",
+      "figures": []
+    },
+    {
+      "mt": "2630",
+      "model": "ThinkPad 701 'Butterfly'",
+      "figures": [
+        {
+          "section": "system",
+          "title": "System (Front View)",
+          "caption": "System",
+          "view": "front",
+          "namedView": true,
+          "shape": "bare-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/81b2c525fca9.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Latches"
+            },
+            {
+              "index": 2,
+              "label": "LCD"
+            },
+            {
+              "index": 3,
+              "label": "Keyboard"
+            },
+            {
+              "index": 4,
+              "label": "Click Buttons"
+            },
+            {
+              "index": 5,
+              "label": "TrackPoint III"
+            },
+            {
+              "index": 6,
+              "label": "Fn Key"
+            },
+            {
+              "index": 7,
+              "label": "Status Indicators"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-2",
+          "title": "System (Left Side View)",
+          "caption": "System",
+          "view": "left",
+          "namedView": true,
+          "shape": "bare-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/ee2b42fbcfbb.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Power Jack"
+            },
+            {
+              "index": 2,
+              "label": "Power Switch"
+            },
+            {
+              "index": 3,
+              "label": "Parallel/Diskette Drive Connector"
+            },
+            {
+              "index": 4,
+              "label": "Microphone-In Jack"
+            },
+            {
+              "index": 5,
+              "label": "Line-In Jack"
+            },
+            {
+              "index": 6,
+              "label": "Headphone-/Speaker-Out Jack"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-3",
+          "title": "System (Right Side View)",
+          "caption": "System",
+          "view": "right",
+          "namedView": true,
+          "shape": "bare-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/e63978ab4905.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Battery Pack"
+            },
+            {
+              "index": 2,
+              "label": "Hard Disk Drive"
+            },
+            {
+              "index": 3,
+              "label": "PCMCIA Access Port"
+            },
+            {
+              "index": 4,
+              "label": "Slot for Kensington Lock"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-4",
+          "title": "System (Rear View)",
+          "caption": "System",
+          "view": "rear",
+          "namedView": true,
+          "shape": "bare-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/06f6449d2439.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Latches"
+            },
+            {
+              "index": 2,
+              "label": "System Expansion Connector"
+            },
+            {
+              "index": 3,
+              "label": "Docking Door"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "top-system-board",
+          "title": "Top System Board (Top View)",
+          "caption": "Top System Board",
+          "view": "board",
+          "namedView": true,
+          "shape": "bare-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/636aabe67390.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Keyboard Connectors"
+            },
+            {
+              "index": 2,
+              "label": "Inverter Card Connector"
+            },
+            {
+              "index": 3,
+              "label": "Microphone Connector"
+            },
+            {
+              "index": 4,
+              "label": "Speaker Connector"
+            },
+            {
+              "index": 5,
+              "label": "Battery Pack Connector"
+            },
+            {
+              "index": 6,
+              "label": "Lid Close Sensor"
+            },
+            {
+              "index": 7,
+              "label": "Parallel/Diskette Drive Connector"
+            },
+            {
+              "index": 8,
+              "label": "TrackPoint III Connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "top-system-board-2",
+          "title": "Top System Board (Bottom View)",
+          "caption": "Top System Board",
+          "view": "board",
+          "namedView": true,
+          "shape": "bare-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/2a2f7981078b.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Inverter Card Connector"
+            },
+            {
+              "index": 2,
+              "label": "Power Jack"
+            },
+            {
+              "index": 3,
+              "label": "Power Switch"
+            },
+            {
+              "index": 4,
+              "label": "Parallel/Diskette Drive Connector"
+            },
+            {
+              "index": 5,
+              "label": "Microphone-In Jack"
+            },
+            {
+              "index": 6,
+              "label": "Line-In Jack"
+            },
+            {
+              "index": 7,
+              "label": "Headphone-/Speaker-Out Jack"
+            },
+            {
+              "index": 8,
+              "label": "Standby Battery Connector"
+            },
+            {
+              "index": 9,
+              "label": "Battery Pack Connector"
+            },
+            {
+              "index": 10,
+              "label": "Board-to-Board Connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "bottom-system-board",
+          "title": "Bottom System Board (Top View)",
+          "caption": "Bottom System Board",
+          "view": "board",
+          "namedView": true,
+          "shape": "bare-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/9d59a8e99864.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "System Expansion Connector"
+            },
+            {
+              "index": 2,
+              "label": "LCD Connectors"
+            },
+            {
+              "index": 3,
+              "label": "PCMCIA Controller"
+            },
+            {
+              "index": 4,
+              "label": "PCMCIA Slots"
+            },
+            {
+              "index": 5,
+              "label": "System Controller"
+            },
+            {
+              "index": 6,
+              "label": "Board-to-Board Connector"
+            },
+            {
+              "index": 7,
+              "label": "Video Controller"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "bottom-system-board-2",
+          "title": "Bottom System Board (Bottom View)",
+          "caption": "Bottom System Board",
+          "view": "board",
+          "namedView": true,
+          "shape": "bare-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/f700e5ef7b52.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "PCMCIA Connector"
+            },
+            {
+              "index": 2,
+              "label": "Processor"
+            },
+            {
+              "index": 3,
+              "label": "System Expansion Connector"
+            },
+            {
+              "index": 4,
+              "label": "Modem Connector"
+            },
+            {
+              "index": 5,
+              "label": "Random Access Memory"
+            },
+            {
+              "index": 6,
+              "label": "SO-DIMM Connector"
+            },
+            {
+              "index": 7,
+              "label": "Hard Disk Drive Connector"
+            },
+            {
+              "index": 8,
+              "label": "RTC Battery"
+            },
+            {
+              "index": 9,
+              "label": "Power-On Password Bypass Pads"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "inverter-card",
+          "title": "Inverter Card (Front View)",
+          "caption": "Inverter Card",
+          "view": "front",
+          "namedView": true,
+          "shape": "bare-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/6b52a805cd5b.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Light-Emitting Diodes"
+            },
+            {
+              "index": 2,
+              "label": "System Board Connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "inverter-card-2",
+          "title": "Inverter Card (Rear View)",
+          "caption": "Inverter Card",
+          "view": "rear",
+          "namedView": true,
+          "shape": "bare-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/4b45b4c4f434.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Light-Emitting Diodes"
+            },
+            {
+              "index": 2,
+              "label": "Infrared Serial Port"
+            },
+            {
+              "index": 3,
+              "label": "LCD Connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "multiport-ii",
+          "title": "MultiPort II (Front View)",
+          "caption": "MultiPort II",
+          "view": "front",
+          "namedView": true,
+          "shape": "bare-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/c313020f3021.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Port Connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "multiport-ii-2",
+          "title": "MultiPort II (Rear View)",
+          "caption": "MultiPort II",
+          "view": "rear",
+          "namedView": true,
+          "shape": "bare-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/b36d6cbef568.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Release Lever"
+            },
+            {
+              "index": 2,
+              "label": "External Display Port"
+            },
+            {
+              "index": 3,
+              "label": "AC Adapter Port"
+            },
+            {
+              "index": 4,
+              "label": "External Mouse/Numeric Keypad Port"
+            },
+            {
+              "index": 5,
+              "label": "External Keyboard Port"
+            },
+            {
+              "index": 6,
+              "label": "Audio Out"
+            },
+            {
+              "index": 7,
+              "label": "Audio In"
+            },
+            {
+              "index": 8,
+              "label": "Parallel Port"
+            },
+            {
+              "index": 9,
+              "label": "Serial Port"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "2635",
+      "model": "ThinkPad 380 / 385",
+      "figures": [
+        {
+          "section": "front-view",
+          "title": "Front View",
+          "caption": "",
+          "view": "front",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/1ad943ad3831.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "LCD Latch"
+            },
+            {
+              "index": 2,
+              "label": "Contrast Control (DSTN model) Brightness Control (TFT model)"
+            },
+            {
+              "index": 3,
+              "label": "Headphone jack"
+            },
+            {
+              "index": 4,
+              "label": "Microphone/line-in jack"
+            },
+            {
+              "index": 5,
+              "label": "Volume control"
+            },
+            {
+              "index": 6,
+              "label": "Diskette drive"
+            },
+            {
+              "index": 7,
+              "label": "Diskette eject button"
+            },
+            {
+              "index": 8,
+              "label": "CD-ROM drive"
+            },
+            {
+              "index": 9,
+              "label": "CD-ROM eject button"
+            },
+            {
+              "index": 10,
+              "label": "CD-ROM emergency eject hole"
+            },
+            {
+              "index": 11,
+              "label": "TrackPoint III"
+            },
+            {
+              "index": 12,
+              "label": "Built-in speaker"
+            },
+            {
+              "index": 13,
+              "label": "Palm rest"
+            },
+            {
+              "index": 14,
+              "label": "Built-in microphone"
+            },
+            {
+              "index": 15,
+              "label": "Fn Key"
+            },
+            {
+              "index": 16,
+              "label": "Keyboard"
+            },
+            {
+              "index": 17,
+              "label": "Fan louver"
+            },
+            {
+              "index": 18,
+              "label": "Status indicator"
+            },
+            {
+              "index": 19,
+              "label": "LCD panel"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "rear-view",
+          "title": "Rear View",
+          "caption": "",
+          "view": "rear",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/d775a09ebc46.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "External-monitor connector"
+            },
+            {
+              "index": 2,
+              "label": "Parallel connector"
+            },
+            {
+              "index": 3,
+              "label": "Serial connector"
+            },
+            {
+              "index": 4,
+              "label": "Power jack"
+            },
+            {
+              "index": 5,
+              "label": "External-input-device connector"
+            },
+            {
+              "index": 6,
+              "label": "Suspend mode indicator"
+            },
+            {
+              "index": 7,
+              "label": "Battery indicator"
+            },
+            {
+              "index": 8,
+              "label": "IR port"
+            },
+            {
+              "index": 9,
+              "label": "Power switch"
+            },
+            {
+              "index": 10,
+              "label": "PCMCIA slots"
+            },
+            {
+              "index": 11,
+              "label": "PC Card eject button"
+            },
+            {
+              "index": 12,
+              "label": "Security key hole"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "bottom-view",
+          "title": "Bottom View",
+          "caption": "",
+          "view": "bottom",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/4e3fd95ace45.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Memory-slot cover"
+            },
+            {
+              "index": 2,
+              "label": "System-expansion connector"
+            },
+            {
+              "index": 3,
+              "label": "Memory slot"
+            },
+            {
+              "index": 4,
+              "label": "Backup battery"
+            },
+            {
+              "index": 5,
+              "label": "Battery pack latch"
+            },
+            {
+              "index": 6,
+              "label": "Battery pack"
+            },
+            {
+              "index": 7,
+              "label": "Power shutdown switch"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "2640",
+      "model": "ThinkPad 560",
+      "figures": []
+    },
+    {
+      "mt": "8543",
+      "model": "IBM L40 SX",
+      "figures": [
+        {
+          "section": "locations",
+          "title": "Locations",
+          "caption": "System Board Locations",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/b9734536240a.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Suspend/Resume Switch"
+            },
+            {
+              "index": 2,
+              "label": "Backup Battery Connector"
+            },
+            {
+              "index": 3,
+              "label": "Battery Contacts"
+            },
+            {
+              "index": 4,
+              "label": "Standby-Battery Connector"
+            },
+            {
+              "index": 5,
+              "label": "Diskette-Drive Connectors"
+            },
+            {
+              "index": 6,
+              "label": "Display Power Connector"
+            },
+            {
+              "index": 7,
+              "label": "Math Coprocessor Connector"
+            },
+            {
+              "index": 8,
+              "label": "Memory-Module Connector 1"
+            },
+            {
+              "index": 9,
+              "label": "Memory-Module Connector 2"
+            },
+            {
+              "index": 10,
+              "label": "Speaker Connector"
+            },
+            {
+              "index": 11,
+              "label": "Keyboard Connectors"
+            },
+            {
+              "index": 12,
+              "label": "Password-Override Connector"
+            },
+            {
+              "index": 13,
+              "label": "Switch-Assembly Connector"
+            },
+            {
+              "index": 14,
+              "label": "System-Status Display Connector"
+            },
+            {
+              "index": 15,
+              "label": "Option Connector"
+            },
+            {
+              "index": 16,
+              "label": "Hard-Disk Drive Connectors"
+            },
+            {
+              "index": 17,
+              "label": "Display Signal Connectors"
+            },
+            {
+              "index": 18,
+              "label": "Suspend/Resume Switch Connector"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "8551",
+      "model": "IBM PS/2 Note N33 SX & N51 SX",
+      "figures": [
+        {
+          "section": "system-board",
+          "title": "N51 System Board (Top View)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/017bd3bc7b2f.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "LCD Interface Connector"
+            },
+            {
+              "index": 2,
+              "label": "System-Expansion Port (120-pin)"
+            },
+            {
+              "index": 3,
+              "label": "Keyboard-Control Card Connector"
+            },
+            {
+              "index": 4,
+              "label": "Battery Presence Switch"
+            },
+            {
+              "index": 5,
+              "label": "LCD Interface Connector"
+            },
+            {
+              "index": 6,
+              "label": "LCD Interface Connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board-2",
+          "title": "N51 System Board (Bottom View)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/634865f1f4fb.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "I/O Panel Connector"
+            },
+            {
+              "index": 2,
+              "label": "Voltage Converter Connector"
+            },
+            {
+              "index": 3,
+              "label": "System Expansion Port (120-pin)"
+            },
+            {
+              "index": 4,
+              "label": "Password-Override Connector"
+            },
+            {
+              "index": 5,
+              "label": "Memory-Module Kit Connector"
+            },
+            {
+              "index": 6,
+              "label": "Hard-Disk Drive Connector"
+            },
+            {
+              "index": 7,
+              "label": "Voltage Converter Connector"
+            },
+            {
+              "index": 8,
+              "label": "Hard-Disk Drive Connector"
+            },
+            {
+              "index": 9,
+              "label": "Diskette-Drive Connector"
+            },
+            {
+              "index": 10,
+              "label": "Diskette-Drive Connector"
+            },
+            {
+              "index": 11,
+              "label": "I/O Panel Connector"
+            },
+            {
+              "index": 12,
+              "label": "I/O Panel Connector"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "8554",
+      "model": "IBM CL57 SX",
+      "figures": [
+        {
+          "section": "locations",
+          "title": "Locations",
+          "caption": "Locations",
+          "view": "unspecified",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/0b74ccd8a5eb.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "System Expansion Connector ("
+            },
+            {
+              "index": 2,
+              "label": "Display Control Card"
+            },
+            {
+              "index": 3,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 4,
+              "label": "I/O Panel (Parallel/External Input)"
+            },
+            {
+              "index": 5,
+              "label": "Indicator Card"
+            },
+            {
+              "index": 6,
+              "label": "Password-Override Connector"
+            },
+            {
+              "index": 7,
+              "label": "Backup Battery"
+            },
+            {
+              "index": 8,
+              "label": "Communication Interface (Modem/Serial)"
+            },
+            {
+              "index": 9,
+              "label": "Diskette Drive"
+            },
+            {
+              "index": 10,
+              "label": "Thermal Sensor"
+            },
+            {
+              "index": 11,
+              "label": "Hard Disk Drive"
+            },
+            {
+              "index": 12,
+              "label": "Trackball/Keyboard Card Connector"
+            },
+            {
+              "index": 13,
+              "label": "Dew Point Sensor"
+            },
+            {
+              "index": 14,
+              "label": "Voltage Converter"
+            },
+            {
+              "index": 15,
+              "label": "Voltage Converter"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "9545",
+      "model": "ThinkPad 750 / 755 (and 370C)",
+      "figures": [
+        {
+          "section": "locations-2",
+          "title": "Locations (750Cx 755Cx)",
+          "caption": "System - Front View (750, 750Cx, 755Cx, 370C, 360x, 355x)",
+          "view": "front",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": true,
+          "maxNesting": 2,
+          "images": [
+            "/static/images/parts/5f96b087620d.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "LCD"
+            },
+            {
+              "index": 2,
+              "label": "Contrast Control"
+            },
+            {
+              "index": 3,
+              "label": "Brightness Control"
+            },
+            {
+              "index": 4,
+              "label": "Status Indicator"
+            },
+            {
+              "index": 5,
+              "label": "External Input Device Connector"
+            },
+            {
+              "index": 6,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 7,
+              "label": "PCMCIA Release Lever"
+            },
+            {
+              "index": 8,
+              "label": "Keyboard"
+            },
+            {
+              "index": 9,
+              "label": "LCD and Keyboard Latch"
+            },
+            {
+              "index": 10,
+              "label": "TrackPoint II"
+            },
+            {
+              "index": 11,
+              "label": "Click Button"
+            },
+            {
+              "index": 12,
+              "label": "Diskette-Eject Button"
+            },
+            {
+              "index": 13,
+              "label": "Diskette Drive"
+            },
+            {
+              "index": 14,
+              "label": "Fn Key"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "locations-3",
+          "title": "Locations (360PE)",
+          "caption": "System Front View - (750P, 360P, 360PE)",
+          "view": "front",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/9958f6c1bae6.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Convertible LCD"
+            },
+            {
+              "index": 2,
+              "label": "Contrast Control"
+            },
+            {
+              "index": 3,
+              "label": "Brightness Control"
+            },
+            {
+              "index": 4,
+              "label": "Status Indicator"
+            },
+            {
+              "index": 5,
+              "label": "External Input Device Connector"
+            },
+            {
+              "index": 6,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 7,
+              "label": "PCMCIA Release Lever"
+            },
+            {
+              "index": 8,
+              "label": "Keyboard"
+            },
+            {
+              "index": 9,
+              "label": "LCD and Keyboard Latch"
+            },
+            {
+              "index": 10,
+              "label": "Hard Disk Drive Compartment"
+            },
+            {
+              "index": 11,
+              "label": "Battery Compartment"
+            },
+            {
+              "index": 12,
+              "label": "Click Buttons"
+            },
+            {
+              "index": 13,
+              "label": "Diskette-Eject Button"
+            },
+            {
+              "index": 14,
+              "label": "Diskette Drive"
+            },
+            {
+              "index": 15,
+              "label": "Fn Key"
+            },
+            {
+              "index": 16,
+              "label": "TrackPoint II"
+            },
+            {
+              "index": 17,
+              "label": "Stylus Pen"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-rear-view-all-models",
+          "title": "System Rear View - All Models",
+          "caption": "",
+          "view": "rear",
+          "namedView": true,
+          "shape": "ol+strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/d742168d93d7.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Diskette Drive Cover"
+            },
+            {
+              "index": 2,
+              "label": "Power Switch"
+            },
+            {
+              "index": 3,
+              "label": "Microphone/Line-In Jack"
+            },
+            {
+              "index": 4,
+              "label": "Headphone Jack"
+            },
+            {
+              "index": 5,
+              "label": "Power Jack"
+            },
+            {
+              "index": 6,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 7,
+              "label": "Parallel Connector"
+            },
+            {
+              "index": 8,
+              "label": "External Display Connector"
+            },
+            {
+              "index": 9,
+              "label": "Reset Pushbutton"
+            },
+            {
+              "index": 10,
+              "label": "System Expansion Connector"
+            },
+            {
+              "index": 11,
+              "label": "Connector Door"
+            },
+            {
+              "index": 12,
+              "label": "Rear Door"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board-2",
+          "title": "System Board (Bottom View)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/17303e06b7ed.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Power-On Password Connector"
+            },
+            {
+              "index": 2,
+              "label": "Backup Battery Connector"
+            },
+            {
+              "index": 3,
+              "label": "Standby Battery Connector"
+            },
+            {
+              "index": 4,
+              "label": "IC DRAM Card Connector"
+            },
+            {
+              "index": 5,
+              "label": "Processor Card Connector (750Ce, 755C, 755Cs)"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "dc-dc-card-top-view",
+          "title": "DC / DC Card - Top View",
+          "caption": "DC/DC Card - Top View",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/0c1f01f7944a.gif",
+            "/static/images/parts/bb27a3a605be.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "External Power Jack"
+            },
+            {
+              "index": 2,
+              "label": "Battery Pack Terminal"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "interposer-card-all-models",
+          "title": "Interposer Card - All Models (Front View)",
+          "caption": "",
+          "view": "board",
+          "namedView": true,
+          "shape": "ol",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/f98f527113c5.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "LCD Connector, Color"
+            },
+            {
+              "index": 2,
+              "label": "LCD Connector, Pen"
+            },
+            {
+              "index": 3,
+              "label": "LCD Connector, Monochrome and Color"
+            },
+            {
+              "index": 4,
+              "label": "LCD Power Connector, Color"
+            },
+            {
+              "index": 5,
+              "label": "Status Indicator Connector"
+            },
+            {
+              "index": 6,
+              "label": "Keyboard TrackPoint II Connector"
+            },
+            {
+              "index": 7,
+              "label": "Keyboard Signal Connector"
+            },
+            {
+              "index": 8,
+              "label": "Keyboard Signal Connector"
+            },
+            {
+              "index": 9,
+              "label": "LCD Open Detect Switch"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "9546",
+      "model": "ThinkPad 760 / 765",
+      "figures": [
+        {
+          "section": "rear-view",
+          "title": "Rear View",
+          "caption": "",
+          "view": "rear",
+          "namedView": true,
+          "shape": "strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/b85ea0df5686.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Rear Door"
+            },
+            {
+              "index": 2,
+              "label": "Connector Door"
+            },
+            {
+              "index": 3,
+              "label": "MIDI/Joystick Port (model-unique)"
+            },
+            {
+              "index": 4,
+              "label": "External Diskette Drive Connector (model-unique)"
+            },
+            {
+              "index": 5,
+              "label": "Rear Infrared Port"
+            },
+            {
+              "index": 6,
+              "label": "System Expansion Connector"
+            },
+            {
+              "index": 7,
+              "label": "Power Shutdown Switch"
+            },
+            {
+              "index": 8,
+              "label": "External Display Connector"
+            },
+            {
+              "index": 9,
+              "label": "Parallel Connector"
+            },
+            {
+              "index": 10,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 11,
+              "label": "Power Jack"
+            },
+            {
+              "index": 12,
+              "label": "Option Cover"
+            },
+            {
+              "index": 13,
+              "label": "Headphone Jack"
+            },
+            {
+              "index": 14,
+              "label": "Microphone/Line-in Jack"
+            },
+            {
+              "index": 15,
+              "label": "Modem/Fax Port"
+            },
+            {
+              "index": 16,
+              "label": "Video In/Out Ports (model-unique)"
+            },
+            {
+              "index": 17,
+              "label": "Power Switch"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "front-view",
+          "title": "Front View",
+          "caption": "",
+          "view": "front",
+          "namedView": true,
+          "shape": "strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/35c50b92aa0d.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "LCD"
+            },
+            {
+              "index": 2,
+              "label": "Built-in Microphone"
+            },
+            {
+              "index": 3,
+              "label": "Brightness Control"
+            },
+            {
+              "index": 4,
+              "label": "Keyboard Risers"
+            },
+            {
+              "index": 5,
+              "label": "Auto Tilt Keyboard"
+            },
+            {
+              "index": 6,
+              "label": "External-Input-Device Connector"
+            },
+            {
+              "index": 7,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 8,
+              "label": "PCMCIA Slot"
+            },
+            {
+              "index": 9,
+              "label": "Security Keyhole"
+            },
+            {
+              "index": 10,
+              "label": "Release Latches"
+            },
+            {
+              "index": 11,
+              "label": "Front Infrared Port"
+            },
+            {
+              "index": 12,
+              "label": "Built-in Speaker"
+            },
+            {
+              "index": 13,
+              "label": "Front Palm Rest"
+            },
+            {
+              "index": 14,
+              "label": "TrackPoint III"
+            },
+            {
+              "index": 15,
+              "label": "Removable Diskette Drive or CD-ROM Drive (model-unique)"
+            },
+            {
+              "index": 16,
+              "label": "CD-ROM Eject Button (CD-ROM model)"
+            },
+            {
+              "index": 17,
+              "label": "Fn Key"
+            },
+            {
+              "index": 18,
+              "label": "LCD Indicator Panel"
+            },
+            {
+              "index": 19,
+              "label": "Volume Control"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    },
+    {
+      "mt": "9548",
+      "model": "ThinkPad 770 Series",
+      "figures": []
+    },
+    {
+      "mt": "9552",
+      "model": "ThinkPad 700 / 720",
+      "figures": [
+        {
+          "section": "keyboard-control-card",
+          "title": "Keyboard Control Card",
+          "caption": "",
+          "view": "unspecified",
+          "namedView": false,
+          "shape": "strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/189492fd3647.gif",
+            "/static/images/parts/21a949575bfb.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Pointing Stick Connector"
+            },
+            {
+              "index": 2,
+              "label": "System Board Interface"
+            },
+            {
+              "index": 3,
+              "label": "Keyboard Connector"
+            },
+            {
+              "index": 4,
+              "label": "Keyboard Connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board",
+          "title": "System Board — 1",
+          "caption": "",
+          "view": "board",
+          "namedView": false,
+          "shape": "strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/4d3f8a830f5a.gif",
+            "/static/images/parts/6a8268f226a9.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "External Input Device Connector"
+            },
+            {
+              "index": 2,
+              "label": "System-Expansion Connector ( 240 -pin)"
+            },
+            {
+              "index": 3,
+              "label": "Parallel Connector"
+            },
+            {
+              "index": 4,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 5,
+              "label": "Diskette Drive Connector"
+            },
+            {
+              "index": 6,
+              "label": "Password-override connector"
+            },
+            {
+              "index": 7,
+              "label": "Base Memory Card Interface"
+            },
+            {
+              "index": 8,
+              "label": "Video Card Interface"
+            },
+            {
+              "index": 9,
+              "label": "Backup Battery Connector"
+            },
+            {
+              "index": 10,
+              "label": "Processor Card Interface"
+            },
+            {
+              "index": 11,
+              "label": "Hard Disk Drive Connector"
+            },
+            {
+              "index": 12,
+              "label": "Speaker Connector"
+            },
+            {
+              "index": 13,
+              "label": "Voltage Converter Interface"
+            },
+            {
+              "index": 14,
+              "label": "System Status Indicator Connector"
+            },
+            {
+              "index": 15,
+              "label": "Keyboard Control Card Interface"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "system-board-2",
+          "title": "System Board — 2",
+          "caption": "",
+          "view": "board",
+          "namedView": false,
+          "shape": "strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/e2040af38657.gif",
+            "/static/images/parts/b7fbb126c36f.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "External Input Device Connector"
+            },
+            {
+              "index": 2,
+              "label": "System-Expansion Connector ( 240 -pin)"
+            },
+            {
+              "index": 3,
+              "label": "Parallel Connector"
+            },
+            {
+              "index": 4,
+              "label": "Serial Connector"
+            },
+            {
+              "index": 5,
+              "label": "Password-override Connector"
+            },
+            {
+              "index": 6,
+              "label": "PCMCIA Connector"
+            },
+            {
+              "index": 7,
+              "label": "Base Memory Card Interface"
+            },
+            {
+              "index": 8,
+              "label": "Video Card Interface"
+            },
+            {
+              "index": 9,
+              "label": "Backup Battery Connector"
+            },
+            {
+              "index": 10,
+              "label": "Hard Disk Drive Connector"
+            },
+            {
+              "index": 11,
+              "label": "Processor Card Interface"
+            },
+            {
+              "index": 12,
+              "label": "Keyboard Control Card Interface"
+            },
+            {
+              "index": 13,
+              "label": "Speaker Connector"
+            },
+            {
+              "index": 14,
+              "label": "Voltage Converter Interface"
+            },
+            {
+              "index": 15,
+              "label": "Diskette Drive Interface"
+            },
+            {
+              "index": 16,
+              "label": "System Status Indicator Connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "video-card",
+          "title": "Video Card",
+          "caption": "",
+          "view": "unspecified",
+          "namedView": false,
+          "shape": "strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/6fbb4789e9fd.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "External Display Connector"
+            },
+            {
+              "index": 2,
+              "label": "LCD Connector"
+            },
+            {
+              "index": 3,
+              "label": "System Board Connector"
+            },
+            {
+              "index": 4,
+              "label": "Communication Adapter Connector"
+            }
+          ],
+          "gaps": []
+        },
+        {
+          "section": "voltage-converter",
+          "title": "Voltage Converter",
+          "caption": "",
+          "view": "unspecified",
+          "namedView": false,
+          "shape": "strong-p",
+          "renumbered": false,
+          "maxNesting": 0,
+          "images": [
+            "/static/images/parts/80fb21226f9f.gif",
+            "/static/images/parts/bda9658432ba.gif"
+          ],
+          "callouts": [
+            {
+              "index": 1,
+              "label": "Power Jack"
+            },
+            {
+              "index": 2,
+              "label": "Battery Pack Interface"
+            },
+            {
+              "index": 3,
+              "label": "System Board Interface"
+            },
+            {
+              "index": 4,
+              "label": "Standby Battery Connector"
+            },
+            {
+              "index": 5,
+              "label": "Suspend/Resume Switch"
+            }
+          ],
+          "gaps": []
+        }
+      ]
+    }
+  ],
+  "byImage": {
+    "1cc8e2efb0ff.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Speaker Volume Control Buttons"
+        },
+        {
+          "index": 2,
+          "label": "Contrast Control Buttons"
+        },
+        {
+          "index": 3,
+          "label": "Brightness Control Buttons"
+        },
+        {
+          "index": 4,
+          "label": "Backlight ON/OFF Switch"
+        },
+        {
+          "index": 5,
+          "label": "Reverse Video Switch"
+        },
+        {
+          "index": 6,
+          "label": "Hard Disk Drive Indicator (HDD model)"
+        },
+        {
+          "index": 7,
+          "label": "Battery Status Indicator"
+        },
+        {
+          "index": 8,
+          "label": "Battery Charge Indicator"
+        },
+        {
+          "index": 9,
+          "label": "Suspend/Resume Switch"
+        },
+        {
+          "index": 10,
+          "label": "Suspend/Resume Indicator"
+        }
+      ],
+      "view": "top",
+      "copies": [
+        {
+          "mt": "2523",
+          "section": "system-top-view",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "029fc5dcb801.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Power Switch Cable Connector"
+        },
+        {
+          "index": 2,
+          "label": "LCD Power Connector"
+        },
+        {
+          "index": 3,
+          "label": "Switch and LED Card Connector"
+        },
+        {
+          "index": 4,
+          "label": "Digitizer Cable Connector"
+        },
+        {
+          "index": 5,
+          "label": "LCD Cable Connector"
+        },
+        {
+          "index": 6,
+          "label": "Sub Battery Connector"
+        },
+        {
+          "index": 7,
+          "label": "Digitizer Cable Connector"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2523",
+          "section": "system-board-connector",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "4e37572278ba.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Inverter Card Connector"
+        },
+        {
+          "index": 2,
+          "label": "SIMM Card Connector"
+        },
+        {
+          "index": 3,
+          "label": "DC/DC Card Connector"
+        },
+        {
+          "index": 4,
+          "label": "Speaker"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2523",
+          "section": "system-board-bottom-view",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "aab83ffb691b.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Inverter Card Connector"
+        },
+        {
+          "index": 2,
+          "label": "SIMM Card Connector"
+        },
+        {
+          "index": 3,
+          "label": "DC/DC Card Connector"
+        },
+        {
+          "index": 4,
+          "label": "HDD Connector"
+        },
+        {
+          "index": 5,
+          "label": "HDD Connector"
+        },
+        {
+          "index": 6,
+          "label": "Speaker"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2523",
+          "section": "system-board-bottom-view-2",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "b9734536240a.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Suspend/Resume Switch"
+        },
+        {
+          "index": 2,
+          "label": "Backup Battery Connector"
+        },
+        {
+          "index": 3,
+          "label": "Battery Contacts"
+        },
+        {
+          "index": 4,
+          "label": "Standby-Battery Connector"
+        },
+        {
+          "index": 5,
+          "label": "Diskette-Drive Connectors"
+        },
+        {
+          "index": 6,
+          "label": "Display Power Connector"
+        },
+        {
+          "index": 7,
+          "label": "Math Coprocessor Connector"
+        },
+        {
+          "index": 8,
+          "label": "Memory-Module Connector 1"
+        },
+        {
+          "index": 9,
+          "label": "Memory-Module Connector 2"
+        },
+        {
+          "index": 10,
+          "label": "Speaker Connector"
+        },
+        {
+          "index": 11,
+          "label": "Keyboard Connectors"
+        },
+        {
+          "index": 12,
+          "label": "Password-Override Connector"
+        },
+        {
+          "index": 13,
+          "label": "Switch-Assembly Connector"
+        },
+        {
+          "index": 14,
+          "label": "System-Status Display Connector"
+        },
+        {
+          "index": 15,
+          "label": "Option Connector"
+        },
+        {
+          "index": 16,
+          "label": "Hard-Disk Drive Connectors"
+        },
+        {
+          "index": 17,
+          "label": "Display Signal Connectors"
+        },
+        {
+          "index": 18,
+          "label": "Suspend/Resume Switch Connector"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2603",
+          "section": "locations",
+          "agrees": true
+        },
+        {
+          "mt": "8543",
+          "section": "locations",
+          "agrees": true
+        }
+      ],
+      "votes": 2,
+      "readings": 1
+    },
+    "5bd652bc5f8a.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Top Cover Release Latches"
+        },
+        {
+          "index": 2,
+          "label": "On/Off Switch"
+        },
+        {
+          "index": 3,
+          "label": "PCMCIA Eject Button"
+        },
+        {
+          "index": 4,
+          "label": "PCMCIA Slot"
+        },
+        {
+          "index": 5,
+          "label": "TrackPoint II"
+        },
+        {
+          "index": 6,
+          "label": "Right Button (pointing stick)"
+        },
+        {
+          "index": 7,
+          "label": "Memory Card Access Panel"
+        },
+        {
+          "index": 8,
+          "label": "Left Button (pointing stick)"
+        },
+        {
+          "index": 9,
+          "label": "Battery"
+        },
+        {
+          "index": 10,
+          "label": "Status Indicator LEDs"
+        }
+      ],
+      "view": "unspecified",
+      "copies": [
+        {
+          "mt": "2604",
+          "section": "locations",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "98b576ccbcf9.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Pointing device connector"
+        },
+        {
+          "index": 2,
+          "label": "Hard disk drive connector"
+        },
+        {
+          "index": 3,
+          "label": "Keyboard connector"
+        },
+        {
+          "index": 4,
+          "label": "LED connector"
+        },
+        {
+          "index": 5,
+          "label": "Keyboard connector"
+        },
+        {
+          "index": 6,
+          "label": "Parallel port connector"
+        },
+        {
+          "index": 7,
+          "label": "Keyboard connector"
+        },
+        {
+          "index": 8,
+          "label": "Power card connector"
+        },
+        {
+          "index": 9,
+          "label": "LCD color connector"
+        },
+        {
+          "index": 10,
+          "label": "PCMCIA connector"
+        },
+        {
+          "index": 11,
+          "label": "IC DRAM card connector"
+        },
+        {
+          "index": 12,
+          "label": "PAD1 and PAD2"
+        },
+        {
+          "index": 13,
+          "label": "Multiport replicator connector"
+        },
+        {
+          "index": 14,
+          "label": "LCD power connector"
+        },
+        {
+          "index": 15,
+          "label": "LCD data connector"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2604",
+          "section": "system-board-connectors",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "80da50de9c66.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "LCD"
+        },
+        {
+          "index": 2,
+          "label": "Contrast Control"
+        },
+        {
+          "index": 3,
+          "label": "Brightness Control"
+        },
+        {
+          "index": 4,
+          "label": "Status Indicator"
+        },
+        {
+          "index": 5,
+          "label": "Keyboard"
+        },
+        {
+          "index": 6,
+          "label": "LCD and Keyboard Latch"
+        },
+        {
+          "index": 7,
+          "label": "Click Button"
+        },
+        {
+          "index": 8,
+          "label": "Diskette-Eject Button"
+        },
+        {
+          "index": 9,
+          "label": "Diskette Drive"
+        },
+        {
+          "index": 10,
+          "label": "Fn Key"
+        },
+        {
+          "index": 11,
+          "label": "TrackPoint II/III"
+        }
+      ],
+      "view": "front",
+      "copies": [
+        {
+          "mt": "2610",
+          "section": "locations-thinkpad-340x-345x-2",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "136aa1aa510e.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "External Display Connector"
+        },
+        {
+          "index": 2,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 3,
+          "label": "PCMCIA Slot"
+        },
+        {
+          "index": 4,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 5,
+          "label": "Reset Pushbutton"
+        },
+        {
+          "index": 6,
+          "label": "Power Jack"
+        },
+        {
+          "index": 7,
+          "label": "External Input Device connector"
+        }
+      ],
+      "view": "rear",
+      "copies": [
+        {
+          "mt": "2610",
+          "section": "system",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "72e31c138c0b.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Backup Battery"
+        },
+        {
+          "index": 2,
+          "label": "IC DRAM Card Slot"
+        },
+        {
+          "index": 3,
+          "label": "Standby Battery"
+        },
+        {
+          "index": 4,
+          "label": "Battery Pack"
+        }
+      ],
+      "view": "unspecified",
+      "copies": [
+        {
+          "mt": "2610",
+          "section": "system-2",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "954048bee9ac.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Internal Modem Card connector"
+        },
+        {
+          "index": 2,
+          "label": "External Display Connector"
+        },
+        {
+          "index": 3,
+          "label": "Parallel Connector"
+        },
+        {
+          "index": 4,
+          "label": "LCD connectors"
+        },
+        {
+          "index": 5,
+          "label": "PCMCIA Slot"
+        },
+        {
+          "index": 6,
+          "label": "Indicator Card Connector"
+        },
+        {
+          "index": 7,
+          "label": "Reset Pushbutton"
+        },
+        {
+          "index": 8,
+          "label": "LCD Inverter Power Connector (340CSE)"
+        },
+        {
+          "index": 9,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 10,
+          "label": "Power Jack"
+        },
+        {
+          "index": 11,
+          "label": "External Input Device Connector"
+        },
+        {
+          "index": 12,
+          "label": "Keyboard Signal Connector"
+        },
+        {
+          "index": 13,
+          "label": "Hard Disk Drive Connector"
+        },
+        {
+          "index": 14,
+          "label": "Speaker Connector (340CSE only)"
+        },
+        {
+          "index": 15,
+          "label": "Keyboard TrackPoint II/III Connector"
+        },
+        {
+          "index": 16,
+          "label": "Battery Pack Terminal"
+        },
+        {
+          "index": 17,
+          "label": "POP Terminal"
+        },
+        {
+          "index": 18,
+          "label": "Standby Battery Connector"
+        },
+        {
+          "index": 19,
+          "label": "IC DRAM Card Connector"
+        },
+        {
+          "index": 20,
+          "label": "Diskette Drive Interface"
+        },
+        {
+          "index": 21,
+          "label": "Backup Battery Connector"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2610",
+          "section": "system-board-2",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "bf9e7b0cd200.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 2,
+          "label": "Parallel Connector"
+        },
+        {
+          "index": 3,
+          "label": "Port Replicator Connector"
+        },
+        {
+          "index": 4,
+          "label": "Memory Module Connectors"
+        },
+        {
+          "index": 5,
+          "label": "Math Coprocessor Connector"
+        },
+        {
+          "index": 6,
+          "label": "Keyboard Connector"
+        },
+        {
+          "index": 7,
+          "label": "Status Light Panel Connector"
+        },
+        {
+          "index": 8,
+          "label": "AC Adapter Connector"
+        },
+        {
+          "index": 9,
+          "label": "External Display Connector"
+        },
+        {
+          "index": 10,
+          "label": "LAN Connector"
+        },
+        {
+          "index": 11,
+          "label": "LCD Connectors"
+        },
+        {
+          "index": 12,
+          "label": "System Board Connectors"
+        },
+        {
+          "index": 13,
+          "label": "Modem Connector"
+        },
+        {
+          "index": 14,
+          "label": "Diskette Connector"
+        },
+        {
+          "index": 15,
+          "label": "Speaker Connector"
+        },
+        {
+          "index": 16,
+          "label": "Backup Battery Connector"
+        },
+        {
+          "index": 17,
+          "label": "Hard Disk Drive Connector"
+        },
+        {
+          "index": 18,
+          "label": "Battery Contacts"
+        }
+      ],
+      "view": "unspecified",
+      "copies": [
+        {
+          "mt": "2615",
+          "section": "locations",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "5f96b087620d.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "LCD"
+        },
+        {
+          "index": 2,
+          "label": "Contrast Control"
+        },
+        {
+          "index": 3,
+          "label": "Brightness Control"
+        },
+        {
+          "index": 4,
+          "label": "Status Indicator"
+        },
+        {
+          "index": 5,
+          "label": "External Input Device Connector"
+        },
+        {
+          "index": 6,
+          "label": "PCMCIA Slot"
+        },
+        {
+          "index": 7,
+          "label": "PCMCIA Release Lever"
+        },
+        {
+          "index": 8,
+          "label": "Keyboard"
+        },
+        {
+          "index": 9,
+          "label": "LCD and Keyboard Latch"
+        },
+        {
+          "index": 10,
+          "label": "TrackPoint II"
+        },
+        {
+          "index": 11,
+          "label": "Click Button"
+        },
+        {
+          "index": 12,
+          "label": "Diskette-Eject Button"
+        },
+        {
+          "index": 13,
+          "label": "Diskette Drive"
+        },
+        {
+          "index": 14,
+          "label": "Fn Key"
+        }
+      ],
+      "view": "front",
+      "copies": [
+        {
+          "mt": "2619",
+          "section": "locations-2",
+          "agrees": true
+        },
+        {
+          "mt": "2620",
+          "section": "locations-2",
+          "agrees": false
+        },
+        {
+          "mt": "9545",
+          "section": "locations-2",
+          "agrees": true
+        }
+      ],
+      "votes": 2,
+      "readings": 2
+    },
+    "9958f6c1bae6.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Convertible LCD"
+        },
+        {
+          "index": 2,
+          "label": "Contrast Control"
+        },
+        {
+          "index": 3,
+          "label": "Brightness Control"
+        },
+        {
+          "index": 4,
+          "label": "Status Indicator"
+        },
+        {
+          "index": 5,
+          "label": "External Input Device Connector"
+        },
+        {
+          "index": 6,
+          "label": "PCMCIA Slot"
+        },
+        {
+          "index": 7,
+          "label": "PCMCIA Release Lever"
+        },
+        {
+          "index": 8,
+          "label": "Keyboard"
+        },
+        {
+          "index": 9,
+          "label": "LCD and Keyboard Latch"
+        },
+        {
+          "index": 10,
+          "label": "Hard Disk Drive Compartment"
+        },
+        {
+          "index": 11,
+          "label": "Battery Compartment"
+        },
+        {
+          "index": 12,
+          "label": "Click Buttons"
+        },
+        {
+          "index": 13,
+          "label": "Diskette-Eject Button"
+        },
+        {
+          "index": 14,
+          "label": "Diskette Drive"
+        },
+        {
+          "index": 15,
+          "label": "Fn Key"
+        },
+        {
+          "index": 16,
+          "label": "TrackPoint II"
+        },
+        {
+          "index": 17,
+          "label": "Stylus Pen"
+        }
+      ],
+      "view": "front",
+      "copies": [
+        {
+          "mt": "2619",
+          "section": "locations-3",
+          "agrees": true
+        },
+        {
+          "mt": "2620",
+          "section": "locations-3",
+          "agrees": true
+        },
+        {
+          "mt": "9545",
+          "section": "locations-3",
+          "agrees": true
+        }
+      ],
+      "votes": 3,
+      "readings": 1
+    },
+    "3dd583c4ca40.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Power Switch"
+        },
+        {
+          "index": 2,
+          "label": "Modem Card Connector (355x, 360x)"
+        },
+        {
+          "index": 3,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 4,
+          "label": "Audio Card Connector"
+        },
+        {
+          "index": 5,
+          "label": "Speaker Connector (370C only)"
+        },
+        {
+          "index": 6,
+          "label": "Parallel Connector"
+        },
+        {
+          "index": 7,
+          "label": "Interposer Card Connector"
+        },
+        {
+          "index": 8,
+          "label": "External Display Connector"
+        },
+        {
+          "index": 9,
+          "label": "Reset Pushbutton"
+        },
+        {
+          "index": 10,
+          "label": "System Expansion Connector"
+        },
+        {
+          "index": 11,
+          "label": "External Input Device Connector"
+        },
+        {
+          "index": 12,
+          "label": "Hard Disk Drive Connector"
+        },
+        {
+          "index": 13,
+          "label": "PCMCIA Slot"
+        },
+        {
+          "index": 14,
+          "label": "DC / DC Card Connector"
+        },
+        {
+          "index": 15,
+          "label": "IC DRAM Card Connector"
+        },
+        {
+          "index": 16,
+          "label": "Diskette Drive Connector"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2619",
+          "section": "system-board",
+          "agrees": true
+        },
+        {
+          "mt": "2620",
+          "section": "system-board",
+          "agrees": true
+        }
+      ],
+      "votes": 2,
+      "readings": 1
+    },
+    "d742168d93d7.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Diskette Drive Cover"
+        },
+        {
+          "index": 2,
+          "label": "Power Switch"
+        },
+        {
+          "index": 3,
+          "label": "Microphone/Line-In Jack"
+        },
+        {
+          "index": 4,
+          "label": "Headphone Jack"
+        },
+        {
+          "index": 5,
+          "label": "Power Jack"
+        },
+        {
+          "index": 6,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 7,
+          "label": "Parallel Connector"
+        },
+        {
+          "index": 8,
+          "label": "External Display Connector"
+        },
+        {
+          "index": 9,
+          "label": "Reset Pushbutton"
+        },
+        {
+          "index": 10,
+          "label": "System Expansion Connector"
+        },
+        {
+          "index": 11,
+          "label": "Connector Door"
+        },
+        {
+          "index": 12,
+          "label": "Rear Door"
+        }
+      ],
+      "view": "rear",
+      "copies": [
+        {
+          "mt": "2619",
+          "section": "system-rear-view-all-models",
+          "agrees": true
+        },
+        {
+          "mt": "2620",
+          "section": "system-rear-view-all-models",
+          "agrees": true
+        },
+        {
+          "mt": "9545",
+          "section": "system-rear-view-all-models",
+          "agrees": true
+        }
+      ],
+      "votes": 3,
+      "readings": 1
+    },
+    "17303e06b7ed.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Power-On Password Connector"
+        },
+        {
+          "index": 2,
+          "label": "Backup Battery Connector"
+        },
+        {
+          "index": 3,
+          "label": "Standby Battery Connector"
+        },
+        {
+          "index": 4,
+          "label": "IC DRAM Card Connector"
+        },
+        {
+          "index": 5,
+          "label": "Processor Card Connector (750Ce, 755C, 755Cs)"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2619",
+          "section": "system-board-2",
+          "agrees": true
+        },
+        {
+          "mt": "2620",
+          "section": "system-board-2",
+          "agrees": true
+        },
+        {
+          "mt": "9545",
+          "section": "system-board-2",
+          "agrees": true
+        }
+      ],
+      "votes": 3,
+      "readings": 1
+    },
+    "0c1f01f7944a.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "External Power Jack"
+        },
+        {
+          "index": 2,
+          "label": "Battery Pack Terminal"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2619",
+          "section": "dc-dc-card-top-view",
+          "agrees": true
+        },
+        {
+          "mt": "2620",
+          "section": "dc-dc-card-top-view",
+          "agrees": true
+        },
+        {
+          "mt": "9545",
+          "section": "dc-dc-card-top-view",
+          "agrees": true
+        }
+      ],
+      "votes": 3,
+      "readings": 1
+    },
+    "bb27a3a605be.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "External Power Jack"
+        },
+        {
+          "index": 2,
+          "label": "Battery Pack Terminal"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2619",
+          "section": "dc-dc-card-top-view",
+          "agrees": true
+        },
+        {
+          "mt": "2620",
+          "section": "dc-dc-card-top-view",
+          "agrees": true
+        },
+        {
+          "mt": "9545",
+          "section": "dc-dc-card-top-view",
+          "agrees": true
+        }
+      ],
+      "votes": 3,
+      "readings": 1
+    },
+    "f98f527113c5.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "LCD Connector, Color"
+        },
+        {
+          "index": 2,
+          "label": "LCD Connector, Pen"
+        },
+        {
+          "index": 3,
+          "label": "LCD Connector, Monochrome and Color"
+        },
+        {
+          "index": 4,
+          "label": "LCD Power Connector, Color"
+        },
+        {
+          "index": 5,
+          "label": "Status Indicator Connector"
+        },
+        {
+          "index": 6,
+          "label": "Keyboard TrackPoint II Connector"
+        },
+        {
+          "index": 7,
+          "label": "Keyboard Signal Connector"
+        },
+        {
+          "index": 8,
+          "label": "Keyboard Signal Connector"
+        },
+        {
+          "index": 9,
+          "label": "LCD Open Detect Switch"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2619",
+          "section": "interposer-card-all-models",
+          "agrees": true
+        },
+        {
+          "mt": "2620",
+          "section": "interposer-card-all-models",
+          "agrees": true
+        },
+        {
+          "mt": "9545",
+          "section": "interposer-card-all-models",
+          "agrees": true
+        }
+      ],
+      "votes": 3,
+      "readings": 1
+    },
+    "8ee9f299c8f4.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Color LCD Screen"
+        },
+        {
+          "index": 2,
+          "label": "Contrast Control"
+        },
+        {
+          "index": 3,
+          "label": "Brightness Control"
+        },
+        {
+          "index": 4,
+          "label": "Status Indicator"
+        },
+        {
+          "index": 5,
+          "label": "Built in Microphone"
+        },
+        {
+          "index": 6,
+          "label": "LCD Suspend Switch"
+        },
+        {
+          "index": 7,
+          "label": "PCMCIA Release Levers"
+        },
+        {
+          "index": 8,
+          "label": "PCMCIA Slots"
+        },
+        {
+          "index": 9,
+          "label": "Locking Device Keyhole"
+        },
+        {
+          "index": 10,
+          "label": "LCD and Keyboard Latch"
+        },
+        {
+          "index": 11,
+          "label": "Keyboard"
+        },
+        {
+          "index": 12,
+          "label": "Click Buttons"
+        },
+        {
+          "index": 13,
+          "label": "CD-ROM or Diskette Drive"
+        },
+        {
+          "index": 14,
+          "label": "Mechanical CD-ROM Eject Button"
+        },
+        {
+          "index": 15,
+          "label": "Electronic CD-ROM Eject Button"
+        },
+        {
+          "index": 16,
+          "label": "Fn Key"
+        },
+        {
+          "index": 17,
+          "label": "TrackPoint"
+        },
+        {
+          "index": 18,
+          "label": "Speaker Volume Control"
+        },
+        {
+          "index": 19,
+          "label": "Built in Speaker"
+        }
+      ],
+      "view": "front",
+      "copies": [
+        {
+          "mt": "2625",
+          "section": "system-front-view",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "c358b6d079f0.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "LCD and Keyboard Latch"
+        },
+        {
+          "index": 2,
+          "label": "Power Switch"
+        },
+        {
+          "index": 3,
+          "label": "Microphone/Line-In Jack"
+        },
+        {
+          "index": 4,
+          "label": "Line-in Jack"
+        },
+        {
+          "index": 5,
+          "label": "Line-out Headphone Jack"
+        },
+        {
+          "index": 6,
+          "label": "Power Jack"
+        },
+        {
+          "index": 7,
+          "label": "MIDI/Joystick Port"
+        },
+        {
+          "index": 8,
+          "label": "External Diskette Drive Connector"
+        },
+        {
+          "index": 9,
+          "label": "Parallel Connector"
+        },
+        {
+          "index": 10,
+          "label": "Infrared (IR) Port"
+        },
+        {
+          "index": 11,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 12,
+          "label": "Rear Door"
+        },
+        {
+          "index": 13,
+          "label": "External Display Connector"
+        },
+        {
+          "index": 14,
+          "label": "External Keyboard/Mouse Connector"
+        },
+        {
+          "index": 15,
+          "label": "Port Replicator Connector"
+        }
+      ],
+      "view": "rear",
+      "copies": [
+        {
+          "mt": "2625",
+          "section": "system-rear-view",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "81b2c525fca9.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Latches"
+        },
+        {
+          "index": 2,
+          "label": "LCD"
+        },
+        {
+          "index": 3,
+          "label": "Keyboard"
+        },
+        {
+          "index": 4,
+          "label": "Click Buttons"
+        },
+        {
+          "index": 5,
+          "label": "TrackPoint III"
+        },
+        {
+          "index": 6,
+          "label": "Fn Key"
+        },
+        {
+          "index": 7,
+          "label": "Status Indicators"
+        }
+      ],
+      "view": "front",
+      "copies": [
+        {
+          "mt": "2630",
+          "section": "system",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "ee2b42fbcfbb.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Power Jack"
+        },
+        {
+          "index": 2,
+          "label": "Power Switch"
+        },
+        {
+          "index": 3,
+          "label": "Parallel/Diskette Drive Connector"
+        },
+        {
+          "index": 4,
+          "label": "Microphone-In Jack"
+        },
+        {
+          "index": 5,
+          "label": "Line-In Jack"
+        },
+        {
+          "index": 6,
+          "label": "Headphone-/Speaker-Out Jack"
+        }
+      ],
+      "view": "left",
+      "copies": [
+        {
+          "mt": "2630",
+          "section": "system-2",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "e63978ab4905.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Battery Pack"
+        },
+        {
+          "index": 2,
+          "label": "Hard Disk Drive"
+        },
+        {
+          "index": 3,
+          "label": "PCMCIA Access Port"
+        },
+        {
+          "index": 4,
+          "label": "Slot for Kensington Lock"
+        }
+      ],
+      "view": "right",
+      "copies": [
+        {
+          "mt": "2630",
+          "section": "system-3",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "06f6449d2439.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Latches"
+        },
+        {
+          "index": 2,
+          "label": "System Expansion Connector"
+        },
+        {
+          "index": 3,
+          "label": "Docking Door"
+        }
+      ],
+      "view": "rear",
+      "copies": [
+        {
+          "mt": "2630",
+          "section": "system-4",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "636aabe67390.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Keyboard Connectors"
+        },
+        {
+          "index": 2,
+          "label": "Inverter Card Connector"
+        },
+        {
+          "index": 3,
+          "label": "Microphone Connector"
+        },
+        {
+          "index": 4,
+          "label": "Speaker Connector"
+        },
+        {
+          "index": 5,
+          "label": "Battery Pack Connector"
+        },
+        {
+          "index": 6,
+          "label": "Lid Close Sensor"
+        },
+        {
+          "index": 7,
+          "label": "Parallel/Diskette Drive Connector"
+        },
+        {
+          "index": 8,
+          "label": "TrackPoint III Connector"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2630",
+          "section": "top-system-board",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "2a2f7981078b.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Inverter Card Connector"
+        },
+        {
+          "index": 2,
+          "label": "Power Jack"
+        },
+        {
+          "index": 3,
+          "label": "Power Switch"
+        },
+        {
+          "index": 4,
+          "label": "Parallel/Diskette Drive Connector"
+        },
+        {
+          "index": 5,
+          "label": "Microphone-In Jack"
+        },
+        {
+          "index": 6,
+          "label": "Line-In Jack"
+        },
+        {
+          "index": 7,
+          "label": "Headphone-/Speaker-Out Jack"
+        },
+        {
+          "index": 8,
+          "label": "Standby Battery Connector"
+        },
+        {
+          "index": 9,
+          "label": "Battery Pack Connector"
+        },
+        {
+          "index": 10,
+          "label": "Board-to-Board Connector"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2630",
+          "section": "top-system-board-2",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "9d59a8e99864.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "System Expansion Connector"
+        },
+        {
+          "index": 2,
+          "label": "LCD Connectors"
+        },
+        {
+          "index": 3,
+          "label": "PCMCIA Controller"
+        },
+        {
+          "index": 4,
+          "label": "PCMCIA Slots"
+        },
+        {
+          "index": 5,
+          "label": "System Controller"
+        },
+        {
+          "index": 6,
+          "label": "Board-to-Board Connector"
+        },
+        {
+          "index": 7,
+          "label": "Video Controller"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2630",
+          "section": "bottom-system-board",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "f700e5ef7b52.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "PCMCIA Connector"
+        },
+        {
+          "index": 2,
+          "label": "Processor"
+        },
+        {
+          "index": 3,
+          "label": "System Expansion Connector"
+        },
+        {
+          "index": 4,
+          "label": "Modem Connector"
+        },
+        {
+          "index": 5,
+          "label": "Random Access Memory"
+        },
+        {
+          "index": 6,
+          "label": "SO-DIMM Connector"
+        },
+        {
+          "index": 7,
+          "label": "Hard Disk Drive Connector"
+        },
+        {
+          "index": 8,
+          "label": "RTC Battery"
+        },
+        {
+          "index": 9,
+          "label": "Power-On Password Bypass Pads"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "2630",
+          "section": "bottom-system-board-2",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "6b52a805cd5b.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Light-Emitting Diodes"
+        },
+        {
+          "index": 2,
+          "label": "System Board Connector"
+        }
+      ],
+      "view": "front",
+      "copies": [
+        {
+          "mt": "2630",
+          "section": "inverter-card",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "4b45b4c4f434.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Light-Emitting Diodes"
+        },
+        {
+          "index": 2,
+          "label": "Infrared Serial Port"
+        },
+        {
+          "index": 3,
+          "label": "LCD Connector"
+        }
+      ],
+      "view": "rear",
+      "copies": [
+        {
+          "mt": "2630",
+          "section": "inverter-card-2",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "c313020f3021.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Port Connector"
+        }
+      ],
+      "view": "front",
+      "copies": [
+        {
+          "mt": "2630",
+          "section": "multiport-ii",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "b36d6cbef568.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Release Lever"
+        },
+        {
+          "index": 2,
+          "label": "External Display Port"
+        },
+        {
+          "index": 3,
+          "label": "AC Adapter Port"
+        },
+        {
+          "index": 4,
+          "label": "External Mouse/Numeric Keypad Port"
+        },
+        {
+          "index": 5,
+          "label": "External Keyboard Port"
+        },
+        {
+          "index": 6,
+          "label": "Audio Out"
+        },
+        {
+          "index": 7,
+          "label": "Audio In"
+        },
+        {
+          "index": 8,
+          "label": "Parallel Port"
+        },
+        {
+          "index": 9,
+          "label": "Serial Port"
+        }
+      ],
+      "view": "rear",
+      "copies": [
+        {
+          "mt": "2630",
+          "section": "multiport-ii-2",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "1ad943ad3831.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "LCD Latch"
+        },
+        {
+          "index": 2,
+          "label": "Contrast Control (DSTN model) Brightness Control (TFT model)"
+        },
+        {
+          "index": 3,
+          "label": "Headphone jack"
+        },
+        {
+          "index": 4,
+          "label": "Microphone/line-in jack"
+        },
+        {
+          "index": 5,
+          "label": "Volume control"
+        },
+        {
+          "index": 6,
+          "label": "Diskette drive"
+        },
+        {
+          "index": 7,
+          "label": "Diskette eject button"
+        },
+        {
+          "index": 8,
+          "label": "CD-ROM drive"
+        },
+        {
+          "index": 9,
+          "label": "CD-ROM eject button"
+        },
+        {
+          "index": 10,
+          "label": "CD-ROM emergency eject hole"
+        },
+        {
+          "index": 11,
+          "label": "TrackPoint III"
+        },
+        {
+          "index": 12,
+          "label": "Built-in speaker"
+        },
+        {
+          "index": 13,
+          "label": "Palm rest"
+        },
+        {
+          "index": 14,
+          "label": "Built-in microphone"
+        },
+        {
+          "index": 15,
+          "label": "Fn Key"
+        },
+        {
+          "index": 16,
+          "label": "Keyboard"
+        },
+        {
+          "index": 17,
+          "label": "Fan louver"
+        },
+        {
+          "index": 18,
+          "label": "Status indicator"
+        },
+        {
+          "index": 19,
+          "label": "LCD panel"
+        }
+      ],
+      "view": "front",
+      "copies": [
+        {
+          "mt": "2635",
+          "section": "front-view",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "d775a09ebc46.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "External-monitor connector"
+        },
+        {
+          "index": 2,
+          "label": "Parallel connector"
+        },
+        {
+          "index": 3,
+          "label": "Serial connector"
+        },
+        {
+          "index": 4,
+          "label": "Power jack"
+        },
+        {
+          "index": 5,
+          "label": "External-input-device connector"
+        },
+        {
+          "index": 6,
+          "label": "Suspend mode indicator"
+        },
+        {
+          "index": 7,
+          "label": "Battery indicator"
+        },
+        {
+          "index": 8,
+          "label": "IR port"
+        },
+        {
+          "index": 9,
+          "label": "Power switch"
+        },
+        {
+          "index": 10,
+          "label": "PCMCIA slots"
+        },
+        {
+          "index": 11,
+          "label": "PC Card eject button"
+        },
+        {
+          "index": 12,
+          "label": "Security key hole"
+        }
+      ],
+      "view": "rear",
+      "copies": [
+        {
+          "mt": "2635",
+          "section": "rear-view",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "4e3fd95ace45.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Memory-slot cover"
+        },
+        {
+          "index": 2,
+          "label": "System-expansion connector"
+        },
+        {
+          "index": 3,
+          "label": "Memory slot"
+        },
+        {
+          "index": 4,
+          "label": "Backup battery"
+        },
+        {
+          "index": 5,
+          "label": "Battery pack latch"
+        },
+        {
+          "index": 6,
+          "label": "Battery pack"
+        },
+        {
+          "index": 7,
+          "label": "Power shutdown switch"
+        }
+      ],
+      "view": "bottom",
+      "copies": [
+        {
+          "mt": "2635",
+          "section": "bottom-view",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "017bd3bc7b2f.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "LCD Interface Connector"
+        },
+        {
+          "index": 2,
+          "label": "System-Expansion Port (120-pin)"
+        },
+        {
+          "index": 3,
+          "label": "Keyboard-Control Card Connector"
+        },
+        {
+          "index": 4,
+          "label": "Battery Presence Switch"
+        },
+        {
+          "index": 5,
+          "label": "LCD Interface Connector"
+        },
+        {
+          "index": 6,
+          "label": "LCD Interface Connector"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "8551",
+          "section": "system-board",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "634865f1f4fb.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "I/O Panel Connector"
+        },
+        {
+          "index": 2,
+          "label": "Voltage Converter Connector"
+        },
+        {
+          "index": 3,
+          "label": "System Expansion Port (120-pin)"
+        },
+        {
+          "index": 4,
+          "label": "Password-Override Connector"
+        },
+        {
+          "index": 5,
+          "label": "Memory-Module Kit Connector"
+        },
+        {
+          "index": 6,
+          "label": "Hard-Disk Drive Connector"
+        },
+        {
+          "index": 7,
+          "label": "Voltage Converter Connector"
+        },
+        {
+          "index": 8,
+          "label": "Hard-Disk Drive Connector"
+        },
+        {
+          "index": 9,
+          "label": "Diskette-Drive Connector"
+        },
+        {
+          "index": 10,
+          "label": "Diskette-Drive Connector"
+        },
+        {
+          "index": 11,
+          "label": "I/O Panel Connector"
+        },
+        {
+          "index": 12,
+          "label": "I/O Panel Connector"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "8551",
+          "section": "system-board-2",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "0b74ccd8a5eb.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "System Expansion Connector ("
+        },
+        {
+          "index": 2,
+          "label": "Display Control Card"
+        },
+        {
+          "index": 3,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 4,
+          "label": "I/O Panel (Parallel/External Input)"
+        },
+        {
+          "index": 5,
+          "label": "Indicator Card"
+        },
+        {
+          "index": 6,
+          "label": "Password-Override Connector"
+        },
+        {
+          "index": 7,
+          "label": "Backup Battery"
+        },
+        {
+          "index": 8,
+          "label": "Communication Interface (Modem/Serial)"
+        },
+        {
+          "index": 9,
+          "label": "Diskette Drive"
+        },
+        {
+          "index": 10,
+          "label": "Thermal Sensor"
+        },
+        {
+          "index": 11,
+          "label": "Hard Disk Drive"
+        },
+        {
+          "index": 12,
+          "label": "Trackball/Keyboard Card Connector"
+        },
+        {
+          "index": 13,
+          "label": "Dew Point Sensor"
+        },
+        {
+          "index": 14,
+          "label": "Voltage Converter"
+        },
+        {
+          "index": 15,
+          "label": "Voltage Converter"
+        }
+      ],
+      "view": "unspecified",
+      "copies": [
+        {
+          "mt": "8554",
+          "section": "locations",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "b85ea0df5686.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Rear Door"
+        },
+        {
+          "index": 2,
+          "label": "Connector Door"
+        },
+        {
+          "index": 3,
+          "label": "MIDI/Joystick Port (model-unique)"
+        },
+        {
+          "index": 4,
+          "label": "External Diskette Drive Connector (model-unique)"
+        },
+        {
+          "index": 5,
+          "label": "Rear Infrared Port"
+        },
+        {
+          "index": 6,
+          "label": "System Expansion Connector"
+        },
+        {
+          "index": 7,
+          "label": "Power Shutdown Switch"
+        },
+        {
+          "index": 8,
+          "label": "External Display Connector"
+        },
+        {
+          "index": 9,
+          "label": "Parallel Connector"
+        },
+        {
+          "index": 10,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 11,
+          "label": "Power Jack"
+        },
+        {
+          "index": 12,
+          "label": "Option Cover"
+        },
+        {
+          "index": 13,
+          "label": "Headphone Jack"
+        },
+        {
+          "index": 14,
+          "label": "Microphone/Line-in Jack"
+        },
+        {
+          "index": 15,
+          "label": "Modem/Fax Port"
+        },
+        {
+          "index": 16,
+          "label": "Video In/Out Ports (model-unique)"
+        },
+        {
+          "index": 17,
+          "label": "Power Switch"
+        }
+      ],
+      "view": "rear",
+      "copies": [
+        {
+          "mt": "9546",
+          "section": "rear-view",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "35c50b92aa0d.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "LCD"
+        },
+        {
+          "index": 2,
+          "label": "Built-in Microphone"
+        },
+        {
+          "index": 3,
+          "label": "Brightness Control"
+        },
+        {
+          "index": 4,
+          "label": "Keyboard Risers"
+        },
+        {
+          "index": 5,
+          "label": "Auto Tilt Keyboard"
+        },
+        {
+          "index": 6,
+          "label": "External-Input-Device Connector"
+        },
+        {
+          "index": 7,
+          "label": "PCMCIA Slot"
+        },
+        {
+          "index": 8,
+          "label": "PCMCIA Slot"
+        },
+        {
+          "index": 9,
+          "label": "Security Keyhole"
+        },
+        {
+          "index": 10,
+          "label": "Release Latches"
+        },
+        {
+          "index": 11,
+          "label": "Front Infrared Port"
+        },
+        {
+          "index": 12,
+          "label": "Built-in Speaker"
+        },
+        {
+          "index": 13,
+          "label": "Front Palm Rest"
+        },
+        {
+          "index": 14,
+          "label": "TrackPoint III"
+        },
+        {
+          "index": 15,
+          "label": "Removable Diskette Drive or CD-ROM Drive (model-unique)"
+        },
+        {
+          "index": 16,
+          "label": "CD-ROM Eject Button (CD-ROM model)"
+        },
+        {
+          "index": 17,
+          "label": "Fn Key"
+        },
+        {
+          "index": 18,
+          "label": "LCD Indicator Panel"
+        },
+        {
+          "index": 19,
+          "label": "Volume Control"
+        }
+      ],
+      "view": "front",
+      "copies": [
+        {
+          "mt": "9546",
+          "section": "front-view",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "189492fd3647.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Pointing Stick Connector"
+        },
+        {
+          "index": 2,
+          "label": "System Board Interface"
+        },
+        {
+          "index": 3,
+          "label": "Keyboard Connector"
+        },
+        {
+          "index": 4,
+          "label": "Keyboard Connector"
+        }
+      ],
+      "view": "unspecified",
+      "copies": [
+        {
+          "mt": "9552",
+          "section": "keyboard-control-card",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "21a949575bfb.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Pointing Stick Connector"
+        },
+        {
+          "index": 2,
+          "label": "System Board Interface"
+        },
+        {
+          "index": 3,
+          "label": "Keyboard Connector"
+        },
+        {
+          "index": 4,
+          "label": "Keyboard Connector"
+        }
+      ],
+      "view": "unspecified",
+      "copies": [
+        {
+          "mt": "9552",
+          "section": "keyboard-control-card",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "4d3f8a830f5a.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "External Input Device Connector"
+        },
+        {
+          "index": 2,
+          "label": "System-Expansion Connector ( 240 -pin)"
+        },
+        {
+          "index": 3,
+          "label": "Parallel Connector"
+        },
+        {
+          "index": 4,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 5,
+          "label": "Diskette Drive Connector"
+        },
+        {
+          "index": 6,
+          "label": "Password-override connector"
+        },
+        {
+          "index": 7,
+          "label": "Base Memory Card Interface"
+        },
+        {
+          "index": 8,
+          "label": "Video Card Interface"
+        },
+        {
+          "index": 9,
+          "label": "Backup Battery Connector"
+        },
+        {
+          "index": 10,
+          "label": "Processor Card Interface"
+        },
+        {
+          "index": 11,
+          "label": "Hard Disk Drive Connector"
+        },
+        {
+          "index": 12,
+          "label": "Speaker Connector"
+        },
+        {
+          "index": 13,
+          "label": "Voltage Converter Interface"
+        },
+        {
+          "index": 14,
+          "label": "System Status Indicator Connector"
+        },
+        {
+          "index": 15,
+          "label": "Keyboard Control Card Interface"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "9552",
+          "section": "system-board",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "6a8268f226a9.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "External Input Device Connector"
+        },
+        {
+          "index": 2,
+          "label": "System-Expansion Connector ( 240 -pin)"
+        },
+        {
+          "index": 3,
+          "label": "Parallel Connector"
+        },
+        {
+          "index": 4,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 5,
+          "label": "Diskette Drive Connector"
+        },
+        {
+          "index": 6,
+          "label": "Password-override connector"
+        },
+        {
+          "index": 7,
+          "label": "Base Memory Card Interface"
+        },
+        {
+          "index": 8,
+          "label": "Video Card Interface"
+        },
+        {
+          "index": 9,
+          "label": "Backup Battery Connector"
+        },
+        {
+          "index": 10,
+          "label": "Processor Card Interface"
+        },
+        {
+          "index": 11,
+          "label": "Hard Disk Drive Connector"
+        },
+        {
+          "index": 12,
+          "label": "Speaker Connector"
+        },
+        {
+          "index": 13,
+          "label": "Voltage Converter Interface"
+        },
+        {
+          "index": 14,
+          "label": "System Status Indicator Connector"
+        },
+        {
+          "index": 15,
+          "label": "Keyboard Control Card Interface"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "9552",
+          "section": "system-board",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "e2040af38657.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "External Input Device Connector"
+        },
+        {
+          "index": 2,
+          "label": "System-Expansion Connector ( 240 -pin)"
+        },
+        {
+          "index": 3,
+          "label": "Parallel Connector"
+        },
+        {
+          "index": 4,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 5,
+          "label": "Password-override Connector"
+        },
+        {
+          "index": 6,
+          "label": "PCMCIA Connector"
+        },
+        {
+          "index": 7,
+          "label": "Base Memory Card Interface"
+        },
+        {
+          "index": 8,
+          "label": "Video Card Interface"
+        },
+        {
+          "index": 9,
+          "label": "Backup Battery Connector"
+        },
+        {
+          "index": 10,
+          "label": "Hard Disk Drive Connector"
+        },
+        {
+          "index": 11,
+          "label": "Processor Card Interface"
+        },
+        {
+          "index": 12,
+          "label": "Keyboard Control Card Interface"
+        },
+        {
+          "index": 13,
+          "label": "Speaker Connector"
+        },
+        {
+          "index": 14,
+          "label": "Voltage Converter Interface"
+        },
+        {
+          "index": 15,
+          "label": "Diskette Drive Interface"
+        },
+        {
+          "index": 16,
+          "label": "System Status Indicator Connector"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "9552",
+          "section": "system-board-2",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "b7fbb126c36f.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "External Input Device Connector"
+        },
+        {
+          "index": 2,
+          "label": "System-Expansion Connector ( 240 -pin)"
+        },
+        {
+          "index": 3,
+          "label": "Parallel Connector"
+        },
+        {
+          "index": 4,
+          "label": "Serial Connector"
+        },
+        {
+          "index": 5,
+          "label": "Password-override Connector"
+        },
+        {
+          "index": 6,
+          "label": "PCMCIA Connector"
+        },
+        {
+          "index": 7,
+          "label": "Base Memory Card Interface"
+        },
+        {
+          "index": 8,
+          "label": "Video Card Interface"
+        },
+        {
+          "index": 9,
+          "label": "Backup Battery Connector"
+        },
+        {
+          "index": 10,
+          "label": "Hard Disk Drive Connector"
+        },
+        {
+          "index": 11,
+          "label": "Processor Card Interface"
+        },
+        {
+          "index": 12,
+          "label": "Keyboard Control Card Interface"
+        },
+        {
+          "index": 13,
+          "label": "Speaker Connector"
+        },
+        {
+          "index": 14,
+          "label": "Voltage Converter Interface"
+        },
+        {
+          "index": 15,
+          "label": "Diskette Drive Interface"
+        },
+        {
+          "index": 16,
+          "label": "System Status Indicator Connector"
+        }
+      ],
+      "view": "board",
+      "copies": [
+        {
+          "mt": "9552",
+          "section": "system-board-2",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "6fbb4789e9fd.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "External Display Connector"
+        },
+        {
+          "index": 2,
+          "label": "LCD Connector"
+        },
+        {
+          "index": 3,
+          "label": "System Board Connector"
+        },
+        {
+          "index": 4,
+          "label": "Communication Adapter Connector"
+        }
+      ],
+      "view": "unspecified",
+      "copies": [
+        {
+          "mt": "9552",
+          "section": "video-card",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "80fb21226f9f.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Power Jack"
+        },
+        {
+          "index": 2,
+          "label": "Battery Pack Interface"
+        },
+        {
+          "index": 3,
+          "label": "System Board Interface"
+        },
+        {
+          "index": 4,
+          "label": "Standby Battery Connector"
+        },
+        {
+          "index": 5,
+          "label": "Suspend/Resume Switch"
+        }
+      ],
+      "view": "unspecified",
+      "copies": [
+        {
+          "mt": "9552",
+          "section": "voltage-converter",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    },
+    "bda9658432ba.gif": {
+      "callouts": [
+        {
+          "index": 1,
+          "label": "Power Jack"
+        },
+        {
+          "index": 2,
+          "label": "Battery Pack Interface"
+        },
+        {
+          "index": 3,
+          "label": "System Board Interface"
+        },
+        {
+          "index": 4,
+          "label": "Standby Battery Connector"
+        },
+        {
+          "index": 5,
+          "label": "Suspend/Resume Switch"
+        }
+      ],
+      "view": "unspecified",
+      "copies": [
+        {
+          "mt": "9552",
+          "section": "voltage-converter",
+          "agrees": true
+        }
+      ],
+      "votes": 1,
+      "readings": 1
+    }
+  }
+}

@@ -97,7 +97,11 @@ def _template_checks(path: Path, text: str, article_count: int) -> list[str]:
         text,
         re.IGNORECASE | re.DOTALL,
     )
-    count_match = re.search(r"\b(\d+)\s+sections?\b", header_match.group(1)) if header_match else None
+    count_match = (
+        re.search(r"(\d+)(?:\s*</strong>)?\s+sections?\b", header_match.group(1))
+        if header_match
+        else None
+    )
     if count_match and int(count_match.group(1)) != article_count:
         errors.append(
             f"{path.name}:{_line_number(text, count_match.start())}: E9 displayed section count "
@@ -114,6 +118,29 @@ def heading_outline(path: Path) -> list[str]:
     for heading in soup.find_all(re.compile(r"^h[1-6]$")):
         outline.append(f"H{heading.name[1]} {clean_heading_text(heading.get_text(' ', strip=True))}")
     return outline
+
+
+def _slug(text: str) -> str:
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", text.lower())).strip("-")
+
+
+def _is_honest_slug(section_id: str, heading: str) -> bool:
+    """True when the id is derived from the heading (possibly shortened).
+
+    E4 exists to catch ids left behind by renames, e.g. `general-checkout-340x-345x`
+    pointing at a section now titled "General Checkout". An id like
+    `removals-models-355x-360x` whose heading really is "Removals Models 355x,
+    360x" is not legacy - the model numbers are part of the section's name, and
+    a truncated slug such as `model-760e-9546` is still honestly derived.
+    """
+    if not heading:
+        return False
+    slug = _slug(heading)
+    base = re.sub(r"-\d+$", "", section_id)
+    for candidate in (section_id, base):
+        if candidate == slug or slug.startswith(candidate + "-"):
+            return True
+    return False
 
 
 def check_file(path: Path) -> list[str]:
@@ -167,7 +194,7 @@ def check_file(path: Path) -> list[str]:
                 f"toc={toc_text!r} heading={head!r}"
             )
         for pat in LEGACY_ID_PATTERNS:
-            if pat.search(target):
+            if pat.search(target) and not _is_honest_slug(target, head):
                 errors.append(f"{path.name}: E4 TOC id #{target} matches legacy pattern {pat.pattern!r}")
                 break
 

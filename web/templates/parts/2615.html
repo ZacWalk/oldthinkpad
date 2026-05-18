@@ -1,85 +1,79 @@
 {% extends "base.html" %}
 {% block title %}ThinkPad 300 (MT 2615) – EPRM Service Reference{% endblock %}
 {% block content %}
-  {% if related_pdfs %}
-    <aside class="related-pdfs">
-      <p class="related-pdfs-heading">Related Service Manuals &amp; Brochures</p>
-      <ul>
-        {% for d in related_pdfs %}
-          <li>
-            <a href="/static/pdf/{{ d.filename }}" target="_blank" rel="noopener">
-              <span class="pdf-icon">PDF</span>
-              <span>{{ d.title or d.filename }}</span>
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    </aside>
-  {% endif %}
   {% raw %}
     <div class="mt-layout">
       <aside class="mt-toc-side" aria-label="Table of contents">
         <nav class="mt-toc-nav" aria-label="Document contents">
           <p class="mt-toc-heading">Contents</p>
           <div class="toc-block">
-            <p>
-              <a href="#product-overview">Product Overview</a>
-            </p>
+            <p>Overview</p>
+            <ul>
+              <li><a href="#product-overview">Product Overview</a></li>
+              <li><a href="#status-indicators">Status Indicators</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#general-checkout">General Checkout</a>
-            </p>
+            <p>Start Here</p>
+            <ul>
+              <li><a href="#general-checkout">General Checkout</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#how-to-run-the-diagnostics">How to Run the Diagnostics</a>
-            </p>
+            <p>Diagnostics</p>
+            <ul>
+              <li><a href="#how-to-run-the-diagnostics">How to Run the Diagnostics</a></li>
+              <li><a href="#prep-hard-disk-low-level-format">PREP - Hard Disk Low Level Format</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#symptom-to-fru-index">Symptom-to-FRU Index</a>
-            </p>
+            <p>Symptom to FRU</p>
+            <ul>
+              <li><a href="#symptom-to-fru-index">Symptom-to-FRU Index</a></li>
+              <li><a href="#miscellaneous-symptoms">Miscellaneous Symptoms</a></li>
+              <li><a href="#failed-device-to-fru-index">Failed Device to FRU Index</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#numeric-error-codes">Numeric Error Codes</a>
-            </p>
+            <p>Error Codes</p>
+            <ul>
+              <li><a href="#numeric-error-codes">Numeric Error Codes</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#fru-removals-and-replacements">FRU Removals and Replacements</a>
-            </p>
+            <p>Removals &amp; Replacements</p>
+            <ul>
+              <li><a href="#fru-removals-and-replacements">FRU Removals and Replacements</a></li>
+              <li><a href="#screw-size-chart">Screw Size Chart</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#locations">Locations</a>
-            </p>
+            <p>Locations &amp; Diagrams</p>
+            <ul>
+              <li><a href="#locations">Locations</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#parts-listing">Parts Listing</a>
-            </p>
+            <p>Setup, BIOS &amp; Passwords</p>
+            <ul>
+              <li><a href="#power-on-password">Power-On Password</a></li>
+              <li><a href="#using-the-advanced-utilities">Using the Advanced Utilities</a></li>
+              <li><a href="#read-or-set-lan-id-set-eeprom">Read or Set - LAN ID / Set EEPROM</a></li>
+              <li><a href="#bios-update-procedure">BIOS Update Procedure</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#safety-notice-8">Safety Notice 8</a>
-            </p>
+            <p>Parts Catalog</p>
+            <ul>
+              <li><a href="#parts-listing">Parts Listing</a></li>
+            </ul>
           </div>
           <div class="toc-block">
-            <p>
-              <a href="#power-on-password">Power-On Password</a>
-            </p>
-          </div>
-          <div class="toc-block">
-            <p>
-              <a href="#miscellaneous-symptoms">Miscellaneous Symptoms</a>
-            </p>
-          </div>
-          <div class="toc-block">
-            <p>
-              <a href="#using-the-advanced-utilities">Using the Advanced Utilities</a>
-            </p>
+            <p>Safety Notices</p>
+            <ul>
+              <li><a href="#safety-notice-8">Safety Notice 8</a></li>
+              <li><a href="#safety-notice-1">Safety Notice 1</a></li>
+            </ul>
           </div>
         </nav>
       </aside>
@@ -91,86 +85,239 @@
             Machine Type <strong>2615</strong>
             · 1992    · 19 sections
           </p>
-          <p class="mt-blurb">First-generation business notebook (mono/color variants).</p>
+          <p class="mt-blurb">One of the very first ThinkPad models, manufactured for IBM by Zenith Data Systems. Mono and colour variants.</p>
           <div class="mt-docs">
             <h2>Related Documents</h2>
             <ul>
-              <li>
-                <a href="/static/pdf/Thinkpad_Online_Reference.pdf">Thinkpad Online Reference</a>
-              </li>
-              <li>
-                <a href="/static/pdf/ibm-thinkpad-factsandfeatures.pdf">IBM ThinkPad Facts and Features</a>
-              </li>
-              <li>
-                <a href="/static/pdf/ibm-thinkpad300notebook.pdf">IBM ThinkPad 300 Notebook</a>
-              </li>
+              <li><a href="/static/pdf/tpvol2.pdf" target="_blank" rel="noopener">Hardware Maintenance Manual Volume 2: ThinkPad Computers</a></li>
+              <li><a href="/static/pdf/tpvol3.pdf" target="_blank" rel="noopener">Hardware Maintenance Manual Volume 3: ThinkPad Computers</a></li>
+              <li><a href="/static/pdf/vol4hmm.pdf" target="_blank" rel="noopener">Hardware Maintenance Manual Volume 4: ThinkPad Computers</a></li>
+              <li><a href="/static/pdf/tpvol1.pdf" target="_blank" rel="noopener">ThinkPad PSREF Volume 1</a></li>
+              <li><a href="/static/pdf/ibm-thinkpad300notebook.pdf" target="_blank" rel="noopener">IBM ThinkPad 300 Notebook</a></li>
+              <li><a href="/static/pdf/Thinkpad_Online_Reference.pdf" target="_blank" rel="noopener">ThinkPad Reference Manual</a></li>
+              <li><a href="/static/pdf/ibm-thinkpad-factsandfeatures.pdf" target="_blank" rel="noopener">IBM ThinkPad Facts and Features</a></li>
             </ul>
           </div>
         </header>
+        <nav class="mt-triage" aria-label="Where to start">
+          <p class="mt-triage-heading">Start Here</p>
+          <ul class="mt-triage-list">
+            <li><span class="mt-triage-symptom">Not sure where to start</span><a href="#general-checkout">General Checkout</a></li>
+            <li><span class="mt-triage-symptom">Error code on screen</span><a href="#numeric-error-codes">Numeric Error Codes</a></li>
+            <li><span class="mt-triage-symptom">Symptom not listed</span><a href="#symptom-to-fru-index">Symptom-to-FRU Index</a></li>
+            <li><span class="mt-triage-symptom">Taking it apart</span><a href="#fru-removals-and-replacements">FRU Removals and Replacements</a></li>
+            <li><span class="mt-triage-symptom">Need a part number</span><a href="#parts-listing">Parts Listing</a></li>
+          </ul>
+        </nav>
         <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
-          <article class="doc-section" id="product-overview">
-            <h3 class="doc-section-title">
-              Product Overview <a class="anchor-link"
-    href="#product-overview"
-    aria-label="Permalink to Product Overview">#</a>
-            </h3>
-            <div class="page-body">
-              <p class="custom-intro">
-                The ThinkPad 300 was one of the very first ThinkPad models, manufactured by Zenith Data Systems for IBM.
-              </p>
-              <table class="data-table">
+        <article class="doc-section" id="product-overview">
+          <h3 class="doc-section-title">
+            Product Overview <a class="anchor-link"
+          href="#product-overview"
+          aria-label="Permalink to Product Overview">#</a>
+          </h3>
+          <div class="page-body">
+            <p class="custom-intro">
+              2 variants of this machine type, side by side. A cell spanning several columns is shared by those models, so the narrow cells are the differences &mdash; memory type, battery chemistry and panel are what usually change across a range.
+            </p>
+            <div class="table-scroll">
+              <table class="data-table spec-matrix">
                 <thead>
                   <tr>
-                    <th>Feature</th>
-                    <th>Description</th>
+                    <th scope="col">Spec</th>
+                    <th scope="col">ThinkPad 300</th>
+                    <th scope="col">ThinkPad 300C</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Processor (MHz)</td>
-                    <td>386SL 25-MHz</td>
+                    <th scope="row">Released</th>
+                    <td colspan="2" class="spec-common">October 1992</td>
                   </tr>
                   <tr>
-                    <td>Bus Architecture</td>
-                    <td>AT Bus</td>
+                    <th scope="row">Processor</th>
+                    <td colspan="2" class="spec-common">CPU Type: Soldered QFP<br />Intel 386SL @25MHz</td>
                   </tr>
                   <tr>
-                    <td>Memory (Standard)</td>
-                    <td>4MB</td>
+                    <th scope="row">Bus</th>
+                    <td colspan="2" class="spec-common">AT Bus</td>
                   </tr>
                   <tr>
-                    <td>Memory (Maximum)</td>
-                    <td>12MB</td>
+                    <th scope="row">Memory</th>
+                    <td colspan="2" class="spec-common">Type: Proprietary<br />Standard: 4MB<br />Maximum: 12MB</td>
                   </tr>
                   <tr>
-                    <td>CMOS RAM</td>
-                    <td>256KB</td>
+                    <th scope="row">Storage</th>
+                    <td colspan="2" class="spec-common">2.5" IDE<br />Requires Adapter: Sort of, has a cable inside<br />Standard: 80 or 120MB</td>
                   </tr>
                   <tr>
-                    <td>Video</td>
-                    <td>VGA</td>
+                    <th scope="row">Display</th>
+                    <td>9.5" Passive Matrix Grayscale @640x480</td>
+                    <td>8.4" Active Matrix Color @640x480</td>
                   </tr>
                   <tr>
-                    <td>Diskette Drive</td>
-                    <td>3.5-inch</td>
+                    <th scope="row">Graphics</th>
+                    <td colspan="2" class="spec-common">Cirrus Logic GD6410</td>
                   </tr>
                   <tr>
-                    <td>Hard Drive</td>
-                    <td>80MB / 120MB</td>
+                    <th scope="row">Audio</th>
+                    <td colspan="2" class="spec-common">PC Speaker</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Main battery</th>
+                    <td colspan="2" class="spec-common">NiMH</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">CMOS battery</th>
+                    <td colspan="2" class="spec-common">NiCad</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Power supply</th>
+                    <td colspan="2" class="spec-common">External, Zenith proprietary connector</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Media drives</th>
+                    <td colspan="2" class="spec-common">3.5" 1.44MB Floppy Drive</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PC Cards</th>
+                    <td colspan="2" class="spec-common">None</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Networking</th>
+                    <td colspan="2" class="spec-common">Modem, AAUI Ethernet</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Ports</th>
+                    <td colspan="2" class="spec-common">1x Parallel<br />1x Serial<br />1x VGA Out<br />1x PS/2<br />1x Dock Connector</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Pointing device</th>
+                    <td colspan="2" class="spec-common">None</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-          </article>
+            <details class="model-codes">
+              <summary>IBM model codes &mdash; 1 model of machine type 2615</summary>
+              <table class="data-table">
+                <thead>
+                  <tr><th scope="col">Variant</th><th scope="col">Model codes</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">ThinkPad 300</th><td>2615-ALL</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </article>
         </section>
-        <section class="doc-group" id="group-checkout">
-          <article class="doc-section" id="general-checkout">
+        <section class="doc-group" id="group-overview">
+        </section>
+                <section class="doc-group" id="group-overview">
+<article class="doc-section" id="status-indicators">
+          <h3 class="doc-section-title">
+            Status Indicators <a class="anchor-link"
+    href="#status-indicators"
+    aria-label="Permalink to Status Indicators">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=54" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.54</a></p>
+          <div class="page-body">
+            <p>
+              Light State Status Indicated
+            </p>
+            <pre class="data-table"><img alt="d2na1019" src="/static/images/parts/df426534227d.gif" /> 
+             Green              Battery pack is full.
+             Amber              Battery pack is being fast charged.
+             Amber (flashing)   Battery pack temperature is out of operational range.
+             Red                Problem in battery circuit.
+             Off                Computer is operating from battery pack.
+                                Battery pack is removed from computer.
+                                Computer is off.
+                                Computer is using external power (car battery or AC power).
+ ------------------------------------------------------------------------------------------  </pre>
+            <p>
+              <a class="img-full" href="/static/images/parts/149f4dbd5585.gif" target="_blank" rel="noopener"><img alt="d2na1001" src="/static/images/parts/149f4dbd5585.gif" /></a> 
+              <br />
+               On Computer is attached to AC power
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/cd3e8bde2325.gif" target="_blank" rel="noopener"><img alt="d2na1003" src="/static/images/parts/cd3e8bde2325.gif" /></a> 
+              <br />
+               On Standby mode is active
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/651cafcfd57d.gif" target="_blank" rel="noopener"><img alt="d2na1005" src="/static/images/parts/651cafcfd57d.gif" /></a> 
+              <br />
+               On Computer is operating from battery
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/6a2f377a1c93.gif" target="_blank" rel="noopener"><img alt="d2na1010" src="/static/images/parts/6a2f377a1c93.gif" /></a> 
+              <br />
+               On Hard disk drive is active
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/de72f398a89d.gif" target="_blank" rel="noopener"><img alt="d2na1013" src="/static/images/parts/de72f398a89d.gif" /></a> 
+              <br />
+               On Diskette drive is active
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/e576e0e36c52.gif" target="_blank" rel="noopener"><img alt="d2na1015" src="/static/images/parts/e576e0e36c52.gif" /></a> 
+              <br />
+               On Port replicator is attached
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/510acc5bfd94.gif" target="_blank" rel="noopener"><img alt="d2na1020" src="/static/images/parts/510acc5bfd94.gif" /></a> 
+              <br />
+               On External video is enabled
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/f52d7cf0334e.gif" target="_blank" rel="noopener"><img alt="d2na1025" src="/static/images/parts/f52d7cf0334e.gif" /></a> 
+              <br />
+               On Modem is enabled
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/c4efa00f365f.gif" target="_blank" rel="noopener"><img alt="d2na1030" src="/static/images/parts/c4efa00f365f.gif" /></a> 
+              <br />
+               On LAN controller is enabled
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/c65869a16175.gif" target="_blank" rel="noopener"><img alt="d2na1033" src="/static/images/parts/c65869a16175.gif" /></a> 
+              <br />
+               On Speaker is enabled
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/d78e31828852.gif" target="_blank" rel="noopener"><img alt="d2na1035" src="/static/images/parts/d78e31828852.gif" /></a> 
+              <br />
+               On Keyboard is in Num Lock mode
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/c0aa112aeb61.gif" target="_blank" rel="noopener"><img alt="d2na1040" src="/static/images/parts/c0aa112aeb61.gif" /></a> 
+              <br />
+               On Keyboard is in Caps Lock mode
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/8a81ae3ef526.gif" target="_blank" rel="noopener"><img alt="d2na1050" src="/static/images/parts/8a81ae3ef526.gif" /></a> 
+              <br />
+               On Keyboard is in Scroll Lock mode
+            </p>
+            <p>
+              <a class="img-full" href="/static/images/parts/95fd6cdcf412.gif" target="_blank" rel="noopener"><img alt="d2na1045" src="/static/images/parts/95fd6cdcf412.gif" /></a> 
+              <br />
+               On Imbedded keypad is locked on
+            </p>
+          </div>
+        </article>
+        </section>
+        <section class="doc-group" id="group-triage">
+<article class="doc-section" id="general-checkout">
             <h3 class="doc-section-title">
               General Checkout <a class="anchor-link"
     href="#general-checkout"
     aria-label="Permalink to General Checkout">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=35" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.35</a></p>
             <div class="callouts">
               <p class="callout">
                 <strong>Note:</strong> Press <strong>F1</strong> to access the help screens.
@@ -181,7 +328,7 @@
                 The ThinkPad 300 was one of the very first ThinkPad models, manufactured by Zenith Data Systems for IBM.
               </p>
               <p>
-                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+                <a class="img-full" href="/static/images/parts/475600df128f.gif" target="_blank" rel="noopener"><img alt="warn" src="/static/images/parts/475600df128f.gif" /></a> 
                 The diagnostic tests are intended to test <em>only</em>
                 IBM products. Non-IBM products, prototype card, or
                 modified options can give false errors and invalid computer
@@ -203,6 +350,7 @@
                 <li>If you receive an error or message, find your symptom below, then go
                    to the appropriate page.</li>
               </ul>
+              <div class="table-scroll">
               <table class="data-table">
                 <thead>
                   <tr>
@@ -221,8 +369,9 @@
                   </tr>
                 </tbody>
               </table>
+              </div>
               <p>
-                <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
+                <a class="img-full" href="/static/images/parts/475600df128f.gif" target="_blank" rel="noopener"><img alt="warn" src="/static/images/parts/475600df128f.gif" /></a> 
                 For information about how to run diagnostics, passwords,
                 and various other tests, go to 'Related Service Procedures'.
               </p>
@@ -230,7 +379,7 @@
           </article>
         </section>
         <section class="doc-group" id="group-diagnostics">
-          <article class="doc-section" id="how-to-run-the-diagnostics">
+<article class="doc-section" id="how-to-run-the-diagnostics">
             <h3 class="doc-section-title">
               How to Run the Diagnostics <a class="anchor-link"
     href="#how-to-run-the-diagnostics"
@@ -258,14 +407,52 @@
               </p>
             </div>
           </article>
+<article class="doc-section" id="prep-hard-disk-low-level-format">
+          <h3 class="doc-section-title">
+            PREP - Hard Disk Low Level Format <a class="anchor-link"
+    href="#prep-hard-disk-low-level-format"
+    aria-label="Permalink to PREP - Hard Disk Low Level Format">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=206" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.206</a></p>
+          <div class="page-body">
+            <p>
+              The PREP utility initializes and prepares the hard
+              disk surface for the storage of data. It performs a low-level
+              format, then checks for bad sectors. If any bad sectors
+              are found, they are marked in a way that prevents data from
+              being stored in them.
+            </p>
+            <p>There are two situations where PREP is used.</p>
+            <ul>
+              <li>
+                To prepare the hard disk drive surface for formatting when
+                 installing a new hard disk drive.
+              </li>
+              <li>
+                To exclude sectors of the hard disk that have become
+                 unusable, indicated by intermittent or continuous hard
+                 disk drive read failures.
+              </li>
+            </ul>
+            <p>
+              <a class="img-full" href="/static/images/parts/475600df128f.gif" target="_blank" rel="noopener"><img alt="warn" src="/static/images/parts/475600df128f.gif" /></a> 
+              PREP <strong>erases all data</strong> on the hard disk.
+            </p>
+            <p>
+              If at all possible, always back up the data on the hard disk to diskettes
+              before running PREP.
+            </p>
+          </div>
+        </article>
         </section>
         <section class="doc-group" id="group-symptom_to_fru">
-          <article class="doc-section" id="symptom-to-fru-index">
+<article class="doc-section" id="symptom-to-fru-index">
             <h3 class="doc-section-title">
               Symptom-to-FRU Index <a class="anchor-link"
     href="#symptom-to-fru-index"
     aria-label="Permalink to Symptom-to-FRU Index">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=44" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.44</a></p>
             <div class="callouts">
               <p class="callout">
                 <strong>Note:</strong> For IBM devices not supported by the ThinkPad 300
@@ -289,15 +476,263 @@
               </p>
             </div>
           </article>
+<article class="doc-section" id="miscellaneous-symptoms">
+          <h3 class="doc-section-title">
+            Miscellaneous Symptoms <a class="anchor-link"
+    href="#miscellaneous-symptoms"
+    aria-label="Permalink to Miscellaneous Symptoms">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=99" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.99</a></p>
+          <div class="page-body">
+            <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th><strong>Symptom/Error</strong></th>
+                  <th>FRU/Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AC Adapter connected, no charge light</td>
+                  <td>1. <strong>Replace AC Adapter</strong></td>
+                </tr>
+                <tr>
+                  <td>Red Charge LED</td>
+                  <td>1. <strong>Replace battery</strong></td>
+                </tr>
+                <tr>
+                  <td>No display and no status icons</td>
+                  <td>1. <strong>System board</strong></td>
+                </tr>
+                <tr>
+                  <td>Display blank, any status icon on</td>
+                  <td>1. <strong>Top cabinet/LCD</strong></td>
+                </tr>
+                <tr>
+                  <td>Rest/Resume problem</td>
+                  <td>1. <strong>Check setup</strong></td>
+                </tr>
+                <tr>
+                  <td>Won't boot from diskette</td>
+                  <td>1. <strong>Check setup</strong></td>
+                </tr>
+                <tr>
+                  <td>Won't boot from hard disk</td>
+                  <td>1. <strong>Check Setup</strong></td>
+                </tr>
+                <tr>
+                  <td>Time/Date problems</td>
+                  <td>1. <strong>Backup battery</strong></td>
+                </tr>
+                <tr>
+                  <td>LCD not readable</td>
+                  <td>1. <strong>Top cabinet/LCD</strong></td>
+                </tr>
+                <tr>
+                  <td>No backlight</td>
+                  <td>1. <strong>Top cabinet/LCD</strong></td>
+                </tr>
+                <tr>
+                  <td>'No system'</td>
+                  <td>1. <strong>Install the operating system.</strong></td>
+                </tr>
+                <tr>
+                  <td>'Non-maskable interrupt received'</td>
+                  <td>1. <strong>If a software problem is suspected, have</strong></td>
+                </tr>
+                <tr>
+                  <td>'Device failure !</td>
+                  <td>1. <strong>Replace system board.</strong></td>
+                </tr>
+                <tr>
+                  <td>'Remove floppy and re-insert to try again, else reboot'</td>
+                  <td>
+                    1. <strong>Follow the instructions listed. If this does</strong>
+                    <br />
+                    <strong>not work, power-off computer, wait</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td>'Device error during erasing process'</td>
+                  <td>1. <strong>Replace system board.</strong></td>
+                </tr>
+                <tr>
+                  <td>'Device error during programming process'</td>
+                  <td>1. <strong>Replace DC-to-DC board.</strong></td>
+                </tr>
+                <tr>
+                  <td>'Program verify failure'</td>
+                  <td>1. <strong>Replace system board.</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </article>
+<article class="doc-section" id="failed-device-to-fru-index">
+          <h3 class="doc-section-title">
+            Failed Device to FRU Index <a class="anchor-link"
+    href="#failed-device-to-fru-index"
+    aria-label="Permalink to Failed Device to FRU Index">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=204" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.204</a></p>
+          <div class="page-body">
+            <p>
+              Whenever a diagnostic test fails, an error message
+              is displayed indicating what device failed. The
+              following table cross references a failed device message
+              to the failing FRU.
+            </p>
+            <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Diagnostic Message</th>
+                  <th>FRU</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>CPU</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Real Time Clock</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Math Coprocessor</td>
+                  <td>1. Math Coprocessor 2. Main Board</td>
+                </tr>
+                <tr>
+                  <td>DMA Controller</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Speaker</td>
+                  <td>1. Bottom Cabinet Assy</td>
+                </tr>
+                <tr>
+                  <td>Flash ROM</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Interrupt Controller</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Interval Timer Circuit</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>System Control Processor</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>COM1 Serial Port</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>COM2 Serial Port</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Parallel Port (378H)</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Parallel Port (278H)</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>CPU Crystal</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Interval Timer Crystal</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Interrupt Control Circuit</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>PS/2 Mouse Circuit</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Video Controller</td>
+                  <td>1. Video Board</td>
+                </tr>
+                <tr>
+                  <td>Video Memory</td>
+                  <td>1. Video Board</td>
+                </tr>
+                <tr>
+                  <td>Hard Drive Controller (0)</td>
+                  <td>1. Hard Drive 2. Video Board</td>
+                </tr>
+                <tr>
+                  <td>Hard Drive (0)</td>
+                  <td>1. Hard Drive 2. Video Board</td>
+                </tr>
+                <tr>
+                  <td>Floppy Drive Controller</td>
+                  <td>1. Video Board</td>
+                </tr>
+                <tr>
+                  <td>Floppy Drive</td>
+                  <td>1. Diskette Drive</td>
+                </tr>
+                <tr>
+                  <td>Parity</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Cache Circuity</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Cache Data RAM</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Cache Tag RAM</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Base Memory</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Extended Memory</td>
+                  <td>1. Memory Module 2. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Configuration RAM</td>
+                  <td>1. Main Board</td>
+                </tr>
+                <tr>
+                  <td>Modem</td>
+                  <td>1. Modem 2. Video Board</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </article>
         </section>
         <section class="doc-group" id="group-error_codes">
-          <article class="doc-section" id="numeric-error-codes">
+<article class="doc-section" id="numeric-error-codes">
             <h3 class="doc-section-title">
               Numeric Error Codes <a class="anchor-link"
     href="#numeric-error-codes"
     aria-label="Permalink to Numeric Error Codes">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=45" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.45</a></p>
             <div class="page-body">
+              <div class="table-scroll">
               <table class="data-table">
                 <thead>
                   <tr>
@@ -484,19 +919,21 @@
                   </tr>
                 </tbody>
               </table>
+              </div>
             </div>
           </article>
         </section>
         <section class="doc-group" id="group-removal_replacement">
-          <article class="doc-section" id="fru-removals-and-replacements">
+<article class="doc-section" id="fru-removals-and-replacements">
             <h3 class="doc-section-title">
               FRU Removals and Replacements <a class="anchor-link"
     href="#fru-removals-and-replacements"
     aria-label="Permalink to FRU Removals and Replacements">#</a>
             </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=59" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.59</a></p>
             <div class="page-body">
               <p>
-                <img alt="reminpi" src="/static/images/parts/121a8417155c.gif" />
+                <a class="img-full" href="/static/images/parts/121a8417155c.gif" target="_blank" rel="noopener"><img alt="reminpi" src="/static/images/parts/121a8417155c.gif" /></a>
                   <strong>FRU Removals and Replacements</strong>
               </p>
               <p>
@@ -508,7 +945,7 @@
                 and size before replacing each screw.
               </p>
               <p>
-                <img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" />
+                <a class="img-full" href="/static/images/parts/f6bbaae0a677.gif" target="_blank" rel="noopener"><img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" /></a>
                 **<a href="#safety-notice-8">Safety 8</a>
             </p>
             <p>
@@ -570,9 +1007,23 @@
             <p>Back to</p>
           </div>
         </article>
-      </section>
-      <section class="doc-group" id="group-locations">
-        <article class="doc-section" id="locations">
+<article class="doc-section" id="screw-size-chart">
+          <h3 class="doc-section-title">
+            Screw Size Chart <a class="anchor-link"
+    href="#screw-size-chart"
+    aria-label="Permalink to Screw Size Chart">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=30" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.30</a></p>
+          <div class="page-body">
+            <p>Use the chart to match the size and shape of the screws in the computer you are servicing.</p>
+            <p>
+              <a class="img-full" href="/static/images/parts/a5e31de8e55e.gif" target="_blank" rel="noopener"><img alt="screws1" src="/static/images/parts/a5e31de8e55e.gif" /></a>
+            </p>
+          </div>
+        </article>
+        </section>
+        <section class="doc-group" id="group-locations">
+<article class="doc-section" id="locations">
           <h3 class="doc-section-title">
             Locations <a class="anchor-link"
     href="#locations"
@@ -600,27 +1051,156 @@
               <li>Battery Contacts</li>
             </ol>
             <p>
-              <img alt="d2na0610" src="/static/images/parts/bf9e7b0cd200.gif" />
+              <a class="img-full" href="/static/images/parts/bf9e7b0cd200.gif" target="_blank" rel="noopener"><img alt="d2na0610" src="/static/images/parts/bf9e7b0cd200.gif" /></a>
             </p>
           </div>
         </article>
-      </section>
-      <section class="doc-group" id="group-parts_catalog">
-        <article class="doc-section" id="parts-listing">
+        </section>
+        <section class="doc-group" id="group-setup_config">
+<article class="doc-section" id="power-on-password">
+          <h3 class="doc-section-title">
+            Power-On Password <a class="anchor-link"
+    href="#power-on-password"
+    aria-label="Permalink to Power-On Password">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=49" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.49</a></p>
+          <div class="page-body">
+            <p>
+              <a class="img-full" href="/static/images/parts/13d433be6c3c.gif" target="_blank" rel="noopener"><img alt="passpi" src="/static/images/parts/13d433be6c3c.gif" /></a>
+                <strong>Power-On Password</strong>
+            </p>
+            <p>
+              <em>To override a password</em>, do the following.
+            </p>
+            <ol>
+              <li>Power-off the computer.</li>
+              <li>Remove the access panel.</li>
+              <li>Remove the battery pack.</li>
+              <li>Remove the top assembly (do not disconnect any cables).</li>
+              <li>
+                Connect a jumper to the two pads (R39) at the side of
+                 the math coprocessor socket.
+              </li>
+              <li>Reinstall the battery pack.</li>
+              <li>
+                Power-on the computer. Keep the computer on until the LEDs blink and
+                 the system locks.
+              </li>
+              <li>Remove the jumper.</li>
+              <li>
+                Press and hold the reset switch, then power-on
+                 the computer.
+              </li>
+              <li>Power-off the computer.</li>
+              <li>Replace the top assembly and the access panel.</li>
+            </ol>
+          </div>
+        </article>
+<article class="doc-section" id="using-the-advanced-utilities">
+          <h3 class="doc-section-title">
+            Using the Advanced Utilities <a class="anchor-link"
+    href="#using-the-advanced-utilities"
+    aria-label="Permalink to Using the Advanced Utilities">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=206" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.206</a></p>
+          <div class="page-body">
+            <p>
+              To use the advanced utilities, select Advanced Utilities
+              from the Run Tests menu. Use the arrow keys to move the highlight
+              to the proper utility. Instructions are provided on the
+              screens when the utilities are selected.
+            </p>
+          </div>
+        </article>
+<article class="doc-section" id="read-or-set-lan-id-set-eeprom">
+          <h3 class="doc-section-title">
+            Read or Set - LAN ID / Set EEPROM <a class="anchor-link"
+    href="#read-or-set-lan-id-set-eeprom"
+    aria-label="Permalink to Read or Set - LAN ID / Set EEPROM">#</a>
+          </h3>
+          <div class="page-body">
+            <p>
+              <strong>Read LAN ID</strong>
+            </p>
+            <p>
+              Select this field to read the current LAN ID
+              number that is programmed into the main board.
+            </p>
+            <p>
+              <strong>Set LAN ID</strong>
+            </p>
+            <p>
+              Select this field to program a new LAN ID number into
+              the main board.
+            </p>
+            <p>
+              <strong>Set EEPROM</strong>
+            </p>
+            <p>
+              Select this field to program the EEPROM. It allows
+              you to set LCD display type (monochrome or color) and
+              enable or disable the LAN option, if installed.
+            </p>
+          </div>
+        </article>
+<article class="doc-section" id="bios-update-procedure">
+          <h3 class="doc-section-title">
+            BIOS Update Procedure <a class="anchor-link"
+    href="#bios-update-procedure"
+    aria-label="Permalink to BIOS Update Procedure">#</a>
+          </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=207" target="_blank" rel="noopener">Source: ThinkPad PSREF Volume 1, p.207</a></p>
+          <div class="callouts">
+            <p class="callout">
+              <strong>Note:</strong> Always operate the computer on AC power when updating the BIOS.
+            </p>
+          </div>
+          <div class="page-body">
+            <p>
+              Use this procedure to reprogram the computer's BIOS. The
+              computer contains the latest version of BIOS available
+              when manufactured, but later revisions might be available.
+              There are two reasons for replacing the BIOS.
+            </p>
+            <ol>
+              <li>
+                To have a more recent version of BIOS that adds features
+                 that enhance the computer's performance.
+              </li>
+              <li>
+                To reinstall the BIOS on a computer in which the BIOS
+                 has become corrupt.
+              </li>
+            </ol>
+            <p>
+              After you select this option, the current BIOS version will
+              be displayed. You will be asked if you want to overwrite the
+              current BIOS version. If you answer Yes, the computer
+              will look for the BIOS image file on drive A and install it.
+            </p>
+            <p>
+              <strong>NOTE:</strong> Always operate the computer on AC power when updating the BIOS.
+            </p>
+          </div>
+        </article>
+        </section>
+        <section class="doc-group" id="group-parts_catalog">
+<article class="doc-section" id="parts-listing">
           <h3 class="doc-section-title">
             Parts Listing <a class="anchor-link"
     href="#parts-listing"
     aria-label="Permalink to Parts Listing">#</a>
           </h3>
+  <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=72" target="_blank" rel="noopener">Source: Hardware Maintenance Manual Volume 2: ThinkPad Computers, p.72</a></p>
           <div class="page-body">
             <p>
-              <img alt="d2na0630" src="/static/images/parts/3080fa6e5233.gif" />
+              <a class="img-full" href="/static/images/parts/3080fa6e5233.gif" target="_blank" rel="noopener"><img alt="d2na0630" src="/static/images/parts/3080fa6e5233.gif" /></a>
             </p>
           </div>
         </article>
-      </section>
-      <section class="doc-group" id="group-safety">
-        <article class="doc-section" id="safety-notice-8">
+        </section>
+        <section class="doc-group" id="group-safety">
+<article class="doc-section" id="safety-notice-8">
           <h3 class="doc-section-title">
             Safety Notice 8 <a class="anchor-link"
     href="#safety-notice-8"
@@ -628,7 +1208,7 @@
           </h3>
           <div class="page-body">
             <p>
-              <img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" />
+              <a class="img-full" href="/static/images/parts/f6bbaae0a677.gif" target="_blank" rel="noopener"><img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" /></a>
                <strong>Safety Notice 8</strong>
             </p>
             <p>
@@ -665,7 +1245,7 @@
             </p>
           </div>
         </article>
-        <article class="doc-section" id="safety-notice-1">
+<article class="doc-section" id="safety-notice-1">
           <h3 class="doc-section-title">
             Safety Notice 1. <a class="anchor-link"
     href="#safety-notice-1"
@@ -673,7 +1253,7 @@
           </h3>
           <div class="page-body">
             <p>
-              <img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" />
+              <a class="img-full" href="/static/images/parts/f6bbaae0a677.gif" target="_blank" rel="noopener"><img alt="warn3" src="/static/images/parts/f6bbaae0a677.gif" /></a>
                <strong>Safety Notice 1</strong>
             </p>
             <p>
@@ -728,547 +1308,7 @@
             </p>
           </div>
         </article>
-      </section>
-      <section class="doc-group" id="group-addl-power-and-battery">
-        <article class="doc-section" id="power-on-password">
-          <h3 class="doc-section-title">
-            Power-On Password <a class="anchor-link"
-    href="#power-on-password"
-    aria-label="Permalink to Power-On Password">#</a>
-          </h3>
-          <div class="page-body">
-            <p>
-              <img alt="passpi" src="/static/images/parts/13d433be6c3c.gif" />
-                <strong>Power-On Password</strong>
-            </p>
-            <p>
-              <em>To override a password</em>, do the following.
-            </p>
-            <ol>
-              <li>Power-off the computer.</li>
-              <li>Remove the access panel.</li>
-              <li>Remove the battery pack.</li>
-              <li>Remove the top assembly (do not disconnect any cables).</li>
-              <li>
-                Connect a jumper to the two pads (R39) at the side of
-                 the math coprocessor socket.
-              </li>
-              <li>Reinstall the battery pack.</li>
-              <li>
-                Power-on the computer. Keep the computer on until the LEDs blink and
-                 the system locks.
-              </li>
-              <li>Remove the jumper.</li>
-              <li>
-                Press and hold the reset switch, then power-on
-                 the computer.
-              </li>
-              <li>Power-off the computer.</li>
-              <li>Replace the top assembly and the access panel.</li>
-            </ol>
-          </div>
-        </article>
-      </section>
-      <section class="doc-group" id="group-addl-symptoms-and-troubleshooting">
-        <article class="doc-section" id="miscellaneous-symptoms">
-          <h3 class="doc-section-title">
-            Miscellaneous Symptoms <a class="anchor-link"
-    href="#miscellaneous-symptoms"
-    aria-label="Permalink to Miscellaneous Symptoms">#</a>
-          </h3>
-          <div class="page-body">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th><strong>Symptom/Error</strong></th>
-                  <th>FRU/Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>AC Adapter connected, no charge light</td>
-                  <td>1. <strong>Replace AC Adapter</strong></td>
-                </tr>
-                <tr>
-                  <td>Red Charge LED</td>
-                  <td>1. <strong>Replace battery</strong></td>
-                </tr>
-                <tr>
-                  <td>No display and no status icons</td>
-                  <td>1. <strong>System board</strong></td>
-                </tr>
-                <tr>
-                  <td>Display blank, any status icon on</td>
-                  <td>1. <strong>Top cabinet/LCD</strong></td>
-                </tr>
-                <tr>
-                  <td>Rest/Resume problem</td>
-                  <td>1. <strong>Check setup</strong></td>
-                </tr>
-                <tr>
-                  <td>Won't boot from diskette</td>
-                  <td>1. <strong>Check setup</strong></td>
-                </tr>
-                <tr>
-                  <td>Won't boot from hard disk</td>
-                  <td>1. <strong>Check Setup</strong></td>
-                </tr>
-                <tr>
-                  <td>Time/Date problems</td>
-                  <td>1. <strong>Backup battery</strong></td>
-                </tr>
-                <tr>
-                  <td>LCD not readable</td>
-                  <td>1. <strong>Top cabinet/LCD</strong></td>
-                </tr>
-                <tr>
-                  <td>No backlight</td>
-                  <td>1. <strong>Top cabinet/LCD</strong></td>
-                </tr>
-                <tr>
-                  <td>'No system'</td>
-                  <td>1. <strong>Install the operating system.</strong></td>
-                </tr>
-                <tr>
-                  <td>'Non-maskable interrupt received'</td>
-                  <td>1. <strong>If a software problem is suspected, have</strong></td>
-                </tr>
-                <tr>
-                  <td>'Device failure !</td>
-                  <td>1. <strong>Replace system board.</strong></td>
-                </tr>
-                <tr>
-                  <td>'Remove floppy and re-insert to try again, else reboot'</td>
-                  <td>
-                    1. <strong>Follow the instructions listed. If this does</strong>
-                    <br />
-                    <strong>not work, power-off computer, wait</strong>
-                  </td>
-                </tr>
-                <tr>
-                  <td>'Device error during erasing process'</td>
-                  <td>1. <strong>Replace system board.</strong></td>
-                </tr>
-                <tr>
-                  <td>'Device error during programming process'</td>
-                  <td>1. <strong>Replace DC-to-DC board.</strong></td>
-                </tr>
-                <tr>
-                  <td>'Program verify failure'</td>
-                  <td>1. <strong>Replace system board.</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-        <article class="doc-section" id="failed-device-to-fru-index">
-          <h3 class="doc-section-title">
-            Failed Device to FRU Index <a class="anchor-link"
-    href="#failed-device-to-fru-index"
-    aria-label="Permalink to Failed Device to FRU Index">#</a>
-          </h3>
-          <div class="page-body">
-            <p>
-              Whenever a diagnostic test fails, an error message
-              is displayed indicating what device failed. The
-              following table cross references a failed device message
-              to the failing FRU.
-            </p>
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Diagnostic Message</th>
-                  <th>FRU</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>CPU</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Real Time Clock</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Math Coprocessor</td>
-                  <td>1. Math Coprocessor 2. Main Board</td>
-                </tr>
-                <tr>
-                  <td>DMA Controller</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Speaker</td>
-                  <td>1. Bottom Cabinet Assy</td>
-                </tr>
-                <tr>
-                  <td>Flash ROM</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Interrupt Controller</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Interval Timer Circuit</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>System Control Processor</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>COM1 Serial Port</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>COM2 Serial Port</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Parallel Port (378H)</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Parallel Port (278H)</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>CPU Crystal</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Interval Timer Crystal</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Interrupt Control Circuit</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>PS/2 Mouse Circuit</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Video Controller</td>
-                  <td>1. Video Board</td>
-                </tr>
-                <tr>
-                  <td>Video Memory</td>
-                  <td>1. Video Board</td>
-                </tr>
-                <tr>
-                  <td>Hard Drive Controller (0)</td>
-                  <td>1. Hard Drive 2. Video Board</td>
-                </tr>
-                <tr>
-                  <td>Hard Drive (0)</td>
-                  <td>1. Hard Drive 2. Video Board</td>
-                </tr>
-                <tr>
-                  <td>Floppy Drive Controller</td>
-                  <td>1. Video Board</td>
-                </tr>
-                <tr>
-                  <td>Floppy Drive</td>
-                  <td>1. Diskette Drive</td>
-                </tr>
-                <tr>
-                  <td>Parity</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Cache Circuity</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Cache Data RAM</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Cache Tag RAM</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Base Memory</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Extended Memory</td>
-                  <td>1. Memory Module 2. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Configuration RAM</td>
-                  <td>1. Main Board</td>
-                </tr>
-                <tr>
-                  <td>Modem</td>
-                  <td>1. Modem 2. Video Board</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-        <article class="doc-section" id="status-indicators">
-          <h3 class="doc-section-title">
-            Status Indicators <a class="anchor-link"
-    href="#status-indicators"
-    aria-label="Permalink to Status Indicators">#</a>
-          </h3>
-          <div class="page-body">
-            <p>
-              Light       State              Status Indicated
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <pre class="data-table"><img alt="d2na1019" src="/static/images/parts/df426534227d.gif" /> 
-             Green              Battery pack is full.
-             Amber              Battery pack is being fast charged.
-             Amber (flashing)   Battery pack temperature is out of operational range.
-             Red                Problem in battery circuit.
-             Off                Computer is operating from battery pack.
-                                Battery pack is removed from computer.
-                                Computer is off.
-                                Computer is using external power (car battery or AC power).
- ------------------------------------------------------------------------------------------  </pre>
-            <p>
-              <img alt="d2na1001" src="/static/images/parts/149f4dbd5585.gif" /> 
-              <br />
-                           On                 Computer is attached to AC power
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1003" src="/static/images/parts/cd3e8bde2325.gif" /> 
-              <br />
-                           On                 Standby mode is active
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1005" src="/static/images/parts/651cafcfd57d.gif" /> 
-              <br />
-                           On                 Computer is operating from battery
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1010" src="/static/images/parts/6a2f377a1c93.gif" /> 
-              <br />
-                           On                 Hard disk drive is active
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1013" src="/static/images/parts/de72f398a89d.gif" /> 
-              <br />
-                           On                 Diskette drive is active
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1015" src="/static/images/parts/e576e0e36c52.gif" /> 
-              <br />
-                           On                 Port replicator is attached
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1020" src="/static/images/parts/510acc5bfd94.gif" /> 
-              <br />
-                           On                 External video is enabled
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1025" src="/static/images/parts/f52d7cf0334e.gif" /> 
-              <br />
-                           On                 Modem is enabled
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1030" src="/static/images/parts/c4efa00f365f.gif" /> 
-              <br />
-                           On                 LAN controller is enabled
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1033" src="/static/images/parts/c65869a16175.gif" /> 
-              <br />
-                           On                 Speaker is enabled
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1035" src="/static/images/parts/d78e31828852.gif" /> 
-              <br />
-                           On                 Keyboard is in Num Lock mode
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1040" src="/static/images/parts/c0aa112aeb61.gif" /> 
-              <br />
-                           On                 Keyboard is in Caps Lock mode
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1050" src="/static/images/parts/8a81ae3ef526.gif" /> 
-              <br />
-                           On                 Keyboard is in Scroll Lock mode
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-            <p>
-              <img alt="d2na1045" src="/static/images/parts/95fd6cdcf412.gif" /> 
-              <br />
-                           On                 Imbedded keypad is locked on
-              <br />
-               ------------------------------------------------------------------------------------------
-            </p>
-          </div>
-        </article>
-        <article class="doc-section" id="prep-hard-disk-low-level-format">
-          <h3 class="doc-section-title">
-            PREP - Hard Disk Low Level Format <a class="anchor-link"
-    href="#prep-hard-disk-low-level-format"
-    aria-label="Permalink to PREP - Hard Disk Low Level Format">#</a>
-          </h3>
-          <div class="page-body">
-            <p>
-              The PREP utility initializes and prepares the hard
-              disk surface for the storage of data. It performs a low-level
-              format, then checks for bad sectors. If any bad sectors
-              are found, they are marked in a way that prevents data from
-              being stored in them.
-            </p>
-            <p>There are two situations where PREP is used.</p>
-            <ul>
-              <li>
-                To prepare the hard disk drive surface for formatting when
-                 installing a new hard disk drive.
-              </li>
-              <li>
-                To exclude sectors of the hard disk that have become
-                 unusable, indicated by intermittent or continuous hard
-                 disk drive read failures.
-              </li>
-            </ul>
-            <p>
-              <img alt="warn" src="/static/images/parts/475600df128f.gif" /> 
-              PREP <strong>erases all data</strong> on the hard disk.
-            </p>
-            <p>
-              If at all possible, always back up the data on the hard disk to diskettes
-              before running PREP.
-            </p>
-          </div>
-        </article>
-      </section>
-      <section class="doc-group" id="group-addl-mechanical-and-diagrams">
-        <article class="doc-section" id="using-the-advanced-utilities">
-          <h3 class="doc-section-title">
-            Using the Advanced Utilities <a class="anchor-link"
-    href="#using-the-advanced-utilities"
-    aria-label="Permalink to Using the Advanced Utilities">#</a>
-          </h3>
-          <div class="page-body">
-            <p>
-              To use the advanced utilities, select Advanced Utilities
-              from the Run Tests menu. Use the arrow keys to move the highlight
-              to the proper utility. Instructions are provided on the
-              screens when the utilities are selected.
-            </p>
-          </div>
-        </article>
-        <article class="doc-section" id="read-or-set-lan-id-set-eeprom">
-          <h3 class="doc-section-title">
-            Read or Set - LAN ID / Set EEPROM <a class="anchor-link"
-    href="#read-or-set-lan-id-set-eeprom"
-    aria-label="Permalink to Read or Set - LAN ID / Set EEPROM">#</a>
-          </h3>
-          <div class="page-body">
-            <p>
-              <strong>Read LAN ID</strong>
-            </p>
-            <p>
-              Select this field to read the current LAN ID
-              number that is programmed into the main board.
-            </p>
-            <p>
-              <strong>Set LAN ID</strong>
-            </p>
-            <p>
-              Select this field to program a new LAN ID number into
-              the main board.
-            </p>
-            <p>
-              <strong>Set EEPROM</strong>
-            </p>
-            <p>
-              Select this field to program the EEPROM. It allows
-              you to set LCD display type (monochrome or color) and
-              enable or disable the LAN option, if installed.
-            </p>
-          </div>
-        </article>
-        <article class="doc-section" id="bios-update-procedure">
-          <h3 class="doc-section-title">
-            BIOS Update Procedure <a class="anchor-link"
-    href="#bios-update-procedure"
-    aria-label="Permalink to BIOS Update Procedure">#</a>
-          </h3>
-          <div class="callouts">
-            <p class="callout">
-              <strong>Note:</strong> Always operate the computer on AC power when updating the BIOS.
-            </p>
-          </div>
-          <div class="page-body">
-            <p>
-              Use this procedure to reprogram the computer's BIOS. The
-              computer contains the latest version of BIOS available
-              when manufactured, but later revisions might be available.
-              There are two reasons for replacing the BIOS.
-            </p>
-            <ol>
-              <li>
-                To have a more recent version of BIOS that adds features
-                 that enhance the computer's performance.
-              </li>
-              <li>
-                To reinstall the BIOS on a computer in which the BIOS
-                 has become corrupt.
-              </li>
-            </ol>
-            <p>
-              After you select this option, the current BIOS version will
-              be displayed. You will be asked if you want to overwrite the
-              current BIOS version. If you answer Yes, the computer
-              will look for the BIOS image file on drive A and install it.
-            </p>
-            <p>
-              <strong>NOTE:</strong> Always operate the computer on AC power when updating the BIOS.
-            </p>
-          </div>
-        </article>
-        <article class="doc-section" id="screw-size-chart">
-          <h3 class="doc-section-title">
-            Screw Size Chart <a class="anchor-link"
-    href="#screw-size-chart"
-    aria-label="Permalink to Screw Size Chart">#</a>
-          </h3>
-          <div class="page-body">
-            <p>Use the chart to match the size and shape of the screws in the computer you are servicing.</p>
-            <p>
-              <img alt="screws1" src="/static/images/parts/a5e31de8e55e.gif" />
-            </p>
-          </div>
-        </article>
-      </section>
+        </section>
     </div>
   </div>
 {% endraw %}

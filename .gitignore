@@ -12,3 +12,20 @@ __pycache__/
 *$py.class
 *.so
 .Python
+
+# Derived PDF text index (rebuild: python -m tools.reconcile_parts.pdf_index)
+tools/pdf_page_index.json
+tools/corroboration_report.json
+tools/review_queue.json
+tools/structure_plan.json
+tools/defect_packets.json
+tools/repair_worklist.json
+tools/section_model.json
+
+# IBM export-classification report: 95MB source + 33MB full conversion.
+# Only products-site.csv is kept; see tools/products_to_csv.py to rebuild.
+products.txt
+products.csv
+
+# Scratch: cached source HTML, probe scripts, diagram dumps, sample models
+tmp/
