@@ -13,6 +13,7 @@ Invariants checked (per page):
     E7  Block content is not nested inside a callout paragraph.
     E8  The browser-title block contains text only.
     E9  The displayed section count matches the extracted article count.
+    E10 Lists are nested inside list items, never directly inside another list.
 """
 from __future__ import annotations
 import argparse
@@ -122,6 +123,13 @@ def check_file(path: Path) -> list[str]:
     _, inner, _ = _split_raw_block(text)
     soup = BeautifulSoup(inner, "html.parser")
     errors = _template_checks(path, text, len(soup.find_all("article", class_="doc-section")))
+
+    for parent in soup.find_all(["ul", "ol"]):
+        for nested in parent.find_all(["ul", "ol"], recursive=False):
+            errors.append(
+                f"{path.name}: E10 <{nested.name}> nested directly inside "
+                f"<{parent.name}>; wrap it in the preceding <li>"
+            )
 
     articles = soup.find_all("article", class_="doc-section")
     article_ids: list[str] = []

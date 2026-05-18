@@ -40,6 +40,25 @@ From the repo root:
 
 This creates `.venv/` on first run, installs `web/requirements.txt`, and starts the dev server at <http://localhost:8083>.
 
+## Auditing part HTML
+
+Install the development dependencies, then run the report-only cleanup audit:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m tools.reconcile_parts.cleanup_html
+```
+
+Add `--apply` to apply the guarded table-class and list-marker fixes. Ambiguous OCR artifacts are always report-only.
+
+Use `--json` for line-numbered findings across every part template, or pass one
+or more template basenames to restrict the audit:
+
+```powershell
+.\.venv\Scripts\python.exe -m tools.reconcile_parts.cleanup_html --json
+.\.venv\Scripts\python.exe -m tools.reconcile_parts.cleanup_html 2603.html --json
+```
+
 ## Deploying
 
 ```powershell
