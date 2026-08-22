@@ -1,28 +1,375 @@
 """
-OldThinkPad - Flask Application
-A field guide to the IBM ThinkPad era (1991-1999),
-served as a small static-ish site of pre-rendered service-reference pages.
-https://oldthinkpad.com
+OldThinkPad - Flask application.
+
+A field guide to early IBM portables and ThinkPads (1991-1999): pre-rendered
+service-reference pages, a library of the original PDFs and an experimental
+3D workbench. https://oldthinkpad.com
 """
 
-from datetime import date
-from flask import Flask, render_template, abort, Response, url_for
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
 import json
 import os
 import re
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from xml.sax.saxutils import escape as xml_escape
+
+from flask import Flask, Response, abort, redirect, render_template, request, send_from_directory
 
 app = Flask(__name__)
 
-SITE_URL = os.environ.get("SITE_URL", "https://oldthinkpad.com")
+SITE_URL = os.environ.get("SITE_URL", "https://oldthinkpad.com").rstrip("/")
+REPORT_URL = "https://github.com/ZacWalk/oldthinkpad/issues"
+REPOSITORY_URL = "https://github.com/ZacWalk/oldthinkpad"
 
 _IS_PROD = os.getenv("GAE_ENV", "").startswith("standard")
 
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+MODELS_DIR = os.path.join(DATA_DIR, "models")
+STATIC_DIR = os.path.join(BASE_DIR, "static")
+PDF_DIR = os.path.join(STATIC_DIR, "pdf")
+TEMPLATES_DIR = os.path.join(BASE_DIR, "templates")
+PARTS_TEMPLATES_DIR = os.path.join(TEMPLATES_DIR, "parts")
+LIBRARY_DOCS_PATH = os.path.join(DATA_DIR, "library_documents.json")
 
+
+# ---------------------------------------------------------------------------
+# Machine catalogue
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Machine:
+    """One machine reference page (web/templates/parts/<mt>.html)."""
+
+    mt: str  # route code: /parts/<mt>
+    name: str  # canonical name; must match the reference page's <h1>
+    family: str  # key into MACHINE_FAMILIES
+    years: str  # announcement years (from IBM's PSREF where it lists them); en dash for a range
+    blurb: str
+    types: tuple = ()  # every machine type the page covers, when there is more than one
+    keywords: str = ""  # further model names for the catalogue filter
+
+    @property
+    def type_label(self) -> str:
+        return " / ".join(self.types or (self.mt,))
+
+    @property
+    def url(self) -> str:
+        return f"/parts/{self.mt}"
+
+    @property
+    def display_blurb(self) -> str:
+        return keep_units_together(self.blurb)
+
+
+MACHINE_FAMILIES = (
+    # (section id, heading, label for the jump links)
+    ("ibm-portables", "Pre-ThinkPad IBM Portables", "Pre-ThinkPad portables"),
+    ("thinkpad-laptops", "ThinkPad Laptops", "ThinkPad laptops"),
+    ("pen-tablets", "ThinkPad Pen Tablets", "Pen tablets"),
+)
+
+MACHINES = (
+    Machine("8543", "IBM PS/2 L40 SX", "ibm-portables", "1991",
+            "IBM’s first PS/2 laptop: a 20 MHz 386SX with a 10-inch monochrome VGA "
+            "screen, weighing under 8 lb.",
+            keywords="L40SX Laptop 40 SX"),
+    Machine("8554", "IBM PS/2 CL57 SX", "ibm-portables", "1991",
+            "A 20 MHz 386SX laptop with a 10.4-inch active-matrix colour screen and a "
+            "built-in trackball.",
+            keywords="CL57SX color TFT"),
+    Machine("8551", "IBM PS/2 Note N33 SX & N51 SX", "ibm-portables", "1991–92",
+            "Slim PS/2 notebooks with 9.5-inch monochrome screens: the 386SX-based "
+            "N33 SX and the N51 SX and N51 SLC.",
+            types=("8533", "8551"), keywords="N33SX N51SX N51SLC PS/55 Note"),
+    Machine("9552", "ThinkPad 700 / 720", "thinkpad-laptops", "1992–93",
+            "The first ThinkPads: the 700 and 700C with a 25 MHz 486SLC, followed by the "
+            "50 MHz 720 and 720C.",
+            keywords="700C 720C PS/2"),
+    Machine("2615", "ThinkPad 300", "thinkpad-laptops", "1992",
+            "A 25 MHz 386SL notebook with a 9.5-inch monochrome screen and Ethernet "
+            "built into the system board."),
+    Machine("2603", "ThinkPad 500", "thinkpad-laptops", "1993",
+            "A subnotebook under 4 lb with a 50 MHz 486SLC2 and a 7.4-inch monochrome "
+            "screen."),
+    Machine("9545", "ThinkPad 750 / 755 and 370C", "thinkpad-laptops", "1993–95",
+            "IBM’s premium 486 and Pentium notebooks, from the 750 to the CD-ROM 755CD "
+            "and Pentium 755CX, plus the 370C.",
+            keywords="750C 750Cs 750P 750CE 755C 755Cs 755CE 755CSE 755CD 755CX 755CV "
+                     "755CDV 370C"),
+    Machine("2604", "ThinkPad 510Cs", "thinkpad-laptops", "1994",
+            "The colour successor to the ThinkPad 500: a 50 MHz 486BL2 with a 7.7-inch "
+            "dual-scan screen.",
+            keywords="510 Blue Lightning"),
+    Machine("2619", "ThinkPad 355", "thinkpad-laptops", "1994",
+            "A 33 MHz 486SX notebook sold through retailers, with a monochrome, dual-scan "
+            "or 8.4-inch TFT colour screen.",
+            keywords="355C 355Cs"),
+    Machine("2620", "ThinkPad 360", "thinkpad-laptops", "1994–95",
+            "486SX and 486DX2 notebooks with monochrome or colour screens, plus the "
+            "pen-enabled 360P and 360PE.",
+            keywords="360C 360Cs 360CE 360CSE 360P 360PE"),
+    Machine("2610", "ThinkPad 340 / 345", "thinkpad-laptops", "1994–95",
+            "Budget notebooks: the 486SLC2 340 and 340CSE, and the 486DX4 345C and "
+            "345CS sold outside the US.",
+            keywords="340CSE 345C 345CS"),
+    Machine("2630", "ThinkPad 701 “Butterfly”", "thinkpad-laptops", "1995",
+            "The 701C and 701CS: a 10.4-inch 486 subnotebook whose TrackWrite keyboard "
+            "expands to full size as the lid opens.",
+            keywords="701C 701CS Butterfly TrackWrite"),
+    Machine("2625", "ThinkPad 365", "thinkpad-laptops", "1995–97",
+            "IBM’s value line, from the 486 365C and 365CS to the Pentium 365X; D models "
+            "add a CD-ROM drive.",
+            keywords="365C 365CD 365CS 365CSD 365E 365ED 365X 365XD"),
+    Machine("9546", "ThinkPad 760 / 765", "thinkpad-laptops", "1995–97",
+            "High-end Pentium notebooks with screens up to 13.3 inches and an automatic "
+            "tilt-up keyboard.",
+            types=("9546", "9547"),
+            keywords="760C 760CD 760E 760ED 760EL 760ELD 760L 760LD 760XL 760XD 765D 765L"),
+    Machine("2640", "ThinkPad 560", "thinkpad-laptops", "1996–98",
+            "A slim Pentium notebook, 1.2 inches thick and about 4 lb, with an external "
+            "diskette drive: the 560, 560E, 560X and 560Z.",
+            keywords="560E 560X 560Z"),
+    Machine("2635", "ThinkPad 380 / 385", "thinkpad-laptops", "1997–98",
+            "Pentium notebooks with a built-in diskette drive and, on most models, a "
+            "CD-ROM, up to the Pentium II 380Z.",
+            keywords="380D 380E 380ED 380XD 380Z 385D 385CD 385ED 385XD"),
+    Machine("9548", "ThinkPad 770", "thinkpad-laptops", "1997–99",
+            "IBM’s high-end multimedia notebook: Pentium MMX to Pentium II, 13.3- to "
+            "14.1-inch screens up to 1280 × 1024, and CD-ROM or DVD-ROM drives.",
+            types=("9548", "9549"), keywords="770E 770ED 770X 770Z"),
+    Machine("2626", "ThinkPad 390 / 390E", "thinkpad-laptops", "1998–99",
+            "Mainstream Pentium MMX and Pentium II notebooks with 12.1- to 14.1-inch "
+            "screens and a built-in diskette drive and CD-ROM.",
+            keywords="390E 390X i Series 1700"),
+    Machine("2609", "ThinkPad 240", "thinkpad-laptops", "1999",
+            "A 10.4-inch Celeron subnotebook weighing just under 3 lb, with a 95%-size "
+            "keyboard.",
+            keywords="240X 240Z"),
+    Machine("2523", "ThinkPad 710T", "pen-tablets", "1993",
+            "A slate pen tablet: a 25 MHz 486SLC, a 9.5-inch transflective monochrome "
+            "screen and hard-disk or solid-state storage.",
+            keywords="710"),
+    Machine("2524", "ThinkPad 730T / 730TE", "pen-tablets", "1994–95",
+            "Pen tablets for mobile field workers: the 33 MHz 486SX 730T and the faster "
+            "486DX4 730TE.",
+            keywords="730"),
+)
+MACHINES_BY_MT = {machine.mt: machine for machine in MACHINES}
+
+
+def machine_families():
+    """MACHINE_FAMILIES with their machines, in catalogue order."""
+    return [
+        {"id": family_id, "title": title, "label": label,
+         "machines": [m for m in MACHINES if m.family == family_id]}
+        for family_id, title, label in MACHINE_FAMILIES
+    ]
+
+
+# ---------------------------------------------------------------------------
+# Document library
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class LibraryCategory:
+    key: str  # "category" in library_documents.json
+    id: str
+    title: str
+    intro: str
+
+
+# tools/reconcile_parts/crossref.py ranks documents by these keys and gives
+# "Hardware Maintenance Manuals", "Reference" and "Marketing Materials" their
+# own weights, so keep those three names when editing the JSON.
+LIBRARY_CATEGORIES = (
+    LibraryCategory(
+        "Hardware Maintenance Manuals", "maintenance-manuals", "Hardware maintenance manuals",
+        "IBM’s hardware maintenance manuals (HMMs): checkout and diagnostic procedures, "
+        "symptom-to-FRU (field-replaceable unit) indexes, removal steps and parts lists. "
+        "The machine references are transcribed from these."),
+    LibraryCategory(
+        "PSREF / Withdrawal Books", "specifications", "Specifications (PSREF)",
+        "Personal Systems Reference (PSREF) books: model-by-model specifications, "
+        "prices, and announcement and withdrawal dates."),
+    LibraryCategory(
+        "Reference", "reference", "Reference and user guides",
+        "A model-to-manual cross-reference and an owner’s guide."),
+    LibraryCategory(
+        "Marketing Materials", "brochures", "ThinkPad brochures and advertisements",
+        "How IBM presented these machines at the time: brochures, specification sheets "
+        "and print advertisements."),
+    LibraryCategory(
+        "Earlier IBM Portables", "earlier-portables", "Earlier IBM portables",
+        "Brochures for the portables that came before the ThinkPad, from the 1984 "
+        "Portable PC to the PS/2 laptops."),
+    LibraryCategory(
+        "IBM History", "ibm-history", "IBM history",
+        "Background on IBM itself: company chronologies, the 1987 PS/2 launch and older "
+        "publications."),
+)
+OTHER_CATEGORY = LibraryCategory(
+    "Other Documents", "other-documents", "Other documents",
+    "Files that have not been catalogued yet.")
+_CATEGORIES_BY_KEY = {category.key: category for category in LIBRARY_CATEGORIES}
+
+
+def _read_library_metadata() -> list:
+    """Curated entries from library_documents.json, read on every call so edits show live."""
+    try:
+        with open(LIBRARY_DOCS_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return []
+    return [entry for entry in data.get("documents", []) if entry.get("filename")]
+
+
+def _pdf_url(filename: str) -> str:
+    return f"/static/pdf/{quote(filename)}"
+
+
+def _pdf_size(filename: str):
+    try:
+        return os.path.getsize(os.path.join(PDF_DIR, filename))
+    except OSError:
+        return None
+
+
+def load_library_documents():
+    """Every PDF under static/pdf/, merged with its curated metadata.
+
+    Documents keep the order of library_documents.json; files without an entry
+    follow in filename order. An entry with ``alias_of`` is a byte-identical copy,
+    offered as an alternative download of that document rather than listed twice.
+    """
+    files = []
+    if os.path.isdir(PDF_DIR):
+        files = sorted(f for f in os.listdir(PDF_DIR) if f.lower().endswith(".pdf"))
+    present = set(files)
+    meta = {}
+    for entry in _read_library_metadata():
+        if entry["filename"] in present:
+            meta.setdefault(entry["filename"], entry)
+    order = list(meta) + [f for f in files if f not in meta]
+
+    def alias_target(filename):
+        # Only a present, non-alias target can absorb a copy; anything else is
+        # listed on its own so that no file drops out of the library.
+        target = meta.get(filename, {}).get("alias_of")
+        if target in present and target != filename and not meta.get(target, {}).get("alias_of"):
+            return target
+        return None
+
+    documents, by_name = [], {}
+    for filename in order:
+        if alias_target(filename):
+            continue
+        entry = meta.get(filename, {})
+        category = entry.get("category")
+        doc = {
+            "filename": filename,
+            "title": entry.get("title") or re.sub(r"[_-]+", " ", filename[:-4]),
+            "description": keep_units_together(entry.get("description", "")),
+            "category": category if category in _CATEGORIES_BY_KEY else OTHER_CATEGORY.key,
+            "pages": entry.get("pages"),
+            "size": format_file_size(_pdf_size(filename)),
+            "url": _pdf_url(filename),
+            "machines": [MACHINES_BY_MT[mt] for mt in entry.get("machines", [])
+                         if mt in MACHINES_BY_MT],
+            "aliases": [],
+        }
+        documents.append(doc)
+        by_name[filename] = doc
+    for filename in order:
+        target = alias_target(filename)
+        if target in by_name:
+            by_name[target]["aliases"].append(
+                {"filename": filename, "url": _pdf_url(filename)})
+    return documents
+
+
+def group_library_documents(documents):
+    """[(LibraryCategory, [document, ...]), ...] in display order, skipping empty ones."""
+    grouped = {}
+    for doc in documents:
+        grouped.setdefault(doc["category"], []).append(doc)
+    return [(category, grouped[category.key])
+            for category in (*LIBRARY_CATEGORIES, OTHER_CATEGORY)
+            if category.key in grouped]
+
+
+def keep_units_together(text: str) -> str:
+    """Stop a line breaking between a number and its unit ("20 MHz", "8 lb")."""
+    return re.sub(r"(\d) (MHz|GHz|KB|MB|GB|lb|kg|mm|inches)\b", "\\1\u00a0\\2", text)
+
+
+def format_file_size(size) -> str:
+    if not size:
+        return ""
+    if size < 1024 * 1024:
+        return f"{max(1, round(size / 1024))}\u00a0KB"
+    return f"{size / (1024 * 1024):.1f}\u00a0MB"
+
+
+# ---------------------------------------------------------------------------
+# 3D model specs
+# ---------------------------------------------------------------------------
+def load_model_spec(code: str):
+    """Return one machine's 3D model spec, or None."""
+    if not re.fullmatch(r"[0-9]{4}", code):
+        return None
+    path = os.path.join(MODELS_DIR, f"{code}.json")
+    if not os.path.isfile(path):
+        return None
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def list_model_specs():
+    """Available workbench entries in catalogue order, with the pictured configuration."""
+    specs = []
+    for machine in MACHINES:
+        spec = load_model_spec(machine.mt)
+        if spec:
+            specs.append({"mt": machine.mt, "name": machine.name, "type_label": machine.type_label,
+                          "url": machine.url, "pictured": spec["configurations"][0]["label"]})
+    return specs
+
+
+# ---------------------------------------------------------------------------
+# Request hooks
+# ---------------------------------------------------------------------------
 @app.context_processor
 def inject_site_context():
-    return {"current_year": date.today().year, "site_url": SITE_URL.rstrip("/")}
+    return {
+        "current_year": date.today().year,
+        "site_url": SITE_URL,
+        "report_url": REPORT_URL,
+        "repository_url": REPOSITORY_URL,
+    }
+
+
+_CANONICAL_HOST = urlsplit(SITE_URL).hostname
+_LOCAL_HOSTS = {"localhost", "127.0.0.1", "0.0.0.0"}
+
+
+@app.before_request
+def _redirect_to_canonical_host():
+    """301 every other host (www.oldthinkpad.com, *.appspot.com) to SITE_URL.
+
+    Otherwise search engines crawl each host as a separate copy of the site.
+    Files under /static are served by App Engine and never reach this hook.
+    """
+    host = (request.host or "").split(":")[0].lower()
+    if not host or host == _CANONICAL_HOST or host in _LOCAL_HOSTS:
+        return None
+    path = request.full_path if request.query_string else request.path
+    return redirect(SITE_URL + path, code=301)
 
 
 @app.after_request
@@ -40,97 +387,20 @@ def _security_headers(response):
         )
     return response
 
-# ---------------------------------------------------------------------------
-# Paths
-# ---------------------------------------------------------------------------
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "data")
-MODELS_DIR = os.path.join(DATA_DIR, "models")
-PDF_DIR = os.path.join(BASE_DIR, "static", "pdf")
-PARTS_TEMPLATES_DIR = os.path.join(BASE_DIR, "templates", "parts")
-LIBRARY_DOCS_PATH = os.path.join(DATA_DIR, "library_documents.json")
-
-# ---------------------------------------------------------------------------
-# Data loaders (lazy + cached)
-# ---------------------------------------------------------------------------
-_library_docs_cache = None
-
-
-def load_library_documents():
-    """Return all PDFs under static/pdf/, merged with curated metadata."""
-    # We load exactly from file each time so changes to JSON appear live.
-    doc_map = {}
-    if os.path.exists(LIBRARY_DOCS_PATH):
-        try:
-            with open(LIBRARY_DOCS_PATH, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                doc_map = {
-                    d["filename"]: d
-                    for d in data.get("documents", [])
-                    if "filename" in d
-                }
-        except (OSError, ValueError):
-            pass
-
-    documents = []
-    if os.path.exists(PDF_DIR):
-        for filename in sorted(os.listdir(PDF_DIR)):
-            if not filename.lower().endswith(".pdf"):
-                continue
-            meta = doc_map.get(filename, {})
-            if meta.get("alias_of"):
-                continue
-            documents.append({
-                "filename": filename,
-                "title": meta.get("title", filename.replace(".pdf", "").replace("_", " ")),
-                "description": meta.get("description", ""),
-                "category": meta.get("category", "Other Documents"),
-                "pages": meta.get("pages"),
-                "url": f"/static/pdf/{filename}",
-            })
-
-    return documents
-
-
-def load_model_spec(code: str):
-    """Return one machine's 3D model spec, or None."""
-    if not re.fullmatch(r"[0-9]{4}", code):
-        return None
-    path = os.path.join(MODELS_DIR, f"{code}.json")
-    if not os.path.isfile(path):
-        return None
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except (OSError, ValueError):
-        return None
-
-
-def list_model_specs():
-    """Summaries of every available model spec, ordered by machine type."""
-    specs = []
-    if os.path.isdir(MODELS_DIR):
-        for fname in sorted(os.listdir(MODELS_DIR)):
-            m = re.fullmatch(r"([0-9]{4})\.json", fname)
-            if not m:
-                continue
-            spec = load_model_spec(m.group(1))
-            if spec:
-                specs.append({
-                    "mt": spec.get("mt", m.group(1)),
-                    "model": spec.get("model", m.group(1)),
-                    "year": spec.get("year"),
-                })
-    return specs
-
 
 # ---------------------------------------------------------------------------
 # Routes
 # ---------------------------------------------------------------------------
 @app.route("/")
 def index():
-    """Home page (parts service-reference landing)."""
-    return render_template("index.html")
+    """Home page: the machine catalogue."""
+    return render_template(
+        "index.html",
+        families=machine_families(),
+        machine_count=len(MACHINES),
+        pictured={m["mt"]: keep_units_together(m["pictured"]) for m in list_model_specs()},
+        document_count=len(load_library_documents()),
+    )
 
 
 @app.route("/about")
@@ -141,30 +411,11 @@ def about():
 @app.route("/library")
 def library():
     """Document library: every PDF under web/static/pdf/, grouped by category."""
-    docs = load_library_documents()
-    grouped = {}
-    for doc in docs:
-        grouped.setdefault(doc.get("category") or "Other Documents", []).append(doc)
-
-    preferred_order = [
-        "PSREF / Withdrawal Books",
-        "Hardware Maintenance Manuals",
-        "Reference",
-        "Marketing Materials",
-        "Historical Documents",
-        "Other Documents",
-    ]
-    ordered = [(c, grouped[c]) for c in preferred_order if c in grouped]
-    seen = {c for c, _ in ordered}
-    for c in sorted(grouped):
-        if c not in seen:
-            ordered.append((c, grouped[c]))
-
+    documents = load_library_documents()
     return render_template(
         "library.html",
-        documents=docs,
-        grouped_documents=ordered,
-        total_count=len(docs),
+        grouped_documents=group_library_documents(documents),
+        total_count=len(documents),
     )
 
 
@@ -183,11 +434,15 @@ def parts_machine(code: str):
 
 @app.route("/models")
 def models_workbench():
-    """Manual test harness for the procedural model generator (unlinked)."""
+    """Experimental 3D workbench for the machines described in data/models/."""
     machines = list_model_specs()
     if not machines:
         abort(404)
-    return render_template("models.html", machines=machines)
+    requested = request.args.get("mt", "2630")
+    selected = next((m for m in machines if m["mt"] == requested), None)
+    if selected is None:
+        selected = next((m for m in machines if m["mt"] == "2630"), machines[0])
+    return render_template("models.html", machines=machines, selected=selected)
 
 
 @app.route("/api/models/<code>.json")
@@ -198,50 +453,76 @@ def model_spec(code: str):
     return Response(json.dumps(spec), mimetype="application/json")
 
 
+@app.route("/favicon.ico")
+def favicon():
+    return send_from_directory(os.path.join(STATIC_DIR, "images"), "favicon.ico",
+                               mimetype="image/vnd.microsoft.icon", max_age=7 * 24 * 3600)
+
+
 @app.errorhandler(404)
 def page_not_found(_e):
-    return render_template("404.html"), 404
+    return render_template("404.html", requested_path=request.path), 404
 
 
 @app.route("/robots.txt")
 def robots_txt():
     body = (
         "User-agent: *\n"
-        "Allow: /\n"
+        "Disallow: /api/\n"
         f"Sitemap: {SITE_URL}/sitemap.xml\n"
     )
     return Response(body, mimetype="text/plain")
 
 
-@app.route("/sitemap.xml")
-def sitemap_xml():
-    today = date.today().isoformat()
-    urls = [
-        (f"{SITE_URL}/", "1.0", "monthly"),
-        (f"{SITE_URL}/library", "0.8", "monthly"),
-        (f"{SITE_URL}/models", "0.4", "monthly"),
-        (f"{SITE_URL}/about", "0.5", "yearly"),
+def _lastmod(*paths):
+    """Date of the newest source file behind a URL, if its timestamp is plausible.
+
+    Deployments do not always preserve modification times, so implausible ones
+    (before 2000, or in the future) are left out rather than published.
+    """
+    times = [os.path.getmtime(path) for path in paths if os.path.isfile(path)]
+    if not times:
+        return None
+    stamp = datetime.fromtimestamp(max(times), timezone.utc)
+    if stamp.year < 2000 or stamp > datetime.now(timezone.utc) + timedelta(days=1):
+        return None
+    return stamp.date().isoformat()
+
+
+def _template_path(name: str) -> str:
+    return os.path.join(TEMPLATES_DIR, name)
+
+
+def sitemap_entries():
+    """[(absolute URL, lastmod date or None), ...] for every public page and PDF."""
+    entries = [
+        ("/", _lastmod(_template_path("index.html"), __file__)),
+        ("/library", _lastmod(_template_path("library.html"), LIBRARY_DOCS_PATH)),
+        ("/about", _lastmod(_template_path("about.html"))),
     ]
+    if list_model_specs():
+        model_files = [os.path.join(MODELS_DIR, f) for f in os.listdir(MODELS_DIR)]
+        entries.append(("/models", _lastmod(_template_path("models.html"), *model_files)))
     if os.path.isdir(PARTS_TEMPLATES_DIR):
         for fname in sorted(os.listdir(PARTS_TEMPLATES_DIR)):
             m = re.fullmatch(r"([0-9]{4})\.html", fname)
             if m:
-                urls.append((f"{SITE_URL}/parts/{m.group(1)}", "0.7", "yearly"))
+                entries.append((f"/parts/{m.group(1)}",
+                                _lastmod(os.path.join(PARTS_TEMPLATES_DIR, fname))))
+    for doc in load_library_documents():
+        entries.append((doc["url"], _lastmod(os.path.join(PDF_DIR, doc["filename"]))))
+    return [(SITE_URL + path, lastmod) for path, lastmod in entries]
 
-    if os.path.isdir(PDF_DIR):
-        for fname in sorted(os.listdir(PDF_DIR)):
-            if fname.lower().endswith(".pdf"):
-                urls.append((f"{SITE_URL}/static/pdf/{quote(fname)}", "0.6", "yearly"))
 
-    parts = ['<?xml version="1.0" encoding="UTF-8"?>',
+@app.route("/sitemap.xml")
+def sitemap_xml():
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for loc, priority, changefreq in urls:
-        parts.append(
-            f"  <url><loc>{xml_escape(loc)}</loc><lastmod>{today}</lastmod>"
-            f"<changefreq>{changefreq}</changefreq><priority>{priority}</priority></url>"
-        )
-    parts.append("</urlset>\n")
-    return Response("\n".join(parts), mimetype="application/xml")
+    for loc, lastmod in sitemap_entries():
+        stamp = f"<lastmod>{lastmod}</lastmod>" if lastmod else ""
+        lines.append(f"  <url><loc>{xml_escape(loc)}</loc>{stamp}</url>")
+    lines.append("</urlset>\n")
+    return Response("\n".join(lines), mimetype="application/xml")
 
 
 if __name__ == "__main__":

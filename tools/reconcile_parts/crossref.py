@@ -125,7 +125,7 @@ def score_documents(codes: list[str], index: dict) -> dict[str, list[Link]]:
     return links
 
 
-def _sections(path: Path) -> list[tuple[str, str]]:
+def _sections(path: Path) -> list[tuple[str, str, str]]:
     inner = path.read_text(encoding="utf-8").partition("{% raw %}")[2].partition("{% endraw %}")[0]
     soup = BeautifulSoup(inner, "html.parser")
     out = []
@@ -136,21 +136,103 @@ def _sections(path: Path) -> list[tuple[str, str]]:
         copy = BeautifulSoup(str(heading), "html.parser")
         for anchor in copy.find_all("a", class_="anchor-link"):
             anchor.extract()
-        out.append((article["id"], clean_heading_text(" ".join(copy.get_text(" ", strip=True).split()))))
+        figure = article.select_one("a.img-full img")
+        image = str(figure.get("src", "")).rsplit("/", 1)[-1] if figure else ""
+        title = clean_heading_text(" ".join(copy.get_text(" ", strip=True).split()))
+        out.append((str(article["id"]), title, image))
     return out
 
 
 # Words too generic to identify a page.
 STOPWORDS = {"the", "and", "of", "to", "a", "for", "in", "is", "on", "or", "this", "how", "run"}
 
+# Generated from golden.csv, not lifted from one manual page, so it gets no link.
+UNLINKED_SECTIONS = {"product-overview"}
+# The early 380 and the XD/Z manuals use identical bookmarks for different cases.
+# Identify verified figures by the embedded image, not by a mutable section ID.
+FIGURE_PAGES = {
+    "1ad943ad3831.gif": {("tpvol3.pdf", 261), ("vol4hmm.pdf", 113)},
+    "d775a09ebc46.gif": {("tpvol3.pdf", 262), ("vol4hmm.pdf", 114)},
+    "4e3fd95ace45.gif": {("tpvol3.pdf", 263), ("vol4hmm.pdf", 115)},
+}
+# A machine type in a bookmark title: "ThinkPad 340x (IBM 2610)", "Dock II (3546)".
+MACHINE_TYPE_IN_TITLE = re.compile(r"\(\s*(?:IBM\s+)?(\d{4})\b")
 
-def section_page_links(code: str, docs: list[Link], index: dict) -> dict[str, list[dict]]:
+
+def chapter_owners(index: dict, codes: list[str]) -> dict[str, list[tuple[int, int, set[str]]]]:
+    """PDF -> [(first page, last page, owning MT codes)] for each machine chapter.
+
+    The omnibus volumes repeat one heading per machine chapter - tpvol2 has a
+    "General Checkout" bookmark in each of its six machine chapters - so the
+    first chapter used to win every tie and a 701 section linked to the 340's
+    procedure. A chapter belongs to the machine types whose code or model
+    names appear in its title. One naming another machine type ("ThinkPad
+    350 (2618)", "Dock II (3546)") is closed to every page here; one naming
+    none ("Common Devices Checkout") is shared and stays open to all.
+
+    Chapters are the shallowest bookmark level that names at least two of
+    these machines: level 1 in tpvol2-3 and vol4hmm, level 2 in tpvol1, whose
+    single top-level entry is the whole manual.
+    """
+    models = load_model_names()
+    patterns = {
+        code: [rf"\b{code}\b"] + [rf"(?<![0-9A-Za-z]){re.escape(m)}[A-Za-z]{{0,3}}(?![0-9A-Za-z])"
+                                  for m in models.get(code, [])]
+        for code in codes
+    }
+
+    def owners_of(title: str) -> set[str]:
+        owned = {code for code, pats in patterns.items() if any(re.search(p, title) for p in pats)}
+        if not owned and MACHINE_TYPE_IN_TITLE.search(title):
+            owned = {"other machine type"}
+        return owned
+
+    spans: dict[str, list[tuple[int, int, set[str]]]] = {}
+    for doc in index["documents"]:
+        levels: dict[int, list[tuple[int, str]]] = collections.defaultdict(list)
+        for mark in doc.get("bookmarks", []):
+            levels[mark.get("level", 1)].append((mark["page"], mark["title"]))
+        level = next((lv for lv in sorted(levels)
+                      if sum(1 for _, title in levels[lv] if owners_of(title) & set(codes)) >= 2), None)
+        if level is None:
+            continue
+        tops = sorted(levels[level])
+        last_page = max((p["page"] for p in doc["page_texts"]), default=tops[-1][0])
+        chapters = []
+        for i, (start, title) in enumerate(tops):
+            end = max(start, tops[i + 1][0] - 1 if i + 1 < len(tops) else last_page)
+            owners = owners_of(title)
+            if not owners:
+                # "ThinkPad SelectaDock Docking" names no machine type, but its
+                # own bookmarks do ("Parts Listing SelectaDock (3547)").
+                inner = {match.group(1)
+                         for deeper, marks in levels.items() if deeper > level
+                         for page, inner_title in marks if start <= page <= end
+                         for match in [MACHINE_TYPE_IN_TITLE.search(inner_title)] if match}
+                if inner:
+                    owners = (inner & set(codes)) or {"other machine type"}
+            chapters.append((start, end, owners))
+        spans[doc["filename"]] = chapters
+    return spans
+
+
+def _in_own_chapter(chapters: list[tuple[int, int, set[str]]] | None, page: int, code: str) -> bool:
+    for start, end, owners in chapters or []:
+        if start <= page <= end:
+            return not owners or code in owners
+    return True
+
+
+def section_page_links(code: str, docs: list[Link], index: dict,
+                       chapters: dict[str, list[tuple[int, int, set[str]]]] | None = None) -> dict[str, list[dict]]:
     """Match section headings to manual pages, preferring embedded bookmarks.
 
     Bookmarks are authoritative. Text matching is only a fallback for the 35
     PDFs that have no outline, and it must skip contents pages - those quote
-    every heading in the manual and would otherwise win every match.
+    every heading in the manual and would otherwise win every match. Matches in
+    another machine's chapter of an omnibus volume are discarded.
     """
+    chapters = chapters or {}
     wanted = {link.filename for link in docs}
     selected = [d for d in index["documents"] if d["filename"] in wanted]
 
@@ -158,7 +240,7 @@ def section_page_links(code: str, docs: list[Link], index: dict) -> dict[str, li
         (doc["filename"], mark["page"], fold(mark["title"]))
         for doc in selected
         for mark in doc.get("bookmarks", [])
-        if fold(mark["title"])
+        if fold(mark["title"]) and _in_own_chapter(chapters.get(doc["filename"]), mark["page"], code)
     ]
     pages = [
         (doc["filename"], page["page"], fold(page["text"]))
@@ -174,7 +256,9 @@ def section_page_links(code: str, docs: list[Link], index: dict) -> dict[str, li
     # manual that matched this machine most strongly, or the link points at
     # another model's procedure.
     affinity = {link.filename: link.score for link in docs}
-    for section_id, title in _sections(PARTS_DIR / f"{code}.html"):
+    for section_id, title, image in _sections(PARTS_DIR / f"{code}.html"):
+        if section_id in UNLINKED_SECTIONS:
+            continue
         key = fold(title)
         terms = [w for w in key.split() if w not in STOPWORDS and len(w) > 2]
         if not key or len(terms) < 2:
@@ -191,6 +275,8 @@ def section_page_links(code: str, docs: list[Link], index: dict) -> dict[str, li
                     hits.append({"pdf": filename, "page": page_no, "score": 60, "via": "text"})
                 elif sum(1 for t in terms if t in text) == len(terms) and len(terms) >= MIN_HEADING_HITS:
                     hits.append({"pdf": filename, "page": page_no, "score": 30, "via": "text"})
+        if image in FIGURE_PAGES:
+            hits = [h for h in hits if (h["pdf"], h["page"]) in FIGURE_PAGES[image]]
         if hits:
             hits.sort(key=lambda h: (-h["score"], -affinity.get(h["pdf"], 0), h["pdf"], h["page"]))
             result[section_id] = hits[:3]
@@ -214,7 +300,7 @@ def inject_source_links(code: str, sections: dict[str, list[dict]], titles: dict
     for section_id, hits in sections.items():
         best = hits[0]
         anchor = re.search(
-            rf"<article class=\"doc-section\" id=\"{re.escape(section_id)}\">", source
+            rf"<article class=\"doc-section\"\s+id=\"{re.escape(section_id)}\">", source
         )
         if not anchor:
             continue
@@ -259,7 +345,8 @@ def main(argv: list[str] | None = None) -> int:
         label = ", ".join(f"{link.filename}({link.score})" for link in entries[:3]) or "-"
         print(f"  {code}: {len(entries):2}  {label}")
 
-    sections = {code: section_page_links(code, links.get(code, []), index) for code in codes}
+    chapters = chapter_owners(index, codes)
+    sections = {code: section_page_links(code, links.get(code, []), index, chapters) for code in codes}
     deep = sum(len(v) for v in sections.values())
     print(f"\nsection deep links : {deep} sections matched to a manual page")
 

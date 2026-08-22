@@ -1,0 +1,29 @@
+{
+  "mt":"2523","model":"ThinkPad 710T","year":1993,"units":"mm","page":"/parts/2523",
+  "configurations":[{"id":"710t","label":"ThinkPad 710T (pen slate)"}],
+  "confidence":{"chassis":"published-envelope","featurePlacement":"museum-record-and-service-drawing"},
+  "chassis":{"width":295,"depth":244,"height":35.6,"cornerRadius":6},
+  "slate":{"screenX":1,"screenZ":5,"faceInset":{"width":238,"depth":205,"z":11},"screen":{"diagonalIn":9.5,"type":"transflective monochrome pen LCD","glass":"#697369"}},
+  "viewDirection":[0.38,1.62,0.79],
+  "features":[
+    {"id":"badge","label":"IBM badge","type":"ps2-badge","face":"top","u":0.097,"v":0.072,"options":{"width":23},"placement":"drawing","section":"system-top-view"},
+    {"id":"volume","label":"Speaker volume controls","type":"pen-controls","face":"top","u":0.178,"v":0.927,"options":{"count":2,"pitch":8,"stagger":7},"placement":"drawing","section":"system-top-view"},
+    {"id":"contrast","label":"Contrast controls","type":"pen-controls","face":"top","u":0.282,"v":0.927,"options":{"count":2,"pitch":8,"stagger":7},"placement":"drawing","section":"system-top-view"},
+    {"id":"brightness","label":"Brightness controls","type":"pen-controls","face":"top","u":0.386,"v":0.927,"options":{"count":2,"pitch":8,"stagger":7},"placement":"drawing","section":"system-top-view"},
+    {"id":"backlight","label":"Backlight on/off switch","type":"round-button","face":"top","u":0.455,"v":0.926,"placement":"drawing","section":"system-top-view"},
+    {"id":"reverse-video","label":"Reverse video switch","type":"round-button","face":"top","u":0.530,"v":0.926,"placement":"drawing","section":"system-top-view"},
+    {"id":"disk","label":"Hard disk activity indicator (HDD model)","type":"indicator","face":"top","u":0.674,"v":0.911,"placement":"drawing","section":"system-top-view"},
+    {"id":"battery-status","label":"Battery status indicator","type":"indicator","face":"top","u":0.718,"v":0.911,"placement":"drawing","section":"system-top-view"},
+    {"id":"battery-charge","label":"Battery charge indicator","type":"indicator","face":"top","u":0.753,"v":0.911,"placement":"drawing","section":"system-top-view"},
+    {"id":"suspend","label":"Suspend / resume switch","type":"switch","face":"top","u":0.805,"v":0.944,"options":{"width":12,"height":3},"placement":"drawing","section":"system-top-view"},
+    {"id":"suspend-light","label":"Suspend / resume indicator","type":"indicator","face":"top","u":0.829,"v":0.911,"placement":"drawing","section":"system-top-view"},
+    {"id":"pen-slot","label":"Right-hand pen storage slot","type":"keyhole","face":"right","u":0.56,"v":0.58,"options":{"width":63,"height":6},"placement":"estimated"},
+    {"id":"battery","label":"Battery cover","type":"door","face":"bottom","u":0.49,"v":0.80,"options":{"width":124,"height":48},"placement":"estimated"}
+  ],
+  "sources":[
+    {"kind":"drawing","ref":"/parts/2523#system-top-view","note":"Face and controls registered to the case outline: three staggered arrow pairs, two round switches, then separate disk, battery and suspend indicators. The disk light is for the HDD configuration."},
+    {"kind":"drawing","ref":"/parts/2523#parts-listing","note":"Exploded tablet housing, digitizer and battery."},
+    {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=34","note":"IBM lists the 11.6 × 9.6 × 1.4-inch case and monochrome display."},
+    {"kind":"web","ref":"https://www.computerhistory.org/collections/catalog/102659648","note":"Computer History Museum object 102659648: front-bottom controls and pen on the right."}
+  ]
+}

@@ -1,0 +1,1482 @@
+{
+ "/static/images/parts/00a65c2b1552.gif": {
+  "alt": "AC Adapter cable plug with pin 1 (centre) and pin 2 (outer) labelled for measuring the output voltage",
+  "kind": "figure"
+ },
+ "/static/images/parts/017bd3bc7b2f.gif": {
+  "alt": "N51 system board, top view, with numbered callouts 1 to 6 marking its connectors and the battery presence switch",
+  "kind": "figure"
+ },
+ "/static/images/parts/029fc5dcb801.gif": {
+  "alt": "Top view of the system board with connectors numbered 1 to 7",
+  "kind": "figure"
+ },
+ "/static/images/parts/02ea624b9f19.gif": {
+  "alt": "Removing the three LCD panel screws (1) and disconnecting a flexible cable (2), with a close-up showing how to release the connector latch and pull out the cable",
+  "kind": "figure"
+ },
+ "/static/images/parts/0312e9695880.gif": {
+  "alt": "Underside of the computer: loosen the DIMM cover screw (2) and lift off the cover (3), spread the latches (4) to remove the DIMM (5, 6), and lever out the backup battery (7)",
+  "kind": "figure"
+ },
+ "/static/images/parts/036436bf4745.gif": {
+  "alt": "Backup battery compartment showing the reset button and the security switch beside the backup battery",
+  "kind": "figure"
+ },
+ "/static/images/parts/03a2da21a56f.gif": {
+  "alt": "Removing the LED/IR board at the rear of the computer: disconnect its cable (1), shown in an inset, then take out the two screws and lift out the board (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/03e8e4754789.gif": {
+  "alt": "System board",
+  "kind": "icon"
+ },
+ "/static/images/parts/049b702f7ee2.gif": {
+  "alt": "Ten power cord plug types, numbered 1 to 10 to match the Ref. column of the power cord table",
+  "kind": "figure"
+ },
+ "/static/images/parts/04c9e6fc07d3.gif": {
+  "alt": "Testing and diagnostics",
+  "kind": "icon"
+ },
+ "/static/images/parts/068f6ea5ea48.gif": {
+  "alt": "Removing the LCD panel: take off the bezel, remove the panel screws and unplug the two cables shown in the magnified insets",
+  "kind": "figure"
+ },
+ "/static/images/parts/06cabb1ae4f0.gif": {
+  "alt": "Removing the hinges: two M2 x 4.3 mm screws from each hinge (1), then lifting each hinge out (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/06f6449d2439.gif": {
+  "alt": "Rear view of the open computer with callouts 1 to 3 for the latches, system expansion connector and docking door",
+  "kind": "figure"
+ },
+ "/static/images/parts/07cbcef61238.gif": {
+  "alt": "POST error screen: a prohibition symbol, the word POST and the error codes (xxx), with Enter and Esc buttons below",
+  "kind": "figure"
+ },
+ "/static/images/parts/088a05a6b1f7.gif": {
+  "alt": "Exploded view of the 12.1-inch SVGA LCD unit (P/N 82H8496) with numbered callouts 1 to 8 matching its parts list",
+  "kind": "figure"
+ },
+ "/static/images/parts/09154980fc5b.gif": {
+  "alt": "Output plug of the adapter cable, with pins 1 and 2 labelled for voltage measurement",
+  "kind": "figure"
+ },
+ "/static/images/parts/0b74ccd8a5eb.gif": {
+  "alt": "PS/2 CL57 SX system board with numbered callouts 1 to 15 for its connectors and components",
+  "kind": "figure"
+ },
+ "/static/images/parts/0c1f01f7944a.gif": {
+  "alt": "DC/DC card top view for models 355x and 360x, with the external power jack (1) and battery pack terminal (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/0c991e9894fa.gif": {
+  "alt": "Headphone jack",
+  "kind": "icon"
+ },
+ "/static/images/parts/0d0676bfdfd1.gif": {
+  "alt": "Standby battery unplugged from its system board connector, with the connector's + and − pins and the battery's red and black wires labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/0db06b11ac95.gif": {
+  "alt": "Removing the rear connector door (step 1) by flexing it off the back of the computer",
+  "kind": "figure"
+ },
+ "/static/images/parts/0e43e3d9d343.gif": {
+  "alt": "Removing the battery pack from the underside: pull up the latch (2), push it back (3), then lift out the battery pack (4)",
+  "kind": "figure"
+ },
+ "/static/images/parts/0efcec390c71.gif": {
+  "alt": "PC card in-use indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/0ff4ce49245a.gif": {
+  "alt": "Keyboard raised on the open computer and the battery pack being lifted out (1)",
+  "kind": "figure"
+ },
+ "/static/images/parts/1167cce9044c.gif": {
+  "alt": "Exploded view of the 10.4-inch SVGA LCD unit (P/N 29H9227) with numbered callouts 1 to 7 matching its parts list",
+  "kind": "figure"
+ },
+ "/static/images/parts/121a8417155c.gif": {
+  "alt": "Removals and replacements",
+  "kind": "icon"
+ },
+ "/static/images/parts/1351d685dd6a.gif": {
+  "alt": "Battery connector with terminals numbered 1 to 8 for voltage measurement",
+  "kind": "figure"
+ },
+ "/static/images/parts/136aa1aa510e.gif": {
+  "alt": "Rear view of the ThinkPad 340 with the connectors numbered 1 to 7",
+  "kind": "figure"
+ },
+ "/static/images/parts/137faac069af.gif": {
+  "alt": "Plug of the AC adapter cable with measuring points 1 and 2 labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/13d433be6c3c.gif": {
+  "alt": "Passwords",
+  "kind": "icon"
+ },
+ "/static/images/parts/149f4dbd5585.gif": {
+  "alt": "AC power indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/14bb5d80e678.gif": {
+  "alt": "Parallel port",
+  "kind": "icon"
+ },
+ "/static/images/parts/14c6bf658c8f.gif": {
+  "alt": "Connecting the interface cable to the inverter card: correct (circle) and incorrect (cross) finger positions for pressing the connector home, with the warning: don’t touch this connector (A)",
+  "kind": "figure"
+ },
+ "/static/images/parts/14ff3ce55c98.gif": {
+  "alt": "TV/EXT button",
+  "kind": "icon"
+ },
+ "/static/images/parts/150a8453b797.gif": {
+  "alt": "Top cover removal, steps 2 and 3: press at the front of the computer, then swing the top cover up and back",
+  "kind": "figure"
+ },
+ "/static/images/parts/17303e06b7ed.gif": {
+  "alt": "System board bottom view with connectors numbered 1 to 4",
+  "kind": "figure"
+ },
+ "/static/images/parts/183d938fc87e.gif": {
+  "alt": "Keyboard raised to reach the SO-DIMM; an inset shows pushing the two latches outward to release the card",
+  "kind": "figure"
+ },
+ "/static/images/parts/189492fd3647.gif": {
+  "alt": "Keyboard control card, front side, with the pointing stick connector (1) and system board interface (2) marked",
+  "kind": "figure"
+ },
+ "/static/images/parts/18c8fd1bf829.gif": {
+  "alt": "Diskette drive in-use indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/195f385d8660.gif": {
+  "alt": "Standby battery connector on the system board with the ground and +4 Vdc pins labelled, beside the battery's black and red wires",
+  "kind": "figure"
+ },
+ "/static/images/parts/1ab2abcb067d.gif": {
+  "alt": "Removing the enhanced video card, steps 15 to 22: disconnecting the cables, removing the 4 mm and M2 4 mm screws, then turning the card over to unplug its connector",
+  "kind": "figure"
+ },
+ "/static/images/parts/1ab9affc35c9.gif": {
+  "alt": "Exploded view of the ThinkPad 365 with callouts 1 (1a to 1d) to 17 matching the parts listing",
+  "kind": "figure"
+ },
+ "/static/images/parts/1ad943ad3831.gif": {
+  "alt": "Front view of the computer with the display open; callouts 1 to 19 identify the controls, drives, jacks and indicators",
+  "kind": "figure"
+ },
+ "/static/images/parts/1aee0f35175b.gif": {
+  "alt": "Exploded view of the LCD assembly with step callouts 1 to 12 and screw codes BD, BH and BI",
+  "kind": "figure"
+ },
+ "/static/images/parts/1b1197d4c267.gif": {
+  "alt": "Reassembly reference for the LCD cable connection: an inset shows the stacking order of the LCD GND holder (lower), FPC shield, LCD flexible cable and shield sheet",
+  "kind": "figure"
+ },
+ "/static/images/parts/1cc8e2efb0ff.gif": {
+  "alt": "Top view of the ThinkPad 710T tablet with the controls and indicators below the screen numbered 1 to 10",
+  "kind": "figure"
+ },
+ "/static/images/parts/1e6b10bc7352.gif": {
+  "alt": "Parts listing",
+  "kind": "icon"
+ },
+ "/static/images/parts/1e91f6e65541.gif": {
+  "alt": "Lifting off the LCD front cover (5), freeing the microphone cable (6) and removing the slide knob from the front cover (7)",
+  "kind": "figure"
+ },
+ "/static/images/parts/204db4834d35.gif": {
+  "alt": "Exploded view of the ThinkPad 760 system unit with numbered callouts 1 to 44 matching the parts listing",
+  "kind": "figure"
+ },
+ "/static/images/parts/20cada988a61.gif": {
+  "alt": "Lifting off the top cover (3); a When replacing inset shows the resume switch extending through its hole in the cover",
+  "kind": "figure"
+ },
+ "/static/images/parts/21a949575bfb.gif": {
+  "alt": "Keyboard control card, rear side, with the two keyboard connectors (3 and 4) marked",
+  "kind": "figure"
+ },
+ "/static/images/parts/21fc617d5a30.gif": {
+  "alt": "Important",
+  "kind": "icon"
+ },
+ "/static/images/parts/233073c70814.gif": {
+  "alt": "Exploded view of the ThinkPad 720 and 720C system unit, from the top cover and keyboard down to the base, with numbered callouts",
+  "kind": "figure"
+ },
+ "/static/images/parts/23ce6cd21289.gif": {
+  "alt": "Memory board showing the location of DIP switch S1, magnified in an inset",
+  "kind": "figure"
+ },
+ "/static/images/parts/23f868e6121e.gif": {
+  "alt": "Locations",
+  "kind": "icon"
+ },
+ "/static/images/parts/248de20547b4.gif": {
+  "alt": "Removing the diskette drive (steps 1 to 4) and hard disk drive (steps 5 and 6), with insets showing the latches and a cable connector being released",
+  "kind": "figure"
+ },
+ "/static/images/parts/24bbf2052697.gif": {
+  "alt": "Exploded view of the 10.4-inch VGA LCD unit (P/N 46H5355) with numbered callouts 1 to 7 matching its parts list",
+  "kind": "figure"
+ },
+ "/static/images/parts/259fbc753639.gif": {
+  "alt": "Installing a DIMM: notch 1 toward socket side 2, inserted at about 20 degrees and then pivoted down until it snaps into place",
+  "kind": "figure"
+ },
+ "/static/images/parts/25bab2ef5bc8.gif": {
+  "alt": "System board switch locations: a four-position DIP switch (switches 1 to 4), a three-position voltage switch (3.6V, 3.45V default, 3.4V) and a three-position processor switch (N/A, IBM 5X86, DX4-75)",
+  "kind": "figure"
+ },
+ "/static/images/parts/260481e72e4d.gif": {
+  "alt": "Example of a device error on the test menu: the device icon is crossed out with an X, with the codes XXX YY ZZZZ shown above it",
+  "kind": "figure"
+ },
+ "/static/images/parts/28611b378c25.gif": {
+  "alt": "Removing the LCD unit (callouts 4 to 9), with insets of the hinge screws and a When replacing inset showing where the cable must go through",
+  "kind": "figure"
+ },
+ "/static/images/parts/2a2b09d083ee.gif": {
+  "alt": "CD-ROM drive",
+  "kind": "icon"
+ },
+ "/static/images/parts/2a2f7981078b.gif": {
+  "alt": "Outline of the top system board (bottom view) with callouts 1 to 10 marking its connectors, jacks and power switch",
+  "kind": "figure"
+ },
+ "/static/images/parts/2a84f67d202c.gif": {
+  "alt": "Removing the interface cable assembly with its kapton tape (1), then the hinges (screws 2, lift out 3), with an inset showing how to remove the hinge covers",
+  "kind": "figure"
+ },
+ "/static/images/parts/2bc56d9d8706.gif": {
+  "alt": "System board",
+  "kind": "icon"
+ },
+ "/static/images/parts/2dadf8d3864d.gif": {
+  "alt": "Steps 6 to 12: removing screws 6 (P/N 85G0023 on 760C/760L/760E/760EL, 6 mm on CD-ROM models), 7 (6 mm), 8 (8 mm) and 9 (4 mm), then lifting out parts 10 and 12",
+  "kind": "figure"
+ },
+ "/static/images/parts/2ecdcb0969de.gif": {
+  "alt": "Ten power cord plug types, numbered 1 to 10 to match the country list in the power cord table",
+  "kind": "figure"
+ },
+ "/static/images/parts/3080fa6e5233.gif": {
+  "alt": "Exploded view of the ThinkPad 300 with parts numbered 1 to 12",
+  "kind": "figure"
+ },
+ "/static/images/parts/32093cd9b3e6.gif": {
+  "alt": "Removing the LCD cover, steps 1 to 4: prying off the four screw covers (1), removing the screws (2, 3) and releasing the latches all round the front cover (4), with close-ups of the latch types",
+  "kind": "figure"
+ },
+ "/static/images/parts/327c304b9710.gif": {
+  "alt": "RF (antenna) connector",
+  "kind": "icon"
+ },
+ "/static/images/parts/328266e53e3b.gif": {
+  "alt": "System board assembly removal, steps 1 to 4, with an inset showing the power-key slide aligned with the power-switch actuator",
+  "kind": "figure"
+ },
+ "/static/images/parts/334a3df434d1.gif": {
+  "alt": "LCD information panel with nine status icons numbered 1 to 9: speaker, remaining battery, secondary and main battery status, diskette drive, hard disk, numeric lock, caps lock and scroll lock",
+  "kind": "figure"
+ },
+ "/static/images/parts/33b4c7410eee.gif": {
+  "alt": "Screw locations 1a to 1d on the speaker shield and system board, including the spacer at 1d",
+  "kind": "figure"
+ },
+ "/static/images/parts/35664c32435b.gif": {
+  "alt": "Rear of the LCD panel showing where the three pieces of kapton tape go along the interface cable",
+  "kind": "figure"
+ },
+ "/static/images/parts/35b2157b28d5.gif": {
+  "alt": "Models 380D/385D: removing the CD-ROM drive from its bracket (callouts 8 to 10), with a rear-view inset of the cable connector",
+  "kind": "figure"
+ },
+ "/static/images/parts/35c50b92aa0d.gif": {
+  "alt": "Front view of the ThinkPad 760, open, with numbered callouts 1 to 19 for the display, controls, keyboard, TrackPoint and drive bay",
+  "kind": "figure"
+ },
+ "/static/images/parts/362e52b19b58.gif": {
+  "alt": "Measuring the coin-cell backup battery: black (−) probe on the top face, red (+) probe on the edge; a crossed-out inset shows probing the wrong side",
+  "kind": "figure"
+ },
+ "/static/images/parts/373a53aa02ae.gif": {
+  "alt": "Exploded view of the ThinkPad 760 system unit with numbered callouts 1 to 44 matching the parts listing",
+  "kind": "figure"
+ },
+ "/static/images/parts/387f3b916b1c.gif": {
+  "alt": "Top cover removal, step 1: remove the three screws from the base cover",
+  "kind": "figure"
+ },
+ "/static/images/parts/3949909a30cf.gif": {
+  "alt": "Exploded view of the ThinkPad 760LD system unit with numbered callouts 1 to 44 matching its parts listing",
+  "kind": "figure"
+ },
+ "/static/images/parts/3a7aa4aaaac2.gif": {
+  "alt": "Specifications",
+  "kind": "icon"
+ },
+ "/static/images/parts/3bcd0fcb6327.gif": {
+  "alt": "Device access indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/3c151eb55c93.gif": {
+  "alt": "Lifting off the plastic upper cover and the keyboard; an inset shows releasing the three keyboard cable connectors, including the TrackPoint III cable",
+  "kind": "figure"
+ },
+ "/static/images/parts/3d844c094e3d.gif": {
+  "alt": "Hard disk drive removal: release the removal strap (1), then pull the drive straight out with both hands (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/3dd583c4ca40.gif": {
+  "alt": "System board top view with connectors numbered 1 to 14",
+  "kind": "figure"
+ },
+ "/static/images/parts/3e0cd04d2e8e.gif": {
+  "alt": "Backlight cable routing seen from the rear without the computer lid; an inset shows the brown wire (1) and yellow wire (2) looped over the connector toward the LEDs",
+  "kind": "figure"
+ },
+ "/static/images/parts/3fafe542b1ce.gif": {
+  "alt": "Removing the top cover: lift off the two screw caps (1), shown in an inset, and remove the two screws (2) beneath them",
+  "kind": "figure"
+ },
+ "/static/images/parts/3fc8ceb1d5ec.gif": {
+  "alt": "Keyboard unit removal, steps 1 to 5, with insets showing a small screwdriver prising off the screw covers and releasing the upper cover latches",
+  "kind": "figure"
+ },
+ "/static/images/parts/3fd796287fac.gif": {
+  "alt": "Backup battery and its connector, with the +2.9 to +3.3 Vdc and ground pins and the red and black wires labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/408e4e879273.gif": {
+  "alt": "Locating the voltage test points on the system board: a close-up shows a row of four pads labelled VA3, VB3, VB and VA, with VG below, the PG pad above and Ground at the board edge",
+  "kind": "figure"
+ },
+ "/static/images/parts/411f71eacada.gif": {
+  "alt": "External PC Card",
+  "kind": "icon"
+ },
+ "/static/images/parts/42b60200232b.gif": {
+  "alt": "Removing the LCD panel, steps 6 and 7: bending the rear cover outward to free the latched panel, then lifting the panel out",
+  "kind": "figure"
+ },
+ "/static/images/parts/434b12501340.gif": {
+  "alt": "Sliding the hard disk drive out of its bay (1) with the keyboard raised",
+  "kind": "figure"
+ },
+ "/static/images/parts/442b3173c466.gif": {
+  "alt": "Hard disk drive",
+  "kind": "icon"
+ },
+ "/static/images/parts/45d85f45e1d1.gif": {
+  "alt": "Down switch",
+  "kind": "icon"
+ },
+ "/static/images/parts/461f9c117424.gif": {
+  "alt": "Removing the front IR: three screws (1: one 4 mm and two 8 mm), lifting off the plate (2), disconnecting the cable (3) and lifting out the IR card (4)",
+  "kind": "figure"
+ },
+ "/static/images/parts/475600df128f.gif": {
+  "alt": "Attention",
+  "kind": "icon"
+ },
+ "/static/images/parts/47895649de97.gif": {
+  "alt": "Removing the LCD cover, steps 1 to 4: prying off the six screw covers (1), removing the screws (2, 3) and releasing the latches all round the front cover (4), with close-ups of the latch types",
+  "kind": "figure"
+ },
+ "/static/images/parts/47db3811c26c.gif": {
+  "alt": "Removing the top cover, steps 1 to 3: prying it up at the arrowed points, removing the 4 mm screws and the 5 mm and 8 mm flathead screws, then lifting it off; an inset shows the resume switch",
+  "kind": "figure"
+ },
+ "/static/images/parts/4868bb8116c1.gif": {
+  "alt": "Power-on indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/48db11b5c0b4.gif": {
+  "alt": "Replacing the keyboard unit: the keyboard held upright while its connector is pressed into place, with a close-up inset",
+  "kind": "figure"
+ },
+ "/static/images/parts/4a0a3241369f.gif": {
+  "alt": "PCMCIA slot assembly removal: remove the upper (1) and lower (2) screws, then lift the slot assembly off (3)",
+  "kind": "figure"
+ },
+ "/static/images/parts/4a629a372862.gif": {
+  "alt": "Fn key",
+  "kind": "icon"
+ },
+ "/static/images/parts/4ad86f418462.gif": {
+  "alt": "Bottom view of the computer showing where the power shutdown switch is located",
+  "kind": "figure"
+ },
+ "/static/images/parts/4b34ac5ff80b.gif": {
+  "alt": "Standby battery cable unplugged from its connector on the voltage converter, with connector pins 1 and 2 labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/4b45b4c4f434.gif": {
+  "alt": "Inverter card rear view with callouts for the light-emitting diodes (1), infrared serial port (2) and LCD connector (3)",
+  "kind": "figure"
+ },
+ "/static/images/parts/4bfa8918ab4c.gif": {
+  "alt": "Separating the PCMCIA slot assembly from the system board, steps 1 to 5: two screws (1), the connector (2), a 6 mm screw (3) and hex head screws (4), then sliding it out (5)",
+  "kind": "figure"
+ },
+ "/static/images/parts/4c1e1a7f4645.gif": {
+  "alt": "Microphone cable routing, rear view, with the warning: be careful not to put the cable between the front cover and the rear cover",
+  "kind": "figure"
+ },
+ "/static/images/parts/4cfa1c162040.gif": {
+  "alt": "Exploded view of the ThinkPad 380/385 with callouts 1 to 32 matching the parts listing",
+  "kind": "figure"
+ },
+ "/static/images/parts/4d3f8a830f5a.gif": {
+  "alt": "ThinkPad 700 system board, front side, with connectors and interfaces 1 to 11 marked",
+  "kind": "figure"
+ },
+ "/static/images/parts/4d581e6c5d10.gif": {
+  "alt": "DC plug of the adapter cable with pins 1 and 2 labelled for measuring the output voltage",
+  "kind": "figure"
+ },
+ "/static/images/parts/4d871086489d.gif": {
+  "alt": "Removing the S-video card: disconnecting the cable (15), removing the 4 mm screws (16) and lifting the card off its connectors (17)",
+  "kind": "figure"
+ },
+ "/static/images/parts/4de0c882e4b3.gif": {
+  "alt": "Backup battery and its two-pin connector with pins 1 and 2 labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/4e37572278ba.gif": {
+  "alt": "Bottom view of the system board (TPF model) with the card connectors and speaker numbered 1 to 4",
+  "kind": "figure"
+ },
+ "/static/images/parts/4e3fd95ace45.gif": {
+  "alt": "Underside of the computer with callouts 1 to 7 locating the memory-slot cover, system-expansion connector, backup battery, battery pack and power shutdown switch",
+  "kind": "figure"
+ },
+ "/static/images/parts/4ee6034c582c.gif": {
+  "alt": "Removing the interface cable assembly (1) after taking off its kapton tape, then the hinges (screws 2, lift out 3), with an inset showing how to remove the hinge covers",
+  "kind": "figure"
+ },
+ "/static/images/parts/4fc2edf3cf19.gif": {
+  "alt": "Underside of the computer with the location of the reset button marked",
+  "kind": "figure"
+ },
+ "/static/images/parts/510acc5bfd94.gif": {
+  "alt": "External video indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/515a442386f2.gif": {
+  "alt": "Backup battery cable unplugged from its system board connector, with the black (-) and red (+) wires labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/536de212f600.gif": {
+  "alt": "Lifting the right-hand section of the insulator sheet inside the open computer to reach the backup battery (1), magnified in an inset",
+  "kind": "figure"
+ },
+ "/static/images/parts/53be34fe400e.gif": {
+  "alt": "LCD cable wrapped around its sleeve at the hinge, with the cable ends running down to the connectors on the bottom system board",
+  "kind": "figure"
+ },
+ "/static/images/parts/53c72718b3a4.gif": {
+  "alt": "Models 380D/385D: removing the diskette drive from its bracket (callouts 9 to 12), with insets of the bezel latch and the rear cable connector",
+  "kind": "figure"
+ },
+ "/static/images/parts/54e0bdb3d3d5.gif": {
+  "alt": "Microphone cable routing along the edge of the LCD, rear view, with the warning: be careful not to put the cable between the front cover and the rear cover",
+  "kind": "figure"
+ },
+ "/static/images/parts/556804ca1019.gif": {
+  "alt": "Lifting the LCD panel (2) and disconnecting the flexible cables (3, 4), with the warning: don’t touch here",
+  "kind": "figure"
+ },
+ "/static/images/parts/56340170c6a6.gif": {
+  "alt": "Up arrow",
+  "kind": "icon"
+ },
+ "/static/images/parts/56af71df0035.gif": {
+  "alt": "Steps 1 to 5: removing the switch parts (1, 2), sliding out the parts at the left side (3, 4) and gently pushing the levers with a screwdriver (5), with close-up insets",
+  "kind": "figure"
+ },
+ "/static/images/parts/56cf7cd9ead4.gif": {
+  "alt": "TV Tuner, showing the front panel controls and the side jacks and connectors numbered 1 to 13",
+  "kind": "figure"
+ },
+ "/static/images/parts/57d658cd1963.gif": {
+  "alt": "Removing the battery pack, step 1: slide the latch on the underside of the computer",
+  "kind": "figure"
+ },
+ "/static/images/parts/58a1e062a476.gif": {
+  "alt": "Front view: press the latches at both sides (5) and lift the keyboard (6)",
+  "kind": "figure"
+ },
+ "/static/images/parts/58c11c933011.gif": {
+  "alt": "Battery status indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/59209dd21a15.gif": {
+  "alt": "Lifting the LCD panel (2) and disconnecting the interface cable (3, 4), with warnings: don’t touch here, and don’t use too much force here",
+  "kind": "figure"
+ },
+ "/static/images/parts/5a0f17aaeab8.gif": {
+  "alt": "Error codes",
+  "kind": "icon"
+ },
+ "/static/images/parts/5a9f03567526.gif": {
+  "alt": "Keyboard disassembly, steps 1 to 4: prying the levers off the feet with a pointed tool, removing two 4 mm screws, flipping the keyboard forward and disconnecting its cables",
+  "kind": "figure"
+ },
+ "/static/images/parts/5bd652bc5f8a.gif": {
+  "alt": "ThinkPad 510 with the display open, showing the controls and features numbered 1 to 10",
+  "kind": "figure"
+ },
+ "/static/images/parts/5ce6ce328dbb.gif": {
+  "alt": "Screw size chart: BA nut M2.5 silver; BC M2.5x6 black; BD M2.5x8.4 black; BE M2.5x10 black; BF M1.3 black; BG M2.5x7.5 black; BH M2.5x8 black; BI M2.5x5 black; BJ M2x8 silver; BK M2.5x16 black; BL M2.5x6 black. Use a TORX T1 screwdriver on the BF screw, torque 0.5 in/lb; use a TORX T6 for the others, torque 2.5 in/lb.",
+  "kind": "figure"
+ },
+ "/static/images/parts/5e0c528c6fa7.gif": {
+  "alt": "Removing the LCD assembly, steps 3 and 4: remove the hinge screws and lift the LCD assembly off",
+  "kind": "figure"
+ },
+ "/static/images/parts/5e716a2fa196.gif": {
+  "alt": "Removing the LCD panel with its interface cable: one screw at the top (1) and two screws (2), then lifting the panel out (3), with the warning: don’t touch here",
+  "kind": "figure"
+ },
+ "/static/images/parts/5e75cbf01b08.gif": {
+  "alt": "Keyboard cable removal, steps 5 to 8: lifting the keyboard off its base, releasing the latch (6) and lifting out the cable; a circled inset shows how to route the cable when replacing it",
+  "kind": "figure"
+ },
+ "/static/images/parts/5ebdb135b57f.gif": {
+  "alt": "Removing the CD-ROM/FDD assembly: take out the bracket and base cover screws (1, 2, 4 to 6), lift at 3 and 7, then lift out the assembly (8)",
+  "kind": "figure"
+ },
+ "/static/images/parts/5f96b087620d.gif": {
+  "alt": "System front view with its features numbered 1 to 14",
+  "kind": "figure"
+ },
+ "/static/images/parts/6084c182db7b.gif": {
+  "alt": "POST error screen: a prohibition symbol, the word POST and the error codes (xxx), with Enter and Esc buttons below",
+  "kind": "figure"
+ },
+ "/static/images/parts/60b08ce53c76.gif": {
+  "alt": "Removing the LCD cover, steps 1 to 3: prying off the four screw covers (1), removing the four screws beneath them (2), then the strips and six flathead screws along the bottom edge (3)",
+  "kind": "figure"
+ },
+ "/static/images/parts/6179b804d495.gif": {
+  "alt": "Corner of the LCD unit ASM P/N 73H6599, showing where its brightness control slide knob is located",
+  "kind": "figure"
+ },
+ "/static/images/parts/61a9b9e52c75.gif": {
+  "alt": "Rear view of the LCD showing where the kapton tape goes on the interface cable when replacing",
+  "kind": "figure"
+ },
+ "/static/images/parts/62baa13ea829.gif": {
+  "alt": "Microphone cable routing in the LCD, rear view, with the warning: be careful not to put the cable between the front cover and the rear cover",
+  "kind": "figure"
+ },
+ "/static/images/parts/62c8f497e66c.gif": {
+  "alt": "Top cover removal, step 4: lift the top cover off the computer",
+  "kind": "figure"
+ },
+ "/static/images/parts/634865f1f4fb.gif": {
+  "alt": "N51 system board, bottom view, with numbered callouts 1 to 12 marking its connectors, and the pin numbering (1–61, 62–120) of the system expansion port",
+  "kind": "figure"
+ },
+ "/static/images/parts/636aabe67390.gif": {
+  "alt": "Outline of the top system board (top view) with callouts 1 to 8 marking its connectors and the lid close sensor",
+  "kind": "figure"
+ },
+ "/static/images/parts/64d77ea3f6a9.gif": {
+  "alt": "Removing the interface cable assembly (screw 1, lift out 2) and the hinges (screws 3, lift out 4), with the cable core labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/651cafcfd57d.gif": {
+  "alt": "Battery power indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/656e0d9ff4ab.gif": {
+  "alt": "Removing the keyboard card at the rear of the system board, with magnified insets of its cable connectors and locking tab; callouts 1 to 4",
+  "kind": "figure"
+ },
+ "/static/images/parts/664368340616.gif": {
+  "alt": "Coin-cell backup battery whose voltage is measured across its two poles",
+  "kind": "figure"
+ },
+ "/static/images/parts/670359fba973.gif": {
+  "alt": "Removing the LCD bezel (two screws), then the LCD inverter card beside the screen; an inset shows its screw and the two cable connectors being unplugged",
+  "kind": "figure"
+ },
+ "/static/images/parts/679691f33bd6.gif": {
+  "alt": "Underside of the computer with the SO-DIMM door open; an inset shows pressing the card down until it locks into place",
+  "kind": "figure"
+ },
+ "/static/images/parts/67fee767be4e.gif": {
+  "alt": "Internal diskette drive",
+  "kind": "icon"
+ },
+ "/static/images/parts/6828aa4f0315.gif": {
+  "alt": "Video-in jack",
+  "kind": "icon"
+ },
+ "/static/images/parts/68ce2558cf5c.gif": {
+  "alt": "Plug of the AC adapter cable with its pins numbered 1 to 4 for voltage measurement",
+  "kind": "figure"
+ },
+ "/static/images/parts/6a2f377a1c93.gif": {
+  "alt": "Hard disk drive in-use indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/6a8268f226a9.gif": {
+  "alt": "ThinkPad 700 system board, rear side, with connectors and interfaces 12 to 15 marked",
+  "kind": "figure"
+ },
+ "/static/images/parts/6a95ff098d2b.gif": {
+  "alt": "Audio",
+  "kind": "icon"
+ },
+ "/static/images/parts/6b52a805cd5b.gif": {
+  "alt": "Inverter card front view with callouts for the row of light-emitting diodes (1) and the system board connector (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/6b89f267bb13.gif": {
+  "alt": "Speaker shield assembly removal, with the screws (1) and the lifting steps 2 to 4 marked",
+  "kind": "figure"
+ },
+ "/static/images/parts/6c44673a8ca9.gif": {
+  "alt": "External diskette drive",
+  "kind": "icon"
+ },
+ "/static/images/parts/6c5a23d83bdb.gif": {
+  "alt": "Easy-Setup screen with icons for Date/Time, Setup, Power Save, Password, Digitizer, Test and Restart",
+  "kind": "figure"
+ },
+ "/static/images/parts/6cee276faaec.gif": {
+  "alt": "Exploded view of the ThinkPad 390 system unit with callouts 1 to 30 matching the parts list",
+  "kind": "figure"
+ },
+ "/static/images/parts/6cfce8ef2a63.gif": {
+  "alt": "Removing the LCD cover, steps 1 to 6: screw covers (1), screws (2, 3 and 5), side strips (4) and the latches all round the front cover (6), with close-ups of the latch types",
+  "kind": "figure"
+ },
+ "/static/images/parts/6d78b395dd94.gif": {
+  "alt": "Processor card with its system board connector (1) shown dashed on the underside",
+  "kind": "figure"
+ },
+ "/static/images/parts/6d924b6e256c.gif": {
+  "alt": "Audio-in jack",
+  "kind": "icon"
+ },
+ "/static/images/parts/6d99417f3aa7.gif": {
+  "alt": "Battery pack with its connector terminals numbered 1 to 5 for voltage measurement",
+  "kind": "figure"
+ },
+ "/static/images/parts/6e6a948f34a6.gif": {
+  "alt": "Battery pack connector with the + and − terminals marked for voltage measurement",
+  "kind": "figure"
+ },
+ "/static/images/parts/6ec22ae00c68.gif": {
+  "alt": "Lifting the LCD panel (3) and disconnecting the flexible cable (4), with a close-up showing how to release the connector latch, and the warning at A: don’t touch here",
+  "kind": "figure"
+ },
+ "/static/images/parts/6f2f82f930b1.gif": {
+  "alt": "Underside of the computer: loosen the DIMM cover screw (1) and lift off the cover (2); an inset shows shorting the power-on password jumper pads (3) with a tool tip",
+  "kind": "figure"
+ },
+ "/static/images/parts/6f467e6fa9a9.gif": {
+  "alt": "Hot key",
+  "kind": "icon"
+ },
+ "/static/images/parts/6fbb4789e9fd.gif": {
+  "alt": "Video card with its four connectors marked 1 to 4",
+  "kind": "figure"
+ },
+ "/static/images/parts/709b1c33a0f2.gif": {
+  "alt": "Caps Lock indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/72e31c138c0b.gif": {
+  "alt": "Interior view through the underside, with the backup battery, IC DRAM card slot, standby battery and battery pack numbered 1 to 4",
+  "kind": "figure"
+ },
+ "/static/images/parts/734c88623ef2.gif": {
+  "alt": "Exploded view of the ThinkPad 340 with parts numbered 1 to 17",
+  "kind": "figure"
+ },
+ "/static/images/parts/75f829e4ae29.gif": {
+  "alt": "Down arrow",
+  "kind": "icon"
+ },
+ "/static/images/parts/766bf5ac50a8.gif": {
+  "alt": "PQA main menu screen with the Diag, Result, SysInfo, Option and Exit options",
+  "kind": "figure"
+ },
+ "/static/images/parts/776ea15d8615.gif": {
+  "alt": "Exploded view of the ThinkPad 700 system unit, from the top cover and keyboard down to the base, with numbered callouts",
+  "kind": "figure"
+ },
+ "/static/images/parts/7876a7b14eac.gif": {
+  "alt": "Keyboard unit removal: take out the two screws near the hinges and lever up the top-left corner with a screwdriver; a second inset shows the LCD suspend switch actuator",
+  "kind": "figure"
+ },
+ "/static/images/parts/78c1898091d3.gif": {
+  "alt": "Underside of the computer with arrow 1 showing the first removal step for the standby battery, IC DRAM card and backup battery",
+  "kind": "figure"
+ },
+ "/static/images/parts/7a632918c438.gif": {
+  "alt": "Removing the DIMMs, steps 1 to 5: sliding the latch, turning the computer upside down, removing the cover, lifting the flap and pushing the socket latches outward to release each DIMM",
+  "kind": "figure"
+ },
+ "/static/images/parts/7bb93a693f9d.gif": {
+  "alt": "Removing the LCD panel, steps 1 to 4: removing two screws (1), lifting the panel (2) and disconnecting the cables (3, 4), with warnings: don’t touch here, and don’t use too much force here",
+  "kind": "figure"
+ },
+ "/static/images/parts/7bc135717112.gif": {
+  "alt": "Backup battery and its cable connector, with the + (red) and - (black) wires labelled for voltage measurement",
+  "kind": "figure"
+ },
+ "/static/images/parts/7ce73b8b7257.gif": {
+  "alt": "Plastic to plastic: after the screw head touches the plastic, turn the screw 90 degrees more",
+  "kind": "figure"
+ },
+ "/static/images/parts/7de8be0f45d1.gif": {
+  "alt": "Removing the diskette drive: releasing and raising the keyboard (steps 1 to 4), then pulling up the drive strap (5) and lifting the drive out (6); inset A shows the security latch",
+  "kind": "figure"
+ },
+ "/static/images/parts/7e1fe3f5b3af.gif": {
+  "alt": "Removing the LCD cover, steps 4 to 6: releasing the front cover latches all round, with close-ups of the two latch types (4, 5) and the corner release (6)",
+  "kind": "figure"
+ },
+ "/static/images/parts/7fc216aa199c.gif": {
+  "alt": "Removing the LCD cover, steps 1 to 4: prying off the four screw covers (1), removing the screws (2, 3) and releasing the latches all round the front cover (4), with close-ups of the latch types",
+  "kind": "figure"
+ },
+ "/static/images/parts/7fc9bc06a26c.gif": {
+  "alt": "PC Card",
+  "kind": "icon"
+ },
+ "/static/images/parts/808043968c12.gif": {
+  "alt": "Exploded view of the ThinkPad 510 with parts numbered 1 to 11, including the keyboard, LCD, system board, hard disk, battery and AC adapter",
+  "kind": "figure"
+ },
+ "/static/images/parts/809cb277dd4c.gif": {
+  "alt": "Underside of the computer with the SO-DIMM door open; an inset magnifies the SO-DIMM card in its socket",
+  "kind": "figure"
+ },
+ "/static/images/parts/80d861221d6f.gif": {
+  "alt": "Keyboard removal steps 7 to 10: tilt the keyboard assembly up and forward (7), lift the shaded part (8), release the cable connector (9, see inset) and lift off the keyboard (10)",
+  "kind": "figure"
+ },
+ "/static/images/parts/80da50de9c66.gif": {
+  "alt": "Front view of the ThinkPad 340 with its features numbered 1 to 11",
+  "kind": "figure"
+ },
+ "/static/images/parts/80fb21226f9f.gif": {
+  "alt": "Voltage converter, front side, with the power jack (1), battery pack interface (2) and system board interface (3) marked",
+  "kind": "figure"
+ },
+ "/static/images/parts/81b2c525fca9.gif": {
+  "alt": "Front view of the ThinkPad 701C with callouts 1 to 7 for the latches, LCD, keyboard, click buttons, TrackPoint III, Fn key and status indicators",
+  "kind": "figure"
+ },
+ "/static/images/parts/8311eccdd2db.gif": {
+  "alt": "Exploded view of the 12.1-inch SVGA LCD unit (ASM P/N 29H9029) with numbered callouts 1 to 8 matching its parts list",
+  "kind": "figure"
+ },
+ "/static/images/parts/847834c2abbf.gif": {
+  "alt": "Exploded view of the ThinkPad 380E/380ED/385E/385ED with callouts 1 to 34 matching the parts listing",
+  "kind": "figure"
+ },
+ "/static/images/parts/85298a8f86a7.gif": {
+  "alt": "Removing the speaker (steps 1 to 3) and the microphone (steps 4 to 6, with two screws at 5) inside the open computer",
+  "kind": "figure"
+ },
+ "/static/images/parts/85b9a2c7dbdb.gif": {
+  "alt": "Backlight cable routing at the rear of the base; an inset shows the brown wire (1) and yellow wire (2) running to the inverter card connector",
+  "kind": "figure"
+ },
+ "/static/images/parts/85bce84e78f5.gif": {
+  "alt": "Removing the keyboard unit, steps 1 and 2, with a close-up of the keyboard connector and the model number label shown at the right",
+  "kind": "figure"
+ },
+ "/static/images/parts/86b7097d38b4.gif": {
+  "alt": "Removing the two screws and lifting out the mylar cover over the system board",
+  "kind": "figure"
+ },
+ "/static/images/parts/879e574ce74a.gif": {
+  "alt": "Removing the keyboard unit (steps 1 and 2), with insets showing a keyboard latch and the three keyboard cable connectors being released",
+  "kind": "figure"
+ },
+ "/static/images/parts/8890408d7a31.gif": {
+  "alt": "Lifting off the LCD front cover (5), freeing the microphone cable (6) and removing the slide knob (7)",
+  "kind": "figure"
+ },
+ "/static/images/parts/89286c8e5ac9.gif": {
+  "alt": "Standby battery and its connector on the system board, with the (+) and (-) pins and the black and red wires labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/8a6ce8570631.gif": {
+  "alt": "Callout 1",
+  "kind": "icon"
+ },
+ "/static/images/parts/8a81ae3ef526.gif": {
+  "alt": "Scroll Lock indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/8b567d4088c7.gif": {
+  "alt": "Keyboard unit removal, steps 6 to 8: lift off the upper cover (6), disconnect the keyboard cables (7, inset, including the TrackPoint II cable) and lift out the keyboard (8)",
+  "kind": "figure"
+ },
+ "/static/images/parts/8c0e456c679f.gif": {
+  "alt": "Removing the battery pack: slide the latches on both sides (1), then lift the battery pack out (2), with the keyboard raised",
+  "kind": "figure"
+ },
+ "/static/images/parts/8c3f18aa4fc4.gif": {
+  "alt": "Replacing the foot (FRU P/N 84G4326): press its two pivots into the hinge in the base cover, beside the 20 V DC-in jack",
+  "kind": "figure"
+ },
+ "/static/images/parts/8cf799db2272.gif": {
+  "alt": "Rear of the computer with the connector door open; an arrow shows pushing down on the centre of the door to remove it",
+  "kind": "figure"
+ },
+ "/static/images/parts/8e0f669be3e5.gif": {
+  "alt": "Rear of the LCD panel: disconnecting the interface cable (4) and the two connectors (5), with the kapton tape and the cable core labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/8eb70f17b1dc.gif": {
+  "alt": "Replacing the video card: fitting the power switch (1) and aligning it with the power actuator in the base cover (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/8eb9383a57a3.gif": {
+  "alt": "Microphone cable routing along the edge of the LCD, rear view, with the warning: be careful not to put the cable between the front cover and the rear cover",
+  "kind": "figure"
+ },
+ "/static/images/parts/8ee9f299c8f4.gif": {
+  "alt": "Front view of the ThinkPad 365 with the display open; callouts 1 to 19 identify the controls and features",
+  "kind": "figure"
+ },
+ "/static/images/parts/8f4ed8bc85c6.gif": {
+  "alt": "Lifting off the keyboard unit (3); an inset shows opening the three connector latches (1) and pulling out the cables (2), including the TrackPoint cable",
+  "kind": "figure"
+ },
+ "/static/images/parts/91ad6aa49a86.gif": {
+  "alt": "Removing the DIMM adapter: hold the strap (1) and pull the adapter toward the front (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/91e138a5c937.gif": {
+  "alt": "Separating the system board from the lower shield: remove the connector screws with their washers (1) and the screw (2), then move the board forward (3)",
+  "kind": "figure"
+ },
+ "/static/images/parts/94985979afde.gif": {
+  "alt": "Locating the voltage test points: a close-up shows pads VC, VB, VG and VA (left to right) above the password-override connector, whose lower second pin is PWRGOOD; the GND point is marked above",
+  "kind": "figure"
+ },
+ "/static/images/parts/94caf6808aa4.gif": {
+  "alt": "Rectangular DC plug of the adapter cable with pins 1 and 2 labelled for measuring the output voltage",
+  "kind": "figure"
+ },
+ "/static/images/parts/954048bee9ac.gif": {
+  "alt": "ThinkPad 340 system board with connectors and switches numbered 1 to 21",
+  "kind": "figure"
+ },
+ "/static/images/parts/95fd6cdcf412.gif": {
+  "alt": "Numeric keypad lock indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/9893aadb7fb1.gif": {
+  "alt": "Battery charging indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/98b576ccbcf9.gif": {
+  "alt": "Both sides of the ThinkPad 510 system board, with connectors J1 to J15 and callouts numbered 1 to 15",
+  "kind": "figure"
+ },
+ "/static/images/parts/9958f6c1bae6.gif": {
+  "alt": "Front view of the pen models (750P, 360P, 360PE) with features numbered 1 to 17",
+  "kind": "figure"
+ },
+ "/static/images/parts/99ab9121b43e.gif": {
+  "alt": "Speaker shield assembly removal: screws (1), lifting the shield (2) and disconnecting the speaker cable (3), with insets for models 750x, 755C and 755Cs and for model 370C",
+  "kind": "figure"
+ },
+ "/static/images/parts/99ae65cdeab7.gif": {
+  "alt": "Plug of the 35 W AC adapter cable with pins 1 and 2 labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/99d7c0c47475.gif": {
+  "alt": "PQA screen with the Diag menu open, offering MANUAL Test and AUTO Test",
+  "kind": "figure"
+ },
+ "/static/images/parts/9a4fa5559bb3.gif": {
+  "alt": "Exploded view of the ThinkPad 701C/701CS with callouts 1 to 30 matching the parts listing",
+  "kind": "figure"
+ },
+ "/static/images/parts/9bbecca8ae9b.gif": {
+  "alt": "Removing the hinges: one screw from each hinge (1), then lifting the hinge out (2), with an inset showing how to remove the hinge covers",
+  "kind": "figure"
+ },
+ "/static/images/parts/9c0111ce39da.gif": {
+  "alt": "Installing a DIMM: with its notched end (B) toward the triangle mark (A), insert it into the socket (1), then pivot it down until it snaps into place (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/9c3e659241d3.gif": {
+  "alt": "Easy-Setup screen with icons for Date/Time, Setup, Power Save, Password, Digitizer, Test and Restart, and the BIOS ROM version",
+  "kind": "figure"
+ },
+ "/static/images/parts/9d3eb25733f7.gif": {
+  "alt": "Exploded view of the ThinkPad 700 with numbered callouts 1 to 26 matching the parts listing",
+  "kind": "figure"
+ },
+ "/static/images/parts/9d59a8e99864.gif": {
+  "alt": "Outline of the bottom system board (top view) with callouts 1 to 7 marking its connectors, PCMCIA slots and controllers",
+  "kind": "figure"
+ },
+ "/static/images/parts/9db9286ea166.gif": {
+  "alt": "Exploded view of the 11.3-inch DSTN LCD unit (P/N 39H6232) with numbered callouts 1 to 8 matching its parts list",
+  "kind": "figure"
+ },
+ "/static/images/parts/a22efc43e2fa.gif": {
+  "alt": "Removing the rear IR: removing the 6 mm screw (1) and lifting the rear IR out of the rear edge of the computer (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/a24c9aababe1.gif": {
+  "alt": "Pen icon",
+  "kind": "icon"
+ },
+ "/static/images/parts/a27872814c8c.gif": {
+  "alt": "Exploded view of the PS/2 CL57 SX with numbered callouts 1 to 28 matching the parts listing",
+  "kind": "figure"
+ },
+ "/static/images/parts/a2a0eeab1454.gif": {
+  "alt": "Removing the base plate from the memory slot: pinch the projection (1) and remove the plate (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/a3c4f1ed3870.gif": {
+  "alt": "Volume knob",
+  "kind": "icon"
+ },
+ "/static/images/parts/a57639547cd8.gif": {
+  "alt": "Lifting off the LCD front cover (5), freeing the microphone cable (6) and removing the two slide knobs (7)",
+  "kind": "figure"
+ },
+ "/static/images/parts/a5e31de8e55e.gif": {
+  "alt": "Screw size chart: drawings of screw types A to XX showing head style, length and colour. Silver: A, C, J, L, M, N, FF, GG, JJ, NN, WW. Black: B, E, F, G, P, S, U, W, X, AA, DD, EE, KK, TT, UU, XX. Brass: D, H, K, Q, R, T, V, Y, Z, BB, CC, HH, LL, MM, PP, QQ, RR, SS. Flat (countersunk) heads: G, M, CC, DD, UU.",
+  "kind": "figure"
+ },
+ "/static/images/parts/a5f5ff97c22b.gif": {
+  "alt": "Standby battery connector on the system board with the negative (-) and positive (+) pins marked",
+  "kind": "figure"
+ },
+ "/static/images/parts/a67329e1f62a.gif": {
+  "alt": "Battery pack with its (+), (T) thermal-detection and (-) terminals labelled for voltage measurement",
+  "kind": "figure"
+ },
+ "/static/images/parts/a774db1fbbb7.gif": {
+  "alt": "Removing the rear connector door: remove the centre latch (1), then flex the door off (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/a7dee487b711.gif": {
+  "alt": "Diskette drive removal: release the removal strap (1), then pull the drive straight out with both hands (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/aa1064af915c.gif": {
+  "alt": "Status indicators 1 to 7 above the keyboard with their symbols (battery, drive access, numeric lock, caps lock, scroll lock, suspend, power on); indicators 1 and 6 are repeated on the outside of the case",
+  "kind": "figure"
+ },
+ "/static/images/parts/aa3df72fd56e.gif": {
+  "alt": "Exploded view of the LCD unit with numbered callouts 1 to 8 matching its parts list",
+  "kind": "figure"
+ },
+ "/static/images/parts/aaa6cf5d7b62.gif": {
+  "alt": "Rear view: open the rear connector door (1) and remove the base cover screws (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/aab83ffb691b.gif": {
+  "alt": "Bottom view of the system board (HDD model) with the card connectors, hard disk connectors and speaker numbered 1 to 6",
+  "kind": "figure"
+ },
+ "/static/images/parts/ab9ee8e8716c.gif": {
+  "alt": "Removing the standby battery (2), IC DRAM card (3) and backup battery (4); the inset shows a battery connector being pulled with the connector extractor",
+  "kind": "figure"
+ },
+ "/static/images/parts/abb925dbf8eb.gif": {
+  "alt": "Exploded view of the ThinkPad 755C and 755Cs with parts numbered 1 to 34 for the FRU part-number list",
+  "kind": "figure"
+ },
+ "/static/images/parts/ada45245e505.gif": {
+  "alt": "Removing the four screws (5) from the hard disk drive bracket and sliding the drive out of it (6)",
+  "kind": "figure"
+ },
+ "/static/images/parts/ae4fca21ce86.gif": {
+  "alt": "Locations of status indicators 1 to 7 above the keyboard, each with its symbol; an inset shows the battery (1) and suspend (2) indicators also visible with the lid closed",
+  "kind": "figure"
+ },
+ "/static/images/parts/aeee1bfe7344.gif": {
+  "alt": "LCD assembly removal, steps 1 to 8, with insets of the LCD connector for models 370C, 750C, 750Cs, 755C, 755Cs, 750 and 750P; on the 755C a screw holds two flexible cables, and the LCD shown has no contrast control (P/N 84G4337)",
+  "kind": "figure"
+ },
+ "/static/images/parts/afc338033446.gif": {
+  "alt": "AC Adapter cable plug with pin 1 (centre) and pin 2 (outer) labelled for measuring the output voltage",
+  "kind": "figure"
+ },
+ "/static/images/parts/afea44bb0bd5.gif": {
+  "alt": "Test menu with All, All Loop and Restart icons above icons for each device to test: planar, memory, keyboard, mouse, video, FDD, parallel, serial, digitizer, LED, PCIC and slots 1 to 3",
+  "kind": "figure"
+ },
+ "/static/images/parts/b0003440f006.gif": {
+  "alt": "Processor card removal with the system board upside down: screws 4 and 5, lifting area 3 and bracket 6",
+  "kind": "figure"
+ },
+ "/static/images/parts/b187cd3d46c2.gif": {
+  "alt": "Battery pack showing its terminals, with terminal 1 (+), 3 (T) and 4 (-) labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/b19e046d4b15.gif": {
+  "alt": "End of the rechargeable battery with terminals 1 (+), 2 (T) and 3 (-) labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/b1a3b273c2b1.gif": {
+  "alt": "Infrared port",
+  "kind": "icon"
+ },
+ "/static/images/parts/b1f0d23ea0e5.gif": {
+  "alt": "Exploded view of the ThinkPad 720 and 720C with numbered callouts 1 to 26 matching the parts listing",
+  "kind": "figure"
+ },
+ "/static/images/parts/b27955a2a0ce.gif": {
+  "alt": "Location of the power-on password connector (1) inside the computer",
+  "kind": "figure"
+ },
+ "/static/images/parts/b36d6cbef568.gif": {
+  "alt": "MultiPort II rear view with callouts 1 to 9 for the release lever and the external ports",
+  "kind": "figure"
+ },
+ "/static/images/parts/b3a33624af4c.gif": {
+  "alt": "Models 380/385: removing the blank bezel or FDD bezel and the diskette drive from the bracket (callouts 9 to 14), with insets of the bezel latch and the rear cable connector",
+  "kind": "figure"
+ },
+ "/static/images/parts/b3a7cdfa8573.gif": {
+  "alt": "Exploded view of the ThinkPad 760XD system unit with numbered callouts 1 to 44 matching its parts listing",
+  "kind": "figure"
+ },
+ "/static/images/parts/b5864e5e0b97.gif": {
+  "alt": "Rechargeable battery terminals in the computer, with terminal 1 (+) and terminal 2 (-) labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/b5ff74cea1ad.gif": {
+  "alt": "Removing the interface cable assembly (1), then the hinges (screws 2, lift out 3), with an inset showing how to remove the hinge covers",
+  "kind": "figure"
+ },
+ "/static/images/parts/b7fbb126c36f.gif": {
+  "alt": "ThinkPad 720 and 720C system board, rear side, with connectors and interfaces 12 to 16 marked",
+  "kind": "figure"
+ },
+ "/static/images/parts/b8553d36c883.gif": {
+  "alt": "Suspend mode indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/b85ea0df5686.gif": {
+  "alt": "Rear view of the ThinkPad 760 and a close-up of its rear connector panel, with numbered callouts 1 to 17 for the doors, ports, jacks and power switch",
+  "kind": "figure"
+ },
+ "/static/images/parts/b96108ebedc2.gif": {
+  "alt": "Underside of the computer: remove the long base cover screw (1) and the four short screws (2), then press down at the point shown (3)",
+  "kind": "figure"
+ },
+ "/static/images/parts/b9734536240a.gif": {
+  "alt": "Top view of the system board with connectors and switches numbered 1 to 18",
+  "kind": "figure"
+ },
+ "/static/images/parts/ba337040dda3.gif": {
+  "alt": "Removing the information panel, steps 5 to 8: lifting off the keyboard, removing a 4 mm screw and prying out the panel; a note says to attach the model number label as shown when replacing",
+  "kind": "figure"
+ },
+ "/static/images/parts/bb27a3a605be.gif": {
+  "alt": "DC/DC card top view for models 370C, 750x and 755x, with the external power jack (1) and battery pack terminal (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/bceb0bc761f2.gif": {
+  "alt": "LCD panel in the rear cover showing the two screws (1) to remove",
+  "kind": "figure"
+ },
+ "/static/images/parts/bd493c99769a.gif": {
+  "alt": "Num Lock indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/bd8839c56353.gif": {
+  "alt": "Lifting off the LCD front cover (7), freeing the microphone cable (8) and removing the slide knob from the front cover (9)",
+  "kind": "figure"
+ },
+ "/static/images/parts/bda9658432ba.gif": {
+  "alt": "Voltage converter, rear side, with the standby battery connector (4) and suspend/resume switch (5) marked",
+  "kind": "figure"
+ },
+ "/static/images/parts/be4252180235.gif": {
+  "alt": "Flash update from diskette",
+  "kind": "icon"
+ },
+ "/static/images/parts/bee1d9ab8adf.gif": {
+  "alt": "Underside of the computer: remove the screw (1) and the DIMM cover (2), then lever out the backup battery (3), shown in a magnified inset",
+  "kind": "figure"
+ },
+ "/static/images/parts/bf6f83a35987.gif": {
+  "alt": "Battery pack connector with terminals 2 (+), 5 (T) and 6 (−) labelled for voltage measurement",
+  "kind": "figure"
+ },
+ "/static/images/parts/bf9e7b0cd200.gif": {
+  "alt": "System board locations for the ThinkPad 300, with connectors numbered 1 to 18",
+  "kind": "figure"
+ },
+ "/static/images/parts/c0aa112aeb61.gif": {
+  "alt": "Caps Lock indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/c1456ae6095d.gif": {
+  "alt": "Exploded view of the ThinkPad 710T tablet with its parts numbered 1 to 21",
+  "kind": "figure"
+ },
+ "/static/images/parts/c1e6326b19d0.gif": {
+  "alt": "Battery pack with the positive (+), negative (-) and T contacts marked for measuring the voltage",
+  "kind": "figure"
+ },
+ "/static/images/parts/c313020f3021.gif": {
+  "alt": "MultiPort II front view with callout 1 marking the port connector",
+  "kind": "figure"
+ },
+ "/static/images/parts/c358b6d079f0.gif": {
+  "alt": "Rear view of the ThinkPad 365 with the rear door open; callouts 1 to 15 identify the connectors, jacks and switches",
+  "kind": "figure"
+ },
+ "/static/images/parts/c3a76448af49.gif": {
+  "alt": "Jumper installed on the 8-pin password-override connector (J12) on the system board, as used to erase the power-on password",
+  "kind": "figure"
+ },
+ "/static/images/parts/c3b9db2e41a2.gif": {
+  "alt": "Location of the power-on password connector (1) for the jumper, shown in an enlarged inset",
+  "kind": "figure"
+ },
+ "/static/images/parts/c4efa00f365f.gif": {
+  "alt": "LAN controller indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/c5a03028a424.gif": {
+  "alt": "Removing the interface cable assembly (1) and the hinges (2), with insets showing how to position the cable ends when replacing and how to remove the hinge covers",
+  "kind": "figure"
+ },
+ "/static/images/parts/c5b67e1bd0e5.gif": {
+  "alt": "Memory",
+  "kind": "icon"
+ },
+ "/static/images/parts/c65869a16175.gif": {
+  "alt": "Speaker indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/c79f9f46c60c.gif": {
+  "alt": "Up switch",
+  "kind": "icon"
+ },
+ "/static/images/parts/c81e1ea45671.gif": {
+  "alt": "Serial port",
+  "kind": "icon"
+ },
+ "/static/images/parts/c83d2b116460.gif": {
+  "alt": "Backup battery and its connector, with the + and - pins and the red and black wires labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/ca462b01ffe2.gif": {
+  "alt": "Exploded view of the ThinkPad 355x/360x with parts numbered 1 to 35 for the FRU part-number list",
+  "kind": "figure"
+ },
+ "/static/images/parts/caf7939d653b.gif": {
+  "alt": "Exploded view of the ThinkPad 700 LCD assembly and its connection to the system unit, with numbered callouts 2 to 8",
+  "kind": "figure"
+ },
+ "/static/images/parts/cb582154200e.gif": {
+  "alt": "Corner of the LCD unit ASM P/N 29H9029, showing where its brightness control slide knob is located",
+  "kind": "figure"
+ },
+ "/static/images/parts/cbc446d52a8b.gif": {
+  "alt": "Exploded view of the ThinkPad 390X system unit with callouts 1 to 31 matching the parts list",
+  "kind": "figure"
+ },
+ "/static/images/parts/cc2b6c14d43b.gif": {
+  "alt": "Power switch assembly detail: the power switch spring (12), slide (13) and clip (14), shown apart and installed",
+  "kind": "figure"
+ },
+ "/static/images/parts/cd3e8bde2325.gif": {
+  "alt": "Standby mode indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/d204defa948d.gif": {
+  "alt": "Exploded view of the ThinkPad 750x with parts numbered 1 to 32 for the FRU part-number list",
+  "kind": "figure"
+ },
+ "/static/images/parts/d304e800318c.gif": {
+  "alt": "Removing the CD-ROM drive: releasing and raising the keyboard (steps 1 to 4), then lifting the drive straight out (5); inset A shows the security latch",
+  "kind": "figure"
+ },
+ "/static/images/parts/d444b40a6d9e.gif": {
+  "alt": "Rear of the computer with the display closed, showing the hinge screws at each rear corner to remove; an inset magnifies one pair",
+  "kind": "figure"
+ },
+ "/static/images/parts/d48e1ab697dc.gif": {
+  "alt": "Removing the CD-ROM drive: lift off the small cover (1), remove the two screws (2) and slide the drive out to the side (3)",
+  "kind": "figure"
+ },
+ "/static/images/parts/d6260db05f95.gif": {
+  "alt": "DIMM adapter with two DIMMs installed; insets show the locks at each end of a socket",
+  "kind": "figure"
+ },
+ "/static/images/parts/d6a3a2951c11.gif": {
+  "alt": "Backup battery in its holder with its cable connector, with the (+) and (-) pins and the red and black wires labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/d724089ee014.gif": {
+  "alt": "Indicator card with the resume/suspend switch, power switch and system board interface numbered 1 to 3",
+  "kind": "figure"
+ },
+ "/static/images/parts/d742168d93d7.gif": {
+  "alt": "Rear view of the computer with the connectors and controls numbered 1 to 12",
+  "kind": "figure"
+ },
+ "/static/images/parts/d77063181a3c.gif": {
+  "alt": "Exploded view of the ThinkPad 760XL system unit with numbered callouts 1 to 44 matching its parts listing",
+  "kind": "figure"
+ },
+ "/static/images/parts/d775a09ebc46.gif": {
+  "alt": "Rear view of the closed computer with callouts 1 to 12; an inset magnifies the rear connector panel (1 to 5)",
+  "kind": "figure"
+ },
+ "/static/images/parts/d78e31828852.gif": {
+  "alt": "Num Lock indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/d850e8073b0a.gif": {
+  "alt": "Removing the IC DRAM card from its slot with the eject tape (step 1)",
+  "kind": "figure"
+ },
+ "/static/images/parts/d957bb7259ba.gif": {
+  "alt": "Detaching the interface cable assembly from the LCD panel, steps 8 to 10: the tape pieces (8), the two connectors (9) and the cable attachment point (10)",
+  "kind": "figure"
+ },
+ "/static/images/parts/d9f25c66ee28.gif": {
+  "alt": "Battery pack showing the storage switch and terminals 1 (+), 3 (T) and 4 (-)",
+  "kind": "figure"
+ },
+ "/static/images/parts/da74ff5bfe3b.gif": {
+  "alt": "Standby battery connector with pin 1 (red wire) and pin 2 (black wire) labelled",
+  "kind": "figure"
+ },
+ "/static/images/parts/db2a38bd4f92.gif": {
+  "alt": "Step 1: pushing the shaded area (1), lifting the switch cover halfway up (2) and pulling out the switch lever (3), with a close-up inset marking area A",
+  "kind": "figure"
+ },
+ "/static/images/parts/db715ef89f84.gif": {
+  "alt": "Warning",
+  "kind": "icon"
+ },
+ "/static/images/parts/dddf96fc99ab.gif": {
+  "alt": "Battery pack with the negative (-), T and positive (+) contacts marked for measuring the voltage",
+  "kind": "figure"
+ },
+ "/static/images/parts/de03770fd9d6.gif": {
+  "alt": "Removing the LCD assembly, steps 1 and 2: remove the screw and disconnect the LCD cable; insets show the 340CSE and 340 connectors",
+  "kind": "figure"
+ },
+ "/static/images/parts/de1b84277d08.gif": {
+  "alt": "Test menu with All, All Loop and Restart icons above icons for each device to test: planar, memory, keyboard, mouse, video, HDD, FDD, parallel, serial, flash memory, digitizer, LED, PCIC and slots 1 to 3",
+  "kind": "figure"
+ },
+ "/static/images/parts/de72f398a89d.gif": {
+  "alt": "Diskette drive in-use indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/deb7280d4c9d.gif": {
+  "alt": "Replacing the foot: rotate it as the arrow shows to press the second pivot pin into its hinge in the cover base",
+  "kind": "figure"
+ },
+ "/static/images/parts/df426534227d.gif": {
+  "alt": "Battery status indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/df4c139cfd02.gif": {
+  "alt": "AC Adapter cable plug with pin 1 (centre) and pin 2 (outer) labelled for measuring the output voltage",
+  "kind": "figure"
+ },
+ "/static/images/parts/e166b725f727.gif": {
+  "alt": "Battery pack with its four end terminals numbered 1 to 4 for voltage measurement",
+  "kind": "figure"
+ },
+ "/static/images/parts/e1ac74894054.gif": {
+  "alt": "LCD panel in the rear cover showing the two screws (1) to remove",
+  "kind": "figure"
+ },
+ "/static/images/parts/e2040af38657.gif": {
+  "alt": "ThinkPad 720 and 720C system board, front side, with connectors and interfaces 1 to 11 marked",
+  "kind": "figure"
+ },
+ "/static/images/parts/e212eca0a2ff.gif": {
+  "alt": "Start",
+  "kind": "icon"
+ },
+ "/static/images/parts/e455584fc64f.gif": {
+  "alt": "Exploded view of the computer with parts numbered 1 to 18",
+  "kind": "figure"
+ },
+ "/static/images/parts/e541b1314549.gif": {
+  "alt": "Callout 2",
+  "kind": "icon"
+ },
+ "/static/images/parts/e56deb31dbe3.gif": {
+  "alt": "Logic card to plastic: after the screw head touches the card, turn the screw 180 degrees more",
+  "kind": "figure"
+ },
+ "/static/images/parts/e576e0e36c52.gif": {
+  "alt": "Port replicator indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/e63978ab4905.gif": {
+  "alt": "Right side of the computer with callouts 1 to 4 for the battery pack, hard disk drive, PCMCIA access port and Kensington lock slot",
+  "kind": "figure"
+ },
+ "/static/images/parts/e6939fb20ca8.gif": {
+  "alt": "Lifting the memory board out of the computer with the keyboard raised",
+  "kind": "figure"
+ },
+ "/static/images/parts/e6ec94702679.gif": {
+  "alt": "Replacing the microphone and sleeve at the right hinge: arrows show the backlight cables threaded through the sleeve and the microphone block pushed into place beside the LCD",
+  "kind": "figure"
+ },
+ "/static/images/parts/e822f4219ced.gif": {
+  "alt": "Battery pack with its terminals labelled 1 (+), 2 (T) and 3 (-)",
+  "kind": "figure"
+ },
+ "/static/images/parts/e82cbf8e339b.gif": {
+  "alt": "Screw locations 1a to 1e on the speaker shield and system board, including the spacer at 1d",
+  "kind": "figure"
+ },
+ "/static/images/parts/e8887b496993.gif": {
+  "alt": "Power switch",
+  "kind": "icon"
+ },
+ "/static/images/parts/e89ad35b5878.gif": {
+  "alt": "Removing the sound card assembly in steps 1 to 3, with the microphone (A), speaker (B) and sound card (C) cable connections marked",
+  "kind": "figure"
+ },
+ "/static/images/parts/e8b35a2cb582.gif": {
+  "alt": "Removing the hard disk drive: open the rear door (1) and remove the screw (2) (rear view), then slide the drive out (3) and lift it from the open computer (4)",
+  "kind": "figure"
+ },
+ "/static/images/parts/eaadb42e9dc7.gif": {
+  "alt": "Exploded view of the ThinkPad 370C with parts numbered 1 to 36 for the FRU part-number list",
+  "kind": "figure"
+ },
+ "/static/images/parts/ec1a31bba5c5.gif": {
+  "alt": "Exploded view of the 12.1-inch SVGA LCD unit (ASM P/N 73H6599) with numbered callouts 1 to 8 matching its parts list",
+  "kind": "figure"
+ },
+ "/static/images/parts/ee2b42fbcfbb.gif": {
+  "alt": "Left side of the computer with callouts 1 to 6 for the power jack, power switch, parallel/diskette drive connector and the three audio jacks",
+  "kind": "figure"
+ },
+ "/static/images/parts/ef5c9cc8ce97.gif": {
+  "alt": "PQA Test Items screen: a checklist of devices (System Board, Memory, Keyboard, Video, ports, drives, Audio and more) with a key help box for Space, Esc, F1, F2 and Enter",
+  "kind": "figure"
+ },
+ "/static/images/parts/efb969fc5dee.gif": {
+  "alt": "Removing the LCD assembly: take out the four screws at the back of the base and unplug the two display cable connectors, shown in an inset",
+  "kind": "figure"
+ },
+ "/static/images/parts/f06ca0a4c655.gif": {
+  "alt": "Removing the upper shield (step 14): two 6 mm screws on top and two 4 mm flathead screws at the side, then lifting the shield off",
+  "kind": "figure"
+ },
+ "/static/images/parts/f0f14e107ef1.gif": {
+  "alt": "Removing the indicator card (step 1), with an inset detail of the right-hand hinge area",
+  "kind": "figure"
+ },
+ "/static/images/parts/f1a24cb1ed2a.gif": {
+  "alt": "ESD warning",
+  "kind": "icon"
+ },
+ "/static/images/parts/f1a672f18c86.gif": {
+  "alt": "Battery pack with its connector terminals numbered 1 to 6 for voltage measurement",
+  "kind": "figure"
+ },
+ "/static/images/parts/f1eb3a703a80.gif": {
+  "alt": "PQA Auto Test screen prompting for TEST COUNT VALUE (1...999), set to 1",
+  "kind": "figure"
+ },
+ "/static/images/parts/f227576695fb.gif": {
+  "alt": "Removing the battery pack, step 2: lift the battery pack out of the underside of the computer",
+  "kind": "figure"
+ },
+ "/static/images/parts/f52d7cf0334e.gif": {
+  "alt": "Modem indicator",
+  "kind": "icon"
+ },
+ "/static/images/parts/f557783ee28e.gif": {
+  "alt": "Display",
+  "kind": "icon"
+ },
+ "/static/images/parts/f6bbaae0a677.gif": {
+  "alt": "Warning",
+  "kind": "icon"
+ },
+ "/static/images/parts/f700e5ef7b52.gif": {
+  "alt": "Outline of the bottom system board (bottom view) with callouts 1 to 9, including the SO-DIMM connector, RTC battery and power-on password bypass pads",
+  "kind": "figure"
+ },
+ "/static/images/parts/f795389e09a6.gif": {
+  "alt": "LCD assembly removal, steps 1 to 8, with insets of the LCD connector for models 355Cs/360Cs, 355/360, 360P and 355C/360C",
+  "kind": "figure"
+ },
+ "/static/images/parts/f79e962dee8c.gif": {
+  "alt": "Keyboard raised on the open computer to reach the battery pack, which is removed with the two moves shown by arrows 1 and 2",
+  "kind": "figure"
+ },
+ "/static/images/parts/f98f527113c5.gif": {
+  "alt": "Interposer card front view with connectors numbered 1 to 9",
+  "kind": "figure"
+ },
+ "/static/images/parts/fa7b479b6117.gif": {
+  "alt": "Callout 3",
+  "kind": "icon"
+ },
+ "/static/images/parts/fb1c5c06ecba.gif": {
+  "alt": "Symptoms",
+  "kind": "icon"
+ },
+ "/static/images/parts/fb6bbba1a59d.gif": {
+  "alt": "ThinkPad 701C/701CS disassembly overview in three exploded figures, with step callouts 1 to 34 and screw codes BA to BL",
+  "kind": "figure"
+ },
+ "/static/images/parts/fb8a5d013d7d.gif": {
+  "alt": "Removing the palm rest, steps 1 to 5: with the keyboard right-side up, removing the 4 mm and 5 mm flathead screws, then turning it upside down, releasing the two latches and lifting off the palm rest",
+  "kind": "figure"
+ },
+ "/static/images/parts/fb94d5838843.gif": {
+  "alt": "Battery pack terminals numbered 1 to 5; the voltage is measured between terminal 1 (+) and terminal 5 (-)",
+  "kind": "figure"
+ },
+ "/static/images/parts/fc13c6edd483.gif": {
+  "alt": "Removing the diskette drive bezel: insert a coin between the bezel and the computer (1) and push the bezel from the bottom (2)",
+  "kind": "figure"
+ },
+ "/static/images/parts/fca3e85c1fd3.gif": {
+  "alt": "Diagnostics screen of device icons showing an error: a large X beside SystemBoard with DEV 001, FRU 02 and ERR 0010 below it, while Memory shows OK",
+  "kind": "figure"
+ },
+ "/static/images/parts/fe7e12d426da.gif": {
+  "alt": "Lifting the processor card with its heat sink straight up out of its socket on the system board",
+  "kind": "figure"
+ },
+ "/static/images/parts/ffdfe30c8341.gif": {
+  "alt": "DC output plug with pin 1 (centre) and pin 2 (outer sleeve) labelled for measuring the output voltage",
+  "kind": "figure"
+ }
+}

@@ -11,16 +11,16 @@
     "twbook.pdf"
   ],
   "2603": [
+    "tpvol1.pdf",
     "tpvol2.pdf",
     "tpvol3.pdf",
     "vol4hmm.pdf",
-    "tpvol1.pdf",
     "Thinkpad_Online_Reference.pdf",
     "twbook.pdf"
   ],
   "2604": [
-    "tpvol2.pdf",
     "tpvol1.pdf",
+    "tpvol2.pdf",
     "Thinkpad_Online_Reference.pdf"
   ],
   "2609": [
@@ -32,10 +32,10 @@
     "Thinkpad_Online_Reference.pdf"
   ],
   "2615": [
+    "tpvol1.pdf",
     "tpvol2.pdf",
     "tpvol3.pdf",
     "vol4hmm.pdf",
-    "tpvol1.pdf",
     "ibm-thinkpad300notebook.pdf",
     "Thinkpad_Online_Reference.pdf"
   ],
@@ -82,9 +82,9 @@
     "twbook.pdf"
   ],
   "8543": [
+    "tpvol1.pdf",
     "ibm-ps2modell40sx.pdf",
-    "ibmps2modl40sx.pdf",
-    "tpvol1.pdf"
+    "ibmps2modl40sx.pdf"
   ],
   "8551": [
     "tpvol1.pdf"
@@ -96,9 +96,9 @@
     "tpvol2.pdf",
     "tpvol3.pdf",
     "vol4hmm.pdf",
+    "tpvol1.pdf",
     "Thinkpad_Online_Reference.pdf",
-    "twbook.pdf",
-    "tpvol1.pdf"
+    "twbook.pdf"
   ],
   "9546": [
     "tpvol3.pdf",
@@ -118,8 +118,8 @@
     "tpvol2.pdf",
     "tpvol3.pdf",
     "vol4hmm.pdf",
+    "tpvol1.pdf",
     "ibm-thinkpad700xps2.pdf",
-    "Thinkpad_Online_Reference.pdf",
-    "tpvol1.pdf"
+    "Thinkpad_Online_Reference.pdf"
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "mt":"2619","model":"ThinkPad 355","year":1994,"units":"mm","page":"/parts/2619",
+  "configurations":[{"id":"355c","label":"ThinkPad 355C (8.4-inch TFT)"},{"id":"355","label":"ThinkPad 355","panel":[9.5,"mono"],"closed":43},{"id":"355cs","label":"ThinkPad 355Cs","panel":[9.5,"dstn"],"closed":51}],
+  "confidence":{"chassis":"estimated-from-shared-355-and-360-case","featurePlacement":"service-drawings"},
+  "chassis":{"width":297,"depth":211,"height":31,"cornerRadius":4},
+  "lid":{"thickness":17,"panelInset":14,"defaultAngle":108,"features":[{"id":"slider","label":"Brightness control","type":"slider","u":0.951,"v":0.205,"options":{"height":30},"placement":"drawing","section":"locations-2"}]},
+  "exterior":{"keys":"classic","keyWidth":280,"point":"stick","buttons":"lip","palm":15,"panel":[8.4,"tft"],"topShare":0.38,"bezelBadge":[0.90,0.81],"section":"locations-2","drives":[["diskette","front",0.24]]},
+  "features":[
+    {"id":"status","label":"Status indicator between the hinges","type":"indicator-bank","face":"top","u":0.5,"v":0.050,"options":{"width":158,"height":10,"depth":13},"placement":"drawing","section":"locations-2"},
+    {"id":"pc-card","label":"PC Card slots","type":"pcmcia-slot","face":"right","u":0.63,"v":0.53,"options":{"count":2},"placement":"drawing","section":"locations-2"},
+    {"id":"input","label":"External input device connector","type":"port-round","face":"right","u":0.935,"v":0.52,"placement":"drawing","section":"locations-2"},
+    {"id":"release-l","label":"Left LCD and keyboard latch","type":"latch","face":"left","u":0.95,"v":0.68,"placement":"drawing","section":"locations-2"},
+    {"id":"release-r","label":"Right LCD and keyboard latch","type":"latch","face":"right","u":0.05,"v":0.68,"placement":"drawing","section":"locations-2"}
+  ],
+  "featureGroups":[
+    {"variants":["355","355cs"],"lidFeatures":[{"id":"contrast","label":"Contrast control","type":"slider","u":0.951,"v":0.405,"options":{"height":30},"placement":"drawing","section":"locations-2"}]}
+  ],
+  "sources":[
+    {"kind":"drawing","ref":"/parts/2619#locations-2","note":"Front view explicitly includes 355x: screen, controls and diskette drive."},
+    {"kind":"drawing","ref":"/parts/2619#thinkpad-355x-360x-fru-p-n","note":"Exploded 355/360 case with different LCD and hinge parts for the 355, 355C and 355Cs."},
+    {"kind":"drawing","ref":"/parts/2619#system-rear-view-all-models","note":"The shared rear view explicitly excludes the expansion connector on the 355x; the diagram does not establish audio jacks on every model."},
+    {"kind":"pdf","ref":"/static/pdf/tpvol2.pdf#page=255","note":"The indicator module fastens to the system unit; it does not move with the display."}
+  ]
+}

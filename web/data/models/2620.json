@@ -1,0 +1,39 @@
+{
+  "mt":"2620","model":"ThinkPad 360","year":1994,"units":"mm","page":"/parts/2620",
+  "configurations":[
+    {"id":"360pe","label":"ThinkPad 360PE (pen convertible)","panel":[9.5,"dstn"],"closed":53,"exterior":{"penFrame":true}},
+    {"id":"360","label":"ThinkPad 360","panel":[9.5,"mono"],"closed":43},
+    {"id":"360c","label":"ThinkPad 360C","panel":[8.4,"tft"],"closed":48},
+    {"id":"360cs","label":"ThinkPad 360Cs"},
+    {"id":"360p","label":"ThinkPad 360P (pen convertible)","closed":53,"exterior":{"penFrame":true}},
+    {"id":"360ce","label":"ThinkPad 360CE","panel":[8.4,"tft"],"closed":48},
+    {"id":"360cse","label":"ThinkPad 360CSE"}
+  ],
+  "confidence":{"chassis":"published-envelope","featurePlacement":"service-drawings"},
+  "chassis":{"width":297,"depth":211,"height":32,"cornerRadius":4},
+  "lid":{"thickness":19,"panelInset":14,"defaultAngle":110,"features":[{"id":"brightness","label":"Display brightness control","type":"slider","u":0.95,"v":0.21,"options":{"height":29},"placement":"drawing"}]},
+  "viewDirection":[-0.62,0.77,1.14],
+  "exterior":{"keys":"classic","keyWidth":280,"point":"stick","palm":15,"buttons":"lip","panel":[9.5,"dstn"],"bezelBadge":[0.91,0.82],"section":"locations-2","drives":[["diskette","front",0.21]]},
+  "features":[
+    {"id":"status","label":"Status indicator between the hinges","type":"indicator-bank","face":"top","u":0.5,"v":0.050,"options":{"width":158,"height":10,"depth":13},"placement":"drawing"},
+    {"id":"card","label":"PC Card slots","type":"pcmcia-slot","face":"right","u":0.63,"v":0.5,"options":{"count":2},"placement":"drawing"},
+    {"id":"input","label":"External input device connector","type":"port-round","face":"right","u":0.935,"v":0.51,"placement":"drawing"},
+    {"id":"release-l","label":"Left LCD and keyboard latch","type":"latch","face":"left","u":0.95,"v":0.68,"placement":"drawing"},
+    {"id":"release-r","label":"Right LCD and keyboard latch","type":"latch","face":"right","u":0.05,"v":0.68,"placement":"drawing"},
+    {"id":"dock","label":"System expansion connector","type":"port-expansion","face":"rear","u":0.245,"v":0.52,"options":{"width":86},"placement":"drawing","section":"system-rear-view-all-models"}
+  ],
+  "featureGroups":[
+    {"variants":["360cs","360cse","360p","360pe"],"lidFeatures":[{"id":"contrast","label":"Contrast control","type":"slider","u":0.95,"v":0.40,"options":{"height":29},"placement":"drawing"}]},
+    {"variants":["360p","360pe"],"features":[
+      {"id":"battery-door","label":"Battery compartment","type":"door","face":"front","u":0.64,"v":0.41,"options":{"width":54,"height":17},"placement":"drawing","section":"locations-3"},
+      {"id":"hdd-door","label":"Hard disk compartment","type":"door","face":"front","u":0.848,"v":0.41,"options":{"width":64,"height":17},"placement":"drawing","section":"locations-3"}
+    ]}
+  ],
+  "sources":[
+    {"kind":"drawing","ref":"/parts/2620#locations-3","note":"Front view of the 360P/PE: convertible display, outboard pen and separate screen carrier."},
+    {"kind":"drawing","ref":"/parts/2620#locations-2","note":"Conventional and pen versions both have front-lip buttons. The pen figure additionally identifies separate front battery and hard disk compartments. The base 360 has no contrast slider."},
+    {"kind":"pdf","ref":"/static/pdf/tpvol2.pdf#page=255","note":"The indicator assembly stays on the base under the display carrier, including in the pen pose."},
+    {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=14","note":"IBM's panel sizes and case heights; page 16 covers the 360PE."},
+    {"kind":"web","ref":"https://ret.rocks/index.php/thinkpad-2-3-5-6-7-8xx/300-series/360pe","note":"Restored 360P and 360PE photographed with the panel released, reversed and folded flat."}
+  ]
+}

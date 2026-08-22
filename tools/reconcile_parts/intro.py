@@ -180,7 +180,7 @@ def build_panel(page: Page, indent: str) -> str:
     routes = build_routes(page)
     inner = indent + "  "
     lines = [f'{indent}<nav class="mt-triage" aria-label="Where to start">']
-    lines.append(f'{inner}<p class="mt-triage-heading">Start Here</p>')
+    lines.append(f'{inner}<h2 class="mt-triage-heading">Start Here</h2>')
 
     if routes:
         lines.append(f'{inner}<ul class="mt-triage-list">')

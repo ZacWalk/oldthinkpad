@@ -1,11 +1,26 @@
 {% extends "base.html" %}
-{% block title %}ThinkPad 240 (MT 2609) – EPRM Service Reference{% endblock %}
+{% block title %}ThinkPad 240 (MT 2609) Service Reference – OldThinkPad{% endblock %}
+{% block meta_description %}
+  <meta name="description" content="ThinkPad 240, 240X and 240Z (MT 2609): specifications, IBM model codes and IBM's battery check. Nothing else is transcribed; see the linked IBM PSREF sheets.">
+{% endblock %}
+{% block og_tags %}
+  <meta property="og:title" content="ThinkPad 240 (MT 2609) Service Reference – OldThinkPad">
+  <meta property="og:description" content="ThinkPad 240, 240X and 240Z (MT 2609): specifications, IBM model codes and IBM's battery check. Nothing else is transcribed; see the linked IBM PSREF sheets.">
+{% endblock %}
 {% block content %}
   {% raw %}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">All machines</a></li>
+        <li aria-current="page">ThinkPad 240 (MT 2609)</li>
+      </ol>
+    </nav>
     <div class="mt-layout">
       <aside class="mt-toc-side" aria-label="Table of contents">
+        <details>
+          <summary class="mt-toc-toggle">On this page</summary>
         <nav class="mt-toc-nav" aria-label="Document contents">
-          <p class="mt-toc-heading">Contents</p>
+          <h2 class="mt-toc-heading">Contents</h2>
           <div class="toc-block">
             <p>Overview</p>
             <ul>
@@ -19,6 +34,7 @@
             </ul>
           </div>
         </nav>
+        </details>
       </aside>
       <div class="mt-doc">
         <header class="mt-header">
@@ -28,36 +44,53 @@
             Machine Type <strong>2609</strong>
             · 1999    · 2 sections
           </p>
-          <p class="mt-blurb">A 1999 ultraportable subnotebook weighing just under 3 lb (about 1.3 kg). Despite the footprint it shipped with a near full-size ThinkPad keyboard and the red TrackPoint.</p>
+          <figure class="mt-model">
+          <div class="mt-turntable" data-mt="2609">
+          <img class="model-render" src="/static/images/models/2609-360.webp"
+          srcset="/static/images/models/2609-360.webp 360w, /static/images/models/2609-720.webp 720w"
+          sizes="(max-width: 650px) 92vw, 440px" width="360" height="240" alt="3D reconstruction of the ThinkPad 240 (three-cell battery)"
+          decoding="async">
+          </div>
+          <div class="mt-orbit-tools" role="group" aria-label="Model controls" hidden>
+          <button type="button" data-view="left" aria-label="Rotate left" title="Rotate left">&#8630;</button>
+          <button type="button" data-view="right" aria-label="Rotate right" title="Rotate right">&#8631;</button>
+          <button type="button" data-view="reset">Reset view</button>
+          </div>
+          <figcaption><strong>ThinkPad 240 (three-cell battery)</strong> · 3D reconstruction
+          <span class="mt-orbit-hint" id="orbit-hint" role="status"></span>
+          <a href="/models?mt=2609">Open full workbench</a>
+          </figcaption>
+          </figure>
+          <p class="mt-blurb">IBM's mini-notebook, launched in 1999: about an inch thick and 3 lb (1.35 kg), with a 10.4-inch screen, a keyboard 95% of full size and no internal diskette or CD-ROM drive. Only the product overview and IBM's battery check are transcribed here. The PSREF sheets listed below give IBM's full specifications; the library has no hardware maintenance manual for this machine.</p>
+          <p class="mt-reference-note">This transcribed historical service reference may contain incomplete captures. The linked original manuals remain authoritative.</p>
           <div class="mt-docs">
             <h2>Related Documents</h2>
             <ul>
-              <li><a href="/static/pdf/ibm-thenewthinkpad240takenote.pdf" target="_blank" rel="noopener">IBM: The New ThinkPad 240 - Take Note</a></li>
-              <li><a href="/static/pdf/twbook.pdf" target="_blank" rel="noopener">ThinkPad Personal Systems Reference (PSREF) - Withdrawn Systems</a></li>
+              <li><a href="/static/pdf/ibm-thenewthinkpad240takenote.pdf" target="_blank" rel="noopener">“The New ThinkPad 240. Take Note.”</a></li>
+              <li><a href="/static/pdf/twbook.pdf" target="_blank" rel="noopener">IBM ThinkPad Notebooks 1992 to 2001: Withdrawn Models (PSREF)</a></li>
             </ul>
           </div>
         </header>
         <nav class="mt-triage" aria-label="Where to start">
-          <p class="mt-triage-heading">Start Here</p>
+          <h2 class="mt-triage-heading">Start Here</h2>
           <p class="mt-triage-empty">This machine has no service checkout sections on file. The documents listed above are the best starting point.</p>
         </nav>
         <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
-        <article class="doc-section" id="product-overview">
+<article class="doc-section" id="product-overview">
           <h3 class="doc-section-title">
             Product Overview <a class="anchor-link"
           href="#product-overview"
           aria-label="Permalink to Product Overview">#</a>
           </h3>
           <div class="page-body">
-            <p class="custom-intro">
-              3 variants of this machine type, side by side. A cell spanning several columns is shared by those models, so the narrow cells are the differences &mdash; memory type, battery chemistry and panel are what usually change across a range.
-            </p>
+            <p class="custom-intro">Three variants side by side, compiled from a hardware survey and IBM's product records. A value spanning several columns applies to each of those variants; a dash means no source records it.</p>
             <div class="table-scroll">
               <table class="data-table spec-matrix">
+                <caption>Specifications by variant</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Spec</th>
+                    <th scope="col">Specification</th>
                     <th scope="col">ThinkPad 240</th>
                     <th scope="col">ThinkPad 240X</th>
                     <th scope="col">ThinkPad 240Z</th>
@@ -68,35 +101,47 @@
                     <th scope="row">Released</th>
                     <td>June 1999</td>
                     <td>June 2000</td>
-                    <td>2000?</td>
+                    <td>&mdash;</td>
                   </tr>
                   <tr>
                     <th scope="row">Processor</th>
-                    <td>Intel Mobile Celeron @300, 366, or 400MHz</td>
-                    <td>Intel Mobile Celeron @450MHz<br />Intel Mobile Pentium III @500MHz</td>
-                    <td>Intel Mobile Celeron @500MHz<br />Intel Mobile Pentium III @600MHz</td>
+                    <td>Intel Mobile Celeron, 300, 366 or 400 MHz (soldered BGA package)</td>
+                    <td><ul><li>Intel Mobile Celeron, 450 MHz</li><li>Intel Mobile Pentium III, 500 MHz</li></ul></td>
+                    <td><ul><li>Intel Mobile Celeron, 500 MHz</li><li>Intel Mobile Pentium III, 600 MHz</li></ul></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Chipset</th>
+                    <td>Intel 440DX</td>
+                    <td>Intel 440MX</td>
+                    <td>&mdash;</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bus</th>
+                    <td colspan="2"><ul><li>PCI bus</li><li>ISA bus</li></ul></td>
+                    <td>&mdash;</td>
                   </tr>
                   <tr>
                     <th scope="row">Memory</th>
-                    <td colspan="2">Type: PC100 SDRAM, 1 slot<br />Standard: 64MB<br />Maximum: 192MB</td>
-                    <td>Type: PC100 SDRAM, 1 slot<br />Standard: 64 or 128MB</td>
+                    <td>Standard 64 MB soldered; maximum 192 MB; SDRAM (66 MHz), 1 × 144-pin SO-DIMM slot</td>
+                    <td>Standard 64 MB soldered; maximum 192 MB; PC100 SDRAM, 1 × 144-pin SO-DIMM slot</td>
+                    <td>Standard 64 or 128 MB; PC100 SDRAM, 1 slot</td>
                   </tr>
                   <tr>
                     <th scope="row">Storage</th>
-                    <td>2.5" IDE<br />Standard: 6.4 or 12GB</td>
-                    <td>2.5" IDE<br />Standard: 6 or 12GB</td>
-                    <td>2.5" IDE<br />Standard: 10 or 20GB</td>
+                    <td>2.5" IDE: 6.4 or 12 GB</td>
+                    <td>2.5" IDE: 6 or 12 GB</td>
+                    <td>2.5" IDE: 10 or 20 GB</td>
                   </tr>
                   <tr>
                     <th scope="row">Display</th>
-                    <td colspan="2">10.4" Active Matrix LCD @800x600</td>
-                    <td>10.4" Active Matrix LCD @800x600<br />10.4" Active Matrix LCD @1024x768</td>
+                    <td colspan="2">10.4" active matrix, 800 × 600</td>
+                    <td><ul><li>10.4" active matrix, 800 × 600</li><li>10.4" active matrix, 1024 × 768</li></ul></td>
                   </tr>
                   <tr>
                     <th scope="row">Graphics</th>
-                    <td>NeoMagic MagicGraph 128XD (NM2160)<br />VRAM: 2MB</td>
-                    <td>Silicon Motion LynxEM+ (SM712)<br />VRAM: 2MB</td>
-                    <td>Silicon Motion LynxEM+ (SM712)<br />Silicon Motion LynxEM4+ (SM712)<br />VRAM: 2 or 4MB</td>
+                    <td>NeoMagic MagicGraph 128XD (NM2160), 2 MB video memory</td>
+                    <td>Silicon Motion LynxEM+ (SM712), 2 MB video memory</td>
+                    <td>Silicon Motion LynxEM+ or LynxEM4+ (SM712), 2 or 4 MB video memory</td>
                   </tr>
                   <tr>
                     <th scope="row">Audio</th>
@@ -106,25 +151,25 @@
                   </tr>
                   <tr>
                     <th scope="row">Main battery</th>
-                    <td>Lithium Ion (3 cell)</td>
-                    <td>Lithium Ion (3 or 6 cell)</td>
+                    <td>Lithium-ion (3-cell, 6-cell optional)</td>
+                    <td>Lithium-ion (3- or 6-cell)</td>
                     <td>&mdash;</td>
                   </tr>
                   <tr>
                     <th scope="row">CMOS battery</th>
-                    <td colspan="3" class="spec-common">Soldered Lithium Cell</td>
+                    <td colspan="3" class="spec-common">Soldered lithium cell</td>
                   </tr>
                   <tr>
-                    <th scope="row">Power supply</th>
-                    <td colspan="3" class="spec-common">Barrel Jack</td>
+                    <th scope="row">Power connector</th>
+                    <td colspan="3" class="spec-common">Barrel jack</td>
                   </tr>
                   <tr>
                     <th scope="row">Media drives</th>
-                    <td colspan="3" class="spec-common">None, external only</td>
+                    <td colspan="3" class="spec-common">None; external drives only</td>
                   </tr>
                   <tr>
-                    <th scope="row">PC Cards</th>
-                    <td colspan="2">1x PCMCIA/CardBus Slot</td>
+                    <th scope="row">PC Card slots</th>
+                    <td colspan="2">1 × CardBus (Type II)</td>
                     <td>&mdash;</td>
                   </tr>
                   <tr>
@@ -134,7 +179,7 @@
                   </tr>
                   <tr>
                     <th scope="row">Ports</th>
-                    <td colspan="2">1x Parallel<br />1x Serial<br />1x VGA Out<br />1x USB 1.x<br />1x Mic In<br />1x Headphone Out</td>
+                    <td colspan="2"><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>USB 1.x</li><li>External floppy connector</li><li>Microphone in</li><li>Line in</li><li>Headphone out</li><li>Infrared</li></ul></td>
                     <td>&mdash;</td>
                   </tr>
                   <tr>
@@ -150,22 +195,20 @@
             </div>
             <details class="model-codes">
               <summary>IBM model codes &mdash; 83 models of machine type 2609</summary>
-              <table class="data-table">
-                <thead>
-                  <tr><th scope="col">Variant</th><th scope="col">Model codes</th></tr>
-                </thead>
-                <tbody>
-                  <tr><th scope="row">ThinkPad 240</th><td>2609-15J, 2609-21A, 2609-21C, 2609-21F, 2609-21G, 2609-21H, 2609-21J, 2609-21K, 2609-21M, 2609-21T, 2609-21U, 2609-25J, 2609-31F, 2609-31H, 2609-31J, 2609-31K, 2609-31T, 2609-31U, 2609-35J, 2609-41A, 2609-41C, 2609-41F, 2609-41G, 2609-41H, 2609-41J, 2609-41K, 2609-41M, 2609-41P, 2609-41S, 2609-41T, 2609-41U, 2609-41X</td></tr>
-                  <tr><th scope="row">ThinkPad 240X</th><td>2609-51A, 2609-51C, 2609-51F, 2609-51H, 2609-51J, 2609-51K, 2609-51M, 2609-51P, 2609-51S, 2609-51T, 2609-51U, 2609-51X, 2609-52A, 2609-52C, 2609-52F, 2609-52H, 2609-52J, 2609-52K, 2609-52M, 2609-52P, 2609-52S, 2609-52T, 2609-52U, 2609-52X, 2609-53J, 2609-61A, 2609-61C, 2609-61F, 2609-61G, 2609-61H, 2609-61J, 2609-61K, 2609-61M, 2609-61P, 2609-61S, 2609-61T, 2609-61U, 2609-61X, 2609-62A, 2609-62C, 2609-62F, 2609-62G, 2609-62H, 2609-62J, 2609-62K, 2609-62M, 2609-62P, 2609-62S, 2609-62T, 2609-62U, 2609-62X</td></tr>
-                </tbody>
-              </table>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr><th scope="col">Variant</th><th scope="col">Model codes</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">ThinkPad 240</th><td>2609-15J, 2609-21A, 2609-21C, 2609-21F, 2609-21G, 2609-21H, 2609-21J, 2609-21K, 2609-21M, 2609-21T, 2609-21U, 2609-25J, 2609-31F, 2609-31H, 2609-31J, 2609-31K, 2609-31T, 2609-31U, 2609-35J, 2609-41A, 2609-41C, 2609-41F, 2609-41G, 2609-41H, 2609-41J, 2609-41K, 2609-41M, 2609-41P, 2609-41S, 2609-41T, 2609-41U, 2609-41X</td></tr>
+                    <tr><th scope="row">ThinkPad 240X</th><td>2609-51A, 2609-51C, 2609-51F, 2609-51H, 2609-51J, 2609-51K, 2609-51M, 2609-51P, 2609-51S, 2609-51T, 2609-51U, 2609-51X, 2609-52A, 2609-52C, 2609-52F, 2609-52H, 2609-52J, 2609-52K, 2609-52M, 2609-52P, 2609-52S, 2609-52T, 2609-52U, 2609-52X, 2609-53J, 2609-61A, 2609-61C, 2609-61F, 2609-61G, 2609-61H, 2609-61J, 2609-61K, 2609-61M, 2609-61P, 2609-61S, 2609-61T, 2609-61U, 2609-61X, 2609-62A, 2609-62C, 2609-62F, 2609-62G, 2609-62H, 2609-62J, 2609-62K, 2609-62M, 2609-62P, 2609-62S, 2609-62T, 2609-62U, 2609-62X</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </details>
           </div>
         </article>
-        </section>
-        <section class="doc-group" id="group-overview">
-        </section>
-                <section class="doc-group" id="group-overview">
         </section>
         <section class="doc-group" id="group-power">
 <article class="doc-section" id="checking-the-battery-asm">
@@ -174,35 +217,19 @@
     href="#checking-the-battery-asm"
     aria-label="Permalink to Checking the Battery Asm">#</a>
             </h3>
-            <div class="callouts">
-              <p class="callout">
-                <strong>Note:</strong> Signal lines, not used in these steps, are used for communications
-                 between the system and the battery.
-              </p>
-            </div>
             <div class="page-body">
-              <p>
-                <strong>Checking the Battery Asm</strong>
-              </p>
               <p>Do the following:</p>
               <ol>
+                <li>Power off the computer</li>
                 <li>
-                  <p>Power off the computer</p>
-                </li>
-                <li>
-                  Remove the battery Asm and measure the voltage between battery terminals <strong>1</strong> (+) and <strong>5</strong> (-).
-                  <p>See the following figure:</p>
+                  <p>Remove the battery Asm and measure the voltage between battery terminals <strong>1</strong> (+) and <strong>5</strong> (-). See the following figure:</p>
                   <p>
-                    <a class="img-full" href="/static/images/parts/fb94d5838843.gif" target="_blank" rel="noopener"><img alt="2609_3" src="/static/images/parts/fb94d5838843.gif" /></a>
+                    <a class="img-full" href="/static/images/parts/fb94d5838843.gif" target="_blank" rel="noopener"><img loading="lazy" decoding="async" alt="Battery pack terminals numbered 1 to 5; the voltage is measured between terminal 1 (+) and terminal 5 (-)" src="/static/images/parts/fb94d5838843.gif" width="192" height="196" /></a>
                   </p>
-                  <p>
-                    <strong>Note:</strong> Signal lines, not used in these steps, are used for communications
-                     between the system and the battery.
-                  </p>
+                  <p class="callout callout-note"><strong>Note:</strong> Signal lines, not used in these steps, are used for communications between the system and the battery.</p>
                   <ul>
-                    <li>If the voltage is less than 10.6V, the battery Asm has been discharged, recharge the battery Asm.</li>
+                    <li>If the voltage is less than 10.6V, the battery Asm has been discharged, recharge the battery Asm. If the voltage is still less than 10.6V, replace the battery.</li>
                   </ul>
-                  <p>If the voltage is still less than 10.6V, replace the battery.</p>
                 </li>
               </ol>
             </div>

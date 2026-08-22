@@ -4,117 +4,189 @@
   "year": 1995,
   "units": "mm",
   "page": "/parts/2630",
+  "configurations": [
+    {"id":"701c","label":"ThinkPad 701C (TrackWrite deployed)"},
+    {"id":"701cs","label":"ThinkPad 701CS","panel":[10.4,"dstn"],"lid":{"bezel":{"left":21,"right":14,"top":18,"bottom":18},"apertureLip":[2.7,1.9]}}
+  ],
+  "viewDirection": [-0.43, 0.66, 1.12],
+  "cutoutPose": {"direction":[0.17,0.54,1.22],"lidAngle":108},
+  "palette": { "case": "#292b2d", "caseSoft": "#333639", "keys": "#343638", "ink": "#edece5",
+    "legendInks": { "#dbca85": "Esc PrtSc ScrLk Pause Insert Home PgUp Delete End PgDn Tab CapsLock Shift Ctrl Enter Backspace ↑ ↓ ← →", "#8fb598": "Alt" } },
   "confidence": {
-    "chassis": "published-vs-measured-unreconciled",
-    "lid": "derived-from-screen-size",
-    "featurePlacement": "estimated"
+    "chassis": "published-and-drawings",
+    "lid": "drawings-and-replica",
+    "featurePlacement": "drawings-and-replica"
   },
   "calibration": {
-    "published": { "width": 245, "depth": 210, "heightClosed": 44 },
+    "published": { "width": 246, "depth": 201, "heightClosed": 43.2 },
+    "source": "/static/pdf/Thinkpad_Online_Reference.pdf#page=33 (701C/701CS: 9.7 x 7.9 x 1.7 in)",
+    "elevations": {
+      "source": "/static/pdf/IBM_ThinkPad_701_HMM.pdf#page=58 (Left and Right Side Views, vector)",
+      "partingLine": 19.7,
+      "hingePin": { "aboveBottom": 21.5, "fromRear": 6.8 },
+      "note": "Measured from the vector side elevations at 0.83 pt/mm. The lid meets the base 19.7 mm above the bottom along the whole length, rising in a chamfer at the rear; the right view's hinge pin sits 21.5 mm up and 6.8 mm in from the rear; over its last 40 mm the lid's right wall is cut away by about 10 mm, and the arc of that cut gives the knuckles a radius of about 9 mm. Jack centres sit 8 to 11 mm up, all within the base."
+    },
     "measuredStl": {
       "source": "tmp/models/ibm_tp701_case_bot.stl (polymatt, Printables 894024, CC BY-NC 4.0)",
       "case_bot": [248.0, 200.0, 32.5],
       "case_top_body": [248.0, 202.6, 20.8],
       "case_top_bezel_c": [248.0, 200.5, 13.2],
-      "case_top_bezel_cs": [248.0, 200.5, 13.2]
+      "case_top_bezel_cs": [248.0, 200.5, 13.2],
+      "walls": "Only the base's rear wall reaches 32.5 mm; its sides and front stand 18 mm. The lid's body and bezel together are 23.1 mm deep, the bezel face 10 mm in from the back, and the screen opening is 212 x 158 mm with borders of 22 mm (left, seen from the front), 14 mm (right) and 8 mm (top).",
+      "keyboard_cover": "240 mm wide: 54 mm deep over its left 150 mm and 39 mm to the right of that, in front of a 12.5 mm rail that breaks at 30-60 mm and 198-216 mm from the left for the lid's knuckles. Its floor opening for the standby battery door is 5-23 mm from the left and 171-189 mm from the rear."
     },
-    "note": "Published and measured disagree on depth (210 vs 200) and stack height. Reconciling these is the Tier A calibration step; values below are provisional."
+    "note": "IBM's figures, the elevations and the replica agree: a 20 mm base under a 23.2 mm lid whose skirt stands 13.2 mm proud of the bezel, 43.2 mm closed. The keyboard and its shelf stand on the base and the closed lid's skirt encloses them."
   },
+  "legends": { "front": "system", "left": "system-2", "right": "system-3", "rear": "system-4" },
   "chassis": {
     "label": "Base cover assembly",
     "width": 247,
-    "depth": 205,
-    "height": 40,
+    "depth": 201,
+    "height": 20,
+    "wellDepth": 0,
     "cornerRadius": 6,
     "bevel": 1.6
   },
   "lid": {
     "label": "LCD assembly",
     "section": "replacing-the-lcd-assembly",
-    "order": 60,
+    "order": 200,
     "width": 247,
-    "height": 197,
-    "thickness": 13,
+    "height": 194.2,
+    "thickness": 23.2,
     "cornerRadius": 5,
-    "hingeDrop": 5,
-    "hingeOffset": 9,
-    "defaultAngle": 105,
-    "bezel": { "left": 18, "right": 18, "top": 12, "bottom": 26 },
-    "screen": { "diagonalIn": 10.4, "aspect": [4, 3], "type": "TFT (701C) / DSTN (701CS)" },
+    "hinge": { "height": 1.5, "inset": 6.8, "recess": 17.8 },
+    "skirt": { "depth": 13.2, "wall": 3, "cuts": [{ "side": "right", "length": 40, "depth": 10 }] },
+    "knuckles": { "radius": 9, "spans": [[30, 63], [198, 216, 6]], "covers": [{"shoulder":17,"split":true},{"shoulder":15}] },
+    "defaultAngle": 118,
+    "maxAngle": 125,
+    "bezel": { "left": 22, "right": 14, "top": 8, "bottom": 27.8 },
+    "apertureLip": [2.1, 1.9],
+    "cornerCaps": [[7,185],[240,185],[7,17],[240,17]],
+    "screen": { "diagonalIn": 10.4, "aspect": [4, 3], "type": "TFT (701C)", "glass": "#434b4c" },
     "variants": {
       "701C": { "meshRef": "ibm_tp701_case_top_bezel_c.stl" },
       "701CS": { "meshRef": "ibm_tp701_case_top_bezel_cs.stl" }
     },
+    "note": "The lid's height runs from the hinge axis to its top edge, and its back reaches over the 6.8 mm behind the axis, chamfered underneath. Except at the knuckles, the hinge end is cut back to 17.8 mm round the axis, so that the shelf's status rail, which stands above the raised shelf, turns inside it; the replica's lid likewise stops short of the hinge except at its knuckles. The real lid opens all the way, to 180 degrees, for the keyboard shelf to come out (step 8); this simplified hinge end would pass into the base beyond about 126 degrees, so the model stops at 125.",
     "features": [
-      { "id": "lcd-latch", "label": "LCD Latch", "type": "latch", "options": { "width": 16, "height": 5 }, "u": 0.5, "v": 0.02 }
+      { "id": "lid-badge", "label": "Outer lid badge", "type": "badge", "face": "back", "u": 0.12, "v": 0.88, "placement": "drawing", "section": "system-4" },
+      { "id": "latch-left", "label": "Latches", "callout": 1, "view": "front", "section": "system", "type": "latch", "options": { "width": 12, "height": 8 }, "face": "top", "u": 0.07, "v": 0.7, "placement": "drawing" },
+      { "id": "latch-right", "label": "Latches", "callout": 1, "view": "front", "section": "system", "type": "latch", "options": { "width": 12, "height": 8 }, "face": "top", "u": 0.93, "v": 0.7, "placement": "drawing" },
+      { "id": "microphone", "label": "Microphone", "section": "replacing-the-microphone-and-sleeve", "type": "vent", "options": { "width": 4.3, "height": 3.5, "slots": 2 }, "u": 0.84, "v": 0.063, "placement": "photo", "note": "Two vertical slots in the flat right-hand hinge foot. The microphone and sleeve come out with the LCD assembly." },
+      { "id": "model-legend", "label": "701C bezel lettering", "type": "701c-legend", "u": 0.807, "v": 0.118, "configurations": ["701c"], "placement": "photo" }
     ]
   },
   "deck": {
-    "palmrestDepth": 50,
+    "palmrestDepth": 0,
+    "keyboardGap": 5.7,
+    "keyboardDrop": -0.2,
+    "topCover": {
+      "id": "keyboard-shelf",
+      "name": "Keyboard Shelf",
+      "order": 80,
+      "section": "disassembling-the-thinkpad-701c-701cs",
+      "fru": "04H8336",
+      "explode": [0, 1, 0],
+      "distance": 70,
+      "note": "Step 8: released by its tabs at the rear once the lid is opened fully. Its panel stands just above the keys, so the stowing keyboard's top rows slide under it; its rail carries the status windows and breaks for the lid's knuckles, and its front edge steps round the keyboard's top-right keys (Figure 2).",
+      "shelf": { "thickness": 1.5, "inset": 3.5, "gap": 1.5, "overKeys": 0.6, "insert": {"side":16,"fromRear":31}, "rail": { "depth": 12.5, "height": 18.5, "radius": 3, "rearRadius": 5 } }
+    },
     "keyboard": {
       "id": "keyboard-assembly",
       "label": "TrackWrite Keyboard Assembly",
       "section": "disassembling-the-thinkpad-701c-701cs",
-      "order": 30,
-      "width": 292,
+      "order": 120,
+      "width": 288,
+      "units": 15,
       "keyPitch": 19.05,
-      "clickButtons": 2,
-      "meshRef": "ibm_tp701_case_keyboard_cover.stl",
+      "profile": "low",
+      "rearStrip": 0,
+      "frontLip": 1,
+      "plateThickness": 5,
+      "rows": [
+        { "pitch": 0.75, "height": 0.62, "widths": [0.91, -8.18, 0.91, 0.91, 0.91, -0.45, 0.91, 0.91, 0.91], "legends": "Esc PrtSc ScrLk Pause Insert Home PgUp" },
+        { "pitch": 0.75, "height": 0.62, "widths": [0.91, 0.91, 0.91, 0.91, -0.45, 0.91, 0.91, 0.91, 0.91, -0.45, 0.91, 0.91, 0.91, 0.91, -0.45, 0.91, 0.91, 0.91], "legends": "F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 Delete End PgDn" },
+        { "widths": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2], "legends": "` 1 2 3 4 5 6 7 8 9 0 - = Backspace" },
+        { "widths": [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5], "legends": "Tab Q W E R T Y U I O P [ ] \\" },
+        { "widths": [1.75, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.25], "legends": "CapsLock A S D F G H J K L ; ' Enter" },
+        { "widths": [2.25, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.75], "legends": "Shift Z X C V B N M , . / Shift" },
+        { "widths": [1, 1.4, 1.4, 5.4, 1.4, 1.4, -1, 1, -1], "legends": "Fn Ctrl Alt Space Alt Ctrl ↑" },
+        { "pitch": 0.8, "widths": [-12, 1, 1, 1], "legends": "← ↓ →" }
+      ],
+      "trackpoint": { "label": "TrackPoint III", "callout": 5, "view": "front", "section": "trackpoint-iii-checkout", "x": 6.75, "row": 5, "placement": "drawing" },
       "explode": [0, 1, 0],
-      "distance": 90,
-      "note": "Authored at deployed width (292 mm, full 19.05 mm pitch); the butterfly rig draws the halves inward when the lid closes."
+      "distance": 135,
+      "note": "Deployed, the TrackWrite keyboard is 292 mm wide over a 247 mm case; it parts along a staircase into two halves that interleave inside the case as the lid closes. Two half-height rows lead it, the top one only Esc at the far left and six keys at the right, and the arrow keys drop below the bottom row beside the click buttons."
     }
   },
   "mechanisms": [
     {
       "type": "butterfly",
       "driver": "lidAngle",
-      "stowOffset": 24,
-      "stowSlide": 6,
-      "stowRotate": 2.5,
-      "source": "TrackWrite expanding keyboard; deployed 292 mm vs 247 mm chassis"
+      "split": [0.91, 3.64, 5, 6.5, 7.75, 9.25, 10.6, 12],
+      "stowOffset": 26.2,
+      "stowSlide": 38.7,
+      "slideAngles": [50, 71],
+      "spreadAngles": [10, 50],
+      "source": "IBM US5543787A, figs. 2A-C and 3A-E: the left pallet has straight transverse guides; the right pallet has L-shaped guides. After the initial dwell both move outboard, then only the right pallet moves forward to mesh. The left carries Esc, F4, 4, T, H, M, right Alt, the TrackPoint and both buttons. Lid angles approximate the patent examples; travel is fitted to the photographed layout and case clearances, not a measured cam profile."
     }
   ],
   "features": [
-    { "id": "power-jack", "label": "Power Jack", "callout": 1, "view": "left", "section": "system-2", "type": "jack-power", "face": "left", "u": 0.158, "v": 0.5, "placement": "diagram" },
-    { "id": "power-switch", "label": "Power Switch", "callout": 2, "view": "left", "section": "system-2", "type": "switch", "options": { "width": 12, "height": 6 }, "face": "left", "u": 0.256, "v": 0.5, "placement": "diagram" },
-    { "id": "parallel-diskette-connector", "label": "Parallel/Diskette Drive Connector", "callout": 3, "view": "left", "section": "system-2", "type": "port-parallel", "face": "left", "u": 0.503, "v": 0.5, "placement": "diagram" },
-    { "id": "microphone-in-jack", "label": "Microphone-In Jack", "callout": 4, "view": "left", "section": "system-2", "type": "jack-audio", "face": "left", "u": 0.712, "v": 0.5, "placement": "diagram" },
-    { "id": "line-in-jack", "label": "Line-In Jack", "callout": 5, "view": "left", "section": "system-2", "type": "jack-audio", "face": "left", "u": 0.788, "v": 0.5, "placement": "diagram" },
-    { "id": "headphone-jack", "label": "Headphone-/Speaker-Out Jack", "callout": 6, "view": "left", "section": "system-2", "type": "jack-audio", "face": "left", "u": 0.863, "v": 0.5, "placement": "diagram" },
+    { "id": "shelf-badge", "label": "ThinkPad badge on the keyboard shelf", "type": "badge", "options": { "width": 21, "oval": true, "dark": true }, "face": "shelf", "u": 0.15, "v": 0.20, "section": "system", "placement": "photo" },
+    { "id": "power-jack", "label": "Power Jack", "callout": 1, "view": "left", "section": "system-2", "type": "jack-power", "face": "left", "u": 0.158, "v": 0.41, "placement": "diagram" },
+    { "id": "power-switch", "label": "Power Switch", "callout": 2, "view": "left", "section": "system-2", "type": "switch", "options": { "width": 14, "height": 8 }, "face": "left", "u": 0.256, "v": 0.55, "placement": "diagram" },
+    { "id": "parallel-diskette-connector", "label": "Parallel/Diskette Drive Connector", "callout": 3, "view": "left", "section": "system-2", "type": "port-expansion", "options": { "width": 32, "height": 7 }, "face": "left", "u": 0.503, "v": 0.45, "placement": "diagram" },
+    { "id": "modem-phone-jack", "label": "Modem Phone Jack", "section": "disassembling-the-thinkpad-701c-701cs", "type": "port-modular", "options": { "width": 9.5, "height": 8 }, "face": "left", "u": 0.66, "v": 0.52, "part": "modem", "placement": "drawing", "note": "Not in the Left Side View legend: the square opening between the parallel connector and the audio jacks. The internal modem's connector seats in a slot in the base." },
+    { "id": "microphone-in-jack", "label": "Microphone-In Jack", "callout": 4, "view": "left", "section": "system-2", "type": "jack-audio", "face": "left", "u": 0.712, "v": 0.56, "placement": "diagram" },
+    { "id": "line-in-jack", "label": "Line-In Jack", "callout": 5, "view": "left", "section": "system-2", "type": "jack-audio", "face": "left", "u": 0.788, "v": 0.56, "placement": "diagram" },
+    { "id": "headphone-jack", "label": "Headphone-/Speaker-Out Jack", "callout": 6, "view": "left", "section": "system-2", "type": "jack-audio", "face": "left", "u": 0.863, "v": 0.56, "placement": "diagram" },
 
-    { "id": "battery-pack-bay", "label": "Battery Pack", "callout": 1, "view": "right", "section": "system-3", "type": "door", "options": { "width": 60, "height": 22 }, "meshRef": "ibm_tp701_battery_cap.stl", "face": "right", "u": 0.128, "v": 0.5, "placement": "diagram" },
-    { "id": "hard-disk-drive-bay", "label": "Hard Disk Drive", "callout": 2, "view": "right", "section": "hard-disk-drive-checkout", "type": "door", "options": { "width": 76, "height": 22 }, "face": "right", "u": 0.437, "v": 0.5, "placement": "diagram" },
-    { "id": "pcmcia-access-port", "label": "PCMCIA Access Port", "callout": 3, "view": "right", "section": "pcmcia-checkout", "type": "pcmcia-slot", "options": { "count": 2 }, "face": "right", "u": 0.79, "v": 0.5, "placement": "diagram" },
-    { "id": "kensington-slot", "label": "Slot for Kensington Lock", "callout": 4, "view": "right", "section": "system-3", "type": "keyhole", "face": "right", "u": 0.948, "v": 0.5, "placement": "diagram" },
+    { "id": "battery-pack-bay", "label": "Battery Pack", "callout": 1, "view": "right", "section": "checking-the-battery-pack", "type": "door", "options": { "width": 46, "height": 16 }, "meshRef": "ibm_tp701_battery_cap.stl", "face": "right", "u": 0.13, "v": 0.48, "part": "battery-pack", "placement": "diagram" },
+    { "id": "hard-disk-drive-bay", "label": "Hard Disk Drive", "callout": 2, "view": "right", "section": "hard-disk-drive-checkout", "type": "door", "options": { "width": 72, "height": 15 }, "face": "right", "u": 0.437, "v": 0.48, "part": "hard-disk-drive", "placement": "diagram" },
+    { "id": "pcmcia-access-port", "label": "PCMCIA Access Port", "callout": 3, "view": "right", "section": "pcmcia-checkout", "type": "pcmcia-slot", "options": { "count": 2, "eject": "none" }, "face": "right", "u": 0.79, "v": 0.45, "part": "pcmcia-slot-assembly", "placement": "diagram" },
+    { "id": "kensington-slot", "label": "Slot for Kensington Lock", "callout": 4, "view": "right", "section": "system-3", "type": "keyhole", "options": { "width": 3.4, "height": 7 }, "face": "right", "u": 0.948, "v": 0.59, "placement": "diagram" },
 
-    { "id": "rear-latches", "label": "Latches", "callout": 1, "view": "rear", "section": "system-4", "type": "latch", "face": "rear", "u": 0.2, "v": 0.75, "placement": "estimated" },
-    { "id": "system-expansion-connector", "label": "System Expansion Connector", "callout": 2, "view": "rear", "section": "system-4", "type": "port-expansion", "options": { "width": 96, "height": 11 }, "face": "rear", "u": 0.5, "v": 0.45, "placement": "estimated" },
-    { "id": "docking-door", "label": "Docking Door", "callout": 3, "view": "rear", "section": "system-4", "type": "door", "options": { "width": 104, "height": 16 }, "meshRef": "ibm_tp701_case_dock_shield.stl", "face": "rear", "u": 0.5, "v": 0.72, "placement": "estimated" },
+    { "id": "infrared-window", "label": "Infrared Window", "section": "infrared-transceiver-checkout", "type": "ir-window", "options": { "width": 24, "height": 7 }, "face": "rear", "u": 0.39, "v": 0.45, "part": "inverter-card", "placement": "drawing", "note": "Not in the Rear View legend: the window in the rear face, in front of the inverter card that carries the infrared transceiver." },
+    { "id": "system-expansion-connector", "label": "System Expansion Connector", "callout": 2, "view": "rear", "section": "system-4", "type": "port-expansion", "options": { "width": 36, "height": 7 }, "face": "rear", "u": 0.84, "v": 0.45, "placement": "drawing" },
+    { "id": "docking-door", "label": "Docking Door", "callout": 3, "view": "rear", "section": "system-4", "type": "door", "options": { "width": 30, "height": 12 }, "meshRef": "ibm_tp701_case_dock_shield.stl", "face": "rear", "u": 0.68, "v": 0.42, "placement": "drawing" },
 
-    { "id": "status-indicators", "label": "Status Indicators", "callout": 7, "view": "front", "section": "system", "type": "led-panel", "options": { "width": 66, "height": 11, "count": 7 }, "face": "top", "u": 0.5, "v": 0.06, "placement": "estimated" },
+    { "id": "status-indicators", "label": "Status Indicators", "callout": 7, "view": "front", "section": "reading-the-battery-status", "type": "led-panel", "options": { "width": 49, "height": 4.5, "count": 6, "windows": true }, "face": "hinge-bar", "u": 0.60, "v": 0.5, "placement": "photo" },
+    { "id": "indicator-markings", "label": "Status symbols on the keyboard shelf", "section": "reading-the-battery-status", "type": "status-marks", "options": {"width":42}, "face": "shelf", "u": 0.60, "v": 0.090, "placement": "photo" },
+    { "id": "click-buttons", "label": "Click Buttons", "callout": 4, "view": "front", "section": "trackpoint-iii-checkout", "type": "click-buttons", "options": { "width": 31, "depth": 9, "stripe": 0.7, "capMaterial": "caseSoft" }, "face": "keyboard", "u": 0.45, "v": 0.945, "placement": "photo" },
 
-    { "id": "ram-cmos-door", "label": "RAM / CMOS Battery Door", "section": "removing-and-replacing-the-so-dimm-card", "type": "door", "options": { "width": 54, "height": 84 }, "meshRef": "ibm_tp701_case_door.stl", "face": "bottom", "u": 0.32, "v": 0.6, "placement": "estimated" },
-    { "id": "sleep-battery-cover", "label": "Sleep Battery Cover", "section": "checking-the-standby-battery", "type": "door", "options": { "width": 24, "height": 24 }, "meshRef": "ibm_tp701_sleepcover.stl", "face": "bottom", "u": 0.7, "v": 0.7, "placement": "estimated" }
+    { "id": "ram-cmos-door", "label": "RAM / CMOS Battery Door", "section": "removing-and-replacing-the-so-dimm-card", "type": "door", "options": { "width": 54, "height": 84 }, "meshRef": "ibm_tp701_case_door.stl", "face": "bottom", "u": 0.43, "v": 0.51, "placement": "replica" },
+    { "id": "sleep-battery-cover", "label": "Sleep Battery Cover", "section": "checking-the-standby-battery", "type": "door", "options": { "width": 24, "height": 24 }, "meshRef": "ibm_tp701_sleepcover.stl", "face": "bottom", "u": 0.056, "v": 0.895, "placement": "replica" }
   ],
   "placementProvenance": {
-    "diagram": "u taken from the callout marker directly beneath the feature in the HMM elevation drawing, via tools/reconcile_parts/placements.py",
-    "uOrigin": "as-drawn",
-    "unverified": "Whether a side view is drawn rear-left or front-left is assumed, not established. Check against a real machine before trusting left/right u values.",
-    "corrected": "An earlier hand-written version of this spec put serial and video connectors on the rear. The 701 has no such ports: its I/O is on the left side per #system-2."
+    "diagram": "u taken from the callout marker directly beneath the feature in the HMM side elevations, via tools/reconcile_parts/placements.py; v and sizes measured from the vector elevations against the 19.7 mm base",
+    "drawing": "Read from the HMM drawings: the front and rear 3/4 views (IBM_ThinkPad_701_HMM.pdf pp. 57 and 59), the side elevations (p. 58) and the disassembly figures (pp. 39-41), which are vector and sharper than the page images",
+    "replica": "Measured from the polymatt replica case in tmp/models; its wall openings agree with the HMM side elevations to within about 2% of the depth",
+    "uOrigin": "as-drawn: u runs left to right as each face is seen from outside, and the generator maps that per face",
+    "verified": "The side elevations are true orthographic views. The replica's left wall has the power jack at the hinge end and its right wall the Kensington slot at the hinge end, exactly as drawn.",
+    "shelf": "Figure 2 shows the keyboard shelf (FRU 8) with the status windows on a rounded rail along the hinge, U-shaped cradles where the lid's knuckles turn, and a front edge that steps back at the keyboard's top-right keys. The step and the knuckle gaps follow the replica's keyboard cover and the page photograph. As the photographs show, the panel stands just above the keys, so the stowing keyboard's top rows (and Esc) slide under it; the rail rises well above the panel, as the replica's does, and the lid's hinge end is recessed round it.",
+    "keyboard": "Row layout read from the page photograph and the Front View: two half-height rows at the rear, the arrow keys in an inverted T below the bottom row, and the TrackPoint where G, H and B meet. The split between the halves follows IBM's patent and the photographs of the keyboard part-way and stowed, and the arrow row's depth and the front lip follow the deployed photograph. The right knuckle is the smaller one, so that the stowed right half's top rows clear it.",
+    "internal": "Internal parts follow Figures 1-3 and the parts listing: the battery runs across the front from the right side, the hard disk sits behind it, the PCMCIA slots behind that, the inverter card stands against the rear wall under the status windows, the standby battery sits beside the battery connector over its door, and the speaker and modem lie under the bottom system board. Their sizes are estimates.",
+    "corrected": "Earlier versions put serial and video connectors on the rear (the 701 has none; its I/O is on the left side per #system-2), mirrored the right side front to back, centred the dock connector, put one latch at the bottom of the lid, and gave the machine a palm rest it does not have. They also made the base 32.5 mm under an 11 mm lid, sank the keyboard in a well, put the status indicators on the deck and the latches on the bezel, mirrored the bezel's offset, and took the LCD assembly off after the top system board; the HMM removes it first (step 20 before step 21)."
   },
   "parts": [
-    { "id": "so-dimm", "name": "SO-DIMM Card", "order": 10, "section": "removing-and-replacing-the-so-dimm-card", "material": "board", "at": [-52, 22, 30], "size": [67, 6, 38], "explode": [0, -1, 0], "distance": 80 },
-    { "id": "pcmcia-cards", "name": "PCMCIA Cards", "order": 20, "section": "removing-pcmcia-cards", "material": "drive", "at": [-58, 16, -30], "size": [54, 10, 86], "explode": [-1, 0, 0], "distance": 120 },
-    { "id": "top-system-board", "name": "Top System Board", "order": 40, "section": "replacing-the-top-system-board", "material": "board", "at": [0, 25, -22], "size": [214, 4, 120], "explode": [0, 1, 0], "distance": 95 },
-    { "id": "microphone-sleeve", "name": "Microphone and Sleeve", "order": 50, "section": "replacing-the-microphone-and-sleeve", "at": [86, 28, -74], "size": [24, 8, 16], "explode": [0, 1, 0], "distance": 70 },
-    { "id": "bottom-system-board", "name": "Bottom System Board", "order": 70, "section": "bottom-system-board", "material": "board", "at": [0, 10, -14], "size": [224, 4, 150], "explode": [0, -1, 0], "distance": 110 }
+    { "id": "battery-pack", "name": "Battery Pack", "order": 10, "section": "disassembling-the-thinkpad-701c-701cs", "fru": "04H6197 (NiMH) / 04H6898 (NiCd)", "material": "battery", "at": [16.4, 10.3, 73], "size": [213, 16.6, 40], "explode": [1, 0, 0], "distance": 240, "note": "Step 1: slides out of the right side. It runs almost the width of the base behind the front edge (Figure 1), its end cap forming the front of the right side." },
+    { "id": "so-dimm", "name": "SO-DIMM Card", "order": 20, "section": "removing-and-replacing-the-so-dimm-card", "material": "board", "at": [-17.5, 3.4, 2], "size": [38, 2.4, 67], "explode": [0, -1, 0], "distance": 90, "note": "Reached through the door in the underside; it plugs into the bottom system board's underside." },
+    { "id": "pcmcia-cards", "name": "PCMCIA Cards", "order": 30, "section": "removing-pcmcia-cards", "material": "drive", "at": [78, 9.5, -59], "size": [86, 7, 54], "explode": [1, 0, 0], "distance": 120 },
+    { "id": "hard-disk-drive", "name": "Hard Disk Drive", "order": 50, "section": "disassembling-the-thinkpad-701c-701cs", "fru": "04H6829 / 04H6830 / 25H4873 (360 / 540 / 720 MB)", "material": "drive", "at": [73, 9.5, 13], "size": [100, 13, 66], "explode": [1, 0, 0], "distance": 150, "note": "Step 5: turned loose with a coin in its slot and drawn out of the right side, its bezel with it." },
+    { "id": "top-system-board", "name": "Top System Board", "order": 210, "section": "replacing-the-top-system-board", "fru": "04H8343", "material": "board", "at": [-50, 16.4, -21], "size": [138, 2.4, 136], "explode": [0, 1, 0], "distance": 95, "note": "Carries the left side's jacks, power switch and parallel connector on its underside." },
+    { "id": "standby-battery", "name": "Standby Battery", "order": 220, "section": "checking-the-standby-battery", "fru": "04H8345", "material": "battery", "at": [-108, 9, 79], "size": [20, 5, 20], "cornerRadius": 10, "explode": [0, 1, 0], "distance": 70, "note": "Comes out with the top system board. It folds into the space beside the battery pack connector, over its door in the underside." },
+    { "id": "inverter-card", "name": "Inverter Card / Infrared Transceiver", "order": 230, "section": "inverter-card", "fru": "04H8347", "material": "board", "at": [21, 13, -95.5], "size": [62, 10, 3], "explode": [0, 1, 0], "distance": 120, "note": "Comes out with the top system board. Its LEDs light the status windows in the shelf's rail, and the infrared window clips to it." },
+    { "id": "bottom-system-board", "name": "Bottom System Board", "order": 270, "section": "bottom-system-board", "fru": "04H8342 (25/50 MHz) / 25H4883 (25/75 MHz)", "material": "board", "at": [-50, 6.4, -21], "size": [138, 2.4, 136], "explode": [0, -1, 0], "distance": 60 },
+    { "id": "pcmcia-slot-assembly", "name": "PCMCIA Slot Assembly", "order": 290, "section": "disassembling-the-thinkpad-701c-701cs", "material": "drive", "at": [77, 9.5, -59], "size": [90, 9, 58], "explode": [0, -1, 0], "distance": 60, "note": "Bolted to the bottom system board (steps 28 and 29)." },
+    { "id": "modem", "name": "Modem", "order": 300, "section": "disassembling-the-thinkpad-701c-701cs", "fru": "04H8341", "material": "board", "at": [-82, 3.4, 19], "size": [72, 2.4, 62], "explode": [0, 1, 0], "distance": 70, "note": "Held to the bottom system board by an adhesive gasket; its connector seats in a slot in the base." },
+    { "id": "speaker", "name": "Speaker", "order": 320, "section": "disassembling-the-thinkpad-701c-701cs", "fru": "04H8344", "material": "metal", "at": [-80, 3.4, -60], "size": [28, 2.8, 28], "cornerRadius": 14, "explode": [0, 1, 0], "distance": 60, "note": "Set on an adhesive gasket over a screen in the base (steps 32 to 34)." }
   ],
   "meshLibrary": {
     "licence": "CC BY-NC 4.0",
     "attribution": "IBM ThinkPad 701C Full Case by polymatt (Printables 894024); keyboard cover initial model by Karl Buchka",
     "location": "tmp/models/",
-    "note": "Not yet wired into the generator. Tier A will strip interior shells, decimate and export glTF. Non-commercial use only.",
+    "note": "Not yet wired into the generator. Tier A will strip interior shells, decimate and export glTF. Non-commercial use only. The 'keyboard cover' is the deck panel behind the keyboard, with the hinge knuckles and the six status-indicator windows, not the keyboard itself.",
     "parts": [
       "ibm_tp701_case_bot.stl",
       "ibm_tp701_case_top_body.stl",
@@ -130,7 +202,20 @@
     ]
   },
   "sources": [
+    { "kind": "web", "ref": "https://www.macdat.net/laptops/details.php?brand=IBM&series=ThinkPad_701CS_701C", "note": "MacDat: 701C LCD, keyboard and profile photographs, and separate IBM Japan product views of C and CS. The left cover's diagonal joint, square right foot, windows, shelf badge and dark button caps are external shapes, not measured internals. The replica centreline also puts the CS aperture about 10 mm lower on the lid than the C." },
     { "kind": "corpus", "ref": "/parts/2630", "note": "701C / 701CS service reference" },
-    { "kind": "pdf", "ref": "/static/pdf/IBM_ThinkPad_701_HMM.pdf", "note": "701C / 701CS HMM" }
+    { "kind": "pdf", "ref": "/static/pdf/IBM_ThinkPad_701_HMM.pdf#page=39", "note": "Exploded View, Figure 1: the battery across the front, the hard disk and the underside's doors and screws" },
+    { "kind": "pdf", "ref": "/static/pdf/IBM_ThinkPad_701_HMM.pdf#page=40", "note": "Exploded View, Figure 2: the keyboard shelf and its rail, keyboard, LCD assembly, top system board, inverter card and standby battery" },
+    { "kind": "pdf", "ref": "/static/pdf/IBM_ThinkPad_701_HMM.pdf#page=41", "note": "Exploded View, Figure 3: the bottom system board, PCMCIA slot assembly, modem, speaker and base" },
+    { "kind": "pdf", "ref": "/static/pdf/IBM_ThinkPad_701_HMM.pdf#page=48", "note": "Disassembling the LCD Assembly: display cover, bezel, latches, right hinge and microphone" },
+    { "kind": "pdf", "ref": "/static/pdf/IBM_ThinkPad_701_HMM.pdf#page=57", "note": "System (Front View): latches at the lid's top corners, the status windows on the shelf's rail, click buttons on the keyboard's front lip" },
+    { "kind": "pdf", "ref": "/static/pdf/IBM_ThinkPad_701_HMM.pdf#page=58", "note": "System (Left Side View) and (Right Side View), true elevations: the parting line, port heights and the hinge pin" },
+    { "kind": "pdf", "ref": "/static/pdf/IBM_ThinkPad_701_HMM.pdf#page=59", "note": "System (Rear View), seen from the rear right" },
+    { "kind": "pdf", "ref": "/static/pdf/IBM_ThinkPad_701_HMM.pdf#page=64", "note": "Inverter Card: the status LEDs and the infrared serial port" },
+    { "kind": "web", "ref": "https://richardsapperdesign.com/products/thinkpad-701/", "note": "Richard Sapper design archive, with Sam Lucente and John Karidis. Front and partly open views show the overhanging key field, coloured modifier legends, dark shelf badge and fine red hairlines on the two click buttons." },
+    { "kind": "drawing", "ref": "/parts/2630#system", "note": "Front view: shelf, hinges and click buttons" },
+    { "kind": "drawing", "ref": "/parts/2630#disassembling-the-thinkpad-701c-701cs", "note": "Exploded figures: keyboard, shelf and base" },
+    { "kind": "patent", "ref": "https://patents.google.com/patent/US5543787A/en", "note": "IBM TrackWrite patent, figures 2A–C and 3A–E" },
+    { "kind": "pdf", "ref": "/static/pdf/Thinkpad_Online_Reference.pdf#page=33", "note": "Overall size: 9.7 x 7.9 x 1.7 in" }
   ]
 }

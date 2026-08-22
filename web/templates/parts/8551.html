@@ -1,11 +1,26 @@
 {% extends "base.html" %}
-{% block title %}IBM PS/2 Note N33 SX &amp; N51 SX (MT 8533 / 8551) – EPRM Service Reference{% endblock %}
+{% block title %}IBM PS/2 Note N33 SX &amp; N51 SX (MT 8533 / 8551) Service Reference – OldThinkPad{% endblock %}
+{% block meta_description %}
+  <meta name="description" content="IBM PS/2 Note N33 SX (MT 8533) and N51 SX/SLC (MT 8551): specifications and the N51 system-board diagrams. Service procedures are in the linked IBM HMM Volume 1.">
+{% endblock %}
+{% block og_tags %}
+  <meta property="og:title" content="IBM PS/2 Note N33 SX &amp; N51 SX (MT 8533 / 8551) Service Reference – OldThinkPad">
+  <meta property="og:description" content="IBM PS/2 Note N33 SX (MT 8533) and N51 SX/SLC (MT 8551): specifications and the N51 system-board diagrams. Service procedures are in the linked IBM HMM Volume 1.">
+{% endblock %}
 {% block content %}
   {% raw %}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">All machines</a></li>
+        <li aria-current="page">IBM PS/2 Note N33 SX &amp; N51 SX (MT 8533 / 8551)</li>
+      </ol>
+    </nav>
     <div class="mt-layout">
       <aside class="mt-toc-side" aria-label="Table of contents">
+        <details>
+          <summary class="mt-toc-toggle">On this page</summary>
         <nav class="mt-toc-nav" aria-label="Document contents">
-          <p class="mt-toc-heading">Contents</p>
+          <h2 class="mt-toc-heading">Contents</h2>
           <div class="toc-block">
             <p>Overview</p>
             <ul>
@@ -22,48 +37,65 @@
             </ul>
           </div>
         </nav>
+        </details>
       </aside>
       <div class="mt-doc">
         <header class="mt-header">
-          <img class="mt-header-image" src="/static/images/ibm-ps2-n33.png" alt="IBM PS/2 Note N33">
           <span class="mt-cat">Pre-ThinkPad IBM Portables</span>
           <h1>IBM PS/2 Note N33 SX &amp; N51 SX</h1>
           <p class="mt-sub">
             Machine Types <strong>8533 / 8551</strong>
-            · 1991-93
+            · 1991–92
             · <strong>5</strong> sections
           </p>
-          <p class="mt-blurb">The AT-bus N33 SX and MCA-bus N51 SX from IBM's PS/2 Note line, announced March 1992 &mdash; half a year before the first ThinkPad &mdash; and modelled on the PS/55 Note IBM had released in Japan in April 1991.</p>
+          <figure class="mt-model">
+          <div class="mt-turntable" data-mt="8551">
+          <img class="model-render" src="/static/images/models/8551-360.webp"
+          srcset="/static/images/models/8551-360.webp 360w, /static/images/models/8551-720.webp 720w"
+          sizes="(max-width: 650px) 92vw, 440px" width="360" height="240" alt="3D reconstruction of the IBM PS/2 Note N33 SX (16 MHz, external diskette drive)"
+          decoding="async">
+          </div>
+          <div class="mt-orbit-tools" role="group" aria-label="Model controls" hidden>
+          <button type="button" data-view="left" aria-label="Rotate left" title="Rotate left">&#8630;</button>
+          <button type="button" data-view="right" aria-label="Rotate right" title="Rotate right">&#8631;</button>
+          <button type="button" data-view="reset">Reset view</button>
+          </div>
+          <figcaption><strong>IBM PS/2 Note N33 SX (16 MHz, external diskette drive)</strong> · 3D reconstruction
+          <span class="mt-orbit-hint" id="orbit-hint" role="status"></span>
+          <a href="/models?mt=8551">Open full workbench</a>
+          </figcaption>
+          </figure>
+          <p class="mt-blurb">Two early IBM notebooks sold under the PS/2 name: the N33 SX (machine type 8533) is an AT-bus design from IBM Japan, while the N51 SX and N51 SLC (machine type 8551) use Micro Channel. Only the product overview, short notes on each model and the N51 system-board diagrams are transcribed here. The N51's service procedures are in IBM's Hardware Maintenance Manual Volume 1, linked below; the library has no service manual for the N33 SX.</p>
+          <p class="mt-reference-note">This is a transcribed historical service reference and may contain incomplete captures. Consult the linked original manuals as the authoritative sources before servicing.</p>
           <div class="mt-docs">
             <h2>Related Documents</h2>
             <ul>
-              <li><a href="/static/pdf/tpvol1.pdf" target="_blank" rel="noopener">ThinkPad PSREF Volume 1</a></li>
+              <li><a href="/static/pdf/tpvol1.pdf" target="_blank" rel="noopener">Hardware Maintenance Manual Volume 1: Laptop, Notebook, Portable and ThinkPad Computers</a></li>
             </ul>
           </div>
         </header>
         <nav class="mt-triage" aria-label="Where to start">
-          <p class="mt-triage-heading">Start Here</p>
+          <h2 class="mt-triage-heading">Start Here</h2>
           <p class="mt-triage-empty">This machine has no service checkout sections on file. The documents listed above are the best starting point.</p>
         </nav>
         <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
-        <article class="doc-section" id="product-overview">
+<article class="doc-section" id="product-overview">
           <h3 class="doc-section-title">
             Product Overview <a class="anchor-link"
           href="#product-overview"
           aria-label="Permalink to Product Overview">#</a>
           </h3>
           <div class="page-body">
-            <p class="custom-intro">
-              4 variants of this machine type, side by side. A cell spanning several columns is shared by those models, so the narrow cells are the differences &mdash; memory type, battery chemistry and panel are what usually change across a range.
-            </p>
+            <p class="custom-intro">Four variants side by side, compiled from a hardware survey and IBM's product records. A value spanning several columns applies to each of those variants; a dash means no source records it.</p>
             <div class="table-scroll">
               <table class="data-table spec-matrix">
+                <caption>Specifications by variant</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Spec</th>
-                    <th scope="col">PS/2 Note N33 SX (12MHz)</th>
-                    <th scope="col">PS/2 Note N33 SX (16MHz)</th>
+                    <th scope="col">Specification</th>
+                    <th scope="col">PS/2 Note N33 SX (12 MHz)</th>
+                    <th scope="col">PS/2 Note N33 SX (16 MHz)</th>
                     <th scope="col">PS/2 Note N51 SLC</th>
                     <th scope="col">PS/2 Note N51 SX</th>
                   </tr>
@@ -71,15 +103,16 @@
                 <tbody>
                   <tr>
                     <th scope="row">Released</th>
-                    <td colspan="2">June 1991</td>
+                    <td>June 1991</td>
+                    <td>February 1992</td>
                     <td colspan="2">March 1992</td>
                   </tr>
                   <tr>
                     <th scope="row">Processor</th>
-                    <td>CPU Type: Soldered QFP<br />Intel 386SX @12MHz</td>
-                    <td>CPU Type: Soldered QFP<br />Intel 386SX @16MHz</td>
-                    <td>IBM 386SLC @16MHz</td>
-                    <td>Intel 386SX @16MHz</td>
+                    <td>Intel 386SX, 12 MHz (soldered QFP package)</td>
+                    <td>Intel 386SX, 16 MHz (soldered QFP package)</td>
+                    <td>IBM 386SLC, 16 MHz</td>
+                    <td>Intel 386SX, 16 MHz</td>
                   </tr>
                   <tr>
                     <th scope="row">Chipset</th>
@@ -88,77 +121,74 @@
                   </tr>
                   <tr>
                     <th scope="row">Bus</th>
-                    <td colspan="2">AT Bus</td>
+                    <td colspan="2">AT bus</td>
                     <td colspan="2">Micro Channel</td>
                   </tr>
                   <tr>
                     <th scope="row">Memory</th>
-                    <td>Type: 1x 72-pin SIMM slot<br />Standard: 2MB Soldered<br />Maximum: 6MB</td>
-                    <td>Type: 1x 72-pin SIMM slot<br />Standard: 2MB<br />Maximum: 6MB</td>
-                    <td colspan="2">Type: SIMM<br />Standard: 2MB<br />Maximum: 10MB</td>
+                    <td colspan="2">Standard 2 MB soldered; maximum 6 MB; 1 × 72-pin SIMM slot</td>
+                    <td colspan="2">Standard 2 MB; maximum 10 MB; SIMM</td>
                   </tr>
                   <tr>
                     <th scope="row">Storage</th>
-                    <td>2.5" IDE<br />Standard: Optional</td>
-                    <td>2.5" IDE<br />Standard: 40 or 80MB</td>
-                    <td>2.5" ESDI<br />Standard: 80MB</td>
-                    <td>2.5" ESDI<br />Standard: 40MB</td>
+                    <td>2.5" IDE: 40 MB</td>
+                    <td>2.5" IDE: 40 or 80 MB</td>
+                    <td>2.5" ESDI: 80 MB</td>
+                    <td>2.5" ESDI: 40 MB</td>
                   </tr>
                   <tr>
                     <th scope="row">Display</th>
-                    <td>9.5" Passive Matrix Grayscale LCD @640x480</td>
-                    <td colspan="3">9.5" Passive Matrix Grayscale (16 shades) LCD @640x480</td>
+                    <td colspan="4" class="spec-common">9.5" passive matrix greyscale (16 shades), 640 × 480</td>
                   </tr>
                   <tr>
                     <th scope="row">Graphics</th>
                     <td colspan="2">Western Digital WD90C20</td>
-                    <td>VRAM: 256KB</td>
+                    <td>256 KB video memory</td>
                     <td>&mdash;</td>
                   </tr>
                   <tr>
                     <th scope="row">Audio</th>
-                    <td colspan="4" class="spec-common">PC Speaker</td>
+                    <td colspan="4" class="spec-common">PC speaker</td>
                   </tr>
                   <tr>
                     <th scope="row">Main battery</th>
                     <td colspan="2">NiCad</td>
-                    <td>2x NiMH Batteries</td>
-                    <td>2x NiCad Batteries</td>
+                    <td colspan="2">NiCad or NiMH</td>
                   </tr>
                   <tr>
                     <th scope="row">CMOS battery</th>
-                    <td>Lithium CMOS Battery (Barrel)<br />NiCad Reserve Battery (Stick)</td>
+                    <td><ul><li>Lithium CMOS battery (barrel)</li><li>NiCad reserve battery (stick)</li></ul></td>
                     <td>&mdash;</td>
-                    <td colspan="2">Proprietary Lithium CMOS Battery<br />NiCad Reserve Battery</td>
+                    <td colspan="2"><ul><li>Proprietary lithium CMOS battery</li><li>NiCad reserve battery</li></ul></td>
                   </tr>
                   <tr>
-                    <th scope="row">Power supply</th>
-                    <td>Barrel Jack</td>
+                    <th scope="row">Power connector</th>
+                    <td>Barrel jack</td>
                     <td colspan="3">&mdash;</td>
                   </tr>
                   <tr>
                     <th scope="row">Media drives</th>
-                    <td>Internal 3.5" 1.44MB Floppy Drive on models with no hard drive, otherwise external</td>
-                    <td colspan="3">3.5" 1.44MB Floppy Drive</td>
+                    <td colspan="2">External 3.5" 1.44 MB floppy drive (included)</td>
+                    <td colspan="2">3.5" 1.44 MB floppy drive</td>
                   </tr>
                   <tr>
-                    <th scope="row">PC Cards</th>
+                    <th scope="row">PC Card slots</th>
                     <td colspan="4" class="spec-common">None</td>
                   </tr>
                   <tr>
                     <th scope="row">Networking</th>
                     <td colspan="2">None</td>
-                    <td colspan="2">Modem (Optional)</td>
+                    <td colspan="2">Modem (optional)</td>
                   </tr>
                   <tr>
                     <th scope="row">Ports</th>
-                    <td>1x Parallel<br />1x Serial<br />1x PS/2<br />1x Expansion Bus Port</td>
-                    <td>1x Parallel<br />1x Serial<br />1x VGA Out<br />1x PS/2<br />1x Expansion Connector</td>
-                    <td colspan="2">1x Parallel<br />1x Serial<br />1x VGA Out<br />1x PS/2<br />1x Microchannel Expansion Bus Port</td>
+                    <td><ul><li>Parallel</li><li>Serial</li><li>PS/2</li><li>Expansion bus port</li></ul></td>
+                    <td><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>PS/2</li><li>Expansion connector</li></ul></td>
+                    <td colspan="2"><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>PS/2</li><li>Micro Channel expansion bus port</li></ul></td>
                   </tr>
                   <tr>
                     <th scope="row">BIOS</th>
-                    <td colspan="4" class="spec-common">IBM</td>
+                    <td colspan="4" class="spec-common">IBM BIOS</td>
                   </tr>
                   <tr>
                     <th scope="row">Pointing device</th>
@@ -170,9 +200,7 @@
           </div>
         </article>
         </section>
-        <section class="doc-group" id="group-overview">
-        </section>
-                <section class="doc-group" id="group-overview">
+                <section class="doc-group" id="group-overview-reference">
 <article class="doc-section" id="n33sx">
             <h3 class="doc-section-title">
               PS/2 Note N33 SX <a class="anchor-link"
@@ -180,15 +208,14 @@
     aria-label="Permalink to PS/2 Note N33 SX">#</a>
             </h3>
             <div class="page-body">
-              <p>
-                The PS/2 Model N33 SX (also known as PS/2 note N33 SX) was the first Western-released notebook-sized computer from IBM which was announced in 1991. This model was based on the AT-bus and had between 2 or 6MB RAM. It has a 9.5" 16-greyscale VGA LCD (640x480), external 1.44MB floppy connector, expansion ports and a 40MB or 80MB HDD, and weighs 5.5 lb (2.5 kg). There were two versions with one based on the original Japanese 12Mhz PS/55 Note and the other based on the Japanese 16Mhz N23 SX. The main two changes is that neither had internal floppy drives and they both had a Western keyboard.
-              </p>
+              <p>The PS/2 Model N33 SX, also sold as the PS/2 Note N33 SX, was the first notebook-sized computer IBM released outside Japan. IBM Japan developed it from its own notebooks, fitting a Western keyboard and an external diskette drive. It uses the AT bus and has 2 MB of memory (6 MB maximum), a 9.5-inch VGA (640 × 480) screen showing 16 shades of grey, a 40 MB or 80 MB hard disk, and serial, parallel and expansion ports, and weighs 5.5 lb (2.5 kg) with its battery.</p>
+              <p>IBM announced it twice: the 12 MHz model 8533-A13 in June 1991, then the 16 MHz models 8533-A33 (40 MB) and 8533-A35 (80 MB) in February 1992, which added an external VGA port.</p>
               <h4>External Resources &amp; References</h4>
               <ul>
                 <li>
                   <a href="https://www.ardent-tool.com/8533/"
                      rel="noopener"
-                     target="_blank">Ardent Tool of Capitalism: PS/2 Model N33 SX (Type 8533)</a> — Original system reference disks, deep-dive repairs, component pinouts, logic board layouts, and tech specs.
+                     target="_blank">Ardent Tool of Capitalism: PS/2 Model N33 SX (Type 8533)</a> — IBM's announcement letters, original system reference disks, deep-dive repairs, component pinouts, logic board layouts and tech specs.
                 </li>
               </ul>
             </div>
@@ -200,9 +227,8 @@
     aria-label="Permalink to PS/2 Note N51 SX">#</a>
             </h3>
             <div class="page-body">
-              <p>
-                The PS/2 Note N51 SX (or PS/2 Model N51 SX) was a low-end mainstream notebook with the new MCA bus, which contained a slower version of the typical 386SX found in other notebooks. The N51 SX was delayed for months.
-              </p>
+              <p>The PS/2 Note N51 SX (PS/2 Model N51 SX) and N51 SLC are Micro Channel notebooks. Both run at 16 MHz, the SX on an Intel 386SX and the SLC on IBM's 386SLC, with 2 MB of memory (10 MB maximum), VGA, a 3.5-inch diskette drive and a 2.5-inch hard disk of 40 MB (SX) or 80 MB (SLC).</p>
+              <p>IBM's service procedures for both models are in the Hardware Maintenance Manual Volume 1, under <a href="/static/pdf/tpvol1.pdf#page=85" target="_blank" rel="noopener">Model N51 (8551)</a>.</p>
             </div>
           </article>
         </section>
@@ -214,6 +240,10 @@
     aria-label="Permalink to N51 System Board (Top View)">#</a>
             </h3>
             <div class="page-body">
+              <figure class="doc-figure">
+                <a class="img-full" href="/static/images/parts/017bd3bc7b2f.gif" target="_blank" rel="noopener"><img alt="N51 system board, top view, with numbered callouts 1 to 6 marking its connectors and the battery presence switch" src="/static/images/parts/017bd3bc7b2f.gif" loading="lazy" decoding="async" width="211" height="297" /></a>
+                <figcaption>(Top View)</figcaption>
+              </figure>
               <ol>
                 <li>LCD Interface Connector</li>
                 <li>System-Expansion Port (120-pin)</li>
@@ -222,9 +252,6 @@
                 <li>LCD Interface Connector</li>
                 <li>LCD Interface Connector</li>
               </ol>
-              <p>
-                <a class="img-full" href="/static/images/parts/017bd3bc7b2f.gif" target="_blank" rel="noopener"><img alt="d2na0330" src="/static/images/parts/017bd3bc7b2f.gif" /></a>
-              </p>
             </div>
           </article>
 <article class="doc-section" id="system-board-2">
@@ -234,6 +261,10 @@
     aria-label="Permalink to N51 System Board (Bottom View)">#</a>
             </h3>
             <div class="page-body">
+              <figure class="doc-figure">
+                <a class="img-full" href="/static/images/parts/634865f1f4fb.gif" target="_blank" rel="noopener"><img alt="N51 system board, bottom view, with numbered callouts 1 to 12 marking its connectors, and the pin numbering (1–61, 62–120) of the system expansion port" src="/static/images/parts/634865f1f4fb.gif" loading="lazy" decoding="async" width="220" height="343" /></a>
+                <figcaption>(Bottom View)</figcaption>
+              </figure>
               <ol>
                 <li>I/O Panel Connector</li>
                 <li>Voltage Converter Connector</li>
@@ -248,9 +279,6 @@
                 <li>I/O Panel Connector</li>
                 <li>I/O Panel Connector</li>
               </ol>
-              <p>
-                <a class="img-full" href="/static/images/parts/634865f1f4fb.gif" target="_blank" rel="noopener"><img alt="d2na0335" src="/static/images/parts/634865f1f4fb.gif" /></a>
-              </p>
             </div>
           </article>
         </section>

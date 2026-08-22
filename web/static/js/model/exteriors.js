@@ -1,0 +1,155 @@
+// Catalogue exteriors share key tooling, not one rescaled laptop. Dimensions
+// are in mm; the active glass is calculated from the specified panel diagonal.
+const row = (widths, legends, pitch = 1) => ({ widths, legends, pitch });
+const ones = (n) => Array(n).fill(1);
+const letters = [
+  row([...ones(13), 2], '` 1 2 3 4 5 6 7 8 9 0 - = Backspace'),
+  row([1.5, ...ones(12), 1.5], 'Tab Q W E R T Y U I O P [ ] \\'),
+  row([1.75, ...ones(11), 2.25], "Caps A S D F G H J K L ; ' Enter"),
+  row([2.25, ...ones(10), 2.75], 'Shift Z X C V B N M , . / Shift'),
+];
+const bottomRow = { ...row([1.25, 1.5, 1.5, 5.5, 1.25, 1], 'Fn Ctrl Alt Space Alt Ctrl'), cursorPad: true };
+const classic = [
+  row([1, -8.3, 0.9, 0.9, 0.9, -0.3, 0.9, 0.9, 0.9], 'Esc PrtSc ScrLk Pause Ins Home PgUp', 0.65),
+  row([...ones(4), -0.2, ...Array(4).fill(0.95), -0.2, ...Array(4).fill(0.95), -0.3, 0.9, 0.9, 0.9],
+    'F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 Del End PgDn', 0.75),
+  ...letters, bottomRow,
+];
+const compact = [
+  row([1, ...ones(12).map(() => 0.92), -0.96, 1, 1],
+    'Esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 Ins Del', 0.78),
+  ...letters, bottomRow,
+];
+const ps2 = [
+  row([1, -0.6, ...ones(12).map(() => 0.95), 1, 1], 'Esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 Ins Del', 0.85),
+  ...letters, row([1.4, 1.4, 7.2, 1.4, -0.6, 1, 1, 1], 'Ctrl Alt Space Alt ← ↓ →'),
+];
+// The CL57 has a separate editing/cursor bank at the right.
+const wide = ps2.map((r, i) => ({
+  ...r, widths: [...r.widths, -0.35, 1, 1],
+  legends: `${r.legends} ${['PrtSc Pause', 'Home PgUp', 'End PgDn', 'Ins Del', '↑ Home', '← →'][i]}`,
+}));
+// US L40 SX: three function groups, two editing columns and a full-height inverted T.
+const functionGroup = Array(4).fill(0.9375);
+const l40 = [
+  { ...row([1, -0.9, ...functionGroup, -0.25, ...functionGroup, -0.25, ...functionGroup, -0.35, 1, 1, 1],
+    'Esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 PrtSc ScrLk Pause', 1.12), height: 0.9 },
+  row([...ones(13), 1.75, -0.25, 1, 1], '` 1 2 3 4 5 6 7 8 9 0 - = Backspace Home PgUp'),
+  row([1.5, ...ones(12), 1.25, -0.25, 1, 1], 'Tab Q W E R T Y U I O P [ ] \\ End PgDn'),
+  row([1.75, ...ones(11), 2, -0.25, 1, 1], "Caps A S D F G H J K L ; ' Enter Ins Del"),
+  row([2.25, ...ones(10), 1.5, -1.25, 1], 'Shift Z X C V B N M , . / Shift ↑'),
+  row([1, -2, 1, 6.65, 1, 1, -1.35, 1, 1, 1], 'Ctrl Alt Space Alt Ctrl ← ↓ →'),
+];
+const early700 = [...classic.slice(0, -1),
+  { ...row([1.5, -1, 1.4, 5.35, 1.25, 1.5], 'Ctrl Alt Space Alt Ctrl'), cursorPad: true }];
+const layouts = { classic, compact, ps2, wide, l40, early700 };
+
+const glass = { mono: '#65746b', blue: '#3e536a', dstn: '#505459', tft: '#403e43' };
+const panelNames = { mono: 'monochrome LCD', blue: 'monochrome LCD', dstn: 'dual-scan colour LCD', tft: 'TFT colour LCD' };
+const feature = (id, label, type, face, u, v, options = {}) =>
+  ({ id, label, type, face, u, v, options, placement: 'estimated' });
+
+function screenFor(diagonalIn, panel, aspect = [4, 3]) {
+  return { diagonalIn, type: panelNames[panel], glass: glass[panel], aspect };
+}
+
+function bezelFor(lid, topShare = 0.4, offset = 0) {
+  const { aspect: [x, y], diagonalIn } = lid.screen;
+  const unit = diagonalIn * 25.4 / Math.hypot(x, y);
+  const sides = lid.width - unit * x;
+  const ends = lid.height - unit * y;
+  return { left: sides / 2 + offset, right: sides / 2 - offset,
+    top: ends * topShare, bottom: ends * (1 - topShare) };
+}
+
+function drives(list) {
+  return list.map(([type, face, u, v = 0.5], i) => feature(`drive-${i}`,
+    type === 'diskette' ? '3½-inch diskette drive' : 'Optical drive tray', type, face, u, v));
+}
+
+/** Resolve one retail configuration without mutating the spec (or other models). */
+export function resolveConfiguration(source, id = source.configurations[0].id) {
+  const config = source.configurations.find((c) => c.id === id);
+  if (!config) throw new Error(`Unknown configuration ${id} for MT ${source.mt}`);
+  const chassis = { ...source.chassis, ...config.chassis };
+  const spec = { ...source, chassis, viewDirection: config.viewDirection ?? source.viewDirection, configuration: id, shownAs: config.label,
+    exteriorOnly: Boolean(source.exterior || source.slate) };
+  if (source.slate) return spec;
+  const e = source.exterior && { ...source.exterior, ...config.exterior };
+  const lid = { ...source.lid, ...config.lid };
+  if (config.closed != null) chassis.height = config.closed - lid.thickness;
+  if (config.depth) chassis.depth = config.depth;
+  if (config.width) chassis.width = config.width;
+  if (e || config.panel) {
+    const [inches, type, aspect] = config.panel ?? e.panel;
+    lid.screen = screenFor(inches, type, aspect);
+  }
+  if (e || config.depth || config.width) {
+    lid.width = chassis.width - (e?.lidInset ?? 0);
+    lid.hingeOffset = e?.hingeOffset ?? lid.hingeOffset ?? 8;
+    lid.height = chassis.depth - lid.hingeOffset - (e?.lidFrontInset ?? 2);
+  }
+  if (e || config.panel || config.depth || config.width) {
+    lid.bezel = config.lid?.bezel ?? bezelFor(lid, e?.topShare ?? 0.4, e?.screenOffset ?? 0);
+  }
+  spec.lid = lid;
+  if (lid.features) lid.features = lid.features.filter((f) => !f.configurations || f.configurations.includes(id));
+  if (!e) {
+    // The 760 service rig is documented for the reference configuration. Its
+    // other exteriors keep the tilt mechanism, not a conjectural removal order.
+    if (config !== source.configurations[0] && source.mt === '9546') {
+      spec.exteriorOnly = true;
+      spec.parts = [];
+      if (config.floppy) spec.features = source.features.filter((f) => f.id !== 'cd-rom-eject-button')
+        .map((f) => f.id === 'drive-bay' ? { ...f, type: 'diskette', label: 'Diskette drive' } : f);
+    }
+    return spec;
+  }
+  spec.exterior = e;
+  lid.penFrame = e.penFrame;
+  lid.projector = e.projector;
+  const width = lid.width;
+  lid.knuckles = { radius: lid.thickness / 2,
+    spans: (e.hinges ?? [[0.035, 0.15], [0.85, 0.965]]).map(([a, b]) => [a * width, b * width]) };
+  const rows = layouts[e.keys];
+  if (!rows) throw new Error(`Unknown keyboard tooling: ${e.keys}`);
+  const units = e.keys === 'wide' ? 17.35 : e.keys === 'l40' ? 17 : 15;
+  const stick = e.point === 'stick';
+  const keyboard = { width: e.keyWidth, surround: e.keySurround, profile: e.keyProfile, rows, units, trackpoint: stick
+    ? { x: 6.75, row: rows.findIndex((r) => r.legends.startsWith('Shift Z')), label: 'TrackPoint', section: e.section, placement: 'estimated' } : false };
+  spec.deck = { keyboard, palmrestDepth: e.palm, keyboardDrop: 5.8 };
+  const groups = (source.featureGroups ?? []).filter((g) => g.variants.includes(id));
+  spec.features = [...(source.features ?? []), ...groups.flatMap((g) => g.features ?? []),
+    ...(config.features ?? []), ...drives(e.drives ?? [])];
+  if (stick) {
+    const fromKeys = e.buttonPocket ? 1 + e.buttonPocket.depth / 2 - (e.buttonPocket.forward ?? 0) : 8;
+    const v = 1 - Math.max(7, e.palm - fromKeys) / chassis.depth;
+    if (['split', 'lip', 'red-lip'].includes(e.buttons)) {
+      const lip = e.buttons !== 'split', red = e.buttons === 'red-lip';
+      for (const [i, x] of (lip ? [0.44, 0.53] : [0.40, 0.53]).entries()) {
+        spec.features.push(feature(`click-${i}`, `${i ? 'Right' : 'Left'} pointing-stick button`,
+          'button', 'front', x, lip ? 0.85 : 0.51, { width: red ? 26 : 24, height: 5, depth: 1.4, material: red ? 'red' : 'caseSoft' }));
+      }
+    } else {
+      const oval = e.buttons === 'oval';
+      const scroll = oval || e.buttons === 'three';
+      spec.features.push(feature('clicks', 'TrackPoint buttons', 'click-buttons', 'top', oval ? 0.5 : 0.47, v,
+        { width: oval ? 31 : scroll ? 24 : 29, depth: oval ? 14 : 10,
+          stripe: e.buttons === 'plain' ? 0 : 1.8, scroll, oval }));
+    }
+  }
+  if (e.point === 'ball') spec.features.push(feature('trackball', 'Integrated trackball', 'trackball', 'top', 0.91, e.ballV));
+  const badge = e.badge ?? 'badge';
+  if (e.palmBadge) spec.features.push(feature('palm-badge', 'Case badge', badge, 'top', 0.91, 0.92, { width: 17 }));
+  lid.features = [...(lid.features ?? []), ...groups.flatMap((g) => g.lidFeatures ?? [])];
+  if (!lid.features.some((f) => f.id === 'cover-badge')) {
+    lid.features.push(feature('cover-badge', 'Outer lid badge', badge, 'back', 0.11, 0.86, { width: 19 }));
+  }
+  if (e.bezelBadge) lid.features.push(feature('bezel-badge', 'Bezel badge', badge, 'front',
+    ...e.bezelBadge, { width: badge === 'ps2-badge' ? 21 : 15, angle: badge === 'ps2-badge' ? 0 : 20 }));
+  if (e.penFrame) lid.features.push(feature('pen', 'Digitizer pen in the display frame', 'stylus',
+    'front', 0.047, 0.47, { length: 109 }));
+  if (e.projector) lid.features.push(feature('projection-cover', 'Removable projection back',
+    'projection-cover', 'back', 0.5, 0.5, { width: width - 24, height: lid.height - 17 }));
+  return spec;
+}

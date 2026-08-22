@@ -1,0 +1,31 @@
+{
+  "mt":"8551","model":"PS/2 Notes N33 and N51","year":1991,"units":"mm","page":"/parts/8551",
+  "configurations":[
+    {"id":"n33-16","label":"IBM PS/2 Note N33 SX (16 MHz, external diskette drive)","viewDirection":[0.16,0.61,1.19],
+     "exterior":{"keys":"early700","keyProfile":"early","keyWidth":274,"hinges":[[0.063,0.158],[0.843,0.938]],"bezelBadge":false,
+       "externalFloppy":{"width":93,"depth":185,"height":22,"gap":11},"palette":{"case":"#343235","caseSoft":"#39373a","keys":"#302f31","glass":"#384d61"}},
+     "lid":{"panelInset":16,"defaultAngle":102,"cornerRadius":2.8,"skirt":{"depth":3,"wall":1.6},"features":[
+       {"id":"upper-slide","label":"Upper display adjustment","type":"slider","u":0.962,"v":0.63,"options":{"height":44,"width":6},"placement":"photo"},
+       {"id":"lower-slide","label":"Lower display adjustment","type":"slider","u":0.962,"v":0.28,"options":{"height":44,"width":6},"placement":"photo"},
+       {"id":"bezel-vents","label":"Upper-right bezel vents","type":"vent","u":0.96,"v":0.827,"options":{"width":9,"height":11,"slots":4},"placement":"photo"},
+       {"id":"bezel-badge","label":"Oval IBM badge","type":"ps2-badge","u":0.882,"v":0.817,"turn":18,"options":{"width":21,"height":14},"placement":"photo"}
+     ]}},
+    {"id":"n33-12","label":"IBM PS/2 Note N33 SX (12 MHz, hard-disk configuration)"},
+    {"id":"n51sx","label":"IBM PS/2 Note N51 SX","closed":51,"exterior":{"drives":[["diskette","right",0.53]],"palette":{"case":"#37363a","caseSoft":"#393839"}}},
+    {"id":"n51slc","label":"IBM PS/2 Note N51 SLC","closed":51,"exterior":{"drives":[["diskette","right",0.53]],"palette":{"case":"#37363a","caseSoft":"#393839"}}}
+  ],
+  "confidence":{"chassis":"estimated-from-panel-and-photographs","featurePlacement":"photograph-and-service-manual"},
+  "chassis":{"width":285,"depth":214,"height":24,"cornerRadius":3},
+  "lid":{"thickness":17,"defaultAngle":108,"features":[
+    {"id":"contrast","label":"Display adjustment","type":"slider","u":0.94,"v":0.46,"options":{"height":37},"placement":"photo"}
+  ]},
+  "exterior":{"keys":"ps2","keyWidth":268,"point":"none","palm":9,"panel":[9.5,"blue"],"hingeOffset":10,"lidFrontInset":7,"topShare":0.41,"badge":"ps2-badge","bezelBadge":[0.91,0.85],"palette":{"case":"#343035","caseSoft":"#3a3438","keys":"#3f3839"}},
+  "featureGroups":[
+    {"variants":["n33-16"],"features":[{"id":"status","label":"Fixed indicator and switch console","type":"indicator-bank","face":"top","u":0.5,"v":0.058,"options":{"width":191,"height":13.6,"depth":12,"lampWidth":57,"offset":25,"count":5,"switchPositions":[-69,-44,-23,68]},"placement":"photo"}]},
+    {"variants":["n33-12","n51sx","n51slc"],"features":[{"id":"status","label":"Indicator row","type":"led-panel","face":"top","u":0.53,"v":0.32,"options":{"width":76,"height":7},"placement":"estimated"}]}
+  ],
+  "sources":[
+    {"kind":"pdf","ref":"/static/pdf/tpvol1.pdf#page=113","note":"N51 exploded view: internal diskette unit, top case and display assembly."},
+    {"kind":"web","ref":"https://ret.rocks/index.php/ps-notes/ps-note-n33-sx-2","note":"16 MHz N33 SX: the switch console between the hinges includes the display-invert control. The separate diskette drive is shown beside the notebook; its enclosure is fitted visually, not dimensioned in the manual."}
+  ]
+}

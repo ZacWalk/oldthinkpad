@@ -1,0 +1,20 @@
+{
+  "mt":"8554","model":"IBM PS/2 CL57 SX","year":1992,"units":"mm","page":"/parts/8554",
+  "configurations":[{"id":"cl57sx","label":"IBM PS/2 CL57 SX"}],
+  "confidence":{"chassis":"approximate-envelope","featurePlacement":"brochure-and-exploded-view"},
+  "chassis":{"width":325,"depth":278,"height":46,"cornerRadius":5},
+  "lid":{"thickness":25,"defaultAngle":107,"features":[
+    {"id":"brightness","label":"Brightness control","type":"slider","u":0.91,"v":0.48,"options":{"height":37},"placement":"drawing"}
+  ]},
+  "viewDirection":[0.74,0.81,1.1],
+  "exterior":{"keys":"wide","keyWidth":303,"point":"ball","ballV":0.50,"palm":8,"panel":[10.4,"tft"],"topShare":0.33,"hingeOffset":27,"lidFrontInset":13,"badge":"ps2-badge","bezelBadge":[0.095,0.87],"drives":[["diskette","right",0.48]],"palette":{"case":"#30323a","caseSoft":"#383941","keys":"#46454d"}},
+  "features":[
+    {"id":"indicators","label":"System status indicators","type":"led-panel","face":"top","u":0.52,"v":0.28,"options":{"width":106,"height":9,"count":9},"placement":"drawing","section":"parts-listing"},
+    {"id":"speaker","label":"Speaker grille","type":"vent","face":"top","u":0.51,"v":0.35,"options":{"width":116,"height":7,"slots":28},"placement":"estimated"}
+  ],
+  "sources":[
+    {"kind":"pdf","ref":"/static/pdf/ibm-ps2modelcl57sx.pdf#page=2","note":"IBM CL57 SX brochure: trackball at the upper right of the keyboard, dark shell, display controls and diskette drive."},
+    {"kind":"drawing","ref":"/parts/8554#parts-listing","note":"Exploded view of the LCD, keyboard frame, trackball and case."},
+    {"kind":"web","ref":"https://ret.rocks/index.php/ps-notes/ps-2-model-cl57-sx","note":"Photographs of the surviving CL57 SX in its black desktop-replacement case."}
+  ]
+}

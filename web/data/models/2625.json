@@ -1,0 +1,59 @@
+{
+  "mt":"2625","model":"ThinkPad 365","year":1995,"units":"mm","page":"/parts/2625",
+  "configurations":[
+    {"id":"365cd","label":"ThinkPad 365CD (built-in CD-ROM)"},
+    {"id":"365c","label":"ThinkPad 365C","exterior":{"drives":[["diskette","front",0.27]]}},
+    {"id":"365cs","label":"ThinkPad 365CS","panel":[10.4,"dstn"],"exterior":{"drives":[["diskette","front",0.27]]}},
+    {"id":"365csd","label":"ThinkPad 365CSD","panel":[10.4,"dstn"]},
+    {"id":"365e","label":"ThinkPad 365E","panel":[10.4,"dstn"],"exterior":{"drives":[["diskette","front",0.27]]}},
+    {"id":"365ed","label":"ThinkPad 365ED","panel":[10.4,"dstn"]},
+    {"id":"365x","label":"ThinkPad 365X (10.4-inch TFT)","closed":48,"exterior":{"section":"product-overview","drives":[["diskette","front",0.27]]}},
+    {"id":"365xd","label":"ThinkPad 365XD (11.3-inch colour)","panel":[11.3,"tft"],"closed":48,"exterior":{"section":"product-overview"}}
+  ],
+  "confidence":{"chassis":"published-envelope","featurePlacement":"service-drawings"},
+  "chassis":{"width":297,"depth":211,"height":34,"cornerRadius":5},
+  "lid":{"thickness":17,"panelInset":14,"defaultAngle":109,"features":[{"id":"brightness","label":"Brightness control","type":"slider","u":0.956,"v":0.22,"options":{"height":30},"placement":"drawing"}]},
+  "viewDirection":[0.47,0.77,1.18],
+  "exterior":{"keys":"classic","keyWidth":279,"point":"stick","palm":17,"panel":[10.4,"tft"],"buttons":"plain","section":"system-front-view","bezelBadge":[0.93,0.84],"drives":[["optical","front",0.26]]},
+  "features":[
+    {"id":"speaker","label":"Built-in speaker","type":"speaker-grille","face":"top","u":0.193,"v":0.152,"options":{"width":25,"height":11,"pitch":2.2},"placement":"drawing"},
+    {"id":"volume","label":"Speaker volume control","type":"wheel","face":"top","u":0.11,"v":0.15,"placement":"drawing"},
+    {"id":"indicators","label":"Status indicator between the hinges","type":"indicator-bank","face":"top","u":0.53,"v":0.05,"options":{"width":146,"height":10,"depth":13},"placement":"drawing"},
+    {"id":"cards","label":"PCMCIA slots and eject buttons","type":"pcmcia-slot","face":"right","u":0.76,"v":0.50,"options":{"count":2},"placement":"drawing"},
+    {"id":"release-r","label":"Right LCD and keyboard latch","type":"latch","face":"right","u":0.06,"v":0.69,"placement":"drawing"},
+    {"id":"release-l","label":"Left LCD and keyboard latch","type":"latch","face":"left","u":0.94,"v":0.69,"placement":"drawing"},
+    {"id":"keyhole","label":"Locking device keyhole","type":"keyhole","face":"right","u":0.40,"v":0.49,"placement":"drawing"},
+    {"id":"audio","label":"Headphone, line-in and microphone jacks","type":"jack-audio","face":"left","u":0.148,"v":0.49,"options":{"count":3},"placement":"drawing"},
+    {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.957,"v":0.50,"placement":"drawing"}
+  ],
+  "featureGroups":[
+    {"variants":["365cs","365csd","365e","365ed"],"lidFeatures":[{"id":"contrast","label":"Contrast control","type":"slider","u":0.956,"v":0.423,"options":{"height":30},"placement":"drawing"}]},
+    {"variants":["365c","365cd","365cs","365csd","365e","365ed"],"features":[
+      {"id":"replicator","label":"Port replicator connector","type":"port-expansion","face":"rear","u":0.148,"v":0.47,"options":{"width":45},"placement":"drawing","section":"system-rear-view"},
+      {"id":"input","label":"External keyboard / mouse connector","type":"port-round","face":"rear","u":0.262,"v":0.49,"placement":"drawing","section":"system-rear-view"},
+      {"id":"video","label":"External display connector","type":"port-video","face":"rear","u":0.36,"v":0.49,"placement":"drawing","section":"system-rear-view"},
+      {"id":"serial","label":"Serial connector","type":"port-serial","face":"rear","u":0.505,"v":0.49,"placement":"drawing","section":"system-rear-view"},
+      {"id":"ir","label":"Infrared port","type":"ir-window","face":"rear","u":0.566,"v":0.82,"options":{"width":12,"height":4},"placement":"drawing","section":"system-rear-view"},
+      {"id":"parallel","label":"Parallel connector","type":"port-parallel","face":"rear","u":0.668,"v":0.49,"placement":"drawing","section":"system-rear-view"},
+      {"id":"game","label":"MIDI / joystick port","type":"port-midi","face":"rear","u":0.859,"v":0.58,"placement":"drawing","section":"system-rear-view"},
+      {"id":"fdd","label":"External diskette connector","type":"port-expansion","face":"rear","u":0.859,"v":0.23,"options":{"width":38,"height":5},"placement":"drawing","section":"system-rear-view"}
+    ]},
+    {"variants":["365x","365xd"],"features":[
+      {"id":"nameplate","label":"Personalization name plate","type":"button","face":"front","u":0.876,"v":0.43,"options":{"width":44,"height":9,"depth":0.5},"placement":"drawing"},
+      {"id":"replicator","label":"Port replicator connector","type":"port-expansion","face":"rear","u":0.213,"v":0.47,"options":{"width":54},"placement":"drawing"},
+      {"id":"input","label":"External input device connector","type":"port-round","face":"rear","u":0.335,"v":0.47,"placement":"drawing"},
+      {"id":"video","label":"External display connector","type":"port-video","face":"rear","u":0.427,"v":0.47,"placement":"drawing"},
+      {"id":"serial","label":"Serial connector","type":"port-serial","face":"rear","u":0.56,"v":0.47,"placement":"drawing"},
+      {"id":"parallel","label":"Parallel connector","type":"port-parallel","face":"rear","u":0.71,"v":0.47,"placement":"drawing"},
+      {"id":"fdd","label":"External diskette connector","type":"port-expansion","face":"rear","u":0.858,"v":0.32,"options":{"width":32,"height":6},"placement":"drawing"},
+      {"id":"ir","label":"Infrared port","type":"ir-window","face":"rear","u":0.586,"v":0.86,"options":{"width":13,"height":4},"placement":"drawing"}
+    ]}
+  ],
+  "sources":[
+    {"kind":"drawing","ref":"/parts/2625#system-front-view","note":"365 front view: speaker behind the keys; drive below the leading edge."},
+    {"kind":"drawing","ref":"/parts/2625#system-rear-view","note":"Early 365: the MIDI/joystick socket is above the external diskette connector. The rear is modelled with the connector cover open."},
+    {"kind":"drawing","ref":"/parts/2625#parts-listing","note":"Exploded 365 housing and drive unit."},
+    {"kind":"pdf","ref":"/static/pdf/tpvol3.pdf#page=176","note":"Separate 365X/XD front and rear views, pp. 176 and 179: front nameplate, right-hand releases, and a different rear panel, without the early MIDI socket. The indicator card lifts out of the base on p. 167."},
+    {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=17","note":"365C/CS size, LCDs and pointing device. Pages 18–24 cover the CD, E and X models."}
+  ]
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>OldThinkPad catalogue photographer</title>
+<script type="importmap">{"imports":{"three":"/js/vendor/three.module.js"}}</script>
+<script type="application/json" id="job">__JOB__</script>
+<pre id="result"></pre>
+<script type="module">
+  import * as THREE from 'three';
+  import { buildMachine } from '/js/model/generator.js';
+  import { fitCamera, lightStudio, groundShadow, LENS } from '/js/model/studio.js';
+  import { checkOpenModel, checkClosedLid } from '/model_checks.js';
+
+  const { specs, check, cutout, brand } = JSON.parse(document.querySelector('#job').textContent);
+  const results = [];
+  let current;
+  try {
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    const [width, height] = cutout ? [1600, 1200] : check ? [360, 240] : [1080, 720];
+    renderer.setSize(width, height, false);
+    const scene = new THREE.Scene();
+    const shadow = lightStudio(scene);
+    const camera = new THREE.PerspectiveCamera(LENS, width / height, 1, 5000);
+
+    function canvas2d(w, h) {
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      return canvas.getContext('2d', { willReadFrequently: true });
+    }
+    const probe = canvas2d(180, 120);
+    function photograph(machine) {
+      groundShadow(shadow, machine);
+      shadow.visible = !cutout;
+      fitCamera(camera, machine);
+      renderer.render(scene, camera);
+      // Inspect rasterised, opaque model pixels, not the bounding box or the shadow.
+      const w = probe.canvas.width, h = probe.canvas.height;
+      probe.clearRect(0, 0, w, h);
+      probe.drawImage(renderer.domElement, 0, 0, w, h);
+      const pixels = probe.getImageData(0, 0, w, h).data;
+      let occupied = 0;
+      for (let i = 0; i < w * h; i++) {
+        if (pixels[4 * i + 3] < 230) continue;
+        occupied++;
+        const x = i % w, y = Math.floor(i / w);
+        if (x < 2 || y < 2 || x >= w - 2 || y >= h - 2) throw new Error('Model reaches the frame edge');
+      }
+      if (occupied < w * h * 0.10) throw new Error('Model is blank or too small');
+    }
+    function encode(width) {
+      const ctx = canvas2d(width, width * 2 / 3), { height } = ctx.canvas;
+      const x = width * 0.43, y = height * 0.34;
+      const bg = ctx.createRadialGradient(x, y, 0, x, y, width * 0.82);
+      bg.addColorStop(0, '#737779'); bg.addColorStop(0.65, '#585c5e'); bg.addColorStop(1, '#43474a');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, width, height);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(renderer.domElement, 0, 0, width, height);
+      return ctx.canvas.toDataURL('image/webp', 0.89);
+    }
+    function brandArt() {
+      const source = renderer.domElement, w = source.width, h = source.height;
+      const copy = canvas2d(w, h);
+      copy.drawImage(source, 0, 0);
+      const pixels = copy.getImageData(0, 0, w, h).data;
+      let x0 = w, x1 = -1, y0 = h, y1 = -1;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        if (!pixels[(y * w + x) * 4 + 3]) continue;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+      if (x1 <= x0 || y1 <= y0) throw new Error('Empty brand silhouette');
+      const sw = x1 - x0 + 1, sh = y1 - y0 + 1;
+      const place = (ctx, x, y, size) => {
+        const scale = size / Math.max(sw, sh), dw = sw * scale, dh = sh * scale;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(copy.canvas, x0, y0, sw, sh, x + (size - dw) / 2, y + (size - dh) / 2, dw, dh);
+      };
+      const art = {};
+      for (const size of [96, 320, 640]) {
+        const ctx = canvas2d(size, size);
+        place(ctx, size * 0.025, size * 0.025, size * 0.95);
+        art[size] = ctx.canvas.toDataURL('image/webp', 0.94);
+      }
+      const og = canvas2d(1200, 630);
+      const bg = og.createLinearGradient(0, 0, 1200, 630);
+      bg.addColorStop(0, '#15191c'); bg.addColorStop(1, '#383d40');
+      og.fillStyle = bg; og.fillRect(0, 0, 1200, 630);
+      og.fillStyle = '#e4002b'; og.fillRect(64, 150, 62, 5);
+      og.fillStyle = '#f1f0ed'; og.font = 'bold 72px "Segoe UI", sans-serif';
+      og.fillText('OldThinkPad', 60, 270);
+      og.fillStyle = '#c6c9c7'; og.font = '31px "Segoe UI", sans-serif';
+      og.fillText('A field guide to IBM portables', 64, 345);
+      og.fillText('and early ThinkPads, 1991–1999', 64, 392);
+      place(og, 610, 39, 552);
+      art.social = og.canvas.toDataURL('image/jpeg', 0.91);
+      return art;
+    }
+    for (const source of specs) {
+      for (const config of check ? source.configurations : source.configurations.slice(0, 1)) {
+        current = `${source.mt}/${config.id}`;
+        const machine = buildMachine(source, config.id);
+        if (cutout && source.cutoutPose) {
+          machine.spec.viewDirection = source.cutoutPose.direction;
+          machine.setLidAngle(source.cutoutPose.lidAngle);
+        }
+        const geometry = new Set();
+        machine.root.traverse((node) => {
+          if (node.userData.unknownComponent) throw new Error(`Unknown component: ${node.userData.unknownComponent}`);
+          if (node.geometry) geometry.add(node.geometry);
+        });
+        scene.add(machine.root);
+        photograph(machine);
+        const result = { mt: source.mt, variant: config.id };
+        if (cutout) {
+          result.cutout = renderer.domElement.toDataURL('image/png');
+          if (brand) result.brand = brandArt();
+        }
+        else if (!check) result.images = { 360: encode(360), 720: encode(720) };
+        if (check) {
+          const banks = checkOpenModel(machine);
+          if (machine.spec.lid) {
+            machine.setLidAngle(0); checkClosedLid(machine, banks); photograph(machine);
+            if (machine.spec.lid.penFrame) {
+              machine.setPenMode(true); checkClosedLid(machine, banks, true); photograph(machine);
+            }
+          }
+        }
+        results.push(result);
+        scene.remove(machine.root);
+        geometry.forEach((g) => g.dispose());
+        machine.disposeFinish();
+      }
+    }
+    document.querySelector('#result').textContent = JSON.stringify({ results });
+  } catch (error) {
+    document.querySelector('#result').textContent = JSON.stringify({ error: `${current ?? 'Studio'}: ${error.stack}` });
+  }
+</script>

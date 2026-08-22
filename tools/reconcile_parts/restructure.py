@@ -99,6 +99,11 @@ def parse_page(inner: str) -> tuple[int, int, list[Article]]:
 
     articles: list[Article] = []
     region_start = opens[0].start()
+    # Start at the beginning of the line so the region's own indentation is
+    # replaced rather than prefixed to the GROUP_INDENT that build_groups emits.
+    line_start = inner.rfind("\n", 0, region_start) + 1
+    if not inner[line_start:region_start].strip():
+        region_start = line_start
     region_end = region_start
     for m in opens:
         if m.start() < region_end:
@@ -146,7 +151,7 @@ def build_toc(articles: list[Article], indent: str) -> str:
 
     inner_indent = indent + "  "
     lines = [f'{indent}<nav class="mt-toc-nav" aria-label="Document contents">']
-    lines.append(f'{inner_indent}<p class="mt-toc-heading">Contents</p>')
+    lines.append(f'{inner_indent}<h2 class="mt-toc-heading">Contents</h2>')
     for group in CANONICAL_ORDER:
         members = grouped.get(group)
         if not members:

@@ -1,74 +1,102 @@
+{% import "_site_menu.html" as site_menu %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-site="oldthinkpad">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-      {% block title %}OldThinkPad &ndash; A field guide to the IBM ThinkPad era (1991&ndash;1999){% endblock %}
-    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Vintage IBM ThinkPad Manuals &amp; Service References | OldThinkPad{% endblock %}</title>
     {% block meta_description %}
-      <meta name="description" content="A field guide to the IBM ThinkPad era (1991&ndash;1999): service references, hardware maintenance manuals, and brochures for the original black-box ThinkPads.">
+      <meta name="description" content="Service references, maintenance manuals and brochures for early IBM portables and ThinkPads, 1991&ndash;1999.">
     {% endblock %}
-    <link rel="canonical" href="{{ site_url }}{{ request.path }}">
+    {% block canonical %}
+      <link rel="canonical" href="{{ site_url }}{{ request.path.rstrip('/') or '/' }}">
+      <meta property="og:url" content="{{ site_url }}{{ request.path.rstrip('/') or '/' }}">
+    {% endblock %}
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#1a1a1a">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/thinkpad.css', v='4') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='site-cards/identity-v1.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css', v='4') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='reading/v1.css') }}">
+    {{ site_menu.assets() }}
     <meta property="og:site_name" content="OldThinkPad">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ site_url }}{{ request.path }}">
+    <meta property="og:locale" content="en_GB">
     {% block og_tags %}
-      <meta property="og:title" content="OldThinkPad">
-      <meta property="og:description" content="A field guide to the IBM ThinkPad era (1991&ndash;1999): service references, manuals, and brochures.">
+      <meta property="og:title" content="{{ self.title() }}">
+      <meta property="og:description" content="Service references, maintenance manuals and brochures for early IBM portables and ThinkPads, 1991&ndash;1999.">
     {% endblock %}
-    <meta property="og:image" content="{{ site_url }}{{ url_for('static', filename='images/thinkpad-701c-title.png') }}">
-    <meta property="og:image:alt" content="IBM ThinkPad 701C with its expanding TrackWrite keyboard">
+    <meta property="og:image" content="{{ site_url }}{{ url_for('static', filename='images/og-701c.jpg') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="An IBM ThinkPad 701C beside the OldThinkPad name">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/thinkpad.css') }}">
+    <meta name="twitter:title" content="{{ self.title() }}">
     {% block head %}{% endblock %}
   </head>
-  <body>
-    <!-- ThinkPad-style header with red accent stripe -->
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="thinkpad-header">
-      <div class="header-stripe"></div>
-      <nav class="main-nav">
-        <a href="/" class="logo">
+      <div class="header-stripe" aria-hidden="true"></div>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="{{ url_for('index') }}" class="logo" aria-label="OldThinkPad home">
+          <img class="logo-machine" src="{{ url_for('static', filename='images/home/thinkpad-701c-96.webp') }}" width="36" height="36" alt="">
           <span class="think">old</span><span class="pad">ThinkPad</span>
-          <span class="trackpoint"></span>
+          <span class="trackpoint" aria-hidden="true"></span>
         </a>
+        {% call site_menu.navigation(open_by_default=request.endpoint != 'parts_machine') %}
         <ul class="nav-links">
           <li>
-            <a href="/"
-               {% if request.endpoint == 'index' %}class="active"{% endif %}>Home</a>
+            <a href="{{ url_for('index') }}"
+               {% if request.endpoint == 'index' %}class="active" aria-current="page"{% endif %}>Home</a>
           </li>
           <li>
-            <a href="/library"
-               {% if request.endpoint == 'library' %}class="active"{% endif %}>Library</a>
+            <a href="{{ url_for('library') }}"
+               {% if request.endpoint == 'library' %}class="active" aria-current="page"{% endif %}>Library</a>
           </li>
           <li>
-            <a href="/models"
-               {% if request.endpoint == 'models_workbench' %}class="active"{% endif %}>3D</a>
+            <a href="{{ url_for('models_workbench') }}"
+               {% if request.endpoint == 'models_workbench' %}class="active" aria-current="page"{% endif %}>3D models</a>
           </li>
           <li>
-            <a href="/about"
-               {% if request.endpoint == 'about' %}class="active"{% endif %}>About</a>
+            <a href="{{ url_for('about') }}"
+               {% if request.endpoint == 'about' %}class="active" aria-current="page"{% endif %}>About</a>
           </li>
         </ul>
+        {% endcall %}
       </nav>
     </header>
-    <main class="main-content {% if request.endpoint in ['parts_machine', 'models_workbench'] %}wide{% else %}narrow{% endif %}">
+    <main id="main-content" tabindex="-1" class="main-content {% if request.endpoint in ['parts_machine', 'models_workbench'] %}wide{% else %}narrow{% endif %}">
       {% block content %}{% endblock %}
     </main>
-    <!-- ThinkPad-style footer -->
     <footer class="thinkpad-footer">
       <div class="footer-content">
         <div class="footer-section">
           <p class="footer-brand">OldThinkPad</p>
+          <p>An independent field guide to early IBM portables and ThinkPads, 1991&ndash;1999.</p>
         </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="{{ url_for('index') }}#machine-catalog">All machines</a>
+          <a href="{{ url_for('library') }}">Document library</a>
+          <a href="{{ url_for('about') }}">About this archive</a>
+          <a href="{{ report_url }}">Report a correction</a>
+          <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+        </nav>
       </div>
       <div class="footer-bottom">
-        <p>
-          &copy; 2024&ndash;{{ current_year }} OldThinkPad &middot; oldthinkpad.com. IBM, Lenovo and ThinkPad are trademarks of their respective owners.
-        </p>
+        <p>&copy; 2024&ndash;{{ current_year }} OldThinkPad. Not affiliated with IBM or Lenovo; IBM, Lenovo and ThinkPad are trademarks of their respective owners.</p>
       </div>
     </footer>
+    {% block reference_script %}
+      {% if request.endpoint == 'parts_machine' %}
+        <script src="{{ url_for('static', filename='js/reference.js') }}" defer></script>
+        <script type="importmap">{"imports":{"three":"{{ url_for('static', filename='js/vendor/three.module.js') }}"}}</script>
+        <script type="module" src="{{ url_for('static', filename='js/model/inline.js') }}"></script>
+      {% endif %}
+    {% endblock %}
     {% block scripts %}{% endblock %}
   </body>
 </html>

@@ -4,17 +4,38 @@
   "year": 1995,
   "units": "mm",
   "page": "/parts/9546",
+  "configurations": [
+    {"id":"760el","label":"ThinkPad 760EL (12.1-inch, tilt-up keyboard)"},
+    {"id":"760c","label":"ThinkPad 760C (10.4-inch)","panel":[10.4,"tft"],"closed":44.2,"floppy":true},
+    {"id":"760cd","label":"ThinkPad 760CD","closed":54.4},
+    {"id":"760l","label":"ThinkPad 760L","panel":[10.4,"tft"],"closed":44.2,"floppy":true},
+    {"id":"760ld","label":"ThinkPad 760LD","panel":[10.4,"tft"],"closed":49.8},
+    {"id":"760e","label":"ThinkPad 760E","closed":48.8,"floppy":true},
+    {"id":"760ed","label":"ThinkPad 760ED","closed":54.4},
+    {"id":"760eld","label":"ThinkPad 760ELD","closed":54.4},
+    {"id":"760xd","label":"ThinkPad 760XD","closed":50.8},
+    {"id":"760xl","label":"ThinkPad 760XL","closed":54.4},
+    {"id":"765l","label":"ThinkPad 765L","panel":[13.3,"tft"],"closed":56.6,"depth":236,"floppy":true},
+    {"id":"765d","label":"ThinkPad 765D","panel":[13.3,"tft"],"closed":56.6,"depth":236}
+  ],
+  "viewDirection": [-0.66, 0.59, 1.14],
   "confidence": {
-    "chassis": "published-approx",
+    "chassis": "published",
     "lid": "derived-from-screen-size",
-    "featurePlacement": "estimated",
-    "note": "Feature u/v are hand-estimated. They are placeholders for the callout-extraction step (locations diagrams -> normalised face coordinates)."
+    "featurePlacement": "drawings",
+    "note": "Feature u/v are read from the HMM Locations drawings (Front View and Rear View); internal parts follow the removal figures for each FRU."
   },
+  "calibration": {
+    "published": { "width": 297, "depth": 211, "heightClosed": 54.4 },
+    "source": "/static/pdf/Thinkpad_Online_Reference.pdf#page=53 (760ED: 11.7 x 8.3 x 2.14 in). Models without the CD-ROM drive are 1.92 to 2.0 in thick; the 765 is 9.3 in deep.",
+    "note": "The base is 41 mm and the lid 13 mm, an estimate split of the published closed height."
+  },
+  "legends": { "front": "front-view", "rear": "rear-view" },
   "chassis": {
     "label": "Base cover assembly",
     "width": 297,
-    "depth": 222,
-    "height": 52,
+    "depth": 211,
+    "height": 41,
     "cornerRadius": 7,
     "bevel": 1.8
   },
@@ -23,85 +44,122 @@
     "section": "1100-lcd-removal-and-replacement",
     "order": 1100,
     "width": 297,
-    "height": 216,
-    "thickness": 15,
+    "height": 199,
+    "thickness": 13,
     "cornerRadius": 5,
-    "hingeDrop": 6,
     "hingeOffset": 11,
-    "defaultAngle": 108,
-    "bezel": { "left": 26, "right": 26, "top": 14, "bottom": 18 },
-    "screen": { "diagonalIn": 12.1, "aspect": [4, 3], "type": "TFT" },
+    "knuckles": { "radius": 6.5, "spans": [[6, 35], [263, 291]] },
+    "defaultAngle": 112,
+    "bezel": { "left": 22, "right": 29, "top": 8, "bottom": 7 },
+    "screen": { "diagonalIn": 12.1, "aspect": [4, 3], "type": "TFT", "glass": "#373739" },
     "features": [
-      { "id": "built-in-microphone", "label": "Built-in Microphone", "callout": 2, "view": "front", "type": "ir-window", "options": { "width": 10, "height": 5 }, "u": 0.5, "v": 0.955 },
-      { "id": "brightness-control", "label": "Brightness Control", "callout": 3, "view": "front", "type": "button", "options": { "width": 16, "height": 4 }, "u": 0.9, "v": 0.06 }
+      { "id": "bezel-badge", "label": "ThinkPad badge on the display bezel", "section": "front-view", "type": "badge", "options": { "width": 20 }, "u": 0.95, "v": 0.85, "placement": "photo" },
+      { "id": "lid-badge", "label": "Outer lid badge", "section": "rear-view", "type": "badge", "face": "back", "u": 0.10, "v": 0.89, "placement": "drawing" },
+      { "id": "built-in-microphone", "label": "Built-in Microphone", "callout": 2, "view": "front", "section": "front-view", "type": "hole", "options": { "radius": 1.4 }, "u": 0.955, "v": 0.945, "placement": "drawing" },
+      { "id": "brightness-control", "label": "Brightness Control", "callout": 3, "view": "front", "section": "1100-lcd-removal-and-replacement", "type": "slider", "options": { "width": 5, "height": 56, "knob": 0.8 }, "u": 0.956, "v": 0.26, "placement": "drawing" }
     ]
   },
   "deck": {
-    "palmrestDepth": 68,
+    "palmrestDepth": 30,
+    "keyboardDrop": 7.5,
+    "topCover": { "id": "top-cover", "name": "Top Cover", "order": 1060, "section": "1060-top-cover", "explode": [0, 1, 0.15], "distance": 170 },
+    "palmrest": { "id": "palm-rest", "name": "Palm Rest", "order": 1075, "section": "1075-palm-rest", "parent": "keyboard", "buttonWell": { "width": 116, "shoulder": 16, "drop": 3.2 }, "explode": [0, 1, 0], "distance": 70 },
     "keyboard": {
       "id": "keyboard-unit",
       "label": "Keyboard unit",
       "section": "1070-keyboard-unit",
       "order": 1070,
-      "width": 276,
+      "width": 282,
+      "units": 15,
       "keyPitch": 19.05,
-      "clickButtons": 2,
+      "rows": [
+        { "pitch": 0.75, "widths": [1, -8.3, 0.9, 0.9, 0.9, -0.3, 0.9, 0.9, 0.9], "legends": "Esc PrtSc ScrLk Pause Insert Home PgUp" },
+        { "pitch": 0.75, "widths": [1, 1, 1, 1, -0.2, 0.95, 0.95, 0.95, 0.95, -0.2, 0.95, 0.95, 0.95, 0.95, -0.3, 0.9, 0.9, 0.9], "legends": "F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 Delete End PgDn" },
+        { "widths": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2], "legends": "` 1 2 3 4 5 6 7 8 9 0 - = Backspace" },
+        { "widths": [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5], "legends": "Tab Q W E R T Y U I O P [ ] \\" },
+        { "widths": [1.75, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.25], "legends": "CapsLock A S D F G H J K L ; ' Enter" },
+        { "widths": [2.25, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.75], "legends": "Shift Z X C V B N M , . / Shift" },
+        { "widths": [1.25, 1.5, 1.5, 5.5, 1.25, 1.25, -0.75, 1, -1], "legends": "Fn Ctrl Alt Space Alt Ctrl ↑" },
+        { "pitch": 0.75, "widths": [-12, 1, 1, 1], "legends": "← ↓ →" }
+      ],
+      "trackpoint": { "label": "TrackPoint III", "callout": 14, "view": "front", "section": "trackpoint-iii-checkout", "x": 6.75, "row": 5, "placement": "drawing" },
       "explode": [0, 1, 0],
-      "distance": 95
+      "distance": 95,
+      "note": "Comes out with the palm rest attached; the information panel rides on its rear edge."
     }
   },
   "mechanisms": [
     {
       "type": "auto-tilt",
       "driver": "lidAngle",
-      "maxTilt": 6.5,
-      "riserHeight": 11,
-      "riserWidth": 18,
-      "source": "Front View callouts 4 (Keyboard Risers) and 5 (Auto Tilt Keyboard)"
+      "maxTilt": 5.5,
+      "riserWidth": 8,
+      "riserInset": 6,
+      "risers": { "label": "Keyboard Risers", "callout": 4, "view": "front", "section": "front-view", "placement": "drawing" },
+      "source": "Front View callouts 4 (Keyboard Risers) and 5 (Auto Tilt Keyboard); 5.5 degrees per the IBM ThinkPad online reference, with the palm rest integrated in the tilting unit"
     }
   ],
   "features": [
-    { "id": "power-jack", "label": "Power Jack", "callout": 11, "view": "rear", "section": "rear-view", "type": "jack-power", "face": "rear", "u": 0.062, "v": 0.5 },
-    { "id": "serial-connector", "label": "Serial Connector", "callout": 10, "view": "rear", "section": "rear-view", "type": "port-serial", "face": "rear", "u": 0.147, "v": 0.5 },
-    { "id": "parallel-connector", "label": "Parallel Connector", "callout": 9, "view": "rear", "section": "rear-view", "type": "port-parallel", "face": "rear", "u": 0.298, "v": 0.5 },
-    { "id": "external-display-connector", "label": "External Display Connector", "callout": 8, "view": "rear", "section": "rear-view", "type": "port-video", "face": "rear", "u": 0.449, "v": 0.5 },
-    { "id": "system-expansion-connector", "label": "System Expansion Connector", "callout": 6, "view": "rear", "section": "rear-view", "type": "port-expansion", "options": { "width": 104, "height": 11 }, "face": "rear", "u": 0.709, "v": 0.5 },
-    { "id": "rear-infrared-port", "label": "Rear Infrared Port", "callout": 5, "view": "rear", "section": "rear-view", "type": "ir-window", "face": "rear", "u": 0.938, "v": 0.52 },
-    { "id": "power-shutdown-switch", "label": "Power Shutdown Switch", "callout": 7, "view": "rear", "section": "rear-view", "type": "switch", "options": { "width": 8, "height": 5 }, "face": "rear", "u": 0.93, "v": 0.85 },
-    { "id": "midi-joystick-port", "label": "MIDI/Joystick Port (model-unique)", "callout": 3, "view": "rear", "section": "rear-view", "type": "port-midi", "face": "rear", "u": 0.32, "v": 0.85 },
-    { "id": "external-diskette-drive-connector", "label": "External Diskette Drive Connector (model-unique)", "callout": 4, "view": "rear", "section": "rear-view", "type": "port-fdd", "face": "rear", "u": 0.62, "v": 0.85 },
+    { "id": "midi-joystick-port", "label": "MIDI/Joystick Port (model-unique)", "callout": 3, "view": "rear", "section": "rear-view", "type": "port-midi", "face": "rear", "u": 0.12, "v": 0.76, "placement": "drawing" },
+    { "id": "external-diskette-drive-connector", "label": "External Diskette Drive Connector (model-unique)", "callout": 4, "view": "rear", "section": "rear-view", "type": "port-fdd", "face": "rear", "u": 0.27, "v": 0.76, "placement": "drawing" },
+    { "id": "rear-infrared-port", "label": "Rear Infrared Port", "callout": 5, "view": "rear", "section": "infrared-related-symptoms", "type": "ir-window", "options": { "width": 24, "height": 8 }, "face": "rear", "u": 0.4, "v": 0.79, "placement": "drawing" },
+    { "id": "system-expansion-connector", "label": "System Expansion Connector", "callout": 6, "view": "rear", "section": "rear-view", "type": "port-expansion", "options": { "width": 92, "height": 11 }, "face": "rear", "u": 0.215, "v": 0.37, "placement": "drawing" },
+    { "id": "power-shutdown-switch", "label": "Power Shutdown Switch", "callout": 7, "view": "rear", "section": "rear-view", "type": "hole", "options": { "radius": 1.6 }, "face": "rear", "u": 0.403, "v": 0.37, "placement": "drawing" },
+    { "id": "external-display-connector", "label": "External Display Connector", "callout": 8, "view": "rear", "section": "rear-view", "type": "port-video", "face": "rear", "u": 0.475, "v": 0.37, "placement": "drawing" },
+    { "id": "parallel-connector", "label": "Parallel Connector", "callout": 9, "view": "rear", "section": "rear-view", "type": "port-parallel", "face": "rear", "u": 0.64, "v": 0.37, "placement": "drawing" },
+    { "id": "serial-connector", "label": "Serial Connector", "callout": 10, "view": "rear", "section": "rear-view", "type": "port-serial", "face": "rear", "u": 0.8, "v": 0.37, "placement": "drawing" },
+    { "id": "power-jack", "label": "Power Jack", "callout": 11, "view": "rear", "section": "rear-view", "type": "jack-power", "face": "rear", "u": 0.92, "v": 0.37, "placement": "drawing" },
 
-    { "id": "pcmcia-slots", "label": "PCMCIA Slot", "callout": 7, "view": "front", "section": "front-view", "type": "pcmcia-slot", "options": { "count": 2 }, "face": "left", "u": 0.52, "v": 0.42 },
-    { "id": "headphone-jack", "label": "Headphone Jack", "callout": 13, "view": "rear", "section": "rear-view", "type": "jack-audio", "face": "left", "u": 0.2, "v": 0.72 },
-    { "id": "microphone-line-in-jack", "label": "Microphone/Line-in Jack", "callout": 14, "view": "rear", "section": "rear-view", "type": "jack-audio", "face": "left", "u": 0.29, "v": 0.72 },
-    { "id": "modem-fax-port", "label": "Modem/Fax Port", "callout": 15, "view": "rear", "section": "rear-view", "type": "port-midi", "face": "left", "u": 0.12, "v": 0.72 },
+    { "id": "power-switch", "label": "Power Switch", "callout": 17, "view": "rear", "section": "rear-view", "type": "switch", "options": { "width": 9, "height": 5 }, "face": "left", "u": 0.1, "v": 0.68, "placement": "drawing" },
+    { "id": "headphone-jack", "label": "Headphone Jack", "callout": 13, "view": "rear", "section": "rear-view", "type": "jack-audio", "face": "left", "u": 0.075, "v": 0.32, "placement": "drawing" },
+    { "id": "microphone-line-in-jack", "label": "Microphone/Line-in Jack", "callout": 14, "view": "rear", "section": "rear-view", "type": "jack-audio", "face": "left", "u": 0.135, "v": 0.32, "placement": "drawing" },
+    { "id": "modem-fax-port", "label": "Modem/Fax Port", "callout": 15, "view": "rear", "section": "rear-view", "type": "port-modular", "face": "left", "u": 0.25, "v": 0.42, "placement": "drawing" },
+    { "id": "video-in-out-ports", "label": "Video In/Out Ports (model-unique)", "callout": 16, "view": "rear", "section": "rear-view", "type": "jack-audio", "options": { "count": 2, "pitch": 11 }, "face": "left", "u": 0.25, "v": 0.74, "placement": "drawing" },
+    { "id": "option-cover", "label": "Option Cover", "callout": 12, "view": "rear", "section": "rear-view", "type": "door", "options": { "width": 82, "height": 24 }, "face": "left", "u": 0.6, "v": 0.45, "placement": "drawing" },
+    { "id": "release-latch-left", "label": "Release Latches", "callout": 10, "view": "front", "section": "front-view", "type": "latch", "options": { "width": 9, "height": 6 }, "face": "left", "u": 0.93, "v": 0.5, "placement": "drawing" },
 
-    { "id": "drive-bay", "label": "Removable Diskette Drive or CD-ROM Drive", "callout": 15, "view": "front", "section": "front-view", "type": "bay", "options": { "width": 108, "height": 15 }, "face": "right", "u": 0.56, "v": 0.42 },
-    { "id": "security-keyhole", "label": "Security Keyhole", "callout": 9, "view": "front", "section": "front-view", "type": "keyhole", "face": "right", "u": 0.12, "v": 0.62 },
+    { "id": "release-latch-right", "label": "Release Latches", "callout": 10, "view": "front", "section": "front-view", "type": "latch", "options": { "width": 9, "height": 6 }, "face": "right", "u": 0.12, "v": 0.54, "placement": "drawing" },
+    { "id": "security-keyhole", "label": "Security Keyhole", "callout": 9, "view": "front", "section": "front-view", "type": "keyhole", "options": { "width": 3.4, "height": 8 }, "face": "right", "u": 0.28, "v": 0.65, "placement": "drawing" },
+    { "id": "pcmcia-slot-upper", "label": "PCMCIA Slot", "callout": 7, "view": "front", "section": "1160-system-board-and-pcmcia-slot-assembly", "type": "pcmcia-slot", "options": { "eject": "left" }, "face": "right", "u": 0.74, "v": 0.6, "placement": "drawing" },
+    { "id": "pcmcia-slot-lower", "label": "PCMCIA Slot", "callout": 8, "view": "front", "section": "1160-system-board-and-pcmcia-slot-assembly", "type": "pcmcia-slot", "options": { "eject": "left" }, "face": "right", "u": 0.74, "v": 0.44, "placement": "drawing" },
+    { "id": "external-input-device-connector", "label": "External-Input-Device Connector", "callout": 6, "view": "front", "section": "keyboard-and-auxiliary-input-device-checkout", "type": "port-round", "face": "right", "u": 0.94, "v": 0.58, "placement": "drawing" },
 
-    { "id": "front-infrared-port", "label": "Front Infrared Port", "callout": 11, "view": "front", "section": "front-view", "type": "ir-window", "face": "front", "u": 0.5, "v": 0.55 },
-    { "id": "release-latch-left", "label": "Release Latches", "callout": 10, "view": "front", "section": "front-view", "type": "latch", "face": "front", "u": 0.33, "v": 0.88 },
-    { "id": "release-latch-right", "label": "Release Latches", "callout": 10, "view": "front", "section": "front-view", "type": "latch", "face": "front", "u": 0.67, "v": 0.88 },
+    { "id": "drive-bay", "label": "Removable Diskette Drive or CD-ROM Drive", "callout": 15, "view": "front", "section": "1020-diskette-drive-cd-rom-drive", "type": "bay", "options": { "width": 122, "height": 26, "eject": "none" }, "face": "front", "u": 0.23, "v": 0.5, "placement": "drawing" },
+    { "id": "cd-rom-eject-button", "label": "CD-ROM Eject Button", "callout": 16, "view": "front", "section": "cd-rom-drive", "type": "button", "options": { "width": 9, "height": 3, "depth": 2.6 }, "face": "front", "u": 0.13, "v": 0.55, "placement": "drawing" },
+    { "id": "front-infrared-port", "label": "Front Infrared Port", "callout": 11, "view": "front", "section": "infrared-related-symptoms", "type": "ir-window", "options": { "width": 18, "height": 7 }, "face": "front", "u": 0.9, "v": 0.32, "placement": "drawing" },
 
-    { "id": "speaker-left", "label": "Built-in Speaker", "callout": 12, "view": "front", "section": "front-view", "type": "speaker-grille", "options": { "width": 30, "height": 22 }, "face": "top", "u": 0.1, "v": 0.075 },
-    { "id": "speaker-right", "label": "Built-in Speaker", "callout": 12, "view": "front", "section": "front-view", "type": "speaker-grille", "options": { "width": 30, "height": 22 }, "face": "top", "u": 0.9, "v": 0.075 },
-    { "id": "keyboard-information-panel", "label": "Keyboard Information Panel", "view": "front", "section": "1076-keyboard-information-panel", "type": "lcd-strip", "options": { "width": 74, "height": 20 }, "face": "top", "u": 0.5, "v": 0.062 }
+    { "id": "speaker-left", "label": "Built-in Speaker", "callout": 12, "view": "front", "section": "front-view", "type": "speaker-grille", "options": { "width": 34, "height": 20, "pitch": 2.7 }, "face": "top", "u": 0.09, "v": 0.923, "placement": "drawing" },
+    { "id": "speaker-right", "label": "Built-in Speaker", "callout": 12, "view": "front", "section": "front-view", "type": "speaker-grille", "options": { "width": 34, "height": 20, "pitch": 2.7 }, "face": "top", "u": 0.91, "v": 0.923, "placement": "drawing" },
+    { "id": "trackpoint-buttons", "label": "TrackPoint III click buttons", "callout": 14, "view": "front", "section": "trackpoint-iii-checkout", "type": "click-buttons", "options": { "width": 31, "depth": 13, "stripe": 2.5 }, "face": "top", "u": 0.48, "v": 0.90, "placement": "drawing" },
+    { "id": "lcd-indicator-panel", "label": "LCD Indicator Panel", "callout": 18, "view": "front", "section": "lcd-information-panel", "type": "lcd-strip", "options": { "width": 96, "height": 12 }, "face": "keyboard", "u": 0.27, "v": 0.052, "placement": "drawing" },
+    { "id": "volume-control", "label": "Volume Control", "callout": 19, "view": "front", "section": "front-view", "type": "wheel", "options": { "width": 29, "diameter": 6 }, "face": "keyboard", "u": 0.52, "v": 0.052, "placement": "drawing" }
   ],
+  "placementProvenance": {
+    "drawing": "Read from the HMM Front View and Rear View: the 3/4 views give each feature's face and order, and the rear connector inset gives the connector layout as seen from behind. The vector pages in tpvol3.pdf (pp. 490-491) are much sharper than the page images.",
+    "uOrigin": "as-drawn: u runs left to right as each face is seen from outside, and the generator maps that per face",
+    "pcmcia": "Callouts 7 and 8 both read 'PCMCIA Slot'; which one is the upper slot is assumed.",
+    "corrected": "Earlier versions put the drive bay on the right side, the PCMCIA slots and a D-sub modem port on the left, the release latches on the front, the speakers and information panel behind the keyboard, and mirrored the rear connector order."
+  },
   "parts": [
-    { "id": "rear-connector-door", "name": "Rear Connector Door", "order": 1010, "section": "1010-rear-connector-door", "at": [0, 30, -106], "size": [210, 22, 4], "explode": [0, 0, -1], "distance": 80 },
-    { "id": "diskette-cdrom-drive", "name": "Diskette Drive / CD-ROM Drive", "order": 1020, "section": "1020-diskette-drive-cd-rom-drive", "material": "drive", "at": [92, 20, 12], "size": [102, 15, 132], "explode": [1, 0, 0], "distance": 150 },
-    { "id": "battery-pack", "name": "Battery Pack", "order": 1030, "section": "1030-battery-pack", "material": "battery", "at": [-92, 20, 20], "size": [96, 20, 122], "explode": [0, 0, 1], "distance": 150 },
-    { "id": "hard-disk-drive", "name": "Hard Disk Drive", "order": 1040, "section": "1040-hard-disk-drive", "material": "drive", "at": [-58, 17, -58], "size": [72, 14, 102], "explode": [0, 1, 0], "distance": 95 },
-    { "id": "dimm-adapter", "name": "DIMM Adapter and DIMM", "order": 1050, "section": "1050-dimm-adapter-and-dimm", "material": "board", "at": [22, 27, -62], "size": [67, 6, 40], "explode": [0, 1, 0], "distance": 80 },
-    { "id": "top-cover", "name": "Top Cover", "order": 1060, "section": "1060-top-cover", "at": [0, 45, -84], "size": [288, 6, 46], "explode": [0, 1, 0], "distance": 105 },
-    { "id": "palm-rest", "name": "Palm Rest", "order": 1075, "section": "1075-palm-rest", "at": [0, 46, 74], "size": [288, 5, 62], "explode": [0, 1, 0], "distance": 85 },
-    { "id": "video-card", "name": "Video Card", "order": 1120, "section": "1120-video-card", "material": "board", "at": [72, 22, -62], "size": [82, 5, 54], "explode": [0, 1, 0], "distance": 90 },
-    { "id": "system-board", "name": "System Board and PCMCIA Slot Assembly", "order": 1160, "section": "1160-system-board-and-pcmcia-slot-assembly", "material": "board", "at": [0, 11, -14], "size": [272, 5, 176], "explode": [0, -1, 0], "distance": 110 }
+    { "id": "rear-connector-door", "name": "Rear Connector Door", "order": 1010, "section": "1010-rear-connector-door", "at": [19, 14, -108.8], "size": [251, 23, 2.7], "explode": [0, 0, -1], "distance": 60, "note": "Shown closed for the assembled silhouette. Hide the door to see the connector bank in the rear-view drawing." },
+    { "id": "diskette-cdrom-drive", "name": "Diskette Drive / CD-ROM Drive", "order": 1020, "section": "1020-diskette-drive-cd-rom-drive", "material": "drive", "at": [-82, 19, 40], "size": [122, 21, 128], "explode": [-0.4, 1, 0], "distance": 160, "note": "Lifted out of the front-left bay once the keyboard is raised." },
+    { "id": "battery-pack", "name": "Battery Pack", "order": 1030, "section": "1030-battery-pack", "material": "battery", "at": [26, 18, 42], "size": [90, 20, 110], "explode": [0, 1, 0.6], "distance": 150, "note": "Lifted out from under the keyboard, beside the drive bay." },
+    { "id": "hard-disk-drive", "name": "Hard Disk Drive", "order": 1040, "section": "1040-hard-disk-drive", "material": "drive", "at": [20, 21.5, -62], "size": [100, 13, 64], "explode": [0, 1, 0], "distance": 150, "note": "Pulled straight up by its strap from behind the battery." },
+    { "id": "dimm-adapter", "name": "DIMM Adapter and DIMM", "order": 1050, "section": "1050-dimm-adapter-and-dimm", "material": "board", "at": [22, 5, -62], "size": [67, 4, 40], "explode": [0, -1, 0], "distance": 70, "note": "Reached from the underside." },
+    { "id": "video-card", "name": "Video Card", "order": 1120, "section": "1120-video-card", "material": "board", "at": [105, 27, -60], "size": [70, 5, 54], "explode": [0, 1, 0], "distance": 90 },
+    { "id": "system-board", "name": "System Board and PCMCIA Slot Assembly", "order": 1160, "section": "1160-system-board-and-pcmcia-slot-assembly", "material": "board", "at": [0, 11, -40], "size": [272, 5, 118], "explode": [0, -1, 0], "distance": 110 }
   ],
   "sources": [
-    { "kind": "corpus", "ref": "/parts/9546#front-view", "note": "Front View callouts 1-16" },
+    { "kind": "web", "ref": "https://www.macdat.net/laptops/ibm/thinkpad/760.php", "note": "The family photograph shows the tilting keyboard, right bezel badge and striped buttons. The model depicts the 760EL; screen and bay tooling vary within the family." },
+    { "kind": "drawing", "ref": "/parts/9546#front-view", "note": "Front view: display controls, risers and speakers" },
+    { "kind": "drawing", "ref": "/parts/9546#1076-keyboard-information-panel", "note": "Exploded keyboard and information panel" },
+    { "kind": "drawing", "ref": "/parts/9546#1075-palm-rest", "note": "Palm rest and the tilting keyboard unit" },
     { "kind": "corpus", "ref": "/parts/9546#rear-view", "note": "Rear View callouts 1-17" },
-    { "kind": "pdf", "ref": "/static/pdf/tpvol3.pdf#page=176", "note": "HMM Vol.3 Front View" },
-    { "kind": "pdf", "ref": "/static/pdf/tpvol3.pdf#page=179", "note": "HMM Vol.3 Rear View" }
+    { "kind": "pdf", "ref": "/static/pdf/tpvol3.pdf#page=490", "note": "HMM Vol.3 Front View (vector)" },
+    { "kind": "pdf", "ref": "/static/pdf/tpvol3.pdf#page=491", "note": "HMM Vol.3 Rear View (vector; a later revision that adds an Air Duct as callout 6)" },
+    { "kind": "pdf", "ref": "/static/pdf/tpvol3.pdf#page=398", "note": "1030 Battery Pack: drive bay at the front left, battery beside it, keyboard raised" },
+    { "kind": "pdf", "ref": "/static/pdf/tpvol3.pdf#page=399", "note": "1040 Hard Disk Drive: pulled straight up at the rear centre" },
+    { "kind": "pdf", "ref": "/static/pdf/tpvol3.pdf#page=404", "note": "1060 Top Cover: the strip between the hinges, behind the keyboard" },
+    { "kind": "pdf", "ref": "/static/pdf/Thinkpad_Online_Reference.pdf#page=53", "note": "Overall size, the 5.5-degree keyboard tilt and the left-hand UltraBay" }
   ]
 }

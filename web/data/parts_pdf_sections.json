@@ -1,41 +1,9 @@
 {
   "2523": {
-    "product-overview": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 50,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 146,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
     "general-checkout": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 36,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 86,
+        "page": 298,
         "score": 100,
         "via": "bookmark"
       }
@@ -43,19 +11,7 @@
     "memory-checkout": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 37,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 89,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 127,
+        "page": 302,
         "score": 100,
         "via": "bookmark"
       }
@@ -63,19 +19,7 @@
     "checking-the-installed-devices-list": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 230,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 253,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 281,
+        "page": 314,
         "score": 100,
         "via": "bookmark"
       }
@@ -83,19 +27,7 @@
     "power-systems-checkout": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 39,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 90,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 129,
+        "page": 302,
         "score": 100,
         "via": "bookmark"
       }
@@ -111,19 +43,7 @@
     "symptom-to-fru-index": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 44,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 65,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 99,
+        "page": 308,
         "score": 100,
         "via": "bookmark"
       }
@@ -131,19 +51,7 @@
     "miscellaneous-symptoms": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 103,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 139,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 202,
+        "page": 312,
         "score": 100,
         "via": "bookmark"
       }
@@ -151,19 +59,7 @@
     "undetermined-problems": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 226,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 251,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 279,
+        "page": 313,
         "score": 100,
         "via": "bookmark"
       }
@@ -171,19 +67,7 @@
     "numeric-error-codes": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 99,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 135,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 197,
+        "page": 308,
         "score": 100,
         "via": "bookmark"
       }
@@ -191,19 +75,7 @@
     "beep-symptoms": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 103,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 139,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 224,
+        "page": 311,
         "score": 100,
         "via": "bookmark"
       }
@@ -214,36 +86,12 @@
         "page": 310,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 368,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 431,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "fru-removals-and-replacements": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 51,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 79,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 111,
+        "page": 316,
         "score": 100,
         "via": "bookmark"
       }
@@ -251,19 +99,7 @@
     "related-service-procedures": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 49,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 75,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 107,
+        "page": 314,
         "score": 100,
         "via": "bookmark"
       }
@@ -311,19 +147,7 @@
     "power-on-password": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 49,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 75,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 108,
+        "page": 314,
         "score": 100,
         "via": "bookmark"
       }
@@ -331,65 +155,19 @@
     "parts-listing": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 55,
+        "page": 322,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol1.pdf",
-        "page": 83,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 117,
-        "score": 100,
+        "page": 489,
+        "score": 80,
         "via": "bookmark"
       }
     ]
   },
   "2524": {
-    "product-overview": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 58,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 112,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 169,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "general-checkout": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 35,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
     "printer-checkout": [
       {
         "pdf": "tpvol2.pdf",
@@ -409,218 +187,70 @@
         "score": 100,
         "via": "bookmark"
       }
-    ],
-    "memory-checkout": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 36,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 80,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "power-systems-checkout": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 39,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 81,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 145,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "symptom-to-fru-index": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 44,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 151,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "undetermined-problems": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 237,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "miscellaneous-symptoms": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 99,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "numeric-error-codes": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 45,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 152,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "beep-symptoms": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 48,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 98,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 155,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "no-beep-symptoms": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 48,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 156,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 232,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "fru-codes": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 47,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 154,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 230,
-        "score": 100,
-        "via": "bookmark"
-      }
     ]
   },
   "2603": {
-    "product-overview": [
+    "status-indicators": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 58,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 112,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 169,
+        "pdf": "tpvol1.pdf",
+        "page": 252,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "general-checkout": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 35,
+        "pdf": "tpvol1.pdf",
+        "page": 244,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "memory-checkout": [
+      {
+        "pdf": "tpvol1.pdf",
+        "page": 245,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "checking-installed-devices": [
+      {
+        "pdf": "tpvol1.pdf",
+        "page": 253,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "pc-test-card-led": [
+      {
+        "pdf": "tpvol1.pdf",
+        "page": 252,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "trackpoint-ii-checkout": [
+      {
+        "pdf": "tpvol1.pdf",
+        "page": 482,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
+        "page": 486,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "external-keyboard-auxiliary-input-device-checkout": [
+      {
+        "pdf": "tpvol1.pdf",
+        "page": 477,
+        "score": 100,
+        "via": "bookmark"
+      },
       {
         "pdf": "tpvol2.pdf",
         "page": 481,
@@ -632,15 +262,15 @@
         "page": 695,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 477,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "printer-checkout": [
+      {
+        "pdf": "tpvol1.pdf",
+        "page": 480,
+        "score": 100,
+        "via": "bookmark"
+      },
       {
         "pdf": "tpvol2.pdf",
         "page": 484,
@@ -652,15 +282,15 @@
         "page": 608,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 698,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "fax-modem-checkout": [
+      {
+        "pdf": "tpvol1.pdf",
+        "page": 478,
+        "score": 100,
+        "via": "bookmark"
+      },
       {
         "pdf": "tpvol2.pdf",
         "page": 482,
@@ -672,75 +302,63 @@
         "page": 606,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 696,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "memory-checkout": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 36,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 80,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "checking-installed-devices": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 167,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 49,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 107,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "power-systems-checkout": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 39,
+        "pdf": "tpvol1.pdf",
+        "page": 247,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "power-management-features": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 81,
+        "pdf": "tpvol1.pdf",
+        "page": 248,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "power-on-self-test": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 145,
+        "pdf": "tpvol1.pdf",
+        "page": 253,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "advanced-diagnostics-diskette": [
+      {
+        "pdf": "tpvol1.pdf",
+        "page": 254,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "how-to-run-the-diagnostics": [
+      {
+        "pdf": "tpvol1.pdf",
+        "page": 254,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "formatting-the-hard-disk-drive": [
+      {
+        "pdf": "tpvol1.pdf",
+        "page": 254,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "external-display-self-test": [
+      {
+        "pdf": "tpvol1.pdf",
+        "page": 476,
+        "score": 100,
+        "via": "bookmark"
+      },
       {
         "pdf": "tpvol2.pdf",
         "page": 480,
@@ -752,70 +370,60 @@
         "page": 604,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 694,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "symptom-to-fru-index": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 44,
+        "pdf": "tpvol1.pdf",
+        "page": 249,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "miscellaneous-symptoms": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 151,
+        "pdf": "tpvol1.pdf",
+        "page": 250,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "undetermined-problems": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 52,
+        "pdf": "tpvol1.pdf",
+        "page": 251,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "error-log": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
+        "pdf": "tpvol1.pdf",
+        "page": 255,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "numeric-error-codes": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 237,
+        "pdf": "tpvol1.pdf",
+        "page": 249,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "beep-symptoms": [
+      {
+        "pdf": "tpvol1.pdf",
+        "page": 250,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "fru-removals-and-replacements": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 59,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 114,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 171,
+        "pdf": "tpvol1.pdf",
+        "page": 260,
         "score": 100,
         "via": "bookmark"
       }
@@ -837,89 +445,69 @@
     "power-on-password": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 49,
+        "page": 252,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "setup-options": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 75,
+        "page": 256,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "starting-setup": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 108,
+        "page": 256,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "parts-listing": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 72,
+        "pdf": "tpvol1.pdf",
+        "page": 265,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol2.pdf",
-        "page": 200,
-        "score": 100,
+        "pdf": "tpvol1.pdf",
+        "page": 489,
+        "score": 80,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 306,
-        "score": 100,
+        "page": 493,
+        "score": 80,
         "via": "bookmark"
       }
     ]
   },
   "2604": {
-    "product-overview": [
+    "status-indicators": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 58,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 112,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 169,
+        "pdf": "tpvol1.pdf",
+        "page": 280,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "general-checkout": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 35,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
+        "pdf": "tpvol1.pdf",
+        "page": 270,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "trackpoint-ii-checkout": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 214,
+        "pdf": "tpvol1.pdf",
+        "page": 482,
         "score": 100,
         "via": "bookmark"
       },
@@ -928,30 +516,12 @@
         "page": 486,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 482,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "memory-checkout": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 36,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 80,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
+        "pdf": "tpvol1.pdf",
+        "page": 272,
         "score": 100,
         "via": "bookmark"
       }
@@ -966,77 +536,29 @@
     ],
     "checking-the-installed-devices-list": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 56,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 107,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 240,
+        "pdf": "tpvol1.pdf",
+        "page": 281,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "power-systems-checkout": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 39,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 81,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 145,
+        "pdf": "tpvol1.pdf",
+        "page": 274,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "power-management-features": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 43,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 91,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 223,
+        "pdf": "tpvol1.pdf",
+        "page": 275,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "advanced-diagnostics-diskette": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 228,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 254,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol1.pdf",
         "page": 282,
@@ -1050,33 +572,9 @@
         "page": 282,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 228,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 254,
-        "score": 80,
-        "via": "bookmark"
       }
     ],
     "power-on-self-test": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 228,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 253,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol1.pdf",
         "page": 281,
@@ -1086,91 +584,43 @@
     ],
     "external-display-self-test": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 480,
+        "pdf": "tpvol1.pdf",
+        "page": 476,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol1.pdf",
-        "page": 476,
+        "pdf": "tpvol2.pdf",
+        "page": 480,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "symptom-to-fru-index": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 44,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 151,
+        "pdf": "tpvol1.pdf",
+        "page": 276,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "miscellaneous-symptoms": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 99,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
         "pdf": "tpvol1.pdf",
-        "page": 103,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 139,
+        "page": 277,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "undetermined-problems": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 237,
+        "pdf": "tpvol1.pdf",
+        "page": 279,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "formatting-the-hard-disk-drive": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 229,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 254,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol1.pdf",
         "page": 283,
@@ -1180,80 +630,32 @@
     ],
     "error-log": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 55,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 239,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 356,
+        "pdf": "tpvol1.pdf",
+        "page": 283,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "numeric-error-codes": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 45,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 152,
+        "pdf": "tpvol1.pdf",
+        "page": 276,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "beep-symptoms": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 48,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 98,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 155,
+        "pdf": "tpvol1.pdf",
+        "page": 277,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "fru-removals-and-replacements": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 59,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 114,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 171,
+        "pdf": "tpvol1.pdf",
+        "page": 288,
         "score": 100,
         "via": "bookmark"
       }
@@ -1293,24 +695,12 @@
     "setup-options": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 256,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
         "page": 285,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "starting-setup": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 256,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol1.pdf",
         "page": 285,
@@ -1320,62 +710,30 @@
     ],
     "parts-listing": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 72,
+        "pdf": "tpvol1.pdf",
+        "page": 294,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol2.pdf",
-        "page": 200,
-        "score": 100,
+        "pdf": "tpvol1.pdf",
+        "page": 489,
+        "score": 80,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 306,
-        "score": 100,
+        "page": 493,
+        "score": 80,
         "via": "bookmark"
       }
     ]
   },
   "2610": {
-    "product-overview": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 58,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 112,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 169,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
     "status-indicators": [
       {
         "pdf": "tpvol2.pdf",
         "page": 54,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 238,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 354,
         "score": 100,
         "via": "bookmark"
       }
@@ -1386,36 +744,12 @@
         "page": 57,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 241,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 358,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "general-checkout": [
       {
         "pdf": "tpvol2.pdf",
         "page": 35,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
         "score": 100,
         "via": "bookmark"
       }
@@ -1431,20 +765,8 @@
     "keyboard-auxiliary-input-device-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 213,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 330,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 406,
-        "score": 100,
+        "page": 481,
+        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -1465,14 +787,8 @@
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 216,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 331,
-        "score": 100,
+        "page": 480,
+        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -1480,18 +796,6 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 56,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 241,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 357,
         "score": 100,
         "via": "bookmark"
       }
@@ -1539,12 +843,6 @@
     "trackpoint-ii-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 214,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 486,
         "score": 100,
         "via": "bookmark"
@@ -1556,36 +854,12 @@
         "page": 36,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 80,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "checking-the-installed-devices-list": [
       {
         "pdf": "tpvol2.pdf",
         "page": 56,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 107,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 240,
         "score": 100,
         "via": "bookmark"
       }
@@ -1596,36 +870,12 @@
         "page": 39,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 81,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 145,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "power-management-features": [
       {
         "pdf": "tpvol2.pdf",
         "page": 43,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 91,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 223,
         "score": 100,
         "via": "bookmark"
       }
@@ -1636,36 +886,12 @@
         "page": 50,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 159,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 234,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "how-to-run-the-keyboard-diagnostics": [
       {
         "pdf": "tpvol2.pdf",
         "page": 57,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 241,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 358,
         "score": 100,
         "via": "bookmark"
       }
@@ -1684,36 +910,12 @@
         "page": 56,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 240,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 357,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "symptom-to-fru-index": [
       {
         "pdf": "tpvol2.pdf",
         "page": 44,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 151,
         "score": 100,
         "via": "bookmark"
       }
@@ -1732,36 +934,12 @@
         "page": 51,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 234,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 350,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "lcd-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
         "page": 49,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 233,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 346,
         "score": 100,
         "via": "bookmark"
       }
@@ -1772,36 +950,12 @@
         "page": 50,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 159,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 234,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "peripheral-device-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
         "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 161,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 235,
         "score": 100,
         "via": "bookmark"
       }
@@ -1812,36 +966,12 @@
         "page": 52,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 236,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "undetermined-problems": [
       {
         "pdf": "tpvol2.pdf",
         "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 237,
         "score": 100,
         "via": "bookmark"
       }
@@ -1852,18 +982,6 @@
         "page": 55,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 239,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 356,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "numeric-error-codes": [
@@ -1872,36 +990,12 @@
         "page": 45,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 152,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "no-beep-symptoms": [
       {
         "pdf": "tpvol2.pdf",
         "page": 48,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 156,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 232,
         "score": 100,
         "via": "bookmark"
       }
@@ -1915,14 +1009,8 @@
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 98,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 155,
-        "score": 100,
+        "page": 48,
+        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -1930,18 +1018,6 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 47,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 154,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 230,
         "score": 100,
         "via": "bookmark"
       }
@@ -1952,18 +1028,6 @@
         "page": 52,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 236,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "fru-removals-and-replacements": [
@@ -1972,16 +1036,12 @@
         "page": 59,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "1010-rear-connector-door": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 114,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 171,
+        "page": 60,
         "score": 100,
         "via": "bookmark"
       }
@@ -1990,18 +1050,6 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 248,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 438,
         "score": 100,
         "via": "bookmark"
       }
@@ -2014,24 +1062,10 @@
         "via": "bookmark"
       }
     ],
-    "1080-keyboard-unit": [
+    "1060-top-cover": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 64,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 445,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "1100-diskette-drive": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 67,
+        "page": 62,
         "score": 100,
         "via": "bookmark"
       }
@@ -2044,30 +1078,10 @@
         "via": "bookmark"
       }
     ],
-    "1010-rear-connector-door": [
+    "1080-keyboard-unit": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 247,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 437,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "1060-top-cover": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 62,
+        "page": 64,
         "score": 100,
         "via": "bookmark"
       }
@@ -2080,11 +1094,47 @@
         "via": "bookmark"
       }
     ],
+    "1100-diskette-drive": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 67,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "1120-system-board-speaker": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 68,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
     "screw-size-chart": [
       {
         "pdf": "tpvol2.pdf",
         "page": 30,
         "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "system-board-2": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 37,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 71,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 68,
+        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -2108,26 +1158,6 @@
         "page": 56,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 356,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 432,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "system": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 301,
-        "score": 80,
-        "via": "bookmark"
       }
     ],
     "parts-listing": [
@@ -2139,75 +1169,25 @@
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 200,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 306,
-        "score": 100,
+        "page": 493,
+        "score": 80,
         "via": "bookmark"
       }
     ]
   },
   "2615": {
-    "product-overview": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 58,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 112,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 169,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
     "status-indicators": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 54,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 238,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 354,
+        "pdf": "tpvol1.pdf",
+        "page": 205,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "general-checkout": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 35,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
+        "pdf": "tpvol1.pdf",
+        "page": 196,
         "score": 100,
         "via": "bookmark"
       }
@@ -2222,40 +1202,16 @@
     ],
     "symptom-to-fru-index": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 44,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 151,
+        "pdf": "tpvol1.pdf",
+        "page": 197,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "miscellaneous-symptoms": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 99,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
         "pdf": "tpvol1.pdf",
-        "page": 103,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 139,
+        "page": 202,
         "score": 100,
         "via": "bookmark"
       }
@@ -2270,40 +1226,16 @@
     ],
     "numeric-error-codes": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 45,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 152,
+        "pdf": "tpvol1.pdf",
+        "page": 197,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "fru-removals-and-replacements": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 59,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 114,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 171,
+        "pdf": "tpvol1.pdf",
+        "page": 209,
         "score": 100,
         "via": "bookmark"
       }
@@ -2325,19 +1257,7 @@
     "power-on-password": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 49,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 75,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 108,
+        "page": 206,
         "score": 100,
         "via": "bookmark"
       }
@@ -2360,62 +1280,30 @@
     ],
     "parts-listing": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 72,
+        "pdf": "tpvol1.pdf",
+        "page": 213,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol2.pdf",
-        "page": 200,
-        "score": 100,
+        "pdf": "tpvol1.pdf",
+        "page": 489,
+        "score": 80,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 306,
-        "score": 100,
+        "page": 493,
+        "score": 80,
         "via": "bookmark"
       }
     ]
   },
   "2619": {
-    "product-overview": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 58,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 112,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 169,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
     "status-indicators": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 54,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 238,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 354,
         "score": 100,
         "via": "bookmark"
       }
@@ -2423,19 +1311,7 @@
     "fn-key-combinations": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 57,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 241,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 358,
         "score": 100,
         "via": "bookmark"
       }
@@ -2443,19 +1319,7 @@
     "general-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 35,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
+        "page": 210,
         "score": 100,
         "via": "bookmark"
       }
@@ -2493,14 +1357,8 @@
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 330,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 406,
-        "score": 100,
+        "page": 481,
+        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -2529,39 +1387,21 @@
     "diskette-drive-test": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 38,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 216,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 331,
-        "score": 100,
+        "page": 480,
+        "score": 80,
         "via": "bookmark"
       }
     ],
     "pc-test-card-led": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 56,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 241,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 357,
         "score": 100,
         "via": "bookmark"
       }
@@ -2601,19 +1441,7 @@
     "memory-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 36,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 80,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
+        "page": 211,
         "score": 100,
         "via": "bookmark"
       }
@@ -2621,44 +1449,28 @@
     "system-board-and-processor-card-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 329,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 405,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 213,
-        "score": 80,
+        "score": 100,
         "via": "bookmark"
       }
     ],
-    "pen-and-digitizer-checkout": [
+    "checking-the-installed-devices-list": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 215,
+        "page": 240,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "power-systems-checkout": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 217,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "power-management-features": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 43,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 91,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 223,
@@ -2669,33 +1481,7 @@
     "power-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 50,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 159,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 234,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "port-replicator-power-overload": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 340,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 417,
         "score": 100,
         "via": "bookmark"
       }
@@ -2703,19 +1489,7 @@
     "how-to-run-the-keyboard-diagnostics": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 57,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 241,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 358,
         "score": 100,
         "via": "bookmark"
       }
@@ -2731,19 +1505,7 @@
     "how-to-run-the-low-level-format": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 56,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 240,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 357,
         "score": 100,
         "via": "bookmark"
       }
@@ -2751,19 +1513,7 @@
     "symptom-to-fru-index": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 44,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 151,
+        "page": 226,
         "score": 100,
         "via": "bookmark"
       }
@@ -2779,19 +1529,7 @@
     "function-audio-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 51,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 234,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 350,
         "score": 100,
         "via": "bookmark"
       }
@@ -2799,36 +1537,12 @@
     "lcd-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 49,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 233,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 346,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "indicator-related-symptoms": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 50,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 159,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 234,
@@ -2839,36 +1553,12 @@
     "peripheral-device-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 161,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 235,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "other-symptoms": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 236,
@@ -2879,18 +1569,6 @@
     "undetermined-problems": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 237,
         "score": 100,
         "via": "bookmark"
@@ -2899,19 +1577,7 @@
     "error-log": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 55,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 239,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 356,
         "score": 100,
         "via": "bookmark"
       }
@@ -2919,36 +1585,12 @@
     "numeric-error-codes": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 45,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 152,
+        "page": 227,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "no-beep-symptoms": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 48,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 156,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 232,
@@ -2959,36 +1601,18 @@
     "beep-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 48,
+        "page": 231,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 98,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 155,
-        "score": 100,
+        "page": 232,
+        "score": 80,
         "via": "bookmark"
       }
     ],
     "fru-codes": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 47,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 154,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 230,
@@ -2999,18 +1623,6 @@
     "intermittent-problems": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 236,
         "score": 100,
         "via": "bookmark"
@@ -3019,19 +1631,7 @@
     "fru-removals-and-replacements": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 59,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 114,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 171,
+        "page": 246,
         "score": 100,
         "via": "bookmark"
       }
@@ -3055,19 +1655,7 @@
     "1020-battery-pack": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 248,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 438,
         "score": 100,
         "via": "bookmark"
       }
@@ -3076,12 +1664,6 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 272,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 362,
         "score": 100,
         "via": "bookmark"
       }
@@ -3106,12 +1688,6 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 249,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 439,
         "score": 100,
         "via": "bookmark"
       }
@@ -3159,19 +1735,7 @@
     "1010-rear-connector-door": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 247,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 437,
         "score": 100,
         "via": "bookmark"
       }
@@ -3180,12 +1744,6 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 247,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 437,
         "score": 100,
         "via": "bookmark"
       }
@@ -3203,12 +1761,6 @@
         "pdf": "tpvol2.pdf",
         "page": 254,
         "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 441,
-        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -3250,24 +1802,12 @@
         "page": 271,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 361,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "2015-foot": [
       {
         "pdf": "tpvol2.pdf",
         "page": 271,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 361,
         "score": 100,
         "via": "bookmark"
       }
@@ -3286,11 +1826,21 @@
         "page": 278,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "2055-dimm-and-dimm-adapter": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 365,
-        "score": 80,
+        "page": 279,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "2080-speaker-assembly": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 287,
+        "score": 100,
         "via": "bookmark"
       }
     ],
@@ -3302,23 +1852,35 @@
         "via": "bookmark"
       }
     ],
+    "2140-processor-card": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 297,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "locations-2": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 299,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "locations-3": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 300,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
     "system-board": [
       {
         "pdf": "tpvol2.pdf",
         "page": 302,
         "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 194,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 196,
-        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -3336,17 +1898,13 @@
         "page": 303,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "processor-card": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 195,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 197,
-        "score": 80,
+        "page": 304,
+        "score": 100,
         "via": "bookmark"
       }
     ],
@@ -3370,60 +1928,16 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 240,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 357,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 432,
         "score": 100,
         "via": "bookmark"
       }
     ]
   },
   "2620": {
-    "product-overview": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 58,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 112,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 169,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
     "status-indicators": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 54,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 238,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 354,
         "score": 100,
         "via": "bookmark"
       }
@@ -3431,19 +1945,7 @@
     "fn-key-combinations": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 57,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 241,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 358,
         "score": 100,
         "via": "bookmark"
       }
@@ -3451,19 +1953,7 @@
     "general-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 35,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
+        "page": 210,
         "score": 100,
         "via": "bookmark"
       }
@@ -3501,14 +1991,8 @@
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 330,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 406,
-        "score": 100,
+        "page": 481,
+        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -3537,39 +2021,21 @@
     "diskette-drive-test": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 38,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 216,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 331,
-        "score": 100,
+        "page": 480,
+        "score": 80,
         "via": "bookmark"
       }
     ],
     "pc-test-card-led": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 56,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 241,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 357,
         "score": 100,
         "via": "bookmark"
       }
@@ -3609,19 +2075,7 @@
     "memory-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 36,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 80,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
+        "page": 211,
         "score": 100,
         "via": "bookmark"
       }
@@ -3629,44 +2083,20 @@
     "system-board-and-processor-card-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 329,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 405,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 213,
-        "score": 80,
+        "score": 100,
         "via": "bookmark"
       }
     ],
-    "pen-and-digitizer-checkout": [
+    "power-systems-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 215,
+        "page": 217,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "power-management-features": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 43,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 91,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 223,
@@ -3677,33 +2107,7 @@
     "power-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 50,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 159,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 234,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "port-replicator-power-overload": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 340,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 417,
         "score": 100,
         "via": "bookmark"
       }
@@ -3711,19 +2115,7 @@
     "how-to-run-the-keyboard-diagnostics": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 57,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 241,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 358,
         "score": 100,
         "via": "bookmark"
       }
@@ -3739,19 +2131,7 @@
     "how-to-run-the-low-level-format": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 56,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 240,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 357,
         "score": 100,
         "via": "bookmark"
       }
@@ -3759,19 +2139,7 @@
     "symptom-to-fru-index": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 44,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 151,
+        "page": 226,
         "score": 100,
         "via": "bookmark"
       }
@@ -3787,19 +2155,7 @@
     "function-audio-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 51,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 234,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 350,
         "score": 100,
         "via": "bookmark"
       }
@@ -3807,36 +2163,12 @@
     "lcd-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 49,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 233,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 346,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "indicator-related-symptoms": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 50,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 159,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 234,
@@ -3847,36 +2179,12 @@
     "peripheral-device-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 161,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 235,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "other-symptoms": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 236,
@@ -3887,18 +2195,6 @@
     "undetermined-problems": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 237,
         "score": 100,
         "via": "bookmark"
@@ -3907,19 +2203,7 @@
     "error-log": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 55,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 239,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 356,
         "score": 100,
         "via": "bookmark"
       }
@@ -3927,36 +2211,12 @@
     "numeric-error-codes": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 45,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 152,
+        "page": 227,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "no-beep-symptoms": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 48,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 156,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 232,
@@ -3967,36 +2227,18 @@
     "beep-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 48,
+        "page": 231,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 98,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 155,
-        "score": 100,
+        "page": 232,
+        "score": 80,
         "via": "bookmark"
       }
     ],
     "fru-codes": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 47,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 154,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 230,
@@ -4007,18 +2249,6 @@
     "intermittent-problems": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 236,
         "score": 100,
         "via": "bookmark"
@@ -4027,19 +2257,7 @@
     "fru-removals-and-replacements": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 59,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 114,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 171,
+        "page": 246,
         "score": 100,
         "via": "bookmark"
       }
@@ -4063,19 +2281,7 @@
     "1020-battery-pack": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 248,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 438,
         "score": 100,
         "via": "bookmark"
       }
@@ -4084,12 +2290,6 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 272,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 362,
         "score": 100,
         "via": "bookmark"
       }
@@ -4114,12 +2314,6 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 249,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 439,
         "score": 100,
         "via": "bookmark"
       }
@@ -4167,19 +2361,7 @@
     "1010-rear-connector-door": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 247,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 437,
         "score": 100,
         "via": "bookmark"
       }
@@ -4188,12 +2370,6 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 247,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 437,
         "score": 100,
         "via": "bookmark"
       }
@@ -4211,12 +2387,6 @@
         "pdf": "tpvol2.pdf",
         "page": 254,
         "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 441,
-        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -4258,24 +2428,12 @@
         "page": 271,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 361,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "2015-foot": [
       {
         "pdf": "tpvol2.pdf",
         "page": 271,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 361,
         "score": 100,
         "via": "bookmark"
       }
@@ -4294,11 +2452,13 @@
         "page": 278,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "2055-dimm-and-dimm-adapter": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 365,
-        "score": 80,
+        "page": 279,
+        "score": 100,
         "via": "bookmark"
       }
     ],
@@ -4310,23 +2470,35 @@
         "via": "bookmark"
       }
     ],
+    "2140-processor-card": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 297,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "locations-2": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 299,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "locations-3": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 300,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
     "system-board": [
       {
         "pdf": "tpvol2.pdf",
         "page": 302,
         "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 194,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 196,
-        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -4344,17 +2516,13 @@
         "page": 303,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "processor-card": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 195,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 197,
-        "score": 80,
+        "page": 304,
+        "score": 100,
         "via": "bookmark"
       }
     ],
@@ -4380,42 +2548,10 @@
         "page": 240,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 357,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 432,
-        "score": 100,
-        "via": "bookmark"
       }
     ]
   },
   "2625": {
-    "product-overview": [
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 70,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 71,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 138,
-        "score": 80,
-        "via": "bookmark"
-      }
-    ],
     "external-keyboard-key-combinations": [
       {
         "pdf": "tpvol3.pdf",
@@ -4428,12 +2564,6 @@
       {
         "pdf": "tpvol3.pdf",
         "page": 62,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 599,
         "score": 100,
         "via": "bookmark"
       }
@@ -4468,18 +2598,6 @@
         "page": 108,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 201,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 280,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "what-to-do-first": [
@@ -4510,12 +2628,6 @@
         "page": 105,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 197,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "common-devices-checkout": [
@@ -4535,12 +2647,6 @@
     "keyboard-auxiliary-input-device-checkout": [
       {
         "pdf": "vol4hmm.pdf",
-        "page": 43,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
         "page": 695,
         "score": 80,
         "via": "bookmark"
@@ -4556,12 +2662,6 @@
       {
         "pdf": "tpvol3.pdf",
         "page": 111,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 204,
         "score": 100,
         "via": "bookmark"
       }
@@ -4580,36 +2680,12 @@
         "page": 46,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 142,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 432,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "pc-test-card-led": [
       {
         "pdf": "tpvol3.pdf",
         "page": 136,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 226,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 306,
         "score": 100,
         "via": "bookmark"
       }
@@ -4667,12 +2743,6 @@
     "keyboard-auxiliary-input-device-checkout-2": [
       {
         "pdf": "vol4hmm.pdf",
-        "page": 43,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
         "page": 695,
         "score": 80,
         "via": "bookmark"
@@ -4687,14 +2757,14 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 204,
-        "score": 100,
+        "page": 604,
+        "score": 80,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 283,
-        "score": 100,
+        "pdf": "vol4hmm.pdf",
+        "page": 694,
+        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -4708,12 +2778,6 @@
       {
         "pdf": "tpvol3.pdf",
         "page": 109,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 202,
         "score": 100,
         "via": "bookmark"
       }
@@ -4738,12 +2802,6 @@
         "page": 112,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 205,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "power-management-features": [
@@ -4758,12 +2816,6 @@
         "page": 116,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 209,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "power-related-symptoms": [
@@ -4776,20 +2828,6 @@
       {
         "pdf": "tpvol3.pdf",
         "page": 125,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 219,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "port-replicator-power-overload": [
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 234,
         "score": 100,
         "via": "bookmark"
       }
@@ -4844,30 +2882,12 @@
         "page": 118,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 211,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "audio-related-symptoms": [
       {
         "pdf": "tpvol3.pdf",
         "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 564,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 658,
         "score": 100,
         "via": "bookmark"
       }
@@ -4884,12 +2904,6 @@
         "page": 124,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 217,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "indicator-related-symptoms": [
@@ -4902,12 +2916,6 @@
       {
         "pdf": "tpvol3.pdf",
         "page": 125,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 218,
         "score": 100,
         "via": "bookmark"
       }
@@ -4924,12 +2932,6 @@
         "page": 127,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 220,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "undetermined-problems": [
@@ -4944,12 +2946,6 @@
         "page": 128,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 221,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "error-log": [
@@ -4958,36 +2954,12 @@
         "page": 133,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 225,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 305,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "numeric-error-codes": [
       {
         "pdf": "tpvol3.pdf",
         "page": 118,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 211,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 291,
         "score": 100,
         "via": "bookmark"
       }
@@ -5007,8 +2979,8 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 216,
-        "score": 100,
+        "page": 55,
+        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -5022,12 +2994,6 @@
       {
         "pdf": "tpvol3.pdf",
         "page": 123,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 217,
         "score": 100,
         "via": "bookmark"
       }
@@ -5044,12 +3010,6 @@
         "page": 127,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 221,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "fru-removals-and-replacements": [
@@ -5062,12 +3022,6 @@
       {
         "pdf": "tpvol3.pdf",
         "page": 139,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 228,
         "score": 100,
         "via": "bookmark"
       }
@@ -5086,36 +3040,10 @@
         "via": "bookmark"
       }
     ],
-    "1010-backup-battery": [
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 310,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 169,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
     "1050-keyboard-unit": [
       {
         "pdf": "tpvol3.pdf",
         "page": 77,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 315,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 175,
         "score": 100,
         "via": "bookmark"
       }
@@ -5156,12 +3084,6 @@
         "page": 129,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 222,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "1010-rear-connector-door": [
@@ -5174,12 +3096,6 @@
       {
         "pdf": "tpvol3.pdf",
         "page": 140,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 395,
         "score": 100,
         "via": "bookmark"
       }
@@ -5204,18 +3120,6 @@
       {
         "pdf": "tpvol3.pdf",
         "page": 76,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 399,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 263,
         "score": 100,
         "via": "bookmark"
       }
@@ -5338,20 +3242,6 @@
     ]
   },
   "2626": {
-    "product-overview": [
-      {
-        "pdf": "37l5153.pdf",
-        "page": 32,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "390hmm.pdf",
-        "page": 29,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
     "fn-key-combinations": [
       {
         "pdf": "37l5153.pdf",
@@ -5602,7 +3492,7 @@
       {
         "pdf": "37l5153.pdf",
         "page": 61,
-        "score": 80,
+        "score": 100,
         "via": "bookmark"
       }
     ],
@@ -5852,26 +3742,6 @@
     ]
   },
   "2630": {
-    "product-overview": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 58,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 112,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 169,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
     "understanding-fn-key-combinations": [
       {
         "pdf": "tpvol2.pdf",
@@ -5891,18 +3761,6 @@
     "general-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 35,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 138,
         "score": 100,
         "via": "bookmark"
@@ -5911,20 +3769,8 @@
     "keyboard-auxiliary-input-device-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 213,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 330,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 406,
-        "score": 100,
+        "page": 481,
+        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -5932,18 +3778,6 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 142,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 330,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 406,
         "score": 100,
         "via": "bookmark"
       }
@@ -5965,18 +3799,6 @@
       }
     ],
     "memory-checkout": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 36,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 80,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 138,
@@ -6027,18 +3849,6 @@
     "power-systems-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 39,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 81,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 145,
         "score": 100,
         "via": "bookmark"
@@ -6047,29 +3857,17 @@
     "power-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 50,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 159,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 234,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "reading-the-battery-status": [
       {
-        "pdf": "IBM_ThinkPad_701_HMM.pdf",
-        "page": 31,
-        "score": 60,
-        "via": "text"
+        "pdf": "tpvol2.pdf",
+        "page": 165,
+        "score": 100,
+        "via": "bookmark"
       }
     ],
     "checking-the-ac-adapter": [
@@ -6141,18 +3939,6 @@
     "symptom-to-fru-index": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 44,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 151,
         "score": 100,
         "via": "bookmark"
@@ -6171,18 +3957,6 @@
         "pdf": "tpvol2.pdf",
         "page": 161,
         "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 51,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 234,
-        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -6213,19 +3987,7 @@
     "indicator-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 50,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 159,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 234,
         "score": 100,
         "via": "bookmark"
       }
@@ -6244,36 +4006,12 @@
         "page": 161,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 352,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 428,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "peripheral-device-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 161,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 235,
         "score": 100,
         "via": "bookmark"
       }
@@ -6281,19 +4019,7 @@
     "other-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 236,
         "score": 100,
         "via": "bookmark"
       }
@@ -6301,36 +4027,12 @@
     "undetermined-problems": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 237,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "numeric-error-codes": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 45,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 152,
@@ -6341,19 +4043,7 @@
     "no-beep-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 48,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 156,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 232,
         "score": 100,
         "via": "bookmark"
       }
@@ -6361,39 +4051,21 @@
     "beep-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 48,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 98,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 155,
         "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 156,
+        "score": 80,
         "via": "bookmark"
       }
     ],
     "fru-codes": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 47,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 154,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 230,
         "score": 100,
         "via": "bookmark"
       }
@@ -6401,36 +4073,12 @@
     "intermittent-problems": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 236,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "fru-removals-and-replacements": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 59,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 114,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 171,
@@ -6590,16 +4238,16 @@
     ],
     "system": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 299,
-        "score": 80,
-        "via": "bookmark"
+        "pdf": "IBM_ThinkPad_701_HMM.pdf",
+        "page": 57,
+        "score": 60,
+        "via": "text"
       },
       {
-        "pdf": "tpvol2.pdf",
-        "page": 300,
-        "score": 80,
-        "via": "bookmark"
+        "pdf": "IBM_ThinkPad_701_HMM.pdf",
+        "page": 64,
+        "score": 30,
+        "via": "text"
       }
     ],
     "system-2": [
@@ -6620,10 +4268,16 @@
     ],
     "system-4": [
       {
-        "pdf": "tpvol2.pdf",
-        "page": 301,
-        "score": 80,
-        "via": "bookmark"
+        "pdf": "IBM_ThinkPad_701_HMM.pdf",
+        "page": 59,
+        "score": 60,
+        "via": "text"
+      },
+      {
+        "pdf": "IBM_ThinkPad_701_HMM.pdf",
+        "page": 64,
+        "score": 30,
+        "via": "text"
       }
     ],
     "top-system-board": [
@@ -6715,20 +4369,14 @@
     "parts-listing": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 72,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 200,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 306,
-        "score": 100,
+        "page": 493,
+        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -6772,26 +4420,6 @@
     ]
   },
   "2635": {
-    "product-overview": [
-      {
-        "pdf": "38xhmm.pdf",
-        "page": 31,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "38zhmm.pdf",
-        "page": 10,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 70,
-        "score": 80,
-        "via": "bookmark"
-      }
-    ],
     "fn-key-combinations": [
       {
         "pdf": "38xhmm.pdf",
@@ -6807,7 +4435,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 137,
+        "page": 226,
         "score": 100,
         "via": "bookmark"
       }
@@ -6827,7 +4455,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 108,
+        "page": 201,
         "score": 100,
         "via": "bookmark"
       }
@@ -6858,12 +4486,6 @@
         "page": 28,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 40,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "read-this-first": [
@@ -6881,7 +4503,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 39,
+        "page": 197,
         "score": 100,
         "via": "bookmark"
       }
@@ -6931,13 +4553,13 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 46,
+        "page": 204,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 111,
+        "pdf": "vol4hmm.pdf",
+        "page": 44,
         "score": 100,
         "via": "bookmark"
       }
@@ -6945,30 +4567,24 @@
     "diskette-drive-test": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 111,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
         "page": 204,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 283,
+        "pdf": "vol4hmm.pdf",
+        "page": 44,
         "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol3.pdf",
+        "page": 604,
+        "score": 80,
         "via": "bookmark"
       }
     ],
     "pc-test-card-led": [
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 136,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol3.pdf",
         "page": 226,
@@ -6976,8 +4592,8 @@
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 306,
+        "pdf": "vol4hmm.pdf",
+        "page": 68,
         "score": 100,
         "via": "bookmark"
       }
@@ -7067,7 +4683,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 43,
+        "page": 202,
         "score": 100,
         "via": "bookmark"
       }
@@ -7076,12 +4692,6 @@
       {
         "pdf": "tpvol3.pdf",
         "page": 203,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 282,
         "score": 100,
         "via": "bookmark"
       },
@@ -7127,7 +4737,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 135,
+        "page": 225,
         "score": 100,
         "via": "bookmark"
       }
@@ -7147,7 +4757,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 47,
+        "page": 205,
         "score": 100,
         "via": "bookmark"
       }
@@ -7167,7 +4777,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 50,
+        "page": 209,
         "score": 100,
         "via": "bookmark"
       }
@@ -7187,7 +4797,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 59,
+        "page": 219,
         "score": 100,
         "via": "bookmark"
       }
@@ -7207,7 +4817,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 47,
+        "page": 205,
         "score": 100,
         "via": "bookmark"
       }
@@ -7229,19 +4839,13 @@
     "how-to-run-a-low-level-format": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 136,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
         "page": 225,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 306,
+        "pdf": "vol4hmm.pdf",
+        "page": 67,
         "score": 100,
         "via": "bookmark"
       }
@@ -7261,7 +4865,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 53,
+        "page": 211,
         "score": 100,
         "via": "bookmark"
       }
@@ -7272,24 +4876,12 @@
         "page": 59,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 242,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "function-audio-related-symptoms": [
       {
         "pdf": "tpvol3.pdf",
         "page": 219,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 380,
         "score": 100,
         "via": "bookmark"
       },
@@ -7323,7 +4915,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 58,
+        "page": 217,
         "score": 100,
         "via": "bookmark"
       }
@@ -7343,7 +4935,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 59,
+        "page": 218,
         "score": 100,
         "via": "bookmark"
       }
@@ -7363,7 +4955,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 60,
+        "page": 220,
         "score": 100,
         "via": "bookmark"
       }
@@ -7377,13 +4969,13 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 127,
+        "page": 220,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 220,
+        "pdf": "vol4hmm.pdf",
+        "page": 62,
         "score": 100,
         "via": "bookmark"
       }
@@ -7403,7 +4995,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 60,
+        "page": 220,
         "score": 100,
         "via": "bookmark"
       }
@@ -7423,7 +5015,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 61,
+        "page": 221,
         "score": 100,
         "via": "bookmark"
       }
@@ -7431,40 +5023,40 @@
     "error-log": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 133,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
         "page": 225,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 305,
+        "pdf": "vol4hmm.pdf",
+        "page": 67,
         "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "38xhmm.pdf",
+        "page": 58,
+        "score": 80,
         "via": "bookmark"
       }
     ],
     "error-log-2": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 133,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
         "page": 225,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 305,
+        "pdf": "vol4hmm.pdf",
+        "page": 67,
         "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "38xhmm.pdf",
+        "page": 58,
+        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -7483,7 +5075,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 118,
+        "page": 211,
         "score": 100,
         "via": "bookmark"
       }
@@ -7503,7 +5095,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 133,
+        "page": 214,
         "score": 100,
         "via": "bookmark"
       }
@@ -7523,7 +5115,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 53,
+        "page": 216,
         "score": 100,
         "via": "bookmark"
       }
@@ -7543,47 +5135,7 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 55,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "fru-codes": [
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 375,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 155,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 239,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "fru-codes-2": [
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 375,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 155,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 239,
+        "page": 217,
         "score": 100,
         "via": "bookmark"
       }
@@ -7603,7 +5155,27 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 60,
+        "page": 221,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "fru-removals-and-replacements": [
+      {
+        "pdf": "38xhmm.pdf",
+        "page": 66,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "38zhmm.pdf",
+        "page": 44,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol3.pdf",
+        "page": 228,
         "score": 100,
         "via": "bookmark"
       }
@@ -7618,12 +5190,6 @@
       {
         "pdf": "vol4hmm.pdf",
         "page": 71,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 581,
         "score": 100,
         "via": "bookmark"
       }
@@ -7652,32 +5218,6 @@
       {
         "pdf": "38zhmm.pdf",
         "page": 48,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 74,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "1070-keyboard-unit": [
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 151,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 405,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 269,
         "score": 100,
         "via": "bookmark"
       }
@@ -7752,82 +5292,64 @@
         "via": "bookmark"
       }
     ],
-    "1060-top-cover": [
+    "status-indictors": [
       {
-        "pdf": "tpvol3.pdf",
-        "page": 149,
+        "pdf": "38xhmm.pdf",
+        "page": 63,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "38zhmm.pdf",
+        "page": 41,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 404,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 268,
+        "page": 222,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "front-view": [
       {
-        "pdf": "38xhmm.pdf",
-        "page": 112,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "38zhmm.pdf",
-        "page": 86,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
         "pdf": "tpvol3.pdf",
-        "page": 176,
+        "page": 261,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 113,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "rear-view": [
       {
-        "pdf": "38xhmm.pdf",
-        "page": 114,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "38zhmm.pdf",
-        "page": 88,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
         "pdf": "tpvol3.pdf",
-        "page": 179,
+        "page": 262,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 114,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "bottom-view": [
       {
-        "pdf": "38xhmm.pdf",
-        "page": 113,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "38zhmm.pdf",
-        "page": 87,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
         "pdf": "tpvol3.pdf",
-        "page": 178,
+        "page": 263,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 115,
         "score": 100,
         "via": "bookmark"
       }
@@ -7853,65 +5375,11 @@
       }
     ]
   },
-  "2640": {
-    "product-overview": [
-      {
-        "pdf": "56zhmm.pdf",
-        "page": 10,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "560xhmm.pdf",
-        "page": 66,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 70,
-        "score": 80,
-        "via": "bookmark"
-      }
-    ]
-  },
   "8543": {
-    "product-overview": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 50,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 146,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
     "general-checkout": [
       {
         "pdf": "tpvol1.pdf",
         "page": 36,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 86,
         "score": 100,
         "via": "bookmark"
       }
@@ -7946,18 +5414,6 @@
         "page": 37,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 89,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 127,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "checking-installed-devices": [
@@ -7966,36 +5422,12 @@
         "page": 49,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 107,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 143,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "power-systems-checkout": [
       {
         "pdf": "tpvol1.pdf",
         "page": 39,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 90,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 129,
         "score": 100,
         "via": "bookmark"
       }
@@ -8014,38 +5446,6 @@
         "page": 44,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 65,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 99,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "undetermined-problems": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 226,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 251,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 279,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "fru-removals-and-replacements": [
@@ -8054,36 +5454,12 @@
         "page": 51,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 79,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 111,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "power-on-password": [
       {
         "pdf": "tpvol1.pdf",
         "page": 49,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 75,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 108,
         "score": 100,
         "via": "bookmark"
       }
@@ -8097,77 +5473,17 @@
       },
       {
         "pdf": "tpvol1.pdf",
-        "page": 83,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 117,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ]
-  },
-  "8551": {
-    "product-overview": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 50,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 146,
-        "score": 100,
+        "page": 489,
+        "score": 80,
         "via": "bookmark"
       }
     ]
   },
   "8554": {
-    "product-overview": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 50,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 146,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
     "general-checkout": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 36,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 86,
+        "page": 124,
         "score": 100,
         "via": "bookmark"
       }
@@ -8199,18 +5515,6 @@
     "memory-checkout": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 37,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 89,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
         "page": 127,
         "score": 100,
         "via": "bookmark"
@@ -8219,36 +5523,12 @@
     "checking-installed-devices": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 49,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 107,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
         "page": 143,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "power-systems-checkout": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 39,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 90,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol1.pdf",
         "page": 129,
@@ -8267,19 +5547,7 @@
     "symptom-to-fru-index": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 44,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 65,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 99,
+        "page": 134,
         "score": 100,
         "via": "bookmark"
       }
@@ -8287,39 +5555,7 @@
     "miscellaneous-symptoms": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 103,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
         "page": 139,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 202,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "undetermined-problems": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 226,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 251,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 279,
         "score": 100,
         "via": "bookmark"
       }
@@ -8327,19 +5563,7 @@
     "numeric-error-codes": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 99,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
         "page": 135,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 197,
         "score": 100,
         "via": "bookmark"
       }
@@ -8347,19 +5571,7 @@
     "beep-symptoms": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 103,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
         "page": 139,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 224,
         "score": 100,
         "via": "bookmark"
       }
@@ -8375,19 +5587,7 @@
     "fru-removals-and-replacements": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 51,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 79,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 111,
+        "page": 147,
         "score": 100,
         "via": "bookmark"
       }
@@ -8395,30 +5595,12 @@
     "related-service-procedure": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 49,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 75,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 107,
+        "page": 143,
         "score": 80,
         "via": "bookmark"
       }
     ],
     "hard-disk-partition": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 108,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol1.pdf",
         "page": 144,
@@ -8429,30 +5611,12 @@
     "power-on-password": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 49,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 75,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 108,
+        "page": 144,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "restoring-the-partition": [
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 109,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol1.pdf",
         "page": 145,
@@ -8463,41 +5627,23 @@
     "parts-listing": [
       {
         "pdf": "tpvol1.pdf",
-        "page": 55,
+        "page": 153,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol1.pdf",
-        "page": 83,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 117,
-        "score": 100,
+        "page": 489,
+        "score": 80,
         "via": "bookmark"
       }
     ]
   },
   "9545": {
-    "product-overview": [
+    "read-this-first": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 58,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 112,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 169,
+        "page": 207,
         "score": 100,
         "via": "bookmark"
       }
@@ -8505,19 +5651,19 @@
     "general-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 35,
+        "page": 210,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 78,
+        "page": 327,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 138,
+        "page": 403,
         "score": 100,
         "via": "bookmark"
       }
@@ -8551,13 +5697,41 @@
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 208,
+        "page": 609,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 287,
+        "pdf": "vol4hmm.pdf",
+        "page": 699,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "memory-checkout": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 211,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 327,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 403,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "system-board-and-processor-card-checkout": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 213,
         "score": 100,
         "via": "bookmark"
       }
@@ -8608,21 +5782,9 @@
         "page": 215,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 46,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "diskette-drive-test": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 38,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 216,
@@ -8634,24 +5796,70 @@
         "page": 331,
         "score": 100,
         "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 407,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "checking-the-installed-devices-list": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 240,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 356,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 432,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "power-systems-checkout": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 217,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 332,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 408,
+        "score": 100,
+        "via": "bookmark"
       }
     ],
     "power-management-features": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 43,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 91,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 223,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 338,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 415,
         "score": 100,
         "via": "bookmark"
       }
@@ -8659,19 +5867,19 @@
     "power-related-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 50,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 159,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 234,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 349,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 426,
         "score": 100,
         "via": "bookmark"
       }
@@ -8688,21 +5896,89 @@
         "page": 417,
         "score": 100,
         "via": "bookmark"
+      }
+    ],
+    "status-indicators": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 238,
+        "score": 100,
+        "via": "bookmark"
       },
       {
-        "pdf": "vol4hmm.pdf",
-        "page": 234,
+        "pdf": "tpvol2.pdf",
+        "page": 354,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 430,
         "score": 100,
         "via": "bookmark"
       }
     ],
-    "how-to-run-the-keyboard-diagnostics": [
+    "password-combinations": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 57,
+        "page": 240,
         "score": 100,
         "via": "bookmark"
       },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 357,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 432,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "how-to-run-the-low-level-format": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 240,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 357,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 433,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "pc-test-card-led": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 241,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 357,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 433,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "fn-key-combinations": [
       {
         "pdf": "tpvol2.pdf",
         "page": 241,
@@ -8714,24 +5990,198 @@
         "page": 358,
         "score": 100,
         "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 433,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "how-to-run-the-keyboard-diagnostics": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 241,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 358,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 434,
+        "score": 100,
+        "via": "bookmark"
       }
     ],
     "symptom-to-fru-index": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 44,
+        "page": 226,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 92,
+        "page": 341,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 151,
+        "page": 418,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "lcd-related-symptoms": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 233,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 346,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 423,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "keyboard-trackpoint-ii-related-symptoms": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 233,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "indicator-related-symptoms": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 234,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 349,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 426,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "function-audio-related-symptoms": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 234,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 350,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 427,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "peripheral-device-related-symptoms": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 235,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 351,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 427,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "other-symptoms": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 236,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 351,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 428,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "undetermined-problems": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 237,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 353,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 429,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "error-log": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 239,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 356,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 431,
         "score": 100,
         "via": "bookmark"
       }
@@ -8739,19 +6189,19 @@
     "numeric-error-codes": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 45,
+        "page": 227,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 92,
+        "page": 341,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 152,
+        "page": 418,
         "score": 100,
         "via": "bookmark"
       }
@@ -8759,19 +6209,13 @@
     "no-beep-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 48,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 156,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 232,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 346,
         "score": 100,
         "via": "bookmark"
       }
@@ -8779,19 +6223,19 @@
     "beep-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 48,
+        "page": 231,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 98,
+        "page": 345,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 155,
+        "page": 422,
         "score": 100,
         "via": "bookmark"
       }
@@ -8799,19 +6243,19 @@
     "fru-codes": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 47,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 154,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 230,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 344,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 421,
         "score": 100,
         "via": "bookmark"
       }
@@ -8819,19 +6263,19 @@
     "intermittent-problems": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 236,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 352,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 428,
         "score": 100,
         "via": "bookmark"
       }
@@ -8839,19 +6283,19 @@
     "fru-removals-and-replacements": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 59,
+        "page": 246,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 114,
+        "page": 360,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol2.pdf",
-        "page": 171,
+        "page": 436,
         "score": 100,
         "via": "bookmark"
       }
@@ -8873,12 +6317,6 @@
       }
     ],
     "1020-battery-pack": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 248,
@@ -8931,12 +6369,6 @@
     "1010-rear-connector-door": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 247,
         "score": 100,
         "via": "bookmark"
@@ -8960,10 +6392,18 @@
         "page": 437,
         "score": 100,
         "via": "bookmark"
+      }
+    ],
+    "1030-diskette-drive": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 249,
+        "score": 100,
+        "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 73,
+        "pdf": "tpvol2.pdf",
+        "page": 439,
         "score": 100,
         "via": "bookmark"
       }
@@ -8972,6 +6412,14 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 250,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "1040-keyboard-unit": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 251,
         "score": 100,
         "via": "bookmark"
       }
@@ -8990,16 +6438,18 @@
         "via": "bookmark"
       }
     ],
+    "1055-diskette-drive-bezel": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 254,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
     "1070-lcd-assembly": [
       {
         "pdf": "tpvol2.pdf",
         "page": 257,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 83,
         "score": 100,
         "via": "bookmark"
       }
@@ -9056,10 +6506,26 @@
         "via": "bookmark"
       }
     ],
+    "2030-diskette-drive": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 273,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
     "2035-hard-disk-drive": [
       {
         "pdf": "tpvol2.pdf",
         "page": 274,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "2040-keyboard-unit": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 275,
         "score": 100,
         "via": "bookmark"
       }
@@ -9078,10 +6544,66 @@
         "via": "bookmark"
       }
     ],
+    "2055-dimm-and-dimm-adapter": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 279,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "2056-diskette-drive-bezel": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 281,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "2080-speaker-assembly": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 287,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
     "2120-system-board-assembly": [
       {
         "pdf": "tpvol2.pdf",
         "page": 294,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "2130-pcmcia-slot-assembly": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 296,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "2140-processor-card": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 297,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "locations-2": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 299,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "locations-3": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 300,
         "score": 100,
         "via": "bookmark"
       }
@@ -9094,23 +6616,27 @@
         "via": "bookmark"
       }
     ],
+    "system-board": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 302,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
     "system-board-2": [
       {
         "pdf": "tpvol2.pdf",
         "page": 303,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "processor-card": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 195,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 197,
-        "score": 80,
+        "page": 304,
+        "score": 100,
         "via": "bookmark"
       }
     ],
@@ -9132,42 +6658,22 @@
     ]
   },
   "9546": {
-    "product-overview": [
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 70,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 71,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 138,
-        "score": 80,
-        "via": "bookmark"
-      }
-    ],
     "status-indicators": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 129,
+        "page": 384,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 222,
+        "pdf": "vol4hmm.pdf",
+        "page": 248,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 303,
+        "pdf": "vol4hmm.pdf",
+        "page": 460,
         "score": 100,
         "via": "bookmark"
       }
@@ -9175,19 +6681,19 @@
     "fn-key-combinations": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 137,
+        "page": 388,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 226,
+        "pdf": "vol4hmm.pdf",
+        "page": 252,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 307,
+        "pdf": "vol4hmm.pdf",
+        "page": 463,
         "score": 100,
         "via": "bookmark"
       }
@@ -9195,27 +6701,19 @@
     "checkout-guide": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 108,
+        "page": 353,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 201,
+        "pdf": "vol4hmm.pdf",
+        "page": 217,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 280,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "what-to-do-first": [
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 40,
+        "pdf": "vol4hmm.pdf",
+        "page": 427,
         "score": 100,
         "via": "bookmark"
       }
@@ -9223,19 +6721,19 @@
     "read-this-first": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 39,
+        "page": 350,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 105,
+        "pdf": "vol4hmm.pdf",
+        "page": 214,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 197,
+        "pdf": "vol4hmm.pdf",
+        "page": 423,
         "score": 100,
         "via": "bookmark"
       }
@@ -9285,19 +6783,19 @@
     "trackpoint-iii-checkout": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 46,
+        "page": 358,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 111,
+        "pdf": "vol4hmm.pdf",
+        "page": 222,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 204,
+        "pdf": "vol4hmm.pdf",
+        "page": 431,
         "score": 100,
         "via": "bookmark"
       }
@@ -9305,40 +6803,40 @@
     "diskette-drive-test": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 111,
+        "page": 360,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 224,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 204,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 283,
-        "score": 100,
+        "page": 604,
+        "score": 80,
         "via": "bookmark"
       }
     ],
     "pc-test-card-led": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 136,
+        "page": 387,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 226,
+        "pdf": "vol4hmm.pdf",
+        "page": 251,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 306,
-        "score": 100,
+        "pdf": "vol4hmm.pdf",
+        "page": 463,
+        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -9395,19 +6893,13 @@
     "port-replicator-checkout": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 208,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 287,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
         "page": 609,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 699,
         "score": 100,
         "via": "bookmark"
       }
@@ -9415,30 +6907,24 @@
     "memory-checkout": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 43,
+        "page": 354,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 109,
+        "pdf": "vol4hmm.pdf",
+        "page": 218,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 202,
+        "pdf": "vol4hmm.pdf",
+        "page": 428,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "system-board-and-cpu-card-checkout": [
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 110,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol3.pdf",
         "page": 356,
@@ -9448,6 +6934,12 @@
       {
         "pdf": "vol4hmm.pdf",
         "page": 220,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 429,
         "score": 100,
         "via": "bookmark"
       }
@@ -9515,19 +7007,39 @@
     "checking-the-installed-devices-list": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 135,
+        "page": 386,
         "score": 100,
         "via": "bookmark"
       },
       {
+        "pdf": "vol4hmm.pdf",
+        "page": 250,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 462,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "power-systems-checkout": [
+      {
         "pdf": "tpvol3.pdf",
+        "page": 361,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
         "page": 225,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 305,
+        "pdf": "vol4hmm.pdf",
+        "page": 434,
         "score": 100,
         "via": "bookmark"
       }
@@ -9535,19 +7047,19 @@
     "power-management-features": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 50,
+        "page": 368,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 116,
+        "pdf": "vol4hmm.pdf",
+        "page": 232,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 209,
+        "pdf": "vol4hmm.pdf",
+        "page": 441,
         "score": 100,
         "via": "bookmark"
       }
@@ -9563,19 +7075,19 @@
     "power-related-symptoms": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 59,
+        "page": 379,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 125,
+        "pdf": "vol4hmm.pdf",
+        "page": 243,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 219,
+        "pdf": "vol4hmm.pdf",
+        "page": 455,
         "score": 100,
         "via": "bookmark"
       }
@@ -9597,19 +7109,13 @@
     "how-to-run-a-low-level-format": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 136,
+        "page": 387,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 225,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 306,
+        "pdf": "vol4hmm.pdf",
+        "page": 251,
         "score": 100,
         "via": "bookmark"
       }
@@ -9617,30 +7123,24 @@
     "symptom-to-fru-index": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 53,
+        "page": 371,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 118,
+        "pdf": "vol4hmm.pdf",
+        "page": 235,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 211,
+        "pdf": "vol4hmm.pdf",
+        "page": 444,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "keyboard-trackpoint-iii-related-symptoms": [
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 59,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "vol4hmm.pdf",
         "page": 242,
@@ -9651,19 +7151,19 @@
     "function-audio-related-symptoms": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 219,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
         "page": 380,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 61,
+        "page": 244,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 455,
         "score": 100,
         "via": "bookmark"
       }
@@ -9671,19 +7171,19 @@
     "lcd-related-symptoms": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 58,
+        "page": 378,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 124,
+        "pdf": "vol4hmm.pdf",
+        "page": 242,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 217,
+        "pdf": "vol4hmm.pdf",
+        "page": 453,
         "score": 100,
         "via": "bookmark"
       }
@@ -9691,19 +7191,19 @@
     "indicator-related-symptoms": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 59,
+        "page": 379,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 125,
+        "pdf": "vol4hmm.pdf",
+        "page": 243,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 218,
+        "pdf": "vol4hmm.pdf",
+        "page": 454,
         "score": 100,
         "via": "bookmark"
       }
@@ -9765,19 +7265,19 @@
     "peripheral-device-related-symptoms": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 60,
+        "page": 381,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 127,
+        "pdf": "vol4hmm.pdf",
+        "page": 245,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 220,
+        "pdf": "vol4hmm.pdf",
+        "page": 456,
         "score": 100,
         "via": "bookmark"
       }
@@ -9785,19 +7285,19 @@
     "infrared-related-symptoms": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 127,
+        "page": 382,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 220,
+        "pdf": "vol4hmm.pdf",
+        "page": 246,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 301,
+        "pdf": "vol4hmm.pdf",
+        "page": 458,
         "score": 100,
         "via": "bookmark"
       }
@@ -9805,19 +7305,19 @@
     "other-symptoms": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 60,
+        "page": 382,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 127,
+        "pdf": "vol4hmm.pdf",
+        "page": 246,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 220,
+        "pdf": "vol4hmm.pdf",
+        "page": 458,
         "score": 100,
         "via": "bookmark"
       }
@@ -9825,19 +7325,19 @@
     "undetermined-problems": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 61,
+        "page": 383,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 128,
+        "pdf": "vol4hmm.pdf",
+        "page": 247,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 221,
+        "pdf": "vol4hmm.pdf",
+        "page": 459,
         "score": 100,
         "via": "bookmark"
       }
@@ -9865,39 +7365,39 @@
     "error-log": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 133,
+        "page": 386,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 225,
+        "pdf": "vol4hmm.pdf",
+        "page": 250,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 305,
-        "score": 100,
+        "pdf": "vol4hmm.pdf",
+        "page": 462,
+        "score": 80,
         "via": "bookmark"
       }
     ],
     "numeric-error-codes": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 118,
+        "page": 371,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 211,
+        "pdf": "vol4hmm.pdf",
+        "page": 235,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 291,
+        "pdf": "vol4hmm.pdf",
+        "page": 444,
         "score": 100,
         "via": "bookmark"
       }
@@ -9905,19 +7405,19 @@
     "beep-symptoms": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 53,
+        "page": 376,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 122,
+        "pdf": "vol4hmm.pdf",
+        "page": 240,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 216,
+        "pdf": "vol4hmm.pdf",
+        "page": 452,
         "score": 100,
         "via": "bookmark"
       }
@@ -9925,19 +7425,19 @@
     "no-beep-symptoms": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 55,
+        "page": 377,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 123,
+        "pdf": "vol4hmm.pdf",
+        "page": 241,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 217,
+        "pdf": "vol4hmm.pdf",
+        "page": 452,
         "score": 100,
         "via": "bookmark"
       }
@@ -9951,12 +7451,6 @@
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 155,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
         "page": 239,
         "score": 100,
         "via": "bookmark"
@@ -9965,19 +7459,19 @@
     "intermittent-problems": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 60,
+        "page": 382,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 127,
+        "pdf": "vol4hmm.pdf",
+        "page": 246,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 221,
+        "pdf": "vol4hmm.pdf",
+        "page": 459,
         "score": 100,
         "via": "bookmark"
       }
@@ -9985,30 +7479,24 @@
     "fru-removals-and-replacements": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 72,
+        "page": 394,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 139,
+        "pdf": "vol4hmm.pdf",
+        "page": 258,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 228,
+        "pdf": "vol4hmm.pdf",
+        "page": 466,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "1030-battery-pack": [
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 312,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol3.pdf",
         "page": 398,
@@ -10017,7 +7505,13 @@
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 171,
+        "page": 262,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 470,
         "score": 100,
         "via": "bookmark"
       }
@@ -10039,12 +7533,6 @@
     "1070-keyboard-unit": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 151,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
         "page": 405,
         "score": 100,
         "via": "bookmark"
@@ -10054,35 +7542,35 @@
         "page": 269,
         "score": 100,
         "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 476,
+        "score": 100,
+        "via": "bookmark"
       }
     ],
     "1010-rear-connector-door": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 73,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 140,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
         "page": 395,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 259,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 467,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "1040-hard-disk-drive": [
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 76,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol3.pdf",
         "page": 399,
@@ -10094,15 +7582,15 @@
         "page": 263,
         "score": 100,
         "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 471,
+        "score": 100,
+        "via": "bookmark"
       }
     ],
     "1060-top-cover": [
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 149,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol3.pdf",
         "page": 404,
@@ -10114,24 +7602,30 @@
         "page": 268,
         "score": 100,
         "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 475,
+        "score": 100,
+        "via": "bookmark"
       }
     ],
     "rear-view": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 179,
+        "page": 491,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 262,
+        "pdf": "vol4hmm.pdf",
+        "page": 354,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 335,
+        "pdf": "vol4hmm.pdf",
+        "page": 516,
         "score": 100,
         "via": "bookmark"
       }
@@ -10139,19 +7633,19 @@
     "front-view": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 176,
+        "page": 490,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 261,
+        "pdf": "vol4hmm.pdf",
+        "page": 353,
         "score": 100,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 333,
+        "pdf": "vol4hmm.pdf",
+        "page": 515,
         "score": 100,
         "via": "bookmark"
       }
@@ -10286,6 +7780,20 @@
         "via": "bookmark"
       }
     ],
+    "lcd-unit-121-svga": [
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 303,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 394,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
     "lcd-unit-121-svga-2": [
       {
         "pdf": "vol4hmm.pdf",
@@ -10414,30 +7922,24 @@
         "page": 463,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 577,
-        "score": 100,
-        "via": "bookmark"
       }
     ],
     "parts-listing": [
       {
         "pdf": "tpvol3.pdf",
-        "page": 96,
+        "page": 495,
         "score": 80,
         "via": "bookmark"
       },
       {
         "pdf": "tpvol3.pdf",
-        "page": 99,
+        "page": 617,
         "score": 80,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol3.pdf",
-        "page": 182,
+        "pdf": "vol4hmm.pdf",
+        "page": 358,
         "score": 80,
         "via": "bookmark"
       }
@@ -10445,19 +7947,7 @@
     "common-and-option-parts-list": [
       {
         "pdf": "vol4hmm.pdf",
-        "page": 205,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
         "page": 526,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 626,
         "score": 100,
         "via": "bookmark"
       }
@@ -10478,26 +7968,6 @@
     ]
   },
   "9548": {
-    "product-overview": [
-      {
-        "pdf": "ibm-service-manual-thinkpad770series.pdf",
-        "page": 55,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 69,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 166,
-        "score": 80,
-        "via": "bookmark"
-      }
-    ],
     "checkout-guide": [
       {
         "pdf": "ibm-service-manual-thinkpad770series.pdf",
@@ -10507,13 +7977,85 @@
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 41,
+        "page": 540,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "audio-checkout": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 37,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 139,
+        "page": 541,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "diskette-drive-checkout": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 37,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 541,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "fan-checkout": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 38,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 542,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "indicator-led-checkout": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 38,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "indicator-panel-checkout": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 38,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 542,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "keyboard-or-auxiliary-input-device-checkout": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 38,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 543,
         "score": 100,
         "via": "bookmark"
       }
@@ -10527,13 +8069,83 @@
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 42,
+        "page": 544,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "modem-dsp-checkout": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 41,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 140,
+        "page": 545,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "port-replicator-checkout": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 41,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 699,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "system-board-and-cpu-card-checkout": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 45,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 550,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "trackpoint-checkout": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 45,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 550,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 700,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "checking-the-installed-devices-list": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 49,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 576,
         "score": 100,
         "via": "bookmark"
       }
@@ -10578,30 +8190,30 @@
         "via": "bookmark"
       }
     ],
-    "port-replicator-checkout": [
+    "power-systems-checkout": [
       {
         "pdf": "ibm-service-manual-thinkpad770series.pdf",
-        "page": 41,
+        "page": 42,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 146,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 699,
+        "page": 545,
         "score": 100,
         "via": "bookmark"
       }
     ],
-    "port-replicator-power-overload": [
+    "power-related-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 71,
+        "score": 100,
+        "via": "bookmark"
+      },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 234,
+        "page": 572,
         "score": 100,
         "via": "bookmark"
       }
@@ -10615,13 +8227,7 @@
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 163,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 461,
+        "page": 575,
         "score": 100,
         "via": "bookmark"
       }
@@ -10643,13 +8249,189 @@
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 52,
+        "page": 554,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "beep-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 63,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 150,
+        "page": 563,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 63,
+        "score": 80,
+        "via": "bookmark"
+      }
+    ],
+    "no-beep-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 63,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 563,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "audio-related-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 64,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 564,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "cd-rom-related-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 64,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 564,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "dvd-related-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 65,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 565,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "function-related-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 68,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 567,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "indicator-related-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 68,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 568,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "infrared-related-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 69,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 569,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "keyboard-or-trackpoint-related-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 69,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "lcd-related-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 69,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 570,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "modem-dsp-related-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 70,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 570,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "pc-card-related-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 70,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 571,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "peripheral-device-related-symptoms": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 71,
+        "score": 100,
+        "via": "bookmark"
+      },
+      {
+        "pdf": "vol4hmm.pdf",
+        "page": 571,
         "score": 100,
         "via": "bookmark"
       }
@@ -10663,13 +8445,15 @@
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 62,
+        "page": 572,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "intermittent-problems": [
       {
-        "pdf": "vol4hmm.pdf",
-        "page": 160,
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 72,
         "score": 100,
         "via": "bookmark"
       }
@@ -10683,13 +8467,7 @@
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 63,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 161,
+        "page": 573,
         "score": 100,
         "via": "bookmark"
       }
@@ -10703,13 +8481,21 @@
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 52,
+        "page": 554,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "diagnostic-error-codes": [
+      {
+        "pdf": "ibm-service-manual-thinkpad770series.pdf",
+        "page": 49,
         "score": 100,
         "via": "bookmark"
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 150,
+        "page": 558,
         "score": 100,
         "via": "bookmark"
       }
@@ -10723,55 +8509,7 @@
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 70,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 168,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "1030-battery-pack": [
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 171,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 262,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 470,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "1020-diskette-drive-cd-rom-drive": [
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 260,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "1070-keyboard-unit": [
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 269,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 476,
+        "page": 580,
         "score": 100,
         "via": "bookmark"
       }
@@ -10785,69 +8523,17 @@
       },
       {
         "pdf": "vol4hmm.pdf",
-        "page": 263,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 471,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "1060-top-cover": [
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 268,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "vol4hmm.pdf",
-        "page": 475,
+        "page": 584,
         "score": 100,
         "via": "bookmark"
       }
     ]
   },
   "9552": {
-    "product-overview": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 58,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 112,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 169,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
     "system-status-indicators": [
       {
         "pdf": "tpvol2.pdf",
         "page": 104,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 62,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 599,
         "score": 100,
         "via": "bookmark"
       }
@@ -10855,30 +8541,12 @@
     "general-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 35,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 78,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
         "score": 100,
         "via": "bookmark"
       }
     ],
     "trackpoint-ii-checkout": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 214,
-        "score": 100,
-        "via": "bookmark"
-      },
       {
         "pdf": "tpvol2.pdf",
         "page": 486,
@@ -10935,39 +8603,27 @@
     "keyboard-auxiliary-input-device-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 213,
-        "score": 100,
+        "page": 481,
+        "score": 80,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol2.pdf",
-        "page": 330,
-        "score": 100,
+        "pdf": "vol4hmm.pdf",
+        "page": 695,
+        "score": 80,
         "via": "bookmark"
       },
       {
-        "pdf": "tpvol2.pdf",
-        "page": 406,
-        "score": 100,
+        "pdf": "tpvol1.pdf",
+        "page": 477,
+        "score": 80,
         "via": "bookmark"
       }
     ],
     "memory-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 36,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 80,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 138,
         "score": 100,
         "via": "bookmark"
       }
@@ -10975,19 +8631,15 @@
     "checking-the-installed-devices-list": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 56,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 107,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "power-systems-checkout": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 240,
+        "page": 81,
         "score": 100,
         "via": "bookmark"
       }
@@ -10995,19 +8647,7 @@
     "power-management-features": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 43,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 91,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 223,
         "score": 100,
         "via": "bookmark"
       }
@@ -11038,50 +8678,12 @@
         "page": 109,
         "score": 100,
         "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 206,
-        "score": 80,
-        "via": "bookmark"
       }
     ],
     "symptom-to-fru-index": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 44,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 151,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "undetermined-problems": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 52,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 162,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 237,
         "score": 100,
         "via": "bookmark"
       }
@@ -11090,18 +8692,6 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 99,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 103,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 139,
         "score": 100,
         "via": "bookmark"
       }
@@ -11125,19 +8715,7 @@
     "numeric-error-codes": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 45,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 92,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 152,
         "score": 100,
         "via": "bookmark"
       }
@@ -11145,19 +8723,7 @@
     "beep-symptoms": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 48,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 98,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 155,
         "score": 100,
         "via": "bookmark"
       }
@@ -11165,19 +8731,7 @@
     "fru-removals-and-replacements": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 59,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
         "page": 114,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 171,
         "score": 100,
         "via": "bookmark"
       }
@@ -11186,40 +8740,6 @@
       {
         "pdf": "tpvol2.pdf",
         "page": 112,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "1020-battery-pack": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 60,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 248,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 438,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "1080-keyboard-unit": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 64,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 445,
         "score": 100,
         "via": "bookmark"
       }
@@ -11250,26 +8770,6 @@
       {
         "pdf": "tpvol3.pdf",
         "page": 34,
-        "score": 100,
-        "via": "bookmark"
-      }
-    ],
-    "1060-top-cover": [
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 62,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 149,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 404,
         "score": 100,
         "via": "bookmark"
       }
@@ -11314,23 +8814,27 @@
         "via": "bookmark"
       }
     ],
+    "system-board": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 121,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
+    "system-board-2": [
+      {
+        "pdf": "tpvol2.pdf",
+        "page": 122,
+        "score": 100,
+        "via": "bookmark"
+      }
+    ],
     "video-card": [
       {
         "pdf": "tpvol2.pdf",
         "page": 123,
         "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 378,
-        "score": 80,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol3.pdf",
-        "page": 416,
-        "score": 80,
         "via": "bookmark"
       }
     ],
@@ -11344,20 +8848,16 @@
     ],
     "power-on-password": [
       {
-        "pdf": "tpvol1.pdf",
-        "page": 49,
+        "pdf": "tpvol2.pdf",
+        "page": 107,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "power-on-password-2": [
       {
-        "pdf": "tpvol1.pdf",
-        "page": 75,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol1.pdf",
-        "page": 108,
+        "pdf": "tpvol2.pdf",
+        "page": 107,
         "score": 100,
         "via": "bookmark"
       }
@@ -11373,19 +8873,15 @@
     "parts-listing": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 72,
+        "page": 125,
         "score": 100,
         "via": "bookmark"
-      },
+      }
+    ],
+    "thinkpad-720-720c-parts-listing": [
       {
         "pdf": "tpvol2.pdf",
-        "page": 200,
-        "score": 100,
-        "via": "bookmark"
-      },
-      {
-        "pdf": "tpvol2.pdf",
-        "page": 306,
+        "page": 128,
         "score": 100,
         "via": "bookmark"
       }

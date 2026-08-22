@@ -1,0 +1,19 @@
+{% from "_model_image.html" import model_image %}
+{% if model %}
+  {% set shown = model.configurations[0].label %}
+  <figure class="mt-model">
+    <div class="mt-turntable" data-mt="{{ model.mt }}">
+      {{ model_image(model.mt, '3D reconstruction of the ' ~ shown, '(max-width: 650px) 92vw, 440px', false) }}
+    </div>
+    <div class="mt-orbit-tools" role="group" aria-label="Model controls" hidden>
+      <button type="button" data-view="left" aria-label="Rotate left" title="Rotate left">&#8630;</button>
+      <button type="button" data-view="right" aria-label="Rotate right" title="Rotate right">&#8631;</button>
+      {% if model.mt == '2630' %}<button type="button" data-view="fold" aria-pressed="false">Fold keyboard</button>{% endif %}
+      <button type="button" data-view="reset">Reset view</button>
+    </div>
+    <figcaption><strong>{{ shown }}</strong> · 3D reconstruction
+      <span class="mt-orbit-hint" id="orbit-hint" role="status"></span>
+      <a href="{{ url_for('models_workbench', mt=model.mt) }}">Open full workbench</a>
+    </figcaption>
+  </figure>
+{% endif %}

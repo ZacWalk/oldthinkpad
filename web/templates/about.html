@@ -1,14 +1,128 @@
 {% extends "base.html" %}
-{% block title %}About &ndash; OldThinkPad{% endblock %}
+{% block title %}About the Vintage ThinkPad Archive | OldThinkPad{% endblock %}
+{% block meta_description %}
+  <meta name="description" content="Why OldThinkPad exists, where its service references come from, what to double-check before a repair, and how to report a correction.">
+{% endblock %}
+{% block og_tags %}
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="An independent, repair-minded archive for early IBM portables and ThinkPads: its sources, its limits and how to help.">
+{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='site-cards/v5.css') }}">
+{% endblock %}
 {% block content %}
-  <section class="page-header">
-    <h1>About This Site</h1>
-  </section>
-  <article class="about-content">
-    <section class="about-section">
-      <p>
-        This site was created by me, <a href="https://rethinkify.com/">Zac Walker</a>. I have worked in technology for three decades, and ThinkPads have been part of that journey for most of it. I have been restoring several old ThinkPads and wanted to share some of the data I have collected.
-      </p>
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol><li><a href="{{ url_for('index') }}">Home</a></li><li aria-current="page">About</li></ol>
+  </nav>
+  <div class="about-page">
+    <header class="page-header">
+      <p class="page-eyebrow">Keep the little black boxes going</p>
+      <h1>About OldThinkPad</h1>
+      <p class="page-intro">An independent archive of service information for early IBM portables and ThinkPads, and of the manuals it comes from.</p>
+    </header>
+    <div class="about-layout">
+      <div class="about-content" data-reading="stack">
+        <section id="purpose" class="about-section" data-reading="panel" aria-labelledby="purpose-heading">
+          <h2 id="purpose-heading">Built from a restoration bench</h2>
+          <p>
+            OldThinkPad is made by <a href="https://zacwalk.com/">Zac Walker</a>, who has
+            worked in technology for three decades with a ThinkPad close at hand for much of
+            that time. Restoring several of the older machines meant hunting down their
+            service information; this site collects it so that the next person does not
+            have to.
+          </p>
+          <p>
+            The focus is the black-box era from 1991 to 1999, from the PS/2 L40 SX to the
+            ThinkPad 770. The aim is practical: identify a machine, find the right service
+            section quickly and get back to the source manual. The document library also
+            keeps some earlier and later material for context.
+          </p>
+        </section>
+        <section id="sources" class="about-section" data-reading="panel" aria-labelledby="sources-heading">
+          <h2 id="sources-heading">Where the information comes from</h2>
+          <p>Almost everything here comes from IBM&rsquo;s own documents.</p>
+          <ul>
+            <li>
+              <strong><a href="{{ url_for('index') }}#machine-catalog">Machine references</a></strong>
+              are transcribed from IBM&rsquo;s hardware maintenance manuals, one page per
+              machine type (MT). An overview table lists the models each page covers, and
+              most sections link to the manual page they came from.
+            </li>
+            <li>
+              <strong><a href="{{ url_for('library') }}">The document library</a></strong>
+              holds those manuals as PDFs, together with IBM&rsquo;s Personal Systems
+              Reference (PSREF) books, user guides, brochures and advertisements.
+            </li>
+            <li>
+              <strong><a href="{{ url_for('models_workbench') }}">Experimental 3D models</a></strong>
+              show the assembled machines using IBM&rsquo;s dimensions, photographs and
+              service drawings. The catalogue pictures are rendered from those models.
+              Each reference names the configuration pictured; colours and small details are approximate.
+            </li>
+          </ul>
+          <p>
+            Before a repair or a parts order, compare the web reference with the original
+            manual and your machine&rsquo;s identification label. A shared family name does
+            not mean that every part or procedure applies to every model.
+          </p>
+        </section>
+        <section id="limitations" class="about-section" data-reading="panel" aria-labelledby="limitations-heading">
+          <h2 id="limitations-heading">What to double-check</h2>
+          <p>
+            This is a work in progress, not a complete or independently verified service
+            database. Transcription can lose table structure, confuse characters in part
+            numbers, or drop a diagram or a warning, and IBM revised its manuals between
+            editions.
+          </p>
+          <p>
+            The 3D models&rsquo; dimensions, port positions and disassembly animations are
+            approximate. Do not use them to make replacement parts or to plan a repair on
+            their own; follow the safety notices and procedures in the maintenance manual.
+          </p>
+          <p>
+            OldThinkPad is not affiliated with or endorsed by IBM or Lenovo and is not an
+            official support service. Product names and the original documents belong to
+            their respective owners.
+          </p>
+        </section>
+        <section id="contribute" class="about-section" data-reading="panel" aria-labelledby="contribute-heading">
+          <h2 id="contribute-heading">Help make the next repair easier</h2>
+          <p>
+            Found a wrong part number, a broken link or a missing detail?
+            <a href="{{ report_url }}">Open an issue on GitHub</a>. A useful report includes:
+          </p>
+          <ol>
+            <li>the page address and the heading or part number in question;</li>
+            <li>the machine type and model, where relevant;</li>
+            <li>the source manual&rsquo;s title, edition and page number, with a link if you have one;</li>
+            <li>what is wrong, and what the source says instead.</li>
+          </ol>
+          <p>
+            Please leave out personal details and serial numbers, and only share material
+            you have permission to share. Improvements to the code and documentation are
+            welcome in the <a href="{{ repository_url }}">OldThinkPad repository</a>.
+          </p>
+          <div class="page-actions">
+            <a class="btn btn-primary" href="{{ report_url }}">Report a correction</a>
+            <a class="btn btn-secondary" href="{{ url_for('library') }}">Find a source manual</a>
+          </div>
+        </section>
+      </div>
+      <aside class="about-guide" data-reading="panel" aria-labelledby="guide-heading">
+        <h2 id="guide-heading">Using a machine reference</h2>
+        <ol>
+          <li><a href="{{ url_for('index') }}#machine-catalog">Find your machine</a> by model name or by the type number on its label.</li>
+          <li>Check that the overview table lists your model.</li>
+          <li>Start from the page&rsquo;s &ldquo;Start here&rdquo; symptom list or its contents.</li>
+          <li>Follow a section&rsquo;s source link to the manual page before you act on it.</li>
+        </ol>
+      </aside>
+    </div>
+    <section id="my-sites" aria-labelledby="my-sites-heading">
+      <h2 id="my-sites-heading">My other sites</h2>
+      {% with site_to_replace = 'oldthinkpad' %}
+        {% include '_site_cards.html' %}
+      {% endwith %}
     </section>
-  </article>
+  </div>
 {% endblock %}

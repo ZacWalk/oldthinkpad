@@ -1,7 +1,57 @@
-runtime: python310
+runtime: python313
 entrypoint: gunicorn -b :$PORT main:app
 
 handlers:
+# PDF canonical hints must be set here: App Engine serves these without Flask.
+- url: /static/pdf/vol4hmm\.pdf
+  static_files: static/pdf/vol4hmm.pdf
+  upload: static/pdf/vol4hmm\.pdf
+  mime_type: application/pdf
+  http_headers:
+    Link: '<https://oldthinkpad.com/static/pdf/vol4hmm.pdf>; rel="canonical"'
+  secure: always
+- url: /static/pdf/37l2095\.pdf
+  static_files: static/pdf/37l2095.pdf
+  upload: static/pdf/37l2095\.pdf
+  mime_type: application/pdf
+  http_headers:
+    Link: '<https://oldthinkpad.com/static/pdf/37l2095.pdf>; rel="canonical"'
+  secure: always
+- url: /static/pdf/1970-1984\.pdf
+  static_files: static/pdf/1970-1984.pdf
+  upload: static/pdf/1970-1984\.pdf
+  mime_type: application/pdf
+  http_headers:
+    Link: '<https://oldthinkpad.com/static/pdf/1970-1984.pdf>; rel="canonical"'
+  secure: always
+- url: /static/pdf/1996-1999\.pdf
+  static_files: static/pdf/1996-1999.pdf
+  upload: static/pdf/1996-1999\.pdf
+  mime_type: application/pdf
+  http_headers:
+    Link: '<https://oldthinkpad.com/static/pdf/1996-1999.pdf>; rel="canonical"'
+  secure: always
+- url: /static/pdf/ibm-service-manual-pee\.pdf
+  static_files: static/pdf/ibm-service-manual-pee.pdf
+  upload: static/pdf/ibm-service-manual-pee\.pdf
+  mime_type: application/pdf
+  http_headers:
+    Link: '<https://oldthinkpad.com/static/pdf/tpvol2.pdf>; rel="canonical"'
+  secure: always
+- url: /static/pdf/37l5152\.pdf
+  static_files: static/pdf/37l5152.pdf
+  upload: static/pdf/37l5152\.pdf
+  mime_type: application/pdf
+  http_headers:
+    Link: '<https://oldthinkpad.com/static/pdf/ibm-service-manual-thinkpad770series.pdf>; rel="canonical"'
+  secure: always
+- url: /static/pdf/ibm-thinkpad-facts-and-features-variant\.pdf
+  static_files: static/pdf/ibm-thinkpad-facts-and-features-variant.pdf
+  upload: static/pdf/ibm-thinkpad-facts-and-features-variant\.pdf
+  mime_type: application/pdf
+  http_headers:
+    Link: '<https://oldthinkpad.com/static/pdf/ibm-thinkpad-factsandfeatures.pdf>; rel="canonical"'
+  secure: always
 - url: /static
   static_dir: static
   secure: always

@@ -76,6 +76,38 @@ def _section_of(el) -> tuple[str, str]:
     return article.get("id") or "", title
 
 
+def _span(cell, name: str) -> int:
+    try:
+        return max(1, int(cell.get(name, 1)))
+    except (TypeError, ValueError):
+        return 1
+
+
+def grid_widths(table) -> list[int]:
+    """Columns each row occupies once colspan and rowspan are honoured.
+
+    Counting raw cells reported every table with a merged cell as ragged - a
+    two-column FRU table whose action spans both columns, or a parts list whose
+    index number covers two rows - burying the genuinely shredded tables.
+    """
+    widths: list[int] = []
+    pending: dict[int, int] = {}  # column -> further rows a rowspan above still covers
+    for row in (tr for tr in table.find_all("tr") if tr.find_parent("table") is table):
+        covered = {column for column, rows in pending.items() if rows > 0}
+        pending = {column: rows - 1 for column, rows in pending.items() if rows > 1}
+        column = 0
+        for cell in row.find_all(["td", "th"], recursive=False):
+            while column in covered:
+                column += 1
+            colspan, rowspan = _span(cell, "colspan"), _span(cell, "rowspan")
+            if rowspan > 1:
+                for spanned in range(column, column + colspan):
+                    pending[spanned] = rowspan - 1
+            column += colspan
+        widths.append(max([column, *(c + 1 for c in covered)]))
+    return widths
+
+
 def scan(path: Path) -> list[Defect]:
     source = path.read_text(encoding="utf-8")
     offset = source.partition("{% raw %}")[0].count("\n")
@@ -115,7 +147,7 @@ def scan(path: Path) -> list[Defect]:
             add(el, "ascii-rule")
 
     for table in soup.find_all("table"):
-        counts = [len(tr.find_all(["td", "th"])) for tr in table.find_all("tr")]
+        counts = grid_widths(table)
         ragged = bool(counts) and len(set(counts)) > 1
         headerless = table.find("th") is None
         # A shredded fragment table is both at once; report it once so the

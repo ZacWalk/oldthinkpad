@@ -1,0 +1,34 @@
+{
+  "mt":"9548","model":"ThinkPad 770","year":1997,"units":"mm","page":"/parts/9548",
+  "configurations":[
+    {"id":"770","label":"ThinkPad 770 (13.3-inch, UltraBay II)"},
+    {"id":"770e","label":"ThinkPad 770E","panel":[14.1,"tft"],"depth":254},
+    {"id":"770ed","label":"ThinkPad 770ED","panel":[14.1,"tft"],"depth":254},
+    {"id":"770x","label":"ThinkPad 770X (13.7-inch SXGA)","panel":[13.7,"tft",[5,4]],"depth":254},
+    {"id":"770z","label":"ThinkPad 770Z (14.1-inch XGA)","panel":[14.1,"tft"],"depth":254}
+  ],
+  "confidence":{"chassis":"published-envelope","featurePlacement":"770-specific-maintenance-manual"},
+  "chassis":{"width":312,"depth":241,"height":40,"cornerRadius":9,"bevel":2},
+  "lid":{"thickness":16,"defaultAngle":108,"cornerRadius":7,"features":[
+    {"id":"brightness","label":"Brightness control knob","type":"slider","u":0.35,"v":0.061,"turn":90,"options":{"height":33,"width":4},"placement":"drawing"}
+  ]},
+  "viewDirection":[0.61,0.53,1.16],
+  "exterior":{"keys":"classic","keyWidth":285,"point":"stick","palm":54,"panel":[13.3,"tft"],"buttons":"three","buttonPocket":{"width":101,"depth":32,"shoulder":15,"drop":2.2,"forward":4},"palmBadge":true,"section":"product-overview","topShare":0.35,"drives":[["optical","right",0.36]]},
+  "features":[
+    {"id":"left-speaker","label":"Left stereo speaker","type":"speaker-grille","face":"front","u":0.24,"v":0.51,"options":{"width":29,"height":20,"pitch":2.1,"oval":true},"placement":"drawing"},
+    {"id":"right-speaker","label":"Right stereo speaker","type":"speaker-grille","face":"front","u":0.735,"v":0.51,"options":{"width":29,"height":20,"pitch":2.1,"oval":true},"placement":"drawing"},
+    {"id":"cover-l","label":"Left cover release","type":"latch","face":"front","u":0.114,"v":0.52,"options":{"width":18,"height":8},"placement":"drawing"},
+    {"id":"cover-r","label":"Right cover release","type":"latch","face":"front","u":0.864,"v":0.52,"options":{"width":18,"height":8},"placement":"drawing"},
+    {"id":"bay-l","label":"Left bay release latch","type":"latch","face":"front","u":0.348,"v":0.49,"options":{"width":8,"height":10},"placement":"drawing"},
+    {"id":"bay-r","label":"Right bay release latch","type":"latch","face":"front","u":0.623,"v":0.49,"options":{"width":8,"height":10},"placement":"drawing"},
+    {"id":"eject","label":"Bay eject levers","type":"button","face":"front","u":0.485,"v":0.37,"options":{"width":39,"height":6},"placement":"drawing"},
+    {"id":"indicators","label":"Indicator panel","type":"lcd-strip","face":"top","u":0.38,"v":0.10,"options":{"width":52,"height":9},"placement":"drawing"},
+    {"id":"mic","label":"Built-in microphone","type":"hole","face":"top","u":0.21,"v":0.10,"placement":"drawing"},
+    {"id":"cards","label":"PC Card slots","type":"pcmcia-slot","face":"right","u":0.82,"v":0.49,"options":{"count":2},"placement":"drawing"}
+  ],
+  "sources":[
+    {"kind":"web","ref":"https://www.macdat.net/laptops/ibm/thinkpad/770.php","note":"The 770ED family photograph shows the inset three-button group, with the shorter blue-marked scroll button below. The representative 770 retains its own 13.3-inch display and shorter case."},
+    {"kind":"pdf","ref":"/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=120","note":"770-series front: cover releases outboard of the two speakers, bay latches and eject levers between them, and UltraBay II on the right. Rear video and Dolby ports require the optional adapter (p. 121); not assumed here. Some inherited parts-page illustrations depict the 760."},
+    {"kind":"pdf","ref":"/static/pdf/twbook.pdf#page=79","note":"IBM 770 through 770Z, pages 79–82: two case depths and a 5:4 SXGA option on the 770X/Z."}
+  ]
+}

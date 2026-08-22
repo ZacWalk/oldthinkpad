@@ -1,0 +1,71 @@
+{
+  "mt":"2635","model":"ThinkPad 380 and 385","year":1997,"units":"mm","page":"/parts/2635",
+  "configurations":[
+    {"id":"380xd","label":"ThinkPad 380XD (12.1-inch TFT)","exterior":{"buttonPocket":{"width":110,"depth":26,"shoulder":16,"drop":2.6}}},
+    {"id":"380","label":"ThinkPad 380","panel":[12.1,"dstn"],"exterior":{"drives":[["diskette","right",0.34,0.28]]}},
+    {"id":"380d","label":"ThinkPad 380D","panel":[12.1,"dstn"]},
+    {"id":"380e","label":"ThinkPad 380E","panel":[12.1,"dstn"],"exterior":{"drives":[["diskette","right",0.34,0.28]]}},
+    {"id":"380ed","label":"ThinkPad 380ED"},
+    {"id":"380z","label":"ThinkPad 380Z","panel":[13.3,"tft"],"depth":243,"closed":62},
+    {"id":"385d","label":"ThinkPad 385D","panel":[12.1,"dstn"]},
+    {"id":"385cd","label":"ThinkPad 385CD","panel":[12.1,"dstn"]},
+    {"id":"385ed","label":"ThinkPad 385ED"},
+    {"id":"385xd","label":"ThinkPad 385XD","exterior":{"buttonPocket":{"width":110,"depth":26,"shoulder":16,"drop":2.6}}}
+  ],
+  "confidence":{"chassis":"published-envelope","featurePlacement":"service-drawings"},
+  "chassis":{"width":300,"depth":234,"height":45,"cornerRadius":6},
+  "lid":{"thickness":16,"defaultAngle":108,"features":[
+    {"id":"latch-l","label":"Left LCD latch","type":"latch","face":"top","u":0.16,"v":0.63,"placement":"drawing"},
+    {"id":"latch-r","label":"Right LCD latch","type":"latch","face":"top","u":0.84,"v":0.63,"placement":"drawing"}
+  ]},
+  "viewDirection":[0.68,0.51,1.15],
+  "exterior":{"keys":"classic","keyWidth":278,"point":"stick","palm":51,"panel":[12.1,"tft"],"section":"product-overview","drives":[["diskette","right",0.34,0.28],["optical","right",0.34,0.67]]},
+  "features":[
+    {"id":"status-display","label":"Status indicators","type":"led-panel","face":"top","u":0.45,"v":0.125,"options":{"width":58,"height":8},"placement":"drawing"},
+    {"id":"cards","label":"PC Card slots","type":"pcmcia-slot","face":"left","u":0.49,"v":0.52,"options":{"count":2},"placement":"drawing"}
+  ],
+  "featureGroups":[
+    {"variants":["380","380d","380e","385d","385cd"],"lidFeatures":[{"id":"adjust","label":"Contrast control (DSTN)","type":"slider","u":0.96,"v":0.39,"options":{"height":41},"placement":"drawing"}]},
+    {"variants":["380ed","385ed","380xd","385xd","380z"],"lidFeatures":[{"id":"adjust","label":"Brightness control (TFT)","type":"slider","u":0.963,"v":0.39,"options":{"height":41},"placement":"drawing"}]},
+    {"variants":["380","380d","380e","380ed","385d","385cd","385ed"],"features":[
+      {"id":"speaker","label":"Single front speaker","type":"speaker-grille","face":"front","u":0.51,"v":0.54,"options":{"width":33,"height":14,"pitch":2.2},"placement":"drawing","section":"front-view"},
+      {"id":"audio","label":"Headphone and microphone jacks","type":"jack-audio","face":"right","u":0.91,"v":0.37,"options":{"count":2},"placement":"drawing","section":"front-view"},
+      {"id":"volume","label":"Volume control","type":"wheel","face":"right","u":0.762,"v":0.37,"placement":"drawing","section":"front-view"},
+      {"id":"ir","label":"Infrared port","type":"ir-window","face":"left","u":0.077,"v":0.52,"placement":"drawing","section":"rear-view"},
+      {"id":"mic","label":"Built-in microphone","type":"hole","face":"top","u":0.10,"v":0.83,"placement":"drawing","section":"front-view"},
+      {"id":"fan","label":"Fan louver behind the keyboard","type":"vent","face":"top","u":0.23,"v":0.108,"options":{"width":34,"height":7,"slots":10},"placement":"drawing","section":"front-view"},
+      {"id":"video","label":"External monitor connector","type":"port-video","face":"rear","u":0.13,"v":0.52,"placement":"drawing","section":"rear-view"},
+      {"id":"parallel","label":"Parallel connector","type":"port-parallel","face":"rear","u":0.294,"v":0.52,"placement":"drawing","section":"rear-view"},
+      {"id":"serial","label":"Serial connector","type":"port-serial","face":"rear","u":0.457,"v":0.52,"placement":"drawing","section":"rear-view"},
+      {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.70,"v":0.52,"placement":"drawing","section":"rear-view"},
+      {"id":"input","label":"External input device connector","type":"port-round","face":"rear","u":0.787,"v":0.52,"placement":"drawing","section":"rear-view"}
+    ]},
+    {"variants":["380xd","385xd","380z"],"features":[
+      {"id":"speaker-l","label":"Left front speaker","type":"speaker-grille","face":"front","u":0.168,"v":0.53,"options":{"width":66,"height":21,"pitch":2.3,"panel":true},"placement":"drawing"},
+      {"id":"speaker-r","label":"Right front speaker","type":"speaker-grille","face":"front","u":0.805,"v":0.53,"options":{"width":69,"height":21,"pitch":2.3,"panel":true},"placement":"drawing"},
+      {"id":"subwoofer","label":"Box speaker above the keyboard","type":"speaker-grille","face":"top","u":0.20,"v":0.122,"options":{"width":28,"height":12,"pitch":2.2},"placement":"drawing"},
+      {"id":"audio","label":"Headphone and microphone jacks","type":"jack-audio","face":"left","u":0.204,"v":0.5,"options":{"count":2},"placement":"drawing"},
+      {"id":"volume","label":"Volume control","type":"wheel","face":"left","u":0.287,"v":0.50,"placement":"drawing"},
+      {"id":"fan","label":"Fan louver","type":"vent","face":"right","u":0.815,"v":0.66,"options":{"width":47,"height":12,"slots":11},"placement":"drawing"},
+      {"id":"ir","label":"Infrared port","type":"ir-window","face":"right","u":0.88,"v":0.31,"placement":"drawing"},
+      {"id":"mic","label":"Built-in microphone","type":"hole","face":"top","u":0.61,"v":0.12,"placement":"drawing"},
+      {"id":"video","label":"External monitor connector","type":"port-video","face":"rear","u":0.165,"v":0.50,"placement":"drawing"},
+      {"id":"parallel","label":"Parallel connector","type":"port-parallel","face":"rear","u":0.325,"v":0.50,"placement":"drawing"},
+      {"id":"serial","label":"Serial connector","type":"port-serial","face":"rear","u":0.485,"v":0.50,"placement":"drawing"},
+      {"id":"usb","label":"USB connector","type":"port-usb","face":"rear","u":0.614,"v":0.50,"placement":"drawing"},
+      {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.678,"v":0.50,"placement":"drawing"},
+      {"id":"input","label":"External input device connector","type":"port-round","face":"rear","u":0.75,"v":0.50,"placement":"drawing"}
+    ]}
+  ],
+  "sources":[
+    {"kind":"web","ref":"https://www.macdat.net/laptops/details.php?brand=IBM&series=ThinkPad_380_Series","note":"The photographed machine is a 385XD. Its wide, dished button surround is used on the matching XD case, not imposed on all earlier 380s."},
+    {"kind":"drawing","ref":"/parts/2635#front-view","note":"Early 380/385: one front speaker, right-side audio and volume. On CD-equipped cases the right-facing optical tray sits ABOVE the diskette opening, not end to end."},
+    {"kind":"drawing","ref":"/parts/2635#rear-view","note":"Early rear connector inset, with the cover removed: monitor, parallel, serial, power and external input. No USB socket on this rear wall."},
+    {"kind":"pdf","ref":"/static/pdf/38xhmm.pdf#page=118","note":"Exploded drive bracket: the optical unit (#3) is above the diskette unit (#6). The early cases are also shown stacked in Volume 3, pp. 233–236."},
+    {"kind":"pdf","ref":"/static/pdf/38xhmm.pdf#page=112","note":"380XD/385XD, pp. 112–114: two front grilles, a box speaker behind the keys, right-side drives/IR/fan, left-side audio and a rear USB port between serial and power."},
+    {"kind":"pdf","ref":"/static/pdf/38zhmm.pdf#page=86","note":"380Z, pp. 86–88: the same stereo front and later rear connector order, in the deeper case."},
+    {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=27","note":"IBM gives 11.8 × 9.2 × 2.4 inches for the all-in-one 380D."},
+    {"kind":"pdf","ref":"/static/pdf/twbook.pdf#page=30","note":"The larger display in the 380Z."},
+    {"kind":"web","ref":"https://www.ret.rocks/index.php/thinkpad-2-3-5-6-7-8xx/300-series/380","note":"Open 380Z drive tray and side-by-side photos of earlier and later front speaker grilles."}
+  ]
+}

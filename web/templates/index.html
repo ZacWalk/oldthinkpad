@@ -1,264 +1,116 @@
 {% extends "base.html" %}
-{% block title %}OldThinkPad &ndash; The Black Box Era{% endblock %}
+{% from "_model_image.html" import model_image %}
+{% block title %}Vintage IBM ThinkPad Manuals &amp; Service References | OldThinkPad{% endblock %}
+{% block meta_description %}
+  <meta name="description" content="Service references for early IBM portables and ThinkPads, 1991&ndash;1999: checkout procedures, error codes and parts lists in {{ machine_count }} machine references, with IBM&rsquo;s original manuals as PDFs.">
+{% endblock %}
+{% block og_tags %}
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="Machine-by-machine service references for early IBM portables and ThinkPads, from the PS/2 L40 SX to the ThinkPad 770, with IBM&rsquo;s original manuals.">
+{% endblock %}
+{% block head %}
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "WebSite", "name": "OldThinkPad", "url": site_url ~ "/"}|tojson }}</script>
+{% endblock %}
 {% block content %}
-<section class="parts-hero">
-  <img class="parts-hero-image" src="/static/images/thinkpad-701c-title.png" alt="IBM ThinkPad 701C">
-  <div class="parts-hero-text">
-    <span class="hero-eyebrow">oldthinkpad.com · 1991–1999</span>
-    <h1>The Black Box Era</h1>
-    <p class="hero-lede">
-      Information on the earliest IBM portables — from the
-      <strong>PS/2 L40 SX</strong> in 1991 (the laptop that immediately
-      predates the ThinkPad), through the original <strong>ThinkPad 700C</strong>
-      in 1992, all the way to the <strong>770 / 770Z</strong> at the end of
-      the ’90s. The machines with magnesium roll cages, seven-row
-      keyboards, the little red nub, latches that <em>click</em>, and service
-      manuals that read like love letters to repairability.
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-hero-text">
+      <p class="page-eyebrow">IBM portables &amp; ThinkPads &middot; 1991&ndash;1999</p>
+      <h1 id="home-title">The Black Box Era</h1>
+      <p class="hero-lede">
+        A field guide to early ThinkPads, from the PS/2 L40 SX to the ThinkPad 770.
+        Look up a machine for its specifications, error codes and parts lists.
+      </p>
+      <p class="home-notice">These are transcriptions. Check the
+        <a href="{{ url_for('library') }}">original IBM manual</a> before ordering parts or starting a repair.</p>
+    </div>
+    <a class="home-hero-art" href="{{ url_for('parts_machine', code='2630') }}" aria-label="Explore the ThinkPad 701C and its butterfly keyboard">
+      <img class="home-hero-image"
+           src="{{ url_for('static', filename='images/home/thinkpad-701c-320.webp') }}"
+           srcset="{{ url_for('static', filename='images/home/thinkpad-701c-96.webp') }} 96w, {{ url_for('static', filename='images/home/thinkpad-701c-320.webp') }} 320w, {{ url_for('static', filename='images/home/thinkpad-701c-640.webp') }} 640w"
+           sizes="(max-width: 600px) 20vw, 13rem" width="320" height="320" alt="" fetchpriority="high">
+      <span>Explore the 701C <span aria-hidden="true">&rarr;</span></span>
+    </a>
+  </section>
+
+  <section id="machine-catalog" class="home-catalog" aria-labelledby="catalog-heading">
+    <header class="catalog-header">
+      <h2 id="catalog-heading">Find your machine</h2>
+    </header>
+    <form id="catalog-filter" class="page-filter" role="search" aria-label="Machine search" hidden>
+      <label for="catalog-search">Model name or machine type</label>
+      <div class="page-filter-row">
+        <input id="catalog-search" name="q" type="search"
+               placeholder="e.g. 701, Butterfly or 2630"
+               autocomplete="off" spellcheck="false"
+               aria-describedby="catalog-help" aria-controls="catalog-results">
+        <button class="btn btn-secondary" type="reset">Clear</button>
+      </div>
+      <p id="catalog-help" class="page-filter-help">The four-digit machine type (MT) is on the identification label. You can also search by year.</p>
+      <p id="catalog-result-count" class="filter-result-count" role="status">Showing all {{ machine_count }} machine references.</p>
+    </form>
+    <p id="catalog-search-fallback" class="page-filter-help">
+      All {{ machine_count }} machine references are listed below. Choose a family or use your browser&rsquo;s Find command.
     </p>
-    <p class="hero-lede">
-      I have been parsing old manuals to generate this site. However, it is still a work in progress and experimental.
-      Slowly getting there. <a href="https://github.com/ZacWalk/oldthinkpad/issues">Report an OldThinkPad issue on GitHub.</a>
-    </p>
-  </div>
-</section>
-<section class="machine-group">
-  <h2 class="group-title">Pre-ThinkPad IBM Portables</h2>
-  <div class="machine-grid">
-    <a class="machine-card" href="/parts/8543">
-      <div class="machine-card-header">
-        <span class="machine-card-code">IBM L40 SX</span>
-        <span class="machine-card-era">1991</span>
+    <nav class="catalog-jumps" aria-label="Machine families">
+      <ul>
+        {% for family in families %}
+          <li><a href="#{{ family.id }}">{{ family.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div id="catalog-results">
+      {% for family in families %}
+        <section id="{{ family.id }}" class="machine-group" aria-labelledby="{{ family.id }}-heading">
+          <h3 id="{{ family.id }}-heading" class="group-title">{{ family.title }}</h3>
+          <ul class="machine-grid">
+            {% for machine in family.machines %}
+              <li class="machine-card"{% if machine.keywords %} data-keywords="{{ machine.keywords }}"{% endif %}>
+                <div class="machine-card-header">
+                  <h4 class="machine-card-title"><a class="machine-card-link" href="{{ machine.url }}">{{ machine.name }}</a></h4>
+                  <span class="machine-card-era">{{ machine.years }}</span>
+                </div>
+                <figure class="machine-portrait">
+                  {{ model_image(machine.mt, sizes='(max-width: 600px) 92vw, 340px') }}
+                  <figcaption>{{ pictured[machine.mt] }}</figcaption>
+                </figure>
+                <div class="machine-card-body">
+                  <p class="machine-card-mt">MT {{ machine.type_label }}</p>
+                  <p class="machine-card-blurb">{{ machine.display_blurb }}</p>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+      <div id="catalog-empty" class="filter-empty" hidden>
+        <p><strong>No machines match <span id="catalog-empty-query"></span>.</strong></p>
+        <p>
+          Try a model number such as 755, or a four-digit machine type such as 2630.
+          The <a id="catalog-library-link" href="{{ url_for('library') }}">document library</a>
+          also covers a few machines without a reference page.
+        </p>
       </div>
-      <div class="machine-card-body">
-        <div class="machine-card-image">
-          <img src="/static/images/ibm-ps2-l40sx.png" alt="IBM PS/2 L40 SX" loading="lazy">
-        </div>
-        <h3>MT 8543</h3>
-        <p class="machine-card-blurb">IBM PS/2 L40 SX - the laptop that immediately predates the ThinkPad line.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/8554">
-      <div class="machine-card-header">
-        <span class="machine-card-code">IBM CL57 SX</span>
-        <span class="machine-card-era">1991</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 8554</h3>
-        <p class="machine-card-blurb">IBM PS/2 CL57 SX color laptop.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/8551">
-      <div class="machine-card-header">
-        <span class="machine-card-code">IBM N33 and N51</span>
-        <span class="machine-card-era">1991-93</span>
-      </div>
-      <div class="machine-card-body">
-        <div class="machine-card-image">
-          <img src="/static/images/ibm-ps2-n33.png" alt="IBM PS/2 Note N33" loading="lazy">
-        </div>
-        <h3>MT 8533 / 8551</h3>
-        <p class="machine-card-blurb">IBM PS/2 Note N33 SX &amp; N51 SX.</p>
-      </div>
-    </a>
-  </div>
-</section>
-<section class="machine-group">
-  <h2 class="group-title">ThinkPad Laptops</h2>
-  <div class="machine-grid">
-    <a class="machine-card" href="/parts/9552">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 700 / 720</span>
-        <span class="machine-card-era">1992-93</span>
-      </div>
-      <div class="machine-card-body">
-        <div class="machine-card-image">
-          <img src="/static/images/thinkpad-700c.png" alt="IBM ThinkPad 700C" loading="lazy">
-        </div>
-        <h3>MT 9552</h3>
-        <p class="machine-card-blurb">The original ThinkPad 700C (1992) and follow-up 720/720C.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2615">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 300</span>
-        <span class="machine-card-era">1992</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2615</h3>
-        <p class="machine-card-blurb">First-generation business notebook (mono/color variants).</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2603">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 500</span>
-        <span class="machine-card-era">1993</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2603</h3>
-        <p class="machine-card-blurb">Compact subnotebook ThinkPad with 486SLC2 CPU.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/9545">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 750 / 755 (and 370C)</span>
-        <span class="machine-card-era">1993-95</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 9545</h3>
-        <p class="machine-card-blurb">ThinkPad 370C and the influential 750 / 755 family.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2604">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 510Cs</span>
-        <span class="machine-card-era">1994</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2604</h3>
-        <p class="machine-card-blurb">Color subnotebook successor to the ThinkPad 500.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2619">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 355</span>
-        <span class="machine-card-era">1994</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2619</h3>
-        <p class="machine-card-blurb">ThinkPad 355 series.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2620">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 360</span>
-        <span class="machine-card-era">1994</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2620</h3>
-        <p class="machine-card-blurb">ThinkPad 360 series, including 360P/PE pen tablets.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2610">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 340 / 345</span>
-        <span class="machine-card-era">1994-95</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2610</h3>
-        <p class="machine-card-blurb">ThinkPad 340, 340CSE, 345C, 345CS subnotebooks.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2630">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 701 'Butterfly'</span>
-        <span class="machine-card-era">1995</span>
-      </div>
-      <div class="machine-card-body">
-        <div class="machine-card-image">
-          <img src="/static/images/thinkpad-701c-title.png" alt="IBM ThinkPad 701C" loading="lazy">
-        </div>
-        <h3>MT 2630</h3>
-        <p class="machine-card-blurb">Iconic ThinkPad 701C/701CS with the TrackWrite expanding keyboard.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2625">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 365</span>
-        <span class="machine-card-era">1995-97</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2625</h3>
-        <p class="machine-card-blurb">ThinkPad 365C/CD/CS/CSD/E/ED/X/XD value series.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/9546">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 760 / 765</span>
-        <span class="machine-card-era">1995-97</span>
-      </div>
-      <div class="machine-card-body">
-        <div class="machine-card-image">
-          <img src="/static/images/thinkpad-760el.png" alt="IBM ThinkPad 760EL" loading="lazy">
-        </div>
-        <h3>MT 9546 / 9547</h3>
-        <p class="machine-card-blurb">ThinkPad 760 and 765 high-end notebooks.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2635">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 380 / 385</span>
-        <span class="machine-card-era">1996-98</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2635</h3>
-        <p class="machine-card-blurb">ThinkPad 380 and 385 series mainstream notebooks.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2640">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 560</span>
-        <span class="machine-card-era">1996-98</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2640</h3>
-        <p class="machine-card-blurb">Ultraportable ThinkPad 560, 560E, 560X, 560Z.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/9548">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 770</span>
-        <span class="machine-card-era">1997-99</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 9548 / 9549</h3>
-        <p class="machine-card-blurb">ThinkPad 770, 770E, 770ED, 770X, 770Z.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2626">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 390 / 390E</span>
-        <span class="machine-card-era">1998-99</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2626</h3>
-        <p class="machine-card-blurb">ThinkPad 390 and 390E mainstream notebooks.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2609">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 240</span>
-        <span class="machine-card-era">1999</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2609</h3>
-        <p class="machine-card-blurb">Ultraportable subnotebook under 3 lb with a near full-size ThinkPad keyboard.</p>
-      </div>
-    </a>
-  </div>
-</section>
-<section class="machine-group">
-  <h2 class="group-title">ThinkPad Pen Tablets</h2>
-  <div class="machine-grid">
-    <a class="machine-card" href="/parts/2523">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 710T</span>
-        <span class="machine-card-era">1993</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2523</h3>
-        <p class="machine-card-blurb">ThinkPad 710T pen tablet.</p>
-      </div>
-    </a>
-    <a class="machine-card" href="/parts/2524">
-      <div class="machine-card-header">
-        <span class="machine-card-code">ThinkPad 730T / 730TE</span>
-        <span class="machine-card-era">1993-94</span>
-      </div>
-      <div class="machine-card-body">
-        <h3>MT 2524</h3>
-        <p class="machine-card-blurb">ThinkPad 730T and 730TE pen tablets.</p>
-      </div>
-    </a>
-  </div>
-</section>
+    </div>
+  </section>
+
+  <section class="home-next" aria-labelledby="explore-heading">
+    <h2 id="explore-heading" data-reading="head">Beyond the parts list</h2>
+    <ul class="explore-list" data-reading="grid">
+      <li data-reading="panel">
+        <a href="{{ url_for('library') }}">Document library</a>
+        <p>{{ document_count }} original manuals, specification books, user guides, brochures and advertisements as PDFs.</p>
+      </li>
+      <li data-reading="panel">
+        <a href="{{ url_for('models_workbench') }}">Experimental 3D models</a>
+        <p>The catalogue pictures are 3D reconstructions of the named configurations. Rotate a machine, compare models, or open the 701C to watch its butterfly keyboard unfold.</p>
+      </li>
+      <li data-reading="panel">
+        <a href="{{ url_for('about') }}">About this archive</a>
+        <p>See <a href="{{ url_for('about') }}#sources">how to use the sources</a> or <a href="{{ report_url }}">report a correction</a>.</p>
+      </li>
+    </ul>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/catalog.js') }}" defer></script>
 {% endblock %}

@@ -8,12 +8,13 @@ Invariants checked (per page):
   E2  Every TOC <a href="#x"> resolves to an article on the page.
   E3  Every TOC link text matches its target article's cleaned heading text.
   E4  No TOC id matches a known legacy/model-suffixed pattern.
-  E5  Every intra-page <a href="#x"> in the body resolves to an article id.
+  E5  Every intra-page <a href="#x"> in the body resolves to an existing id.
     E6  The template does not nest a second <main> inside base.html's <main>.
     E7  Block content is not nested inside a callout paragraph.
     E8  The browser-title block contains text only.
     E9  The displayed section count matches the extracted article count.
     E10 Lists are nested inside list items, never directly inside another list.
+    E11 All element ids are unique, including document-group wrappers.
 """
 from __future__ import annotations
 import argparse
@@ -151,6 +152,15 @@ def check_file(path: Path) -> list[str]:
     soup = BeautifulSoup(inner, "html.parser")
     errors = _template_checks(path, text, len(soup.find_all("article", class_="doc-section")))
 
+    all_ids: set[str] = set()
+    duplicate_ids: set[str] = set()
+    for element in soup.find_all(id=True):
+        element_id = str(element["id"])
+        if element_id in all_ids and element_id not in duplicate_ids:
+            errors.append(f"{path.name}: E11 duplicate element id #{element_id}")
+            duplicate_ids.add(element_id)
+        all_ids.add(element_id)
+
     for parent in soup.find_all(["ul", "ol"]):
         for nested in parent.find_all(["ul", "ol"], recursive=False):
             errors.append(
@@ -198,15 +208,15 @@ def check_file(path: Path) -> list[str]:
                 errors.append(f"{path.name}: E4 TOC id #{target} matches legacy pattern {pat.pattern!r}")
                 break
 
-    main = soup.find("main", class_="mt-doc")
+    main = soup.find(class_="mt-doc")
     if main:
         for a in main.find_all("a"):
             href = a.get("href") or ""
             if not href.startswith("#"):
                 continue
             target = href[1:]
-            if target and target not in seen:
-                errors.append(f"{path.name}: E5 body link #{target} has no matching article")
+            if target and target not in all_ids:
+                errors.append(f"{path.name}: E5 body link #{target} has no matching element")
 
     return errors
 

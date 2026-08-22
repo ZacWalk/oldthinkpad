@@ -1,6 +1,11 @@
 designator,bus_architecture,cmos_ram,evidence
 710T,AT Bus,,2523 Product Overview (PSREF Vol 1 p.50)
+730T,Local memory bus | ISA Bus,,twbook.pdf p.55 (PSREF ThinkPad 730T: architecture local memory bus / ISA)
+730TE,Local memory bus | ISA Bus,,twbook.pdf p.56 (PSREF ThinkPad 730TE: architecture local memory bus / ISA)
+500,AT Bus,,twbook.pdf p.4 (PSREF ThinkPad 500: architecture AT bus)
 510CS,AT Bus,256 bytes,2604 Product Overview (HMM Vol 2 p.58)
+240,PCI Bus | ISA Bus,,"twbook.pdf p.2 (PSREF ThinkPad 240: architecture PCI 2.1 (EIDE, graphics, PCMCIA, USB, audio, modem) / ISA (diskette, serial, parallel, infrared))"
+240X,PCI Bus | ISA Bus,,"twbook.pdf p.3 (PSREF ThinkPad 240X: architecture PCI 2.1 (EIDE, graphics, PCMCIA, USB, audio, modem) / ISA (diskette, serial, parallel, infrared))"
 340,,128 bytes,2610 Product Overview (HMM Vol 2 p.58)
 340CSE,,128 bytes,2610 Product Overview (HMM Vol 2 p.58)
 300,AT Bus,,2615 Product Overview (HMM Vol 2 p.58)
@@ -36,6 +41,10 @@ designator,bus_architecture,cmos_ram,evidence
 385CD,PCI Bus,,2635 Product Overview (380XD/385XD HMM p.31)
 385ED,PCI Bus,,2635 Product Overview (380XD/385XD HMM p.31)
 385XD,PCI Bus,242 bytes,2635 Product Overview (380XD/385XD HMM p.31)
+560,PCI Bus | ISA Bus,,"twbook.pdf p.39 (PSREF ThinkPad 560: architecture ISA (audio, diskette, serial, parallel, infrared) / PCI 2.1 (EIDE, graphics, PCMCIA))"
+560E,PCI Bus | ISA Bus,,"twbook.pdf p.41 (PSREF ThinkPad 560E: architecture ISA (audio, diskette, serial, parallel, infrared) / PCI 2.1 (EIDE, graphics, PCMCIA))"
+560X,PCI Bus | ISA Bus,,"twbook.pdf p.42 (PSREF ThinkPad 560X: architecture PCI 2.1 (EIDE, graphics, PCMCIA, USB) / ISA (audio, diskette, serial, parallel, infrared))"
+560Z,PCI Bus | ISA Bus,,"twbook.pdf p.43 (PSREF ThinkPad 560Z: architecture PCI 2.1 (EIDE, graphics, PCMCIA, USB) / ISA (audio, diskette, serial, parallel, infrared))"
 IBMPS/2L40SX,AT Bus,,8543 Product Overview (PSREF Vol 1 p.50)
 N33SX(12MHZ),AT Bus,,8551 page introduction
 N33SX(16MHZ),AT Bus,,8551 page introduction

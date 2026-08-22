@@ -1,0 +1,29 @@
+{
+  "mt":"2610","model":"ThinkPad 340 and 345","year":1994,"units":"mm","page":"/parts/2610",
+  "configurations":[{"id":"340","label":"ThinkPad 340 (monochrome)","exterior":{"buttons":"lip"}},{"id":"340cse","label":"ThinkPad 340CSE (9.4-inch colour)","panel":[9.4,"dstn"],"exterior":{"buttons":"lip"}},{"id":"345cs","label":"ThinkPad 345CS","panel":[10.4,"dstn"],"closed":48},{"id":"345c","label":"ThinkPad 345C","panel":[10.4,"tft"],"closed":51}],
+  "confidence":{"chassis":"approximate-family-envelope","featurePlacement":"service-drawings"},
+  "chassis":{"width":297,"depth":211,"height":29,"cornerRadius":4},
+  "lid":{"thickness":17,"defaultAngle":107,"features":[{"id":"adjust","label":"Brightness control","type":"slider","u":0.954,"v":0.235,"options":{"height":29},"placement":"drawing","section":"locations"}]},
+  "exterior":{"keys":"classic","keyWidth":281,"point":"stick","palm":15,"buttons":"plain","topShare":0.34,"panel":[9.4,"mono"],"section":"locations","bezelBadge":[0.935,0.82],"drives":[["diskette","front",0.24]]},
+  "features":[
+    {"id":"status","label":"Status indicator","type":"led-panel","face":"top","u":0.75,"v":0.17,"options":{"width":43,"height":8},"placement":"drawing","section":"locations"}
+  ],
+  "featureGroups":[
+    {"variants":["340","340cse"],"lidFeatures":[
+      {"id":"contrast","label":"Contrast control","type":"slider","u":0.954,"v":0.448,"options":{"height":29},"placement":"drawing","section":"locations"}
+    ],"features":[
+      {"id":"latch","label":"LCD and keyboard latch","type":"latch","face":"front","u":0.58,"v":0.46,"placement":"drawing","section":"locations"},
+      {"id":"input","label":"External input device connector","type":"port-round","face":"rear","u":0.075,"v":0.52,"placement":"drawing","section":"system"},
+      {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.142,"v":0.52,"placement":"drawing","section":"system"},
+      {"id":"reset","label":"Reset pushbutton","type":"hole","face":"rear","u":0.202,"v":0.52,"placement":"drawing","section":"system"},
+      {"id":"card","label":"PCMCIA slot behind the connector door","type":"pcmcia-slot","face":"rear","u":0.51,"v":0.51,"options":{"eject":"none"},"placement":"drawing","section":"system"},
+      {"id":"display","label":"External display connector","type":"port-video","face":"rear","u":0.908,"v":0.52,"placement":"drawing","section":"system"}
+    ]}
+  ],
+  "sources":[
+    {"kind":"drawing","ref":"/parts/2610#locations","note":"340 front view: long rear deck, right-hand status panel and front diskette opening."},
+    {"kind":"drawing","ref":"/parts/2610#system","note":"340x rear, door open: rear PC Card slot, display and input connectors. IBM labels both #2 and #4 'Serial Connector'; those sockets are left unspecified. This is not a separate 345 rear view."},
+    {"kind":"drawing","ref":"/parts/2610#parts-listing","note":"340 and 340CSE top covers and LCDs in the exploded parts view."},
+    {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=8","note":"IBM 345CS/345C display and size comparison; 340 dimensions are approximate."}
+  ]
+}

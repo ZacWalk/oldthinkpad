@@ -1,11 +1,26 @@
 {% extends "base.html" %}
-{% block title %}ThinkPad 560 (MT 2640) – EPRM Service Reference{% endblock %}
+{% block title %}ThinkPad 560 (MT 2640) Service Reference – OldThinkPad{% endblock %}
+{% block meta_description %}
+  <meta name="description" content="ThinkPad 560, 560E, 560X and 560Z (MT 2640): specifications and IBM model codes. Only the overview is transcribed; service procedures are in the linked IBM manuals.">
+{% endblock %}
+{% block og_tags %}
+  <meta property="og:title" content="ThinkPad 560 (MT 2640) Service Reference – OldThinkPad">
+  <meta property="og:description" content="ThinkPad 560, 560E, 560X and 560Z (MT 2640): specifications and IBM model codes. Only the overview is transcribed; service procedures are in the linked IBM manuals.">
+{% endblock %}
 {% block content %}
   {% raw %}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">All machines</a></li>
+        <li aria-current="page">ThinkPad 560 (MT 2640)</li>
+      </ol>
+    </nav>
     <div class="mt-layout">
       <aside class="mt-toc-side" aria-label="Table of contents">
+        <details>
+          <summary class="mt-toc-toggle">On this page</summary>
         <nav class="mt-toc-nav" aria-label="Document contents">
-          <p class="mt-toc-heading">Contents</p>
+          <h2 class="mt-toc-heading">Contents</h2>
           <div class="toc-block">
             <p>Overview</p>
             <ul>
@@ -13,6 +28,7 @@
             </ul>
           </div>
         </nav>
+        </details>
       </aside>
       <div class="mt-doc">
         <header class="mt-header">
@@ -20,9 +36,27 @@
           <h1>ThinkPad 560</h1>
           <p class="mt-sub">
             Machine Type <strong>2640</strong>
-            · 1996-98    · <strong>1</strong> section available
+            · 1996–98    · <strong>1</strong> section available
           </p>
-          <p class="mt-blurb">The ThinkPad 560, 560E, 560X and 560Z &mdash; a breakthrough in ultraportables, fitting a full-size keyboard and screen into a strikingly slim profile. This service reference is incomplete.</p>
+          <figure class="mt-model">
+          <div class="mt-turntable" data-mt="2640">
+          <img class="model-render" src="/static/images/models/2640-360.webp"
+          srcset="/static/images/models/2640-360.webp 360w, /static/images/models/2640-720.webp 720w"
+          sizes="(max-width: 650px) 92vw, 440px" width="360" height="240" alt="3D reconstruction of the ThinkPad 560X (12.1-inch TFT)"
+          decoding="async">
+          </div>
+          <div class="mt-orbit-tools" role="group" aria-label="Model controls" hidden>
+          <button type="button" data-view="left" aria-label="Rotate left" title="Rotate left">&#8630;</button>
+          <button type="button" data-view="right" aria-label="Rotate right" title="Rotate right">&#8631;</button>
+          <button type="button" data-view="reset">Reset view</button>
+          </div>
+          <figcaption><strong>ThinkPad 560X (12.1-inch TFT)</strong> · 3D reconstruction
+          <span class="mt-orbit-hint" id="orbit-hint" role="status"></span>
+          <a href="/models?mt=2640">Open full workbench</a>
+          </figcaption>
+          </figure>
+          <p class="mt-blurb">IBM's ultraportable of 1996–98: 1.2 inches thick and about 4.1 lb (1.9 kg), yet with a full-size keyboard. Only the product overview is transcribed here. For service procedures use the IBM manuals listed below: Hardware Maintenance Manual Volumes 3 and 4 cover the 560 and 560E, and the 560X and 560Z have manuals of their own.</p>
+          <p class="mt-reference-note">This is a transcribed historical service reference and may contain incomplete captures. Consult the linked original manuals as the authoritative sources before servicing.</p>
           <div class="mt-docs">
             <h2>Related Documents</h2>
             <ul>
@@ -30,32 +64,31 @@
               <li><a href="/static/pdf/56zhmm.pdf" target="_blank" rel="noopener">ThinkPad 560Z (2640) Hardware Maintenance Manual</a></li>
               <li><a href="/static/pdf/tpvol3.pdf" target="_blank" rel="noopener">Hardware Maintenance Manual Volume 3: ThinkPad Computers</a></li>
               <li><a href="/static/pdf/vol4hmm.pdf" target="_blank" rel="noopener">Hardware Maintenance Manual Volume 4: ThinkPad Computers</a></li>
-              <li><a href="/static/pdf/Thinkpad_Online_Reference.pdf" target="_blank" rel="noopener">ThinkPad Reference Manual</a></li>
-              <li><a href="/static/pdf/twbook.pdf" target="_blank" rel="noopener">ThinkPad Personal Systems Reference (PSREF) - Withdrawn Systems</a></li>
+              <li><a href="/static/pdf/Thinkpad_Online_Reference.pdf" target="_blank" rel="noopener">ThinkPad On-Line Reference (1997)</a></li>
+              <li><a href="/static/pdf/twbook.pdf" target="_blank" rel="noopener">IBM ThinkPad Notebooks 1992 to 2001: Withdrawn Models (PSREF)</a></li>
             </ul>
           </div>
         </header>
         <nav class="mt-triage" aria-label="Where to start">
-          <p class="mt-triage-heading">Start Here</p>
+          <h2 class="mt-triage-heading">Start Here</h2>
           <p class="mt-triage-empty">This machine has no service checkout sections on file. The documents listed above are the best starting point.</p>
         </nav>
         <h2 class="doc-content-heading">Service Reference</h2>
         <section class="doc-group" id="group-overview">
-        <article class="doc-section" id="product-overview">
+<article class="doc-section" id="product-overview">
           <h3 class="doc-section-title">
             Product Overview <a class="anchor-link"
           href="#product-overview"
           aria-label="Permalink to Product Overview">#</a>
           </h3>
           <div class="page-body">
-            <p class="custom-intro">
-              4 variants of this machine type, side by side. A cell spanning several columns is shared by those models, so the narrow cells are the differences &mdash; memory type, battery chemistry and panel are what usually change across a range.
-            </p>
+            <p class="custom-intro">Four variants side by side, compiled from a hardware survey and IBM's product records. A value spanning several columns applies to each of those variants; a dash means no source records it.</p>
             <div class="table-scroll">
               <table class="data-table spec-matrix">
+                <caption>Specifications by variant</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Spec</th>
+                    <th scope="col">Specification</th>
                     <th scope="col">ThinkPad 560</th>
                     <th scope="col">ThinkPad 560E</th>
                     <th scope="col">ThinkPad 560X</th>
@@ -67,15 +100,15 @@
                     <th scope="row">Released</th>
                     <td>May 1996</td>
                     <td>June 1997</td>
-                    <td>March 1997</td>
+                    <td>November 1997</td>
                     <td>September 1998</td>
                   </tr>
                   <tr>
                     <th scope="row">Processor</th>
-                    <td>CPU Type: Soldered TCP<br />Intel Pentium @100, 120, or 133MHz</td>
-                    <td>Intel Pentium MMX @150 or 166MHz</td>
-                    <td>Intel Pentium MMX @200 or 233MHz</td>
-                    <td>Intel Mobile Pentium II @233 or 300MHz</td>
+                    <td>Intel Pentium, 100, 120 or 133 MHz (soldered TCP package)</td>
+                    <td>Intel Pentium MMX, 150 or 166 MHz</td>
+                    <td>Intel Pentium MMX, 200 or 233 MHz</td>
+                    <td>Intel Mobile Pentium II, 233 or 300 MHz</td>
                   </tr>
                   <tr>
                     <th scope="row">Chipset</th>
@@ -84,30 +117,34 @@
                     <td>Intel 440BX</td>
                   </tr>
                   <tr>
+                    <th scope="row">Bus</th>
+                    <td colspan="4" class="spec-common"><ul><li>PCI bus</li><li>ISA bus</li></ul></td>
+                  </tr>
+                  <tr>
                     <th scope="row">Memory</th>
-                    <td>Type: EDO, 1x 144-pin Slot<br />Standard: 8MB Soldered<br />Maximum: 72MB</td>
-                    <td>Type: EDO, 1x 144-pin Slot<br />Standard: 16MB Soldered<br />Maximum: 80MB</td>
-                    <td>Type: EDO, 1x 144-pin Slot<br />Standard: 32MB Soldered<br />Maximum: 96MB</td>
-                    <td>Type: EDO, 1x 144-pin Slot<br />Standard: 32 or 64MB Soldered<br />Maximum: 160 or 192MB</td>
+                    <td>Standard 8 MB soldered; maximum 40 MB (72 MB with a ThinkPad Proven option); EDO, 1 × 144-pin slot</td>
+                    <td>Standard 16 MB soldered; maximum 80 MB; EDO, 1 × 144-pin slot</td>
+                    <td>Standard 32 MB soldered; maximum 96 MB; EDO, 1 × 144-pin slot</td>
+                    <td>Standard 32 or 64 MB soldered; maximum 160 or 192 MB; EDO, 1 × 144-pin slot</td>
                   </tr>
                   <tr>
                     <th scope="row">Storage</th>
-                    <td>2.5" IDE<br />Requires Adapter: Sort of, has a cable inside<br />Standard: 810MB, 1.08GB, or 1.2GB</td>
-                    <td>2.5" IDE<br />Requires Adapter: Sort of, has a cable inside<br />Standard: 2.1GB</td>
-                    <td>2.5" IDE<br />Requires Adapter: Sort of, has a cable inside<br />Standard: 2.1 or 4.0GB</td>
-                    <td>2.5" IDE<br />Requires Adapter: Sort of, has a cable inside<br />Standard: 4.0 or 6.4GB</td>
+                    <td>2.5" IDE: 810 MB, 1.08 GB or 1.2 GB; drive connects through an internal cable</td>
+                    <td>2.5" IDE: 2.1 GB; drive connects through an internal cable</td>
+                    <td>2.5" IDE: 2.1 or 4.0 GB; drive connects through an internal cable</td>
+                    <td>2.5" IDE: 4.0 or 6.4 GB; drive connects through an internal cable</td>
                   </tr>
                   <tr>
                     <th scope="row">Display</th>
-                    <td colspan="2">11.3" Passive Matrix LCD @800x600<br />12.1" Active Matrix LCD @800x600</td>
-                    <td>12.1" HPA/Passive Matrix LCD @800x600<br />12.1" Active Matrix Color @800x600</td>
-                    <td>12.1" Active Matrix LCD @800x600</td>
+                    <td colspan="2"><ul><li>11.3" passive matrix, 800 × 600</li><li>12.1" active matrix, 800 × 600</li></ul></td>
+                    <td><ul><li>12.1" HPA passive matrix, 800 × 600</li><li>12.1" active matrix, 800 × 600</li></ul></td>
+                    <td>12.1" active matrix, 800 × 600</td>
                   </tr>
                   <tr>
                     <th scope="row">Graphics</th>
-                    <td>Trident Cyber9382<br />VRAM: 1MB</td>
-                    <td>Trident Cyber9382<br />VRAM: 2MB</td>
-                    <td colspan="2">NeoMagic MagicGraph 128XD (NM2160)<br />VRAM: 2MB</td>
+                    <td>Trident Cyber9382, 1 MB video memory</td>
+                    <td>Trident Cyber9382, 2 MB video memory</td>
+                    <td colspan="2">NeoMagic MagicGraph 128XD (NM2160), 2 MB video memory</td>
                   </tr>
                   <tr>
                     <th scope="row">Audio</th>
@@ -116,24 +153,26 @@
                   </tr>
                   <tr>
                     <th scope="row">Main battery</th>
-                    <td colspan="4" class="spec-common">Lithium Ion</td>
+                    <td colspan="4" class="spec-common">Lithium-ion</td>
                   </tr>
                   <tr>
                     <th scope="row">CMOS battery</th>
-                    <td>CR1220 Lithium</td>
+                    <td>CR1220 lithium cell</td>
                     <td colspan="3">&mdash;</td>
                   </tr>
                   <tr>
-                    <th scope="row">Power supply</th>
-                    <td colspan="4" class="spec-common">Barrel Jack</td>
+                    <th scope="row">Power connector</th>
+                    <td colspan="4" class="spec-common">Barrel jack</td>
                   </tr>
                   <tr>
                     <th scope="row">Media drives</th>
-                    <td colspan="4" class="spec-common">None, external only</td>
+                    <td colspan="4" class="spec-common">None; external drives only</td>
                   </tr>
                   <tr>
-                    <th scope="row">PC Cards</th>
-                    <td colspan="4" class="spec-common">2x PCMCIA Slots</td>
+                    <th scope="row">PC Card slots</th>
+                    <td>2 × PCMCIA (2 × Type II or 1 × Type III)</td>
+                    <td><ul><li>2 × PCMCIA (2 × Type II or 1 × Type III)</li><li>Cirrus Logic PD6729 controller</li></ul></td>
+                    <td colspan="2"><ul><li>2 × CardBus (2 × Type II or 1 × Type III)</li><li>Zoomed Video support</li><li>TI PCI1250A controller</li></ul></td>
                   </tr>
                   <tr>
                     <th scope="row">Networking</th>
@@ -141,12 +180,12 @@
                   </tr>
                   <tr>
                     <th scope="row">Ports</th>
-                    <td colspan="2">1x Parallel<br />1x Serial<br />1x VGA Out<br />1x PS/2<br />1x Dock Connector<br />1x External FDD Connector<br />1x Mic In<br />1x Line Out</td>
-                    <td colspan="2">1x Parallel<br />1x Serial<br />1x VGA Out<br />1x PS/2<br />1x USB 1.x<br />1x Dock Connector<br />1x External FDD Connector<br />1x Mic In<br />1x Line Out</td>
+                    <td colspan="2"><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>PS/2</li><li>Port replicator connector</li><li>External floppy connector</li><li>Microphone in</li><li>Line out</li><li>Infrared</li></ul></td>
+                    <td colspan="2"><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>PS/2</li><li>USB 1.x</li><li>Port replicator connector</li><li>External floppy connector</li><li>Microphone in</li><li>Line out</li><li>Infrared</li></ul></td>
                   </tr>
                   <tr>
                     <th scope="row">BIOS</th>
-                    <td colspan="4" class="spec-common">IBM BIOS w/ Easy Setup</td>
+                    <td colspan="4" class="spec-common">IBM BIOS with Easy-Setup</td>
                   </tr>
                   <tr>
                     <th scope="row">Pointing device</th>
@@ -157,24 +196,22 @@
             </div>
             <details class="model-codes">
               <summary>IBM model codes &mdash; 104 models of machine type 2640</summary>
-              <table class="data-table">
-                <thead>
-                  <tr><th scope="col">Variant</th><th scope="col">Model codes</th></tr>
-                </thead>
-                <tbody>
-                  <tr><th scope="row">ThinkPad 560</th><td>2640-100, 2640-10A, 2640-10F, 2640-10J, 2640-10P, 2640-10S, 2640-10U, 2640-200, 2640-20A, 2640-20F, 2640-20J, 2640-20P, 2640-20S, 2640-20U, 2640-50A, 2640-50C, 2640-5DA, 2640-5FA, 2640-5HA, 2640-5JA, 2640-5NA, 2640-5NC, 2640-5QA, 2640-DSW, 2640-E0A, 2640-E0C, 2640-EDA, 2640-EFA, 2640-EHA, 2640-EJA, 2640-ENA, 2640-ENC, 2640-EQA, 2640-F0D, 2640-F0E, 2640-F0G, 2640-FDE, 2640-FFE, 2640-FHE, 2640-FJE, 2640-FND, 2640-FNE, 2640-FNG, 2640-FQE, 2640-T95, 2640-TF1, 2640-TFW</td></tr>
-                  <tr><th scope="row">ThinkPad 560E</th><td>2640-300, 2640-30A, 2640-30F, 2640-30J, 2640-30P, 2640-30S, 2640-30U, 2640-400, 2640-40F, 2640-40J, 2640-40K, 2640-40P, 2640-40S, 2640-40U</td></tr>
-                  <tr><th scope="row">ThinkPad 560X</th><td>2640-600, 2640-60A, 2640-60F, 2640-60J, 2640-60P, 2640-60S, 2640-60U, 2640-700, 2640-70A, 2640-70E, 2640-70F, 2640-70J, 2640-70K, 2640-70P, 2640-70S, 2640-70U</td></tr>
-                  <tr><th scope="row">ThinkPad 560Z</th><td>2640-900, 2640-90A, 2640-90F, 2640-90H, 2640-90J, 2640-90K, 2640-90P, 2640-90S, 2640-90U, 2640-90W, 2640-910, 2640-91A, 2640-91U, 2640-B10, 2640-B1A, 2640-B1U, 2640-BOA, 2640-BOE, 2640-BOF, 2640-BOH, 2640-BOJ, 2640-BOK, 2640-BOO, 2640-BOP, 2640-BOS, 2640-BOU, 2640-BOW</td></tr>
-                </tbody>
-              </table>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr><th scope="col">Variant</th><th scope="col">Model codes</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">ThinkPad 560</th><td>2640-100, 2640-10A, 2640-10F, 2640-10J, 2640-10P, 2640-10S, 2640-10U, 2640-200, 2640-20A, 2640-20F, 2640-20J, 2640-20P, 2640-20S, 2640-20U, 2640-50A, 2640-50C, 2640-5DA, 2640-5FA, 2640-5HA, 2640-5JA, 2640-5NA, 2640-5NC, 2640-5QA, 2640-DSW, 2640-E0A, 2640-E0C, 2640-EDA, 2640-EFA, 2640-EHA, 2640-EJA, 2640-ENA, 2640-ENC, 2640-EQA, 2640-F0D, 2640-F0E, 2640-F0G, 2640-FDE, 2640-FFE, 2640-FHE, 2640-FJE, 2640-FND, 2640-FNE, 2640-FNG, 2640-FQE, 2640-T95, 2640-TF1, 2640-TFW</td></tr>
+                    <tr><th scope="row">ThinkPad 560E</th><td>2640-300, 2640-30A, 2640-30F, 2640-30J, 2640-30P, 2640-30S, 2640-30U, 2640-400, 2640-40F, 2640-40J, 2640-40K, 2640-40P, 2640-40S, 2640-40U</td></tr>
+                    <tr><th scope="row">ThinkPad 560X</th><td>2640-600, 2640-60A, 2640-60F, 2640-60J, 2640-60P, 2640-60S, 2640-60U, 2640-700, 2640-70A, 2640-70E, 2640-70F, 2640-70J, 2640-70K, 2640-70P, 2640-70S, 2640-70U</td></tr>
+                    <tr><th scope="row">ThinkPad 560Z</th><td>2640-900, 2640-90A, 2640-90F, 2640-90H, 2640-90J, 2640-90K, 2640-90P, 2640-90S, 2640-90U, 2640-90W, 2640-910, 2640-91A, 2640-91U, 2640-B00, 2640-B0A, 2640-B0E, 2640-B0F, 2640-B0H, 2640-B0J, 2640-B0K, 2640-B0P, 2640-B0S, 2640-B0U, 2640-B0W, 2640-B10, 2640-B1A, 2640-B1U</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </details>
           </div>
         </article>
-        </section>
-        <section class="doc-group" id="group-overview">
-        </section>
-                <section class="doc-group" id="group-overview">
         </section>
       </div>
     </div>

@@ -1,0 +1,50 @@
+{
+  "mt":"9552","model":"ThinkPad 700 and 720","year":1992,"units":"mm","page":"/parts/9552",
+  "configurations":[
+    {"id":"700c","label":"ThinkPad 700C","viewDirection":[0.24,0.48,1.30],
+     "chassis":{"cornerRadius":2.2,"bevel":0.85},
+     "exterior":{"keys":"early700","keyProfile":"early","palm":13.5,"hinges":[[0.005,0.192],[0.808,0.995]],"hingeOffset":4,"lidFrontInset":0.6,"topShare":0.31,"bezelBadge":false,"drives":[],
+       "palette":{"case":"#202124","caseSoft":"#27292c","keys":"#35373a","glass":"#384248","blue":"#4385ad"}},
+     "lid":{"cornerRadius":2.3,"defaultAngle":102,"hinge":{"height":18.5,"inset":4,"mitre":{"run":16,"height":14,"returnFromRear":7.6}},"skirt":{"depth":3,"wall":1.7},"features":[
+       {"id":"upper-slide","label":"Upper display adjustment","type":"slider","u":0.966,"v":0.585,"options":{"height":56,"width":6.5,"knob":0.93,"edgeMark":true},"placement":"photo"},
+       {"id":"lower-slide","label":"Lower display adjustment","type":"slider","u":0.966,"v":0.260,"options":{"height":56,"width":6.5,"knob":0.93,"edgeMark":true},"placement":"photo"},
+       {"id":"bezel-badge","label":"Oval IBM ThinkPad bezel badge","type":"badge","u":0.919,"v":0.845,"options":{"width":24,"angle":24,"oval":true,"dark":true},"placement":"photo"},
+       {"id":"cover-badge","label":"Oval IBM ThinkPad lid badge","type":"badge","face":"back","u":0.088,"v":0.904,"turn":180,"options":{"width":24,"angle":24,"oval":true,"dark":true},"placement":"photo"},
+       {"id":"catch-left","label":"Left catch recess","type":"keyhole","u":0.051,"v":0.972,"options":{"width":9,"height":3.4},"placement":"photo"},
+       {"id":"catch-right","label":"Right catch recess","type":"keyhole","u":0.949,"v":0.972,"options":{"width":9,"height":3.4},"placement":"photo"}
+     ]}},
+    {"id":"700","label":"ThinkPad 700","closed":48,"panel":[9.5,"mono"]},
+    {"id":"720","label":"ThinkPad 720","closed":48,"panel":[9.5,"mono"]},
+    {"id":"720c","label":"ThinkPad 720C"}
+  ],
+  "confidence":{"chassis":"published-envelope","featurePlacement":"photograph-and-service-drawings"},
+  "chassis":{"width":297,"depth":211,"height":35,"cornerRadius":3},
+  "lid":{"thickness":21,"panelInset":14,"defaultAngle":106,"features":[
+    {"id":"upper-slide","label":"Upper display adjustment","type":"slider","u":0.967,"v":0.665,"options":{"height":47,"width":6,"knob":0.85,"material":"blue"},"placement":"drawing"},
+    {"id":"lower-slide","label":"Lower display adjustment","type":"slider","u":0.967,"v":0.331,"options":{"height":47,"width":6,"knob":0.85,"material":"blue"},"placement":"drawing"}
+  ]},
+  "viewDirection":[-0.43,0.75,1.2],
+  "exterior":{"keys":"classic","keyWidth":282,"point":"stick","palm":15,"panel":[10.4,"tft"],"section":"fru-removals-and-replacements","hinges":[[0.076,0.193],[0.807,0.924]],"topShare":0.34,"screenOffset":-6,"bezelBadge":[0.925,0.86],"drives":[["diskette","front",0.186]]},
+  "featureGroups":[
+  {"variants":["700","720","720c"],"features":[
+    {"id":"status","label":"System indicators between the hinge covers","type":"indicator-bank","face":"top","u":0.50,"v":0.051,"options":{"width":177,"height":11,"depth":13,"lampWidth":105,"offset":34,"count":9},"placement":"photo","section":"fru-removals-and-replacements"},
+    {"id":"centre-cover","label":"Centre front compartment","type":"door","face":"front","u":0.548,"v":0.48,"options":{"width":104,"height":22,"seam":true},"placement":"photo"},
+    {"id":"right-cover","label":"Right front compartment","type":"door","face":"front","u":0.859,"v":0.48,"options":{"width":76,"height":22,"seam":true,"grip":false},"placement":"photo"}
+  ]},
+  {"variants":["700c"],"features":[
+    {"id":"status","label":"Fixed status strip with upper and front windows","type":"indicator-bank","face":"top","u":0.50,"v":0.041,"options":{"width":179,"height":19.55,"depth":16,"lampWidth":104,"offset":33,"count":11,"wrap":true},"placement":"photo","section":"system-status-indicators"},
+    {"id":"drive-0","label":"Front diskette drive with blue eject button","type":"diskette","face":"front","u":0.177,"v":0.49,"options":{"width":102,"height":26,"uprightEject":true},"placement":"photo","section":"fru-removals-and-replacements"},
+    {"id":"centre-cover","label":"Centre front compartment","type":"door","face":"front","u":0.537,"v":0.49,"options":{"width":107,"height":26,"seam":true,"gripWidth":25,"gripY":4},"placement":"photo"},
+    {"id":"right-cover","label":"Right front compartment","type":"door","face":"front","u":0.856,"v":0.49,"options":{"width":79,"height":26,"seam":true,"grip":false},"placement":"photo"},
+    {"id":"input","label":"External input device connector","type":"port-round","face":"right","u":0.886,"v":0.41,"options":{"radius":4.7},"placement":"photo"},
+    {"id":"power-switch","label":"System power switch","type":"switch","face":"right","u":0.764,"v":0.42,"options":{"width":3.4,"height":8.2},"placement":"photo"}
+  ]}],
+  "sources":[
+    {"kind":"web","ref":"https://richardsapperdesign.com/products/thinkpad-700c/","note":"Richard Sapper design archive, IBM ThinkPad 700C with Kaz Yamasaki (1992): closed case, right profile, left hinge detail and front view. The fixed shoulder, diagonal lid joint, wraparound status strip, key profiles and oval badges are fitted to those views, not factory measurements."},
+    {"kind":"pdf","ref":"/static/pdf/tpvol2.pdf#page=126","note":"US 84-key keyboard control card; separate 85- and 89-key parts are also listed."},
+    {"kind":"drawing","ref":"/parts/9552#thinkpad-700-exploded-view","note":"Parts 25–26 are the indicator assembly and cover, separate from LCD #1. The LCD and keyboard drawings show the paired slides and the buttons in front of the space bar."},
+    {"kind":"pdf","ref":"/static/pdf/tpvol2.pdf#page=125","note":"Full-resolution 700 exploded figure; compare the 720/720C on p. 128. The chapter's Front View on p. 120 has a legend but no illustration."},
+    {"kind":"drawing","ref":"/parts/9552#thinkpad-720-720c-exploded-view","note":"Separate 720/720C figure confirms the display controls, covered indicator assembly and projecting pair of keyboard buttons."},
+    {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=5","note":"IBM dimensions for the thinner monochrome and deeper colour-display assemblies; see also page 34 for the 720."}
+  ]
+}

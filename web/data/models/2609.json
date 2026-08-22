@@ -1,0 +1,18 @@
+{
+  "mt":"2609","model":"ThinkPad 240","year":1999,"units":"mm","page":"/parts/2609",
+  "configurations":[{"id":"240","label":"ThinkPad 240 (three-cell battery)"},{"id":"240x","label":"ThinkPad 240X"},{"id":"240z","label":"ThinkPad 240Z"}],
+  "confidence":{"chassis":"published-envelope","featurePlacement":"brochure-and-photographs"},
+  "chassis":{"width":260,"depth":202,"height":17,"cornerRadius":7,"bevel":2.8},
+  "lid":{"thickness":9.6,"defaultAngle":111,"cornerRadius":6},
+  "viewDirection":[0.7,0.64,1.12],
+  "exterior":{"keys":"compact","keyWidth":246,"point":"stick","palm":59,"panel":[10.4,"tft"],"buttons":"three","topShare":0.42,"palmBadge":true,"section":"product-overview","hinges":[[0.045,0.17],[0.82,0.955]]},
+  "features":[
+    {"id":"power","label":"Power switch","type":"switch","face":"top","u":0.88,"v":0.12,"options":{"width":9,"height":4},"placement":"estimated"},
+    {"id":"cards","label":"PC Card slot","type":"pcmcia-slot","face":"left","u":0.65,"v":0.52,"placement":"estimated"}
+  ],
+  "sources":[
+    {"kind":"pdf","ref":"/static/pdf/ibm-thenewthinkpad240takenote.pdf","note":"IBM side-profile photograph: shallow chassis, thin lid and inset hinge."},
+    {"kind":"pdf","ref":"/static/pdf/twbook.pdf#page=2","note":"IBM 240: 260 × 202 × 26.6 mm, 10.4-inch LCD and no internal removable-media drive."},
+    {"kind":"web","ref":"https://thinkpad-museum.de/en/collection/240/","note":"ThinkPad Museum: original 2609-21G with the small battery, pictured from several sides."}
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "mt":"2640","model":"ThinkPad 560","year":1996,"units":"mm","page":"/parts/2640",
+  "configurations":[{"id":"560x","label":"ThinkPad 560X (12.1-inch TFT)"},{"id":"560","label":"ThinkPad 560 (11.3-inch dual scan)","panel":[11.3,"dstn"]},{"id":"560e","label":"ThinkPad 560E (12.1-inch TFT)"},{"id":"560z","label":"ThinkPad 560Z"}],
+  "confidence":{"chassis":"published-envelope","featurePlacement":"hardware-maintenance-manual"},
+  "chassis":{"width":297,"depth":222,"height":20,"cornerRadius":5,"bevel":1.7},
+  "lid":{"thickness":11,"defaultAngle":109,"features":[{"id":"brightness","label":"LCD brightness","type":"slider","u":0.965,"v":0.235,"options":{"height":29},"placement":"drawing"}]},
+  "viewDirection":[0.55,0.49,1.16],
+  "exterior":{"keys":"classic","keyProfile":"low","keyWidth":278,"point":"stick","palm":61,"buttonPocket":{"width":101,"depth":21,"shoulder":12,"drop":1.8},"panel":[12.1,"tft"],"topShare":0.42,"bezelBadge":[0.965,0.75],"palmBadge":true,"section":"product-overview"},
+  "features":[
+    {"id":"indicator","label":"Indicator panel","type":"led-panel","face":"top","u":0.34,"v":0.095,"options":{"width":68,"height":6},"placement":"drawing"},
+    {"id":"mic","label":"Built-in microphone","type":"hole","face":"top","u":0.49,"v":0.098,"options":{"radius":1.3},"placement":"drawing"},
+    {"id":"latch","label":"LCD latch","type":"latch","face":"front","u":0.36,"v":0.48,"options":{"width":19},"placement":"drawing"},
+    {"id":"cards","label":"PC Card slots","type":"pcmcia-slot","face":"right","u":0.505,"v":0.49,"options":{"count":2,"eject":"left"},"placement":"drawing"},
+    {"id":"audio","label":"Headphone and microphone jacks","type":"jack-audio","face":"right","u":0.84,"v":0.50,"options":{"count":2},"placement":"drawing"},
+    {"id":"video","label":"External monitor connector","type":"port-video","face":"rear","u":0.143,"v":0.52,"placement":"drawing"},
+    {"id":"parallel","label":"Parallel connector","type":"port-parallel","face":"rear","u":0.309,"v":0.52,"placement":"drawing"},
+    {"id":"serial","label":"Serial connector","type":"port-serial","face":"rear","u":0.473,"v":0.52,"placement":"drawing"},
+    {"id":"input","label":"External input device connector","type":"port-round","face":"rear","u":0.811,"v":0.52,"placement":"drawing"},
+    {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.887,"v":0.52,"placement":"drawing"},
+    {"id":"external-floppy","label":"External diskette drive connector","type":"port-fdd","face":"left","u":0.275,"v":0.52,"placement":"drawing"}
+  ],
+  "featureGroups":[
+    {"variants":["560"],"lidFeatures":[{"id":"contrast","label":"LCD contrast (dual-scan panel)","type":"slider","u":0.965,"v":0.42,"options":{"height":29},"placement":"drawing"}]},
+    {"variants":["560","560e","560x"],"features":[
+      {"id":"volume","label":"Volume control","type":"wheel","face":"right","u":0.711,"v":0.51,"placement":"drawing"},
+      {"id":"ir","label":"Infrared port","type":"ir-window","face":"left","u":0.15,"v":0.52,"options":{"width":14,"height":6},"placement":"drawing"}
+    ]},
+    {"variants":["560x","560z"],"features":[{"id":"usb","label":"USB port","type":"port-usb","face":"rear","u":0.738,"v":0.52,"placement":"drawing"}]},
+    {"variants":["560z"],"features":[
+      {"id":"ir","label":"Infrared port","type":"ir-window","face":"right","u":0.71,"v":0.50,"options":{"width":17,"height":6},"placement":"drawing"},
+      {"id":"fan","label":"Fan louver","type":"vent","face":"left","u":0.14,"v":0.51,"options":{"width":21,"height":9,"slots":6},"placement":"drawing"}
+    ]}
+  ],
+  "sources":[
+    {"kind":"web","ref":"https://www.macdat.net/laptops/details.php?brand=IBM&series=ThinkPad_560_Series","note":"MacDat's 560 keyboard and IBM Japan 560-series photos: shallow shaped recess below the space bar and a red line across the two buttons. Screen controls and port revisions follow the model-specific manuals."},
+    {"kind":"pdf","ref":"/static/pdf/vol4hmm.pdf#page=195","note":"560/560E, pp. 195–197: both LCD controls on the DSTN panel, brightness alone on the TFT. The early rear wall has no USB."},
+    {"kind":"pdf","ref":"/static/pdf/560xhmm.pdf#page=95","note":"560X front and rear, pp. 95 and 97: right-hand audio, volume and cards; front latch; rear monitor, parallel, serial, USB, input and power."},
+    {"kind":"pdf","ref":"/static/pdf/56zhmm.pdf#page=74","note":"560Z, pp. 74 and 76: the IR window is on the right, not in the 560X position on the left. A fan louver is visible on the left."},
+    {"kind":"pdf","ref":"/static/pdf/twbook.pdf#page=42","note":"IBM: 297 × 222 × 31 mm. External diskette drive, not a drive bay in this thin case."},
+    {"kind":"web","ref":"https://www.ret.rocks/index.php/thinkpad-2-3-5-6-7-8xx/500-series/560","note":"560-series photographs and external-drive and docking configurations."}
+  ]
+}

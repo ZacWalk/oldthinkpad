@@ -1,0 +1,61 @@
+{
+  "mt":"9545","model":"ThinkPad 750, 755 and 370C","year":1993,"units":"mm","page":"/parts/9545",
+  "configurations":[
+    {"id":"750c","label":"ThinkPad 750C","viewDirection":[0.59,0.55,1.18],"exterior":{"buttons":"red-lip","drives":[]},"features":[
+      {"id":"drive-0","label":"Front diskette drive with blue eject","type":"diskette","face":"front","u":0.178,"v":0.48,"options":{"width":95,"height":19,"thumbCut":true},"placement":"photo"}]},
+    {"id":"750","label":"ThinkPad 750","panel":[9.5,"mono"],"closed":43},
+    {"id":"750cs","label":"ThinkPad 750Cs","panel":[9.5,"dstn"]},
+    {"id":"750p","label":"ThinkPad 750P (pen convertible)","panel":[9.5,"mono"],"closed":53,"exterior":{"penFrame":true}},
+    {"id":"750ce","label":"ThinkPad 750Ce"},
+    {"id":"755c","label":"ThinkPad 755C"},
+    {"id":"755cs","label":"ThinkPad 755Cs","panel":[9.5,"dstn"]},
+    {"id":"755cse","label":"ThinkPad 755CSE","panel":[10.4,"dstn"],"closed":50},
+    {"id":"755ce","label":"ThinkPad 755CE","closed":50},
+    {"id":"755cd","label":"ThinkPad 755CD","closed":56,"exterior":{"drives":[["optical","front",0.25]]}},
+    {"id":"755cx","label":"ThinkPad 755CX","closed":50},
+    {"id":"755cv","label":"ThinkPad 755CV (projection display)","closed":50,"exterior":{"projector":true}},
+    {"id":"755cdv","label":"ThinkPad 755CDV (projection display)","closed":56,"exterior":{"projector":true,"drives":[["optical","front",0.25]]}},
+    {"id":"370c","label":"ThinkPad 370C"}
+  ],
+  "confidence":{"chassis":"published-envelope","featurePlacement":"service-drawings"},
+  "chassis":{"width":297,"depth":211,"height":33,"cornerRadius":4},
+  "lid":{"thickness":18,"panelInset":14,"defaultAngle":109,"features":[{"id":"brightness","label":"Brightness adjustment","type":"slider","u":0.95,"v":0.22,"options":{"height":31},"placement":"drawing"}]},
+  "viewDirection":[-0.56,0.82,1.12],
+  "exterior":{"keys":"classic","keyWidth":281,"point":"stick","palm":15,"buttons":"lip","panel":[10.4,"tft"],"topShare":0.38,"bezelBadge":[0.945,0.84],"section":"locations-2","drives":[["diskette","front",0.24]]},
+  "features":[
+    {"id":"status","label":"Status indicator between the hinges","type":"indicator-bank","face":"top","u":0.5,"v":0.050,"options":{"width":158,"height":10,"depth":13},"placement":"drawing"},
+    {"id":"pc-card","label":"PC Card slots","type":"pcmcia-slot","face":"right","u":0.63,"v":0.53,"options":{"count":2},"placement":"drawing"},
+    {"id":"input","label":"External input device connector","type":"port-round","face":"right","u":0.935,"v":0.51,"placement":"drawing"},
+    {"id":"release-l","label":"Left LCD and keyboard latch","type":"latch","face":"left","u":0.95,"v":0.68,"placement":"drawing"},
+    {"id":"release-r","label":"Right LCD and keyboard latch","type":"latch","face":"right","u":0.05,"v":0.68,"placement":"drawing"}
+  ],
+  "featureGroups":[
+    {"variants":["750c"],"lidFeatures":[{"id":"contrast","label":"Upper LCD contrast adjustment","type":"slider","u":0.95,"v":0.45,"options":{"height":36},"placement":"photo","section":"locations-2"}]},
+    {"variants":["750","750cs","750p","755cs","755cse"],"lidFeatures":[{"id":"contrast","label":"Contrast adjustment","type":"slider","u":0.95,"v":0.41,"options":{"height":29},"placement":"drawing"}]},
+    {"variants":["750p"],"features":[
+      {"id":"battery-door","label":"Battery compartment","type":"door","face":"front","u":0.64,"v":0.41,"options":{"width":54,"height":17},"placement":"drawing","section":"locations-3"},
+      {"id":"hdd-door","label":"Hard disk compartment","type":"door","face":"front","u":0.848,"v":0.41,"options":{"width":64,"height":17},"placement":"drawing","section":"locations-3"}
+    ]},
+    {"variants":["755ce","755cse","755cv","755cx","755cd","755cdv"],"features":[
+      {"id":"volume","label":"Speaker volume knob","type":"wheel","face":"top","u":0.14,"v":0.154,"placement":"drawing"},
+      {"id":"front-ir","label":"Front infrared port","type":"ir-window","face":"front","u":0.062,"v":0.33,"options":{"width":18,"height":5},"placement":"drawing"}
+    ],"lidFeatures":[{"id":"mic","label":"Built-in microphone","type":"hole","u":0.96,"v":0.73,"options":{"radius":1.2},"placement":"drawing"}]},
+    {"variants":["755cd","755cdv"],"features":[
+      {"id":"speaker-l","label":"Left deck speaker","type":"speaker-grille","face":"top","u":0.091,"v":0.126,"options":{"width":29,"height":22,"pitch":2.1},"placement":"drawing"},
+      {"id":"speaker-r","label":"Right deck speaker","type":"speaker-grille","face":"top","u":0.902,"v":0.126,"options":{"width":29,"height":22,"pitch":2.1},"placement":"drawing"}
+    ]},
+    {"variants":["755ce","755cse","755cx","755cv"],"features":[
+      {"id":"speaker","label":"Built-in deck speaker","type":"speaker-grille","face":"top","u":0.25,"v":0.15,"options":{"width":38,"height":12,"pitch":2.1},"placement":"drawing"}
+    ]}
+  ],
+  "sources":[
+    {"kind":"web","ref":"https://oldcomputers.net/ibm-thinkpad.html","note":"The second machine pictured is labelled 750C, September 1993: blue diskette eject on the left front, a pair of red buttons on the lip and controls on the right bezel. These finishes are not assumed for the 755 or pen variants."},
+    {"kind":"drawing","ref":"/parts/9545#locations-2","note":"Front lip, right-side slots and latches on the conventional 750, 755C/Cs and 370C. IBM lists two 755C panels; the model depicts the one without contrast control."},
+    {"kind":"drawing","ref":"/parts/9545#locations-3","note":"The separate pen-model drawing identifies the hinged LCD frame and stylus."},
+    {"kind":"drawing","ref":"/parts/9545#thinkpad-750x-fru-p-n","note":"750 system-unit exploded view."},
+    {"kind":"pdf","ref":"/static/pdf/tpvol2.pdf#page=391","note":"755CD/CDV: two decks of speaker perforations, volume knob, front IR and CD tray. The earlier 750 front view is not the CD model."},
+    {"kind":"pdf","ref":"/static/pdf/tpvol2.pdf#page=468","note":"755CE/CSE/CV/CX: one deck speaker alongside the volume control and a front diskette drive instead."},
+    {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=37","note":"IBM 750 dimensions and panels; pages 38–43 distinguish the CD and removable-back projection models."},
+    {"kind":"web","ref":"https://ret.rocks/index.php/thinkpad-2-3-5-6-7-8xx/300-series/360pe","note":"Photographs of the related horizontal-pivot pen display and the two operating positions."}
+  ]
+}
