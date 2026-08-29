@@ -7,8 +7,8 @@
     {"id":"365csd","label":"ThinkPad 365CSD","panel":[10.4,"dstn"]},
     {"id":"365e","label":"ThinkPad 365E","panel":[10.4,"dstn"],"exterior":{"drives":[["diskette","front",0.27]]}},
     {"id":"365ed","label":"ThinkPad 365ED","panel":[10.4,"dstn"]},
-    {"id":"365x","label":"ThinkPad 365X (10.4-inch TFT)","closed":48,"exterior":{"section":"product-overview","drives":[["diskette","front",0.27]]}},
-    {"id":"365xd","label":"ThinkPad 365XD (11.3-inch colour)","panel":[11.3,"tft"],"closed":48,"exterior":{"section":"product-overview"}}
+    {"id":"365x","label":"ThinkPad 365X (10.4-inch TFT)","closed":48,"exterior":{"section":"365x-product-overview-365x-365xd","drives":[["diskette","front",0.27]]}},
+    {"id":"365xd","label":"ThinkPad 365XD (11.3-inch colour)","panel":[11.3,"tft"],"closed":48,"exterior":{"section":"365x-product-overview-365x-365xd"}}
   ],
   "confidence":{"chassis":"published-envelope","featurePlacement":"service-drawings"},
   "chassis":{"width":297,"depth":211,"height":34,"cornerRadius":5},
@@ -49,10 +49,17 @@
       {"id":"ir","label":"Infrared port","type":"ir-window","face":"rear","u":0.586,"v":0.86,"options":{"width":13,"height":4},"placement":"drawing"}
     ]}
   ],
+  "interiors":[{"variants":["365cd","365c","365cs","365csd"],"drawing":"/static/images/parts/tpvol3/p096-1.svg","section":"parts-listing-365c-cd-cs-csd-2625","assemblies":{"lcd-assembly":{"index":1,"name":"LCD Assembly"},"keyboard-unit":{"index":2,"name":"Keyboard"},"base-cover":{"index":17,"name":"Upper Cover"},"bottom-cover":{"index":11,"name":"Lower Cover Assembly"}},"tiers":[["lcd-assembly"],["keyboard-unit"],["base-cover"],["hard-disk"],["card-socket"],["system-board"],["battery-pack"],["drive-unit"],["bottom-cover"]],"parts":[
+    {"id":"drive-unit","index":12,"name":"DASD device (diskette or CD-ROM drive) in the front bay","material":"drive","form":"diskette","at":[-71,13,45],"size":[126,14,120]},
+    {"id":"battery-pack","index":10,"name":"Battery pack","material":"battery","at":[27,12,50],"size":[62,18,100]},
+    {"id":"hard-disk","index":6,"name":"Hard disk drive","material":"drive","form":"hdd","at":[100,12,50],"size":[70,11,100]},
+    {"id":"card-socket","index":7,"name":"PCMCIA socket assembly","material":"drive","form":"card-cage","slots":2,"at":[100,16,-55],"size":[90,12,60]},
+    {"id":"system-board","index":9,"name":"System board","material":"board","at":[0,4,-50],"size":[280,3,100]}
+  ]}],
   "sources":[
     {"kind":"drawing","ref":"/parts/2625#system-front-view","note":"365 front view: speaker behind the keys; drive below the leading edge."},
     {"kind":"drawing","ref":"/parts/2625#system-rear-view","note":"Early 365: the MIDI/joystick socket is above the external diskette connector. The rear is modelled with the connector cover open."},
-    {"kind":"drawing","ref":"/parts/2625#parts-listing","note":"Exploded 365 housing and drive unit."},
+    {"kind":"drawing","ref":"/parts/2625#parts-listing-365c-cd-cs-csd-2625","note":"Exploded 365 housing and drive unit."},
     {"kind":"pdf","ref":"/static/pdf/tpvol3.pdf#page=176","note":"Separate 365X/XD front and rear views, pp. 176 and 179: front nameplate, right-hand releases, and a different rear panel, without the early MIDI socket. The indicator card lifts out of the base on p. 167."},
     {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=17","note":"365C/CS size, LCDs and pointing device. Pages 18–24 cover the CD, E and X models."}
   ]

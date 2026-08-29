@@ -27,10 +27,10 @@
       return canvas.getContext('2d', { willReadFrequently: true });
     }
     const probe = canvas2d(180, 120);
-    function photograph(machine) {
+    function photograph(machine, cutaway = false) {
       groundShadow(shadow, machine);
       shadow.visible = !cutout;
-      fitCamera(camera, machine);
+      fitCamera(camera, machine, false, cutaway);
       renderer.render(scene, camera);
       // Inspect rasterised, opaque model pixels, not the bounding box or the shadow.
       const w = probe.canvas.width, h = probe.canvas.height;
@@ -89,7 +89,7 @@
       og.fillText('OldThinkPad', 60, 270);
       og.fillStyle = '#c6c9c7'; og.font = '31px "Segoe UI", sans-serif';
       og.fillText('A field guide to IBM portables', 64, 345);
-      og.fillText('and early ThinkPads, 1991–1999', 64, 392);
+      og.fillText('and early ThinkPads, 1989–1999', 64, 392);
       place(og, 610, 39, 552);
       art.social = og.canvas.toDataURL('image/jpeg', 0.91);
       return art;
@@ -117,6 +117,16 @@
         else if (!check) result.images = { 360: encode(360), 720: encode(720) };
         if (check) {
           const banks = checkOpenModel(machine);
+          machine.setCutaway(true, 1); photograph(machine, true); machine.setCutaway(false);
+          if (source.mt === '8543') {
+            camera.position.set(0, -500, 0.1);
+            camera.lookAt(0, machine.root.position.y, 0);
+            renderer.render(scene, camera);
+            probe.drawImage(renderer.domElement, 0, 0, probe.canvas.width, probe.canvas.height);
+            const [r,g,b,a] = probe.getImageData(90, 60, 1, 1).data;
+            if (a < 250 || Math.min(r,g,b) < 155 || Math.max(r,g,b) - Math.min(r,g,b) > 35)
+              throw new Error(`L40 underside should read as ivory, not a dark plinth: ${[r,g,b,a]}`);
+          }
           if (machine.spec.lid) {
             machine.setLidAngle(0); checkClosedLid(machine, banks); photograph(machine);
             if (machine.spec.lid.penFrame) {

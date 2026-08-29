@@ -39,12 +39,19 @@
     {"id":"input","label":"External input device connector","type":"port-round","face":"right","u":0.886,"v":0.41,"options":{"radius":4.7},"placement":"photo"},
     {"id":"power-switch","label":"System power switch","type":"switch","face":"right","u":0.764,"v":0.42,"options":{"width":3.4,"height":8.2},"placement":"photo"}
   ]}],
+  "interiors":[{"variants":["700","700c"],"drawing":"/static/images/parts/tpvol2/p125-1.svg","section":"parts-listing-700","assemblies":{"lcd-assembly":{"index":1,"name":"LCD"},"base-cover":{"index":2,"name":"Frame, Keyboard"},"keyboard-unit":{"index":23,"name":"Keyboard"},"bottom-cover":{"index":12,"name":"Bottom Cover Assembly"}},"tiers":[["lcd-assembly"],["base-cover"],["keyboard-unit"],["battery-pack"],["diskette-unit"],["system-board"],["processor-card"],["bottom-cover"],["hard-disk"]],"parts":[
+    {"id":"diskette-unit","index":22,"name":"Diskette drive","material":"drive","form":"diskette","at":[-94,13,42],"size":[100,18,122]},
+    {"id":"battery-pack","index":3,"name":"Front-loading NiMH battery","material":"battery","at":[10,13,42],"size":[100,21,120]},
+    {"id":"hard-disk","index":15,"name":"Hard disk behind the right front door","material":"drive","form":"hdd","at":[105,12,51],"size":[73,16,101]},
+    {"id":"system-board","index":8,"name":"System board and connector bank","material":"board","at":[0,5,-63],"size":[280,2.4,72],"outline":[[0,0],[1,0],[1,1],[0.75,1],[0.75,0.73],[0.35,0.73],[0.35,1],[0,1]]},
+    {"id":"processor-card","index":10,"name":"Processor card","material":"board","at":[83,10,-55],"size":[65,2,52],"packages":[[0.5,0.46,31,31]]}
+  ]}],
   "sources":[
     {"kind":"web","ref":"https://richardsapperdesign.com/products/thinkpad-700c/","note":"Richard Sapper design archive, IBM ThinkPad 700C with Kaz Yamasaki (1992): closed case, right profile, left hinge detail and front view. The fixed shoulder, diagonal lid joint, wraparound status strip, key profiles and oval badges are fitted to those views, not factory measurements."},
     {"kind":"pdf","ref":"/static/pdf/tpvol2.pdf#page=126","note":"US 84-key keyboard control card; separate 85- and 89-key parts are also listed."},
-    {"kind":"drawing","ref":"/parts/9552#thinkpad-700-exploded-view","note":"Parts 25–26 are the indicator assembly and cover, separate from LCD #1. The LCD and keyboard drawings show the paired slides and the buttons in front of the space bar."},
+    {"kind":"drawing","ref":"/parts/9552#parts-listing-700","note":"Parts 25–26 are the indicator assembly and cover, separate from LCD #1. The LCD and keyboard drawings show the paired slides and the buttons in front of the space bar."},
     {"kind":"pdf","ref":"/static/pdf/tpvol2.pdf#page=125","note":"Full-resolution 700 exploded figure; compare the 720/720C on p. 128. The chapter's Front View on p. 120 has a legend but no illustration."},
-    {"kind":"drawing","ref":"/parts/9552#thinkpad-720-720c-exploded-view","note":"Separate 720/720C figure confirms the display controls, covered indicator assembly and projecting pair of keyboard buttons."},
+    {"kind":"drawing","ref":"/parts/9552#parts-listing-720-720c","note":"Separate 720/720C figure confirms the display controls, covered indicator assembly and projecting pair of keyboard buttons."},
     {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=5","note":"IBM dimensions for the thinner monochrome and deeper colour-display assemblies; see also page 34 for the 720."}
   ]
 }

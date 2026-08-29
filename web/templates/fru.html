@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}IBM ThinkPad FRU Part Number Lookup | OldThinkPad{% endblock %}
+{% set description = "Look up IBM field-replaceable unit (FRU) numbers and find the ThinkPad and IBM portable parts references that list them." %}
+{% block meta_description %}
+  <meta name="description" content="{{ description }}">
+{% endblock %}
+{% block og_tags %}
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ description }}">
+{% endblock %}
+{% block content %}
+  <h1>FRU part number lookup</h1>
+  <p>Looking at a startup message instead? Use the <a href="{{ url_for('error_code_lookup') }}">numeric error code lookup</a>.</p>
+  <p>Look up a field-replaceable unit (FRU) by IBM part number, part name, or machine type.
+    A listing is a reference, not a compatibility guarantee. Check the exact model and the linked manual before ordering.</p>
+  <form class="page-filter" role="search" aria-label="FRU search" action="{{ url_for('fru_lookup') }}">
+    <label for="fru-search">Part number, part name, or machine</label>
+    <div class="page-filter-row">
+      <input id="fru-search" name="q" type="search" value="{{ query }}" placeholder="e.g. 95F4878 or N51 standby battery">
+      <button class="btn btn-secondary" type="submit">Search</button>
+    </div>
+  </form>
+  <p class="filter-result-count">{{ total }} matching part number{{ '' if total == 1 else 's' }}{% if query %} for “{{ query }}”{% endif %}.</p>
+  {% if results %}
+    <div class="page-body">
+      {% for number, listings in results %}
+        <section class="doc-section" aria-labelledby="fru-{{ number }}">
+          <h2 class="doc-section-title" id="fru-{{ number }}"><code>{{ number }}</code></h2>
+          <ul>
+            {% for entry in listings %}
+              <li><strong>{{ entry.description }}</strong> &mdash;
+                <a href="{{ url_for('parts_machine', code=entry.machine, _anchor=entry.section) }}">{{ entry.name }}: {{ entry.heading }}</a></li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No entries on this page. Try a different search, or <a href="{{ url_for('fru_lookup') }}">browse from the beginning</a>.</p>
+  {% endif %}
+  {% if page > 1 or has_next %}
+    <nav class="catalog-jumps" aria-label="FRU results pages">
+      <ul>
+        {% if page > 1 %}<li><a href="{{ url_for('fru_lookup', q=query, page=page-1) }}">Previous</a></li>{% endif %}
+        {% if has_next %}<li><a href="{{ url_for('fru_lookup', q=query, page=page+1) }}">Next</a></li>{% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+{% endblock %}

@@ -15,12 +15,12 @@
     <header class="page-header">
       <p class="page-eyebrow">Manuals &middot; specifications &middot; brochures</p>
       <h1>Document library</h1>
-      <p class="page-intro">
-        {{ total_count }} original IBM document{{ '' if total_count == 1 else 's' }} as PDFs:
-        the hardware maintenance manuals the machine references are transcribed from,
-        specification books, user guides, brochures and advertisements.
-      </p>
-      <p class="library-reading-note">Each title opens the PDF, which your browser may show or download. Check a manual&rsquo;s edition and the models it covers before you follow a procedure.</p>
+      <div class="page-intro">
+        <p>Browse {{ total_count }} original IBM document{{ '' if total_count == 1 else 's' }}:
+          service manuals, specification books, user guides, brochures and advertisements.</p>
+        <p class="library-reading-note">Each title opens a PDF. Before following a procedure,
+          check the manual&rsquo;s edition and the models it covers.</p>
+      </div>
     </header>
     {% if grouped_documents %}
       <form id="library-filter" class="page-filter" role="search" aria-label="Library search" hidden>
@@ -32,7 +32,7 @@
                  aria-describedby="library-search-help" aria-controls="library-content">
           <button class="btn btn-secondary" type="reset">Clear</button>
         </div>
-        <p id="library-search-help" class="page-filter-help">Matches titles, descriptions, machine names and filenames; every word must match.</p>
+        <p id="library-search-help" class="page-filter-help">Search by title, description, machine name or filename. Results must match every word you enter.</p>
         <p id="library-result-count" class="filter-result-count" role="status">Showing all {{ total_count }} document{{ '' if total_count == 1 else 's' }}.</p>
       </form>
       <p id="library-search-fallback" class="page-filter-help">All documents are listed below. Choose a category or use your browser&rsquo;s Find command.</p>
@@ -84,7 +84,7 @@
         <p>Try a model number, a shorter title or part of a filename, or clear the search to see every category.</p>
       </div>
     </div>
-    <p class="library-footer-note">Not sure where to start? <a href="{{ url_for('index') }}#machine-catalog">Find your machine</a> first, or read <a href="{{ url_for('about') }}#sources">how to use these sources</a>.</p>
+    <p class="library-footer-note">Not sure which manual you need? <a href="{{ url_for('index') }}#machine-catalog">Find your machine</a> first, or read <a href="{{ url_for('about') }}#sources">how to use these sources</a>.</p>
   </div>
 {% endblock %}
 {% block scripts %}

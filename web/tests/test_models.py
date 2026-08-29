@@ -12,22 +12,59 @@ from pathlib import Path
 import re
 import unittest
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
-from tools.reconcile_parts.locations import extract_page
-from tools.reconcile_parts.specs import load_variants
+from bs4 import BeautifulSoup
+
+from tools.partsgen.specs import load
 from web.main import LIBRARY_DOCS_PATH, MACHINES, MODELS_DIR, app
 
 WEB_DIR = Path(app.root_path)
 PARTS_DIR = WEB_DIR / "templates" / "parts"
 MODEL_JS = WEB_DIR / "static" / "js" / "model"
-PLACEMENTS_PATH = Path("tools/placements.json")
-
 EDGE_FACES = {"front", "rear", "left", "right"}
 # Faces the generator places directly rather than through FACES.
 SPECIAL_FACES = {"keyboard", "shelf", "hinge-bar"}
 LID_FACES = {"front", "top", "back"}
 PROVENANCE = {"estimated", "diagram", "drawing", "replica", "photo"}
-SECTION_ID = re.compile(r'<article class="doc-section" id="([^"]+)"')
+# Assemblies the generator builds whatever the spec: the display, the case
+# above the bottom cover and the bottom cover itself.
+EXPLODE_ASSEMBLIES = {"lcd-assembly", "keyboard-unit", "base-cover", "bottom-cover"}
+GENERIC_WORDS = {"and", "the", "with", "for", "see", "from", "behind", "front", "rear", "left", "right", "upper",
+                 "lower", "internal", "removable", "assembly", "assy", "asm", "unit", "includes", "include", "list",
+                 "page", "models", "model", "bay", "middle"}
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z]{3,}", text.lower()) if w not in GENERIC_WORDS}
+
+
+def _same_part(name: str, description: str) -> bool:
+    """A spec's part name and a parts-list description share a significant word (or its plural)."""
+    return any(a.startswith(b) or b.startswith(a) for a in _words(name) for b in _words(description))
+
+
+def _parts_rows(page: BeautifulSoup, drawing: str) -> dict[str, str]:
+    """Parts-list rows (index to description) in the section that holds the drawing."""
+    image = page.find("img", src=drawing)
+    if image is None:
+        return {}
+    rows = {}
+    for row in image.find_parent(["article", "section"]).select("table.parts-table tbody tr"):
+        cells = [cell.get_text(" ", strip=True) for cell in row.find_all("td")]
+        if len(cells) >= 2 and cells[0]:
+            rows.setdefault(cells[0], cells[1])
+    return rows
+
+
+def _drawing_labels(svg: Path) -> dict[str, list[float]]:
+    """The y of each catalog number printed as text in a parts drawing."""
+    labels: dict[str, list[float]] = {}
+    for text in ElementTree.parse(svg).getroot().iter("{http://www.w3.org/2000/svg}text"):
+        value = re.sub(r"(?<=\d)\s+(?=\d)", "", (text.text or "").strip())
+        if re.fullmatch(r"\d{1,3}[a-z]?", value):
+            labels.setdefault(value, []).append(float(text.get("y")))
+    return labels
 
 
 def _object_keys(source: str, opening: str) -> set[str]:
@@ -50,6 +87,39 @@ def _object_keys(source: str, opening: str) -> set[str]:
 def _normalise(label: str) -> str:
     label = re.sub(r"\([^)]*\)", "", label)
     return re.sub(r"\s+", " ", label).strip().lower()
+
+
+def _drawing_under(target):
+    """The first drawing in a section, or under a minor heading before the next heading of its rank."""
+    if target.name in {"section", "article"}:
+        return target.select_one("figure.hmm-figure")
+    rank = int(target.name[1])
+    for sibling in target.find_next_siblings():
+        if re.fullmatch(r"h[1-6]", sibling.name or "") and int(sibling.name[1]) <= rank:
+            return None
+        found = sibling if sibling.name == "figure" and "hmm-figure" in sibling.get("class", []) \
+            else sibling.select_one("figure.hmm-figure")
+        if found is not None:
+            return found
+    return None
+
+
+def _legend_entries(page: BeautifulSoup, section_id: str) -> dict[int, str]:
+    section = page.find(id=section_id)
+    if section is None:
+        return {}
+    ordered = section.select_one("ol.callout-legend")
+    if ordered is None:
+        return {}
+    entries = {}
+    for item in ordered.find_all("li", recursive=False):
+        number_node = item.select_one(".callout-num")
+        if number_node is None:
+            continue
+        number_text = number_node.get_text(" ", strip=True)
+        text = item.get_text(" ", strip=True)
+        entries[int(number_text)] = text[len(number_text):].strip()
+    return entries
 
 
 def _callout_items(spec: dict):
@@ -99,15 +169,14 @@ class ModelSpecTests(unittest.TestCase):
                                     "const BUILDERS = {")
         cls.faces = _object_keys((MODEL_JS / "generator.js").read_text(encoding="utf-8"),
                                  "const FACES = {")
-        cls.pages = {mt: (PARTS_DIR / f"{mt}.html").read_text(encoding="utf-8") for mt in cls.specs}
-        cls.figures = {
-            mt: {figure["section"]: figure for figure in extract_page(PARTS_DIR / f"{mt}.html")["figures"]}
-            for mt in cls.specs
+        cls.page_sources = {
+            mt: (PARTS_DIR / f"{mt}.html").read_text(encoding="utf-8") for mt in cls.specs
         }
-        cls.placements = json.loads(PLACEMENTS_PATH.read_text(encoding="utf-8"))["resolved"]
+        cls.pages = {mt: BeautifulSoup(source, "html.parser")
+                     for mt, source in cls.page_sources.items()}
 
     def test_specs_exist_and_are_served(self) -> None:
-        self.assertEqual(set(self.specs), {m.mt for m in MACHINES})
+        self.assertLessEqual(set(self.specs), {m.mt for m in MACHINES})
         client = app.test_client()
         for mt, spec in self.specs.items():
             with self.subTest(mt=mt):
@@ -115,7 +184,9 @@ class ModelSpecTests(unittest.TestCase):
                 self.assertTrue((PARTS_DIR / f"{mt}.html").is_file())
                 response = client.get(f"/api/models/{mt}.json")
                 self.assertEqual(response.status_code, 200)
-                self.assertEqual(response.get_json(), spec)
+                served = response.get_json()
+                self.assertNotIn("sources", served)  # notes for model authors, not the viewer
+                self.assertEqual(served, {k: v for k, v in spec.items() if k != "sources"})
                 for key in ("width", "depth", "height"):
                     self.assertGreater(spec["chassis"][key], 0)
 
@@ -123,7 +194,7 @@ class ModelSpecTests(unittest.TestCase):
         # Four reference-table naming conventions are not retail model identifiers.
         other_ids = {"N33SX(12MHZ)": "n33-12", "N33SX(16MHZ)": "n33-16",
                      "700PS/2": "700", "700CPS/2": "700c"}
-        tables = load_variants()
+        tables = {machine.mt: load(machine.types or (machine.mt,)) for machine in MACHINES}
         for mt, spec in self.specs.items():
             with self.subTest(mt=mt):
                 variants = spec["configurations"]
@@ -134,12 +205,19 @@ class ModelSpecTests(unittest.TestCase):
                                     "A feature group must select real configurations.")
                 self.assertTrue(all(v["label"].strip() for v in variants))
                 expected = {other_ids.get(s, s.removeprefix("IBMPS/2").lower())
-                            for s in (row["designator"] for row in tables[mt])}
+                            for s in (row["designator"] for row in tables[mt]) if s}
                 self.assertLessEqual(expected, ids)
                 self.assertEqual(spec["page"], f"/parts/{mt}")
                 if "slate" in spec:
                     self.assertFalse({"lid", "deck", "exterior", "mechanisms", "parts"} & spec.keys())
                     self.assertGreater(spec["slate"]["screen"]["diagonalIn"], 0)
+                elif "unit" in spec:
+                    # Luggables and docks are built from blocks, without a base and lid.
+                    self.assertFalse({"lid", "deck", "exterior", "mechanisms", "parts"} & spec.keys())
+                    blocks = spec["unit"]["blocks"]
+                    self.assertEqual(len({b["id"] for b in blocks}), len(blocks))
+                    for feature in spec.get("features", []):
+                        self.assertIn(feature["block"], {b["id"] for b in blocks})
                 else:
                     self.assertTrue("exterior" in spec or "deck" in spec)
                     self.assertIn("lid", spec)
@@ -172,17 +250,24 @@ class ModelSpecTests(unittest.TestCase):
 
     def test_service_sections_exist(self) -> None:
         for mt, spec in self.specs.items():
-            sections = set(SECTION_ID.findall(self.pages[mt]))
+            page = self.pages[mt]
             for where, section in _sections(spec):
                 with self.subTest(mt=mt, link=where):
-                    self.assertIn(section, sections)
+                    self.assertIsNotNone(page.find(id=section))
 
     def test_legends_are_location_drawings_of_their_view(self) -> None:
         for mt, spec in self.specs.items():
-            for view, section in spec.get("legends", {}).items():
+            page = self.pages[mt]
+            for view, section_id in spec.get("legends", {}).items():
                 with self.subTest(mt=mt, view=view):
-                    self.assertIn(section, self.figures[mt])
-                    self.assertEqual(self.figures[mt][section]["view"], view)
+                    section = page.find(id=section_id)
+                    self.assertIsNotNone(section)
+                    self.assertIsNotNone(section.select_one("ol.callout-legend"))
+                    self.assertTrue(_legend_entries(page, section_id))
+                    self.assertIsNotNone(section.select_one("figure.hmm-figure"))
+                    heading = section.find(["h2", "h3", "h4", "h5", "h6"])
+                    self.assertIsNotNone(heading)
+                    self.assertIn(view.casefold(), heading.get_text(" ", strip=True).casefold())
 
     def test_exterior_sources_lead_to_the_evidence(self) -> None:
         documents = json.loads(Path(LIBRARY_DOCS_PATH).read_text(encoding="utf-8"))["documents"]
@@ -190,7 +275,7 @@ class ModelSpecTests(unittest.TestCase):
         for mt, spec in self.specs.items():
             page = self.pages[mt]
             sources = spec["sources"]
-            self.assertTrue({"drawing", "pdf"} & {s["kind"] for s in sources}, mt)
+            self.assertTrue({"drawing", "pdf"} & {source["kind"] for source in sources}, mt)
             for source in sources:
                 with self.subTest(mt=mt, ref=source["ref"]):
                     self.assertTrue(source["note"].strip())
@@ -199,13 +284,14 @@ class ModelSpecTests(unittest.TestCase):
                     if kind in {"corpus", "drawing"}:
                         self.assertEqual(url.path, spec["page"])
                         if url.fragment or kind == "drawing":
-                            article = page.split(f'<article class="doc-section" id="{url.fragment}">', 1)
-                            self.assertEqual(len(article), 2)
+                            target = page.find(id=unquote(url.fragment)) if url.fragment else None
+                            self.assertIsNotNone(target)
                             if kind == "drawing":
-                                self.assertIn('class="img-full"', article[1].split("</article>", 1)[0])
+                                self.assertIsNotNone(_drawing_under(target))
                     elif kind == "pdf":
                         self.assertTrue(url.path.startswith("/static/pdf/"))
-                        pages = page_counts[unquote(url.path.rsplit("/", 1)[1])]
+                        filename = unquote(url.path.rsplit("/", 1)[1])
+                        pages = page_counts[filename]
                         if url.fragment:
                             self.assertRegex(url.fragment, r"^page=[1-9]\d*$")
                             self.assertLessEqual(int(url.fragment[5:]), pages)
@@ -216,20 +302,24 @@ class ModelSpecTests(unittest.TestCase):
 
     def test_callouts_match_the_drawing_legends(self) -> None:
         for mt, spec in self.specs.items():
+            page = self.pages[mt]
             legends = spec.get("legends", {})
             for where, item in _callout_items(spec):
                 if item.get("callout") is None:
                     continue
                 with self.subTest(mt=mt, item=where):
                     self.assertIn(item.get("view"), legends, "A callout needs the view it was read from.")
-                    figure = self.figures[mt][legends[item["view"]]]
-                    labels = {c["index"]: _normalise(c["label"]) for c in figure["callouts"]}
+                    section_id = legends[item["view"]]
+                    section = page.find(id=section_id)
+                    self.assertIsNotNone(section)
+                    self.assertIsNotNone(section.select_one("ol.callout-legend"))
+                    self.assertIsNotNone(section.select_one("figure.hmm-figure"))
+                    labels = _legend_entries(page, section_id)
                     self.assertIn(item["callout"], labels)
-                    legend = labels[item["callout"]]
+                    legend = _normalise(labels[item["callout"]])
                     label = _normalise(item["label"])
                     self.assertTrue(label.startswith(legend) or legend.startswith(label),
-                                    f"{item['label']!r} is callout {item['callout']} "
-                                    f"{figure['callouts'][item['callout'] - 1]['label']!r}")
+                                    f"{item['label']!r} is callout {item['callout']} {labels[item['callout']]!r}")
 
     def test_elevation_placements_follow_the_drawing(self) -> None:
         # Side and rear elevations number their callouts left to right as the
@@ -245,17 +335,10 @@ class ModelSpecTests(unittest.TestCase):
                     ordered = sorted(features, key=lambda f: f["callout"])
                     us = [f["u"] for f in ordered]
                     self.assertEqual(us, sorted(us))
-                    measured = next(
-                        (r for r in self.placements
-                         if r["mt"] == mt and r["section"] == spec["legends"][view]), None)
-                    self.assertIsNotNone(measured, "Diagram placements must come from placements.json.")
-                    by_index = {p["index"]: p["u"] for p in measured["placements"]}
-                    for feature in ordered:
-                        self.assertAlmostEqual(feature["u"], by_index[feature["callout"]], delta=0.01)
 
     def test_parts_are_unique_and_ordered(self) -> None:
         for mt, spec in self.specs.items():
-            if "exterior" in spec or "slate" in spec:
+            if "exterior" in spec or "slate" in spec or "unit" in spec:
                 self.assertFalse(spec.get("parts"), mt)
                 self.assertNotIn("order", spec.get("lid", {}), mt)
                 continue
@@ -274,6 +357,74 @@ class ModelSpecTests(unittest.TestCase):
                 for part in spec.get("parts", []):
                     self.assertEqual(len(part["at"]), 3)
                     self.assertTrue(all(size > 0 for size in part["size"]))
+
+    def test_cutaways_reference_drawings_for_the_pictured_variant(self) -> None:
+        for mt, spec in self.specs.items():
+            variants = {c["id"] for c in spec["configurations"]}
+            covered = set()
+            for layout in spec.get("interiors", []):
+                with self.subTest(mt=mt, drawing=layout["drawing"]):
+                    selected = set(layout.get("variants", variants))
+                    self.assertTrue(selected and selected <= variants and selected.isdisjoint(covered))
+                    covered.update(selected)
+                    drawing = layout["drawing"]
+                    self.assertTrue(drawing.startswith("/static/images/parts/") and drawing.endswith(".svg"))
+                    self.assertTrue((WEB_DIR / drawing.lstrip("/")).is_file())
+                    self.assertIn(f'href="{drawing}"', self.page_sources[mt])
+                    if "section" in layout:
+                        self.assertIsNotNone(self.pages[mt].find(id=layout["section"]))
+                    parts = layout.get("parts", spec.get("parts", []))
+                    self.assertTrue(parts)
+                    self.assertEqual(len({p["id"] for p in parts}), len(parts))
+                    for p in layout.get("parts", []):
+                        self.assertNotIn("order", p, "A catalog index is not a removal step.")
+                        self.assertGreater(p["index"], 0)
+                        self.assertTrue(all(size > 0 for size in p["size"]))
+                        for axis, span in [(0, "width"), (2, "depth")]:
+                            self.assertLessEqual(abs(p["at"][axis]) + p["size"][axis] / 2,
+                                                 spec["chassis"][span] / 2, p["id"])
+
+    def test_exploded_views_follow_the_parts_list(self) -> None:
+        # Every catalog number names the parts-list row it was read from, and the
+        # exploded tiers keep the drawing's top-to-bottom order of those numbers.
+        for mt, spec in self.specs.items():
+            for layout in spec.get("interiors", []):
+                parts = layout.get("parts", spec.get("parts", []))
+                numbered = {p["id"]: (p["index"], p["name"]) for p in parts if "index" in p}
+                numbered.update({key: (a["index"], a["name"]) for key, a in layout.get("assemblies", {}).items()
+                                 if "index" in a})
+                blocks = spec.get("unit", {}).get("blocks", [])
+                numbered.update({b["id"]: (b["index"], b["name"]) for b in blocks if "index" in b})
+                if not numbered:
+                    continue
+                with self.subTest(mt=mt, drawing=layout["drawing"]):
+                    rows = _parts_rows(self.pages[mt], layout["drawing"])
+                    self.assertTrue(rows, "The drawing needs its parts table beside it.")
+                    for key, (index, name) in numbered.items():
+                        self.assertIn(str(index), rows, f"{key}: no parts-list row {index}")
+                        self.assertTrue(_same_part(name, rows[str(index)]),
+                                        f"{key} {name!r} is row {index} {rows[str(index)]!r}")
+                    tiers = layout.get("tiers", [])
+                    flat = [key for tier in tiers for key in tier]
+                    self.assertEqual(len(flat), len(set(flat)), "A part belongs to one tier.")
+                    known = {p["id"] for p in parts} | set(layout.get("assemblies", {})) | EXPLODE_ASSEMBLIES
+                    known |= {spec.get("deck", {}).get(k, {}).get("id") for k in ("keyboard", "topCover", "palmrest")}
+                    known |= {b["id"] for b in blocks}
+                    self.assertLessEqual(set(flat), known)
+                    if "anchor" in layout:
+                        self.assertIn(layout["anchor"], flat)
+                    labels = _drawing_labels(WEB_DIR / layout["drawing"].lstrip("/"))
+                    if not labels:
+                        continue  # numbers drawn as outlines; the order was read by eye
+                    height = float(ElementTree.parse(WEB_DIR / layout["drawing"].lstrip("/")).getroot()
+                                   .get("viewBox").split()[3])
+                    # A number may be printed twice; a tier only needs a label at or above the next one's.
+                    ys = [[y for key in tier if key in numbered for y in labels.get(str(numbered[key][0]), [])]
+                          for tier in tiers]
+                    ys = [y for y in ys if y]
+                    for upper, lower in zip(ys, ys[1:]):
+                        self.assertLessEqual(min(upper), max(lower) + height * 0.06,
+                                             f"tiers out of drawing order: {tiers}")
 
     def test_keyboard_rows_fill_the_key_field(self) -> None:
         # Gaps are negative widths, so every row, gaps included, must span the
@@ -298,7 +449,7 @@ class ModelSpecTests(unittest.TestCase):
 
     def test_lids_close_at_the_published_height(self) -> None:
         for mt, spec in self.specs.items():
-            if "slate" in spec:
+            if "slate" in spec or "unit" in spec:
                 continue
             lid = spec["lid"]
             published = spec.get("calibration", {}).get("published", {})

@@ -12,6 +12,12 @@
     {"id":"status","label":"Monochrome status display in fixed hinge console","type":"indicator-bank","face":"top","u":0.50,"v":0.066,"options":{"width":192,"height":10,"depth":13,"lampWidth":72,"lcd":true},"placement":"photo"},
     {"id":"drive-0","label":"Right-side diskette drive with blue eject","type":"diskette","face":"right","u":0.36,"v":0.48,"options":{"width":99,"height":16,"uprightEject":true},"placement":"photo"}],
   "featureGroups":[{"variants":["300"],"lidFeatures":[{"id":"contrast","label":"Upper LCD adjustment (monochrome panel)","type":"slider","u":0.903,"v":0.57,"options":{"height":39,"width":6,"edgeMark":true},"placement":"photo"}]}],
+  "interiors":[{"drawing":"/static/images/parts/tpvol1/p213-1.svg","section":"parts-listing","assemblies":{"lcd-assembly":{"index":1,"name":"Top Cover Assembly"},"keyboard-unit":{"index":12,"name":"Keyboard"},"bottom-cover":{"index":9,"name":"Bottom Cover Assembly"}},"tiers":[["lcd-assembly"],["keyboard-unit"],["base-cover"],["system-board"],["hard-disk"],["diskette-unit"],["bottom-cover"],["battery-pack"]],"parts":[
+    {"id":"battery-pack","index":10,"name":"Front-loading battery pack","material":"battery","at":[-47,11,64],"size":[119,18,79]},
+    {"id":"diskette-unit","index":7,"name":"Diskette drive","material":"drive","form":"diskette","at":[87,12,30],"size":[127,17,97]},
+    {"id":"hard-disk","index":6,"name":"Hard disk drive","material":"drive","form":"hdd","at":[90,11,-60],"size":[98,15,70]},
+    {"id":"system-board","index":4,"name":"System board","material":"board","at":[-57,19,-46],"size":[172,2.2,106],"outline":[[0,0],[1,0],[1,0.91],[0.51,0.91],[0.51,1],[0.12,1],[0.12,0.68],[0,0.68]],"packages":[[0.70,0.44,22,19]]}
+  ]}],
   "sources":[
     {"kind":"web","ref":"https://oldcomputers.net/ibm-thinkpad.html","note":"Obsolete Technology: the original 300 has two right-hand bezel slides, separate hinge arms and a right-side floppy. No integrated pointing stick."},
     {"kind":"web","ref":"https://commons.wikimedia.org/wiki/File:IBM_ThinkPad_300C_%28Windows_3.1_Desktop%29.jpg","note":"Christopher Ross Hind, Wikimedia Commons (CC BY-SA 4.0): the 300C has the smaller colour aperture, one right-hand adjustment and an LCD indicator console. The photograph was a visual reference only."},

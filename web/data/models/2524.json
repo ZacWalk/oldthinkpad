@@ -10,14 +10,14 @@
     {"id":"badge","label":"ThinkPad badge","type":"badge","face":"top","u":0.141,"v":0.80,"options":{"width":16,"angle":50},"placement":"photo"},
     {"id":"indicators","label":"Battery, activity and power indicators","type":"led-panel","face":"top","u":0.71,"v":0.078,"options":{"width":37,"height":5,"count":4},"placement":"photo"},
     {"id":"pen","label":"Wacom pen, shown alongside the digitizer","type":"stylus","face":"top","u":0.943,"v":0.54,"options":{"length":111},"placement":"estimated"},
-    {"id":"battery-left","label":"Left battery compartment","type":"door","face":"bottom","u":0.29,"v":0.872,"options":{"width":106,"height":49,"seam":true},"placement":"drawing","section":"reset-button"},
-    {"id":"battery-right","label":"Right battery compartment","type":"door","face":"bottom","u":0.76,"v":0.872,"options":{"width":108,"height":49,"seam":true},"placement":"drawing","section":"reset-button"},
-    {"id":"reset","label":"Recessed reset button","type":"hole","face":"bottom","u":0.77,"v":0.078,"options":{"radius":1.1},"placement":"drawing","section":"reset-button"},
-    {"id":"underside-panel","label":"Underside panel outline","type":"door","face":"bottom","u":0.795,"v":0.439,"options":{"width":54,"height":129,"seam":true,"grip":false},"placement":"drawing","section":"reset-button"},
-    {"id":"rear-panel","label":"Underside rear panel outline","type":"door","face":"bottom","u":0.365,"v":0.146,"options":{"width":151,"height":20,"seam":true,"grip":false},"placement":"drawing","section":"reset-button"}
+    {"id":"battery-left","label":"Left battery compartment","type":"door","face":"bottom","u":0.29,"v":0.872,"options":{"width":106,"height":49,"seam":true},"placement":"drawing","section":"specifications"},
+    {"id":"battery-right","label":"Right battery compartment","type":"door","face":"bottom","u":0.76,"v":0.872,"options":{"width":108,"height":49,"seam":true},"placement":"drawing","section":"specifications"},
+    {"id":"reset","label":"Recessed reset button","type":"hole","face":"bottom","u":0.77,"v":0.078,"options":{"radius":1.1},"placement":"drawing","section":"specifications"},
+    {"id":"underside-panel","label":"Underside panel outline","type":"door","face":"bottom","u":0.795,"v":0.439,"options":{"width":54,"height":129,"seam":true,"grip":false},"placement":"drawing","section":"specifications"},
+    {"id":"rear-panel","label":"Underside rear panel outline","type":"door","face":"bottom","u":0.365,"v":0.146,"options":{"width":151,"height":20,"seam":true,"grip":false},"placement":"drawing","section":"specifications"}
   ],
   "sources":[
-    {"kind":"drawing","ref":"/parts/2524#reset-button","note":"Underside only: two battery covers along one edge and the reset pinhole at the opposite edge. The face controls are based on the 730TE photograph, not this drawing."},
+    {"kind":"pdf","ref":"/static/pdf/twbook.pdf#page=55","note":"The PSREF sheet's drawing shows the underside only: two battery covers along one edge and the reset pinhole at the opposite edge. The face controls are based on the 730TE photograph, not this drawing."},
     {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=35","note":"IBM 730T/TE (pages 35–36): 10.6 × 8.3 × 1.4 inches, without its carrying case."},
     {"kind":"web","ref":"https://www.pencomputing.com/old_pcm_website/PCM_7/review_thinkpad_730te.html","note":"1995 Pen Computing review and photograph: left-hand touch strip, Wacom pen, same external design as the 730T."},
     {"kind":"web","ref":"https://americanhistory.si.edu/collections/object/nmah_1347997","note":"Smithsonian 730T collection record: a keyboardless tablet with two battery packs."}

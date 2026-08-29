@@ -20,37 +20,6 @@ MODELS = ROOT / "web" / "data" / "models"
 OUT = ROOT / "web" / "static" / "images" / "models"
 
 
-def publish_figure(spec: dict) -> None:
-    # The reconciliation tools edit the entire service document as one raw block.
-    # Bake the figure after the machine name and type without touching service illustrations.
-    from flask import render_template
-    from web.main import app
-
-    path = ROOT / "web" / "templates" / "parts" / f"{spec['mt']}.html"
-    header = '<header class="mt-header">'
-    with app.test_request_context():
-        figure = render_template("_parts_model.html", model=spec).strip()
-    with path.open(encoding="utf-8", newline="") as f:
-        source = f.read()
-    if source.count(header) != 1:
-        raise ValueError(f"{path}: expected one machine header")
-    nl = "\r\n" if "\r\n" in source else "\n"
-    lines = (nl + "          ").join(line.strip() for line in figure.splitlines() if line.strip())
-    start = source.index(header) + len(header)
-    end = source.index("</header>", start)
-    intro = source[start:end]
-    intro = re.sub(r'\s*<figure class="mt-model">.*?</figure>', "", intro, count=1, flags=re.S)
-    intro = re.sub(r'\s*<img class="mt-header-image"[^>]*>', "", intro, count=1)
-    intro, count = re.subn(r'(<p class="mt-sub">.*?</p>)', lambda m: m[1] + nl + "          " + lines,
-                           intro, count=1, flags=re.S)
-    if count != 1:
-        raise ValueError(f"{path}: missing machine type in header")
-    updated = source[:start] + intro + source[end:]
-    if updated != source:
-        with path.open("w", encoding="utf-8", newline="") as f:
-            f.write(updated)
-
-
 def browser_path() -> str:
     candidates = [os.getenv("CHROME_BIN"), *(shutil.which(name) for name in
                   ("chromium", "chromium-browser", "google-chrome", "msedge", "chrome")),
@@ -167,9 +136,8 @@ def main() -> None:
         for width in ("360", "720"):
             image = image_bytes(result["images"][width], "webp")
             (OUT / f"{result['mt']}-{width}.webp").write_bytes(image)
-    for spec in specs:
-        publish_figure(spec)
-    print(f"Published {len(results)} parts-page figures and {len(results) * 2} WebP renders to {OUT}.")
+    print(f"Published {len(results) * 2} WebP renders to {OUT}. "
+          "Run `python -m tools.partsgen` if a pictured configuration's name changed.")
 
 
 if __name__ == "__main__":

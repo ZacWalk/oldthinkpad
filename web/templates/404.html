@@ -22,14 +22,13 @@
     <p class="page-intro">
       {% if requested_path and requested_path.startswith('/parts/') %}
         There is no machine reference at <code class="not-found-path">{{ requested_path }}</code>.
-        The machine type may be mistyped, or not in the archive yet.
+        Check the four-digit machine type against the label on the machine.
       {% elif requested_path %}
         There is no page at <code class="not-found-path">{{ requested_path }}</code>.
         The link may be out of date or mistyped.
       {% else %}
         This page does not exist. The link may be out of date or mistyped.
       {% endif %}
-      The rest of the collection is still here.
     </p>
     <div class="error-terminal" aria-hidden="true">
       <p>OLDTHINKPAD / REFERENCE LOOKUP</p>
@@ -37,21 +36,21 @@
       <p>Choose another path to continue<span class="terminal-cursor">_</span></p>
     </div>
     <div class="recovery-grid">
-      <section aria-labelledby="recover-machine">
+      <section data-reading="panel" aria-labelledby="recover-machine">
         <h2 id="recover-machine">Looking for a machine?</h2>
         <p>Browse by model family, or search by model name or machine type.</p>
         <a href="{{ url_for('index') }}#machine-catalog">Open the machine index <span aria-hidden="true">&rarr;</span></a>
       </section>
-      <section aria-labelledby="recover-manual">
+      <section data-reading="panel" aria-labelledby="recover-manual">
         <h2 id="recover-manual">Looking for a manual?</h2>
         <p>Find a PDF by title, model or filename.</p>
         <a href="{{ url_for('library') }}">Open the document library <span aria-hidden="true">&rarr;</span></a>
       </section>
     </div>
+    <p>If you report a broken link, include the page where you found it and the address it pointed to.</p>
     <div class="page-actions">
-      <a href="{{ url_for('index') }}" class="btn btn-primary">Return home</a>
-      <a href="{{ report_url }}" class="btn btn-secondary">Report a broken link</a>
+        <a href="{{ url_for('index') }}" class="btn btn-primary">Return home</a>
+        <a href="{{ report_url }}" class="btn btn-secondary">Report a broken link</a>
     </div>
-    <p class="recovery-note">If a link on this site brought you here, please include the page it was on and the address it pointed to in your report.</p>
   </section>
 {% endblock %}

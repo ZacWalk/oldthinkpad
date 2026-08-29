@@ -609,6 +609,40 @@ const BUILDERS = {
     g.add(cap);
     return g;
   },
+
+  // A flat panel display set in a dark frame, unlit: a broad reflection rather than a glow.
+  // Satin rather than the lids' gloss, so an upright panel does not mirror the studio.
+  screen: ({ width = 200, height = 150, border = 5, glass = '#302f30' }) => {
+    MAT.panel ??= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62 });
+    const g = new THREE.Group();
+    g.add(plate(roundedRectShape(width + 2 * border, height + 2 * border, 2), 0.6, MAT.rim, 0.05));
+    const geo = new THREE.PlaneGeometry(width, height, 12, 9);
+    const tint = new THREE.Color(glass), colors = [], uv = geo.attributes.uv;
+    for (let i = 0; i < uv.count; i++) {
+      const u = uv.getX(i), v = uv.getY(i);
+      const lift = Math.exp(-(((u - 0.25 + (1 - v) * 0.25) / 0.56) ** 2 + ((v - 1.05) / 0.8) ** 2));
+      const n = 0.62 + v * 0.22 + lift * 1.05;
+      colors.push(tint.r * n, tint.g * n, tint.b * n);
+    }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    const pane = new THREE.Mesh(geo, MAT.panel);
+    pane.position.z = 0.7;
+    g.add(pane);
+    return g;
+  },
+
+  // A carrying handle standing out of the face: two posts and a round grip.
+  handle: ({ width = 180, height = 40, radius = 7, post = 9 }) => {
+    const g = new THREE.Group();
+    for (const side of [-1, 1]) {
+      g.add(box(post * 1.6, post, height - radius, MAT.case, side * width / 2));
+    }
+    const grip = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, width + post * 1.6, 20), MAT.caseSoft);
+    grip.rotation.z = Math.PI / 2;
+    grip.position.z = height - radius;
+    g.add(grip);
+    return g;
+  },
 };
 
 /** `count` copies of a component spaced `pitch` apart along local X. */

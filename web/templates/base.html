@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Vintage IBM ThinkPad Manuals &amp; Service References | OldThinkPad{% endblock %}</title>
     {% block meta_description %}
-      <meta name="description" content="Service references, maintenance manuals and brochures for early IBM portables and ThinkPads, 1991&ndash;1999.">
+      <meta name="description" content="Service references, maintenance manuals and brochures for early IBM portables and ThinkPads, 1989&ndash;1999.">
     {% endblock %}
     {% block canonical %}
       <link rel="canonical" href="{{ site_url }}{{ request.path.rstrip('/') or '/' }}">
@@ -17,9 +17,9 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/thinkpad.css', v='4') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/thinkpad.css', v='15') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='site-cards/identity-v1.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css', v='4') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css', v='12') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='reading/v1.css') }}">
     {{ site_menu.assets() }}
     <meta property="og:site_name" content="OldThinkPad">
@@ -27,7 +27,7 @@
     <meta property="og:locale" content="en_GB">
     {% block og_tags %}
       <meta property="og:title" content="{{ self.title() }}">
-      <meta property="og:description" content="Service references, maintenance manuals and brochures for early IBM portables and ThinkPads, 1991&ndash;1999.">
+      <meta property="og:description" content="Service references, maintenance manuals and brochures for early IBM portables and ThinkPads, 1989&ndash;1999.">
     {% endblock %}
     <meta property="og:image" content="{{ site_url }}{{ url_for('static', filename='images/og-701c.jpg') }}">
     <meta property="og:image:width" content="1200">
@@ -58,6 +58,14 @@
                {% if request.endpoint == 'library' %}class="active" aria-current="page"{% endif %}>Library</a>
           </li>
           <li>
+            <a href="{{ url_for('fru_lookup') }}"
+               {% if request.endpoint == 'fru_lookup' %}class="active" aria-current="page"{% endif %}>FRU lookup</a>
+          </li>
+          <li>
+            <a href="{{ url_for('error_code_lookup') }}"
+               {% if request.endpoint == 'error_code_lookup' %}class="active" aria-current="page"{% endif %}>Error codes</a>
+          </li>
+          <li>
             <a href="{{ url_for('models_workbench') }}"
                {% if request.endpoint == 'models_workbench' %}class="active" aria-current="page"{% endif %}>3D models</a>
           </li>
@@ -76,7 +84,7 @@
       <div class="footer-content">
         <div class="footer-section">
           <p class="footer-brand">OldThinkPad</p>
-          <p>An independent field guide to early IBM portables and ThinkPads, 1991&ndash;1999.</p>
+          <p>An independent field guide to early IBM portables and ThinkPads, 1989&ndash;1999.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer">
           <a href="{{ url_for('index') }}#machine-catalog">All machines</a>
@@ -92,7 +100,9 @@
     </footer>
     {% block reference_script %}
       {% if request.endpoint == 'parts_machine' %}
-        <script src="{{ url_for('static', filename='js/reference.js') }}" defer></script>
+        <script src="{{ url_for('static', filename='js/reference.js', v='2') }}" defer></script>
+      {% endif %}
+      {% if request.endpoint in ('index', 'parts_machine') %}
         <script type="importmap">{"imports":{"three":"{{ url_for('static', filename='js/vendor/three.module.js') }}"}}</script>
         <script type="module" src="{{ url_for('static', filename='js/model/inline.js') }}"></script>
       {% endif %}

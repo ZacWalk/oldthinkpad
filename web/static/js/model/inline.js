@@ -5,8 +5,15 @@ async function mount(stage) {
   const tools = figure.querySelector('.mt-orbit-tools');
   const hint = figure.querySelector('.mt-orbit-hint');
   const fold = tools.querySelector('[data-view="fold"]');
+  const explode = tools.querySelector('[data-view="explode"]');
   const events = new AbortController();
-  let renderer, scene, machine, controls, observer, frame = 0, transition;
+  let renderer, scene, machine, controls, observer, frame = 0;
+
+  // Buttons only work on the live model; a workbench link stays with the still render.
+  function showControls(on) {
+    tools.querySelectorAll('button').forEach((button) => { button.hidden = !on; });
+    tools.hidden = !on && !tools.querySelector('a');
+  }
 
   function release() {
     events.abort();
@@ -22,7 +29,7 @@ async function mount(stage) {
     machine?.disposeFinish();
     renderer?.dispose();
     renderer?.domElement.remove();
-    tools.hidden = true;
+    showControls(false);
     delete stage.dataset.live;
   }
 
@@ -59,7 +66,10 @@ async function mount(stage) {
     canvas.style.touchAction = 'pan-y pinch-zoom';
     controls.minDistance = 80;
     controls.maxDistance = 2500;
-    const fit = () => { controls.target.copy(studio.fitCamera(camera, machine)); controls.update(); };
+    const fit = (direction) => {
+      controls.target.copy(studio.fitCamera(camera, machine, false, exploded, direction));
+      controls.update();
+    };
     const resize = () => {
       const { width, height } = stage.getBoundingClientRect();
       if (!(width && height)) return;
@@ -67,25 +77,80 @@ async function mount(stage) {
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
     };
+    // Movements run one after another, each easing from 0 to 1.
+    let steps = [];
+    function animate(list) {
+      steps = list;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        while (steps.length) { const s = steps.shift(); s.apply(1); s.done?.(); }
+      }
+      invalidate();
+    }
     function draw(now) {
       frame = 0;
-      if (transition) {
-        const { start, from, to } = transition;
-        const t = Math.min(1, (now - start) / 650);
-        machine.setLidAngle(from + (to - from) * t * t * (3 - 2 * t));
-        if (t < 1) invalidate();
-        else transition = null;
+      const step = steps[0];
+      if (step) {
+        step.start ??= now;
+        const t = Math.min(1, (now - step.start) / step.duration);
+        step.apply(t * t * (3 - 2 * t));
+        if (t >= 1) { steps.shift(); step.done?.(); }
+        if (steps.length) invalidate();
       }
       renderer.render(scene, camera);
     }
     function invalidate() { if (!frame) frame = requestAnimationFrame(draw); }
-    const reset = () => {
-      transition = null;
-      if (fold) {
-        machine.setLidAngle(spec.lid.defaultAngle);
-        fold.textContent = 'Fold keyboard';
-        fold.setAttribute('aria-pressed', 'false');
+    const lidTo = (to) => {
+      let from;
+      return { duration: 650, apply: (e) => { from ??= machine.getLidAngle(); machine.setLidAngle(from + (to - from) * e); } };
+    };
+    const view = () => camera.position.clone().sub(controls.target);
+    function label(button, pressed, text) {
+      button.setAttribute('aria-pressed', String(pressed));
+      button.setAttribute('aria-label', text);
+      button.title = text;
+    }
+    let exploded = false, openAngle = spec.lid?.defaultAngle, before = null;
+    function setExploded(on) {
+      label(explode, on, on ? 'Assemble the parts' : 'Explode the parts');
+      if (fold) fold.disabled = on;
+      if (on) {
+        openAngle = spec.lid ? machine.getLidAngle() : undefined;
+        before = view();
+        // Keep the reader's bearing but look from lower down, so the gaps between tiers read;
+        // a machine whose parts separate front to back is seen from its side.
+        const direction = view();
+        const across = Math.hypot(direction.x, direction.z) || 1;
+        direction.set(direction.x / across, 0.4, direction.z / across);
+        if (spec.explodeView) direction.set(...spec.explodeView);
+        // Frame the finished stack first, so that nothing leaves the view as it rises.
+        exploded = true;
+        machine.setCutaway(true, 1); fit(direction); machine.setCutaway(false);
+        animate([...(spec.lid && openAngle > 0 ? [lidTo(0)] : []),
+          { duration: 900, apply: (e) => machine.setCutaway(true, e) }]);
+      } else {
+        const reopen = spec.lid && openAngle > 0;
+        animate([{ duration: 700, apply: (e) => machine.setCutaway(true, 1 - e),
+          done: () => {
+            machine.setCutaway(false);
+            exploded = false;
+            // Frame the machine as it will stand once the display is open again.
+            if (reopen) machine.setLidAngle(openAngle);
+            fit(before ?? undefined);
+            if (reopen) machine.setLidAngle(0);
+          } },
+        ...(reopen ? [lidTo(openAngle)] : [])]);
       }
+    }
+    const reset = () => {
+      steps = [];
+      if (exploded) {
+        machine.setCutaway(false);
+        exploded = false;
+        label(explode, false, 'Explode the parts');
+        if (fold) fold.disabled = false;
+      }
+      if (spec.lid) machine.setLidAngle(spec.lid.defaultAngle);
+      if (fold) label(fold, false, 'Fold keyboard');
       fit(); invalidate();
     };
     const step = Math.PI / 8;
@@ -99,14 +164,11 @@ async function mount(stage) {
       const action = e.target.closest('button')?.dataset.view;
       if (action === 'left' || action === 'right') turn(action === 'left' ? -step : step);
       if (action === 'reset') reset();
-      if (action === 'fold') {
+      if (action === 'explode') setExploded(explode.getAttribute('aria-pressed') !== 'true');
+      if (action === 'fold' && !exploded) {
         const close = fold.getAttribute('aria-pressed') !== 'true';
-        const to = close ? 0 : spec.lid.defaultAngle;
-        transition = { from: machine.getLidAngle(), to, start: performance.now() };
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { transition = null; machine.setLidAngle(to); }
-        fold.setAttribute('aria-pressed', String(close));
-        fold.textContent = close ? 'Unfold keyboard' : 'Fold keyboard';
-        invalidate();
+        animate([lidTo(close ? 0 : spec.lid.defaultAngle)]);
+        label(fold, close, close ? 'Unfold keyboard' : 'Fold keyboard');
       }
     }, { signal: events.signal });
     canvas.addEventListener('webglcontextlost', (e) => {
@@ -121,7 +183,7 @@ async function mount(stage) {
     window.addEventListener('pagehide', (e) => { if (!e.persisted) release(); }, { signal: events.signal });
     stage.append(canvas);
     stage.dataset.live = '';
-    tools.hidden = false;
+    showControls(true);
     hint.textContent = 'Drag to rotate, or focus the model and use the arrow keys.';
   } catch (error) { unavailable(error); }
 }

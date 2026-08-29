@@ -6,7 +6,7 @@
       "title": "Hardware Maintenance Manual Volume 1: Laptop, Notebook, Portable and ThinkPad Computers",
       "description": "IBM Mobile Systems HMM, May 1995 (S82G-1501-01). Covers the PS/2 L40 SX (8543), CL57 SX (8554), N45 SL (2614) and N51 (8551), the P70 and P75 portables (8573), the ThinkPad 300 (2615), 350 (2618), 500 (2603), 510 (2604) and 710T (2523), the Expansion Unit and Dock I and II.",
       "pages": 503,
-      "machines": ["8543", "8554", "8551", "2615", "2603", "2604", "2523"]
+      "machines": ["8543", "2614", "8551", "8554", "8573", "2615", "2618", "2603", "2604", "2523", "3550", "3545", "3546"]
     },
     {
       "filename": "tpvol2.pdf",
@@ -364,7 +364,8 @@
       "category": "Earlier IBM Portables",
       "title": "IBM PS/note N45 SL brochure",
       "description": "Four-page brochure (1992, G221-3350-00) for the 25 MHz 386SL PS/note notebook.",
-      "pages": 4
+      "pages": 4,
+      "machines": ["2614"]
     },
     {
       "filename": "ibmconvertible.pdf",

@@ -3,12 +3,13 @@
 #
 # Commands:
 #   run    - Run the local development server
+#   gen    - Rebuild golden.csv and regenerate every machine reference
 #   deploy - Deploy to Google App Engine
 #   help   - Show help
 
 param(
     [Parameter(Position=0)]
-    [ValidateSet("run", "deploy", "help")]
+    [ValidateSet("run", "deploy", "gen", "help")]
     [string]$Command = "help"
 )
 
@@ -24,6 +25,7 @@ function Show-Help {
     Write-Host ""
     Write-Host "Commands:" -ForegroundColor Green
     Write-Host "  run    - Run the local development server"
+    Write-Host "  gen    - Rebuild golden.csv and regenerate every machine reference from the PDFs"
     Write-Host "  deploy - Deploy to Google App Engine"
     Write-Host "  help   - Show this help message"
     Write-Host ""
@@ -113,6 +115,26 @@ function Ensure-Venv {
     return $venvPath
 }
 
+function Assert-PortFree([int]$Port) {
+    # Windows lets a second server bind a port that is already listening, and requests can keep
+    # going to the old one, so a forgotten server would quietly answer in place of this one.
+    $owners = @(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue |
+        Select-Object -ExpandProperty OwningProcess -Unique)
+    if ($owners.Count -eq 0) { return }
+    Write-Host "Error: port $Port is already in use. Stop the server holding it, then run again:" -ForegroundColor Red
+    foreach ($id in $owners) {
+        $holders = @(Get-CimInstance Win32_Process -Filter "ProcessId=$id")
+        if ($holders.Count -eq 0) {
+            # The owner has exited; a process it started inherited the socket and still serves.
+            $holders = @(Get-CimInstance Win32_Process -Filter "ParentProcessId=$id")
+        }
+        foreach ($process in $holders) {
+            Write-Host "  PID $($process.ProcessId): $($process.CommandLine)" -ForegroundColor Yellow
+        }
+    }
+    exit 1
+}
+
 function Invoke-Run {
     Write-Host "========================================" -ForegroundColor Red
     Write-Host "  Starting Retro ThinkPad Server" -ForegroundColor White
@@ -128,6 +150,7 @@ function Invoke-Run {
 
     $port = 8083
     $url = "http://localhost:$port"
+    Assert-PortFree $port
 
     Write-Host "Starting server at $url" -ForegroundColor Green
     Write-Host "Press Ctrl+C to stop" -ForegroundColor Gray
@@ -140,6 +163,17 @@ function Invoke-Run {
 
 # Main
 switch ($Command) {
+    "gen" {
+        $python = Join-Path $ScriptRoot ".venv\Scripts\python.exe"
+        if (-not (Test-Path -LiteralPath $python)) { throw "Set up the development environment as described in docs\service-references.md first." }
+        Push-Location $ScriptRoot
+        try {
+            foreach ($stage in @("tools.build_golden", "tools.partsgen")) {
+                & $python -m $stage
+                if ($LASTEXITCODE -ne 0) { throw "Parts regeneration failed: $stage" }
+            }
+        } finally { Pop-Location }
+    }
     "run"    { Invoke-Run }
     "deploy" { Invoke-Deploy }
     "help"   { Show-Help }

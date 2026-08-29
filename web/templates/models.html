@@ -2,138 +2,63 @@
 {% from "_model_image.html" import model_image %}
 {% block title %}Experimental ThinkPad 3D Models | OldThinkPad{% endblock %}
 {% block meta_description %}
-  <meta name="description" content="Explore assembled 3D reconstructions of the archive’s IBM portables, ThinkPad notebooks and pen tablets, alongside the drawings and photographs used to model them.">
+  <meta name="description" content="Rotate vintage IBM portables in the 3D workbench. Open the butterfly keyboard, explode each machine into the parts of its service manual's parts list and explore what is inside.">
 {% endblock %}
 {% block og_tags %}
   <meta property="og:title" content="{{ self.title() }}">
-  <meta property="og:description" content="Rotate the IBM portables, ThinkPads and pen tablets in the catalogue. Compare their casework, displays and keyboards with the original sources.">
+  <meta property="og:description" content="Explore vintage IBM portables in 3D, from their keyboards and casework to the parts inside.">
 {% endblock %}
 {% block content %}
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <ol><li><a href="{{ url_for('index') }}">Home</a></li><li aria-current="page">3D models</li></ol>
-  </nav>
-  <div class="models-page">
-    <header class="page-header">
-      <p class="page-eyebrow">The virtual workbench</p>
-      <h1>Experimental 3D models</h1>
-      <p class="page-intro">Rotate an assembled machine or choose a different configuration to compare its screen, case and controls. Try the 701&rsquo;s butterfly keyboard, the 760&rsquo;s tilting deck or the folding display on a pen convertible.</p>
-    </header>
-    <noscript>
-      <p class="notice">JavaScript is turned off, so the interactive viewer cannot run. Every <a href="#model-references">service reference</a> below works without it.</p>
-    </noscript>
-    <div class="mw-wrap">
-      <div class="mw-view">
-        <div class="mw-machine-picker">
-          <label for="machine">Machine</label>
-          <select id="machine" disabled>
-            {% for m in machines %}
-              <option value="{{ m.mt }}" data-name="{{ m.name }}" data-pictured="{{ m.pictured }}" {% if m.mt == selected.mt %}selected{% endif %}>{{ m.name }} (MT {{ m.type_label }})</option>
-            {% endfor %}
-          </select>
-        </div>
-        <div id="configuration-picker" class="mw-machine-picker" hidden>
-          <label for="configuration">Configuration</label>
-          <select id="configuration" disabled></select>
-        </div>
-        <p id="pictured" class="mw-note" hidden></p>
-        <div class="mw-status-line">
-          <p id="viewer-status" class="mw-status" role="status">The interactive viewer needs JavaScript and WebGL. The service references below work without them.</p>
-          <button id="viewer-retry" class="btn btn-secondary" type="button" hidden>Try again</button>
-        </div>
-        <div id="viewport" aria-busy="false" aria-describedby="viewer-instructions">
-          <div id="viewer-placeholder" class="mw-placeholder">
-            {{ model_image(selected.mt, 'Reference reconstruction of the ' ~ selected.pictured, 'min(85vw, 680px)', false) }}
-            <p><span id="poster-caption">Pictured: {{ selected.pictured }}.</span><br>
-              <a id="poster-reference" href="{{ selected.url }}">Service reference for {{ selected.name }}</a></p>
-          </div>
-        </div>
-        <fieldset id="rig-controls" class="mw-card mw-rig" disabled hidden>
-          <legend>Lid and keyboard</legend>
-          <label for="lid" class="mw-row"><span>Lid angle</span><output id="lid-value" for="lid" aria-hidden="true">105&deg;</output></label>
-          <input type="range" id="lid" min="0" max="140" step="1" value="105" aria-valuetext="105 degrees" aria-describedby="lid-help">
-          <div class="mw-poses">
-            <button type="button" id="lid-closed">Closed</button>
-            <button type="button" id="lid-spread" hidden>Spread apart</button>
-            <button type="button" id="lid-typing">Typing position</button>
-            <button type="button" id="pen-pose" aria-pressed="false" hidden>Pen tablet position</button>
-          </div>
-          <p id="lid-help" class="mw-note">Opening the lid drives the keyboard mechanism.</p>
-          <label for="keyboard-view"><input type="checkbox" id="keyboard-view"> Keyboard view (hide lid)</label>
-        </fieldset>
-        <p id="viewer-instructions" class="mw-note" hidden>
-          Drag to rotate, and scroll or pinch to zoom, or use the
-          <a href="#view-controls">view controls</a> from the keyboard. Select a part in
-          the model or in the parts list to see its details and linked service section.
-        </p>
-        <section class="mw-card mw-selection" aria-labelledby="selection-heading" hidden>
-          <h2 id="selection-heading">Selected part</h2>
-          <div id="selection" role="status" aria-atomic="true"><p class="mw-note">Select a part or feature in the model or the lists.</p></div>
-        </section>
+  <section id="workbench" aria-labelledby="pictured">
+    <div id="viewport" aria-busy="false">
+      <div class="mw-caption">
+        <span class="mw-eyebrow">3D workbench</span>
+        <h1 id="pictured">{{ selected.pictured }}</h1>
       </div>
-      <div class="mw-panel">
-        <section class="mw-card" aria-labelledby="sources-heading" hidden>
-          <h2 id="sources-heading">Visual references</h2>
-          <div id="model-sources"><p class="mw-note">The references for the selected machine appear here.</p></div>
-        </section>
-        <fieldset id="view-controls" class="mw-card" disabled>
-          <legend>View controls</legend>
-          <div class="mw-camera-buttons">
-            <button type="button" id="rotate-left">Rotate left</button>
-            <button type="button" id="rotate-right">Rotate right</button>
-            <button type="button" id="tilt-up">Tilt up</button>
-            <button type="button" id="tilt-down">Tilt down</button>
-            <button type="button" id="zoom-in">Zoom in</button>
-            <button type="button" id="zoom-out">Zoom out</button>
-          </div>
-          <div class="mw-toggles">
-            <label for="wireframe"><input type="checkbox" id="wireframe"> Wireframe</label>
-            <label for="show-features"><input type="checkbox" id="show-features" checked> Ports and features</label>
-            <label for="grid"><input type="checkbox" id="grid"> Ground grid</label>
-          </div>
-          <button type="button" id="reframe" class="btn btn-secondary">Reset view</button>
-        </fieldset>
-        <details class="mw-card">
-          <summary>Model specifications</summary>
-          <div id="spec-meta" class="mw-spec-meta"><p class="mw-note">Model details appear once the viewer has loaded.</p></div>
-        </details>
-        <details class="mw-card" id="service-tools" hidden>
-          <summary><span id="service-summary">Parts and disassembly</span></summary>
-          <fieldset id="service-controls" disabled>
-            <legend>Removal order</legend>
-            <label for="explode" class="mw-row"><span>Separate parts</span><output id="explode-value" for="explode" aria-hidden="true">0%</output></label>
-            <input type="range" id="explode" min="0" max="100" step="1" value="0" aria-valuetext="Assembled, 0 percent" aria-describedby="explode-help">
-            <p id="explode-help" class="mw-note">Separates the parts in the model&rsquo;s removal order.</p>
-          </fieldset>
-          <div id="removable-parts">
-            <p id="parts-help" class="mw-note">The checkbox shows or hides a part; select its name for details. Parts: <span id="part-count">0</span>.</p>
-            <ul id="part-list" aria-describedby="parts-help"><li class="mw-list-placeholder">Parts appear once the model has loaded.</li></ul>
-          </div>
-          <details class="mw-features">
-            <summary>Ports and features (<span id="feature-count">0</span>)</summary>
-            <ul id="feature-list"><li class="mw-list-placeholder">Features appear once the model has loaded.</li></ul>
-          </details>
-        </details>
+      <div id="viewer-placeholder">
+        {{ model_image(selected.mt, 'Reference reconstruction of the ' ~ selected.pictured, '90vw', false) }}
+        <p><span id="poster-caption">{{ selected.pictured }}</span> &middot; <a id="poster-reference" href="{{ selected.url }}">Machine page</a></p>
       </div>
+      <div class="mw-message">
+        <p id="viewer-status" role="status">Showing the still model. Interactive 3D requires JavaScript and WebGL.</p>
+        <button id="viewer-retry" type="button" hidden>Try again</button>
+      </div>
+      <div id="part-tip" role="tooltip" hidden></div>
+      <span id="viewer-instructions" class="sr-only">Drag or use the arrow keys to rotate. Scroll, pinch or use plus and minus to zoom. Hover or tap a part for its name. Exploded separates the parts in the order of the machine page's parts-list drawing; move Explode to put them back together.</span>
     </div>
-    <section id="model-references" class="mw-references" aria-labelledby="model-references-heading">
-      <h2 id="model-references-heading">Service references</h2>
-      <p>These are visual approximations, not repair guides. The machine pages work without the viewer and link to the original manuals.</p>
-      <ul>
-        {% for m in machines %}
-          {% if m.url %}<li><a href="{{ m.url }}">{{ m.name }} (MT {{ m.type_label }})</a></li>{% endif %}
-        {% endfor %}
-        <li><a href="{{ url_for('library') }}">All manuals and historical documents</a></li>
-      </ul>
-    </section>
-  </div>
+    <nav id="machine-rail" aria-label="Choose a model">
+      {% for m in machines %}
+        <a href="{{ url_for('models_workbench', mt=m.mt) }}" data-mt="{{ m.mt }}" data-pictured="{{ m.pictured }}" data-page="{{ m.url }}"
+           title="{{ m.name }}" aria-label="{{ m.name }}"{% if m.mt == selected.mt %} aria-current="true"{% endif %}>
+          {{ model_image(m.mt, '', '76px') }}
+          <span>{{ m.pictured.split(' (')[0] | replace('IBM PS/2 ', '') | replace('ThinkPad ', '') }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+    <div class="mw-toolbar" aria-label="Workbench controls" role="group">
+      <div id="model-tools" hidden>
+        <div id="variant-list" role="group" aria-label="Variants" hidden></div>
+        <div class="mw-modes" role="group" aria-label="View mode">
+          <button id="normal-view" type="button" aria-pressed="true">Normal</button>
+          <button id="interior-view" type="button" aria-pressed="false">Exploded</button>
+        </div>
+        <label class="mw-slider" id="lid-tool">Lid angle <input type="range" id="lid" min="0" max="140" value="105"><output id="lid-value" for="lid">105&deg;</output></label>
+        <label class="mw-slider" id="explode-tool" hidden>Explode <input type="range" id="explode" min="0" max="100" value="0"><output id="explode-value" for="explode">0%</output></label>
+        <button id="reframe" type="button" aria-label="Reset view" title="Reset view">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+        </button>
+      </div>
+      <button id="fullscreen" type="button" aria-label="Full screen" title="Full screen" aria-pressed="false" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      </button>
+      {# The machine's service page, at the selected part's section once one is picked. #}
+      <a id="service-page" href="{{ selected.url }}" aria-label="Open the {{ selected.name }} service page" title="Open the {{ selected.name }} service page">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14 2.5V7h5M9 11h7M9 14.5h7M9 18h4.5"/></svg>
+      </a>
+    </div>
+  </section>
 {% endblock %}
 {% block scripts %}
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "{{ url_for('static', filename='js/vendor/three.module.js') }}"
-      }
-    }
-  </script>
+  <script type="importmap">{"imports":{"three":"{{ url_for('static', filename='js/vendor/three.module.js') }}"}}</script>
   <script type="module" src="{{ url_for('static', filename='js/model/viewer.js') }}"></script>
 {% endblock %}

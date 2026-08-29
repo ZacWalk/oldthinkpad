@@ -15,12 +15,23 @@
   ]},
   "viewDirection": [0.46,0.59,1.28],
   "exterior": {"keys":"l40","keyProfile":"early","keyWidth":316,"keySurround":"case","palm":3.5,"point":"none","panel":[10,"mono"],"topShare":0.35,"hingeOffset":13,"lidFrontInset":1,"screenOffset":-13,"hinges":[[0,0.044],[0.956,1]],"badge":"ps2-badge",
-    "palette":{"case":"#c3c1b5","caseSoft":"#bbb9ad","rim":"#55544f","keys":"#e0ded2","keyTones":{"#aaa99f":"Esc F5 F6 F7 F8 PrtSc ScrLk Pause Backspace Tab Caps Enter Shift Ctrl Alt Ins Del Home End PgUp PgDn ↑ ← ↓ →"},"ink":"#393835","blue":"#227cb2","glass":"#3f5056"}},
+    "palette":{"case":"#e6e1d5","caseSoft":"#ded9cd","rim":"#696760","keys":"#eeebe2","keyTones":{"#c6c2b7":"Esc F5 F6 F7 F8 PrtSc ScrLk Pause Backspace Tab Caps Enter Shift Ctrl Alt Ins Del Home End PgUp PgDn ↑ ← ↓ →"},"ink":"#393835","blue":"#227cb2","glass":"#3f5056"}},
+  "interiors":[{"drawing":"/static/images/parts/tpvol1/p055-1.svg","section":"parts-listing","assemblies":{"lcd-assembly":{"index":1,"name":"Display Assembly"},"base-cover":{"index":3,"name":"Top Cover"},"bottom-cover":{"index":7,"name":"Bottom Cover"}},"tiers":[["lcd-assembly"],["keyboard-unit"],["base-cover"],["main-battery","diskette-unit"],["hard-disk"],["system-board","speaker"],["bottom-cover"]],"parts":[
+    {"id":"system-board","index":8,"name":"System board","material":"board","at":[0,3,0],"size":[310,2,256],
+     "outline":[[0,0],[0.365,0],[0.365,0.53],[0.55,0.53],[0.55,0],[1,0],[1,0.16],[0.97,0.16],[0.97,0.45],[1,0.45],[1,1],[0.27,1],[0.27,0.93],[0.16,0.93],[0.16,1],[0,1],[0,0.41],[0.05,0.41],[0.05,0.24],[0,0.24]],
+     "sockets":[[0.41,0.65,112,6],[0.79,0.65,112,6],[0.915,0.76,27,29],[0.38,0.70,36,3],[0.50,0.70,34,3],[0.20,0.66,4,33],[0.15,0.41,26,4],[0.25,0.41,26,4],[0.62,0.32,4,21],[0.62,0.40,4,21],[0.08,0.95,23,4]],
+     "section":"locations","note":"IBM's planar top view shows the deep battery cutout at the rear, two memory sockets end to end, and the empty 80387SX socket at front right. The optional coprocessor and expansion SIMMs are not assumed."},
+    {"id":"hard-disk","index":12,"name":"Hard disk drive","fru":"79F1009 (60 MB)","material":"drive","form":"hdd","at":[-98,14,-79],"size":[83,17,101]},
+    {"id":"main-battery","index":18,"name":"Rechargeable battery","material":"battery","at":[-26,14,-81],"size":[59,18,102]},
+    {"id":"diskette-unit","index":5,"name":"Diskette drive","fru":"79F0983","material":"drive","form":"diskette","at":[89,16,-48],"size":[140,18,99]},
+    {"id":"speaker","index":9,"name":"Speaker","fru":"79F0989","material":"metal","form":"speaker","cornerRadius":13,"at":[-85,7,101],"size":[26,5,26]}
+  ]}],
   "features": [
     {"id":"status","label":"Vented status console with economy and power switches","type":"ps2-status","face":"top","u":0.50,"v":0.087,"placement":"photo","section":"parts-listing","note":"The console stays on the base between the display arms, even when the lid is closed."},
     {"id":"drive-0","label":"3½-inch diskette drive with blue eject button","type":"diskette","face":"right","u":0.67,"v":0.676,"options":{"width":98,"height":15.5,"thumbCut":true},"placement":"photo"},
     {"id":"front-vents","label":"Slotted leading edge","type":"vent","face":"front","u":0.50,"v":0.25,"options":{"width":315,"height":7.8,"slots":68},"placement":"photo"},
     {"id":"right-vents","label":"Lower right ventilation slots","type":"vent","face":"right","u":0.446,"v":0.235,"options":{"width":227,"height":7.5,"slots":48},"placement":"photo"},
+    {"id":"option-blank","label":"Blank bezel for the modem / serial adapter opening","type":"door","face":"left","u":0.25,"v":0.49,"options":{"width":51,"height":12,"seam":true,"grip":false},"placement":"drawing","section":"parts-listing","note":"Item 10 on the left wall of the bottom cover; shown without an optional adapter."},
     {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.036,"v":0.35,"placement":"photo"},
     {"id":"io-bay","label":"Rear I/O bay with cover lowered","type":"ps2-rear-bay","face":"rear","u":0.271,"v":0.50,"options":{"width":130,"height":26},"placement":"photo"},
     {"id":"pointing-port","label":"External keypad / pointing device port","type":"port-round","face":"rear","u":0.134,"v":0.35,"options":{"radius":4.2},"placement":"photo"},
@@ -36,6 +47,7 @@
     {"kind":"pdf","ref":"/static/pdf/ibmps2modl40sx.pdf#page=3","note":"IBM rear connector key: power, pointing device, parallel, serial, battery, display and expansion. Shown here with the covers lowered, without an optional adapter."},
     {"kind":"pdf","ref":"/static/pdf/ibmps2modl40sx.pdf#page=4","note":"IBM specifications: approximately 325 × 272 × 53.2 mm closed and a 5° keyboard slope. The division between base and lid is fitted to the photographs."},
     {"kind":"drawing","ref":"/parts/8543#parts-listing","note":"Exploded system unit: display, separate status assembly and keyboard cover."},
+    {"kind":"pdf","ref":"/static/pdf/tpvol1.pdf#page=54","note":"System board top view: the rear battery cutout, both SIMM connectors, coprocessor socket and ribbon connectors."},
     {"kind":"web","ref":"https://thinkpad-museum.de/en/collection/ps2_l40_sx/","note":"ThinkPad Museum: L40 SX collection photographs."}
   ]
 }

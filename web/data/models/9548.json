@@ -26,6 +26,12 @@
     {"id":"mic","label":"Built-in microphone","type":"hole","face":"top","u":0.21,"v":0.10,"placement":"drawing"},
     {"id":"cards","label":"PC Card slots","type":"pcmcia-slot","face":"right","u":0.82,"v":0.49,"options":{"count":2},"placement":"drawing"}
   ],
+  "interiors":[{"variants":["770"],"drawing":"/static/images/parts/ibm-service-manual-thinkpad770series/p123-1.svg","section":"parts-list","assemblies":{"lcd-assembly":{"index":1,"name":"LCD Assembly"},"base-cover":{"index":27,"name":"Keyboard Bezel"},"keyboard-unit":{"index":3,"name":"Keyboard"},"bottom-cover":{"index":13,"name":"Base Cover"}},"tiers":[["lcd-assembly"],["base-cover"],["keyboard-unit"],["hard-disk"],["card-slots"],["battery-pack"],["system-board"],["bottom-cover"]],"parts":[
+    {"id":"hard-disk","index":26,"name":"Hard disk drive","material":"drive","form":"hdd","at":[-105,20,70],"size":[70,11,95]},
+    {"id":"battery-pack","index":20,"name":"Battery pack (lithium-ion)","material":"battery","at":[-25,12,72],"size":[90,20,78]},
+    {"id":"card-slots","index":9,"name":"PC Card slots assembly","material":"drive","form":"card-cage","slots":2,"at":[105,18,-77],"size":[86,14,70]},
+    {"id":"system-board","index":10,"name":"System board","material":"board","at":[0,5,-35],"size":[290,3,160]}
+  ]}],
   "sources":[
     {"kind":"web","ref":"https://www.macdat.net/laptops/ibm/thinkpad/770.php","note":"The 770ED family photograph shows the inset three-button group, with the shorter blue-marked scroll button below. The representative 770 retains its own 13.3-inch display and shorter case."},
     {"kind":"pdf","ref":"/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=120","note":"770-series front: cover releases outboard of the two speakers, bay latches and eject levers between them, and UltraBay II on the right. Rear video and Dolby ports require the optional adapter (p. 121); not assumed here. Some inherited parts-page illustrations depict the 760."},

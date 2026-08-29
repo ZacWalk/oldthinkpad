@@ -32,7 +32,7 @@
 import * as THREE from 'three';
 import { MAT, makeComponent, roundedRectShape, roundedSlab } from './components.js';
 import { KEY_HEIGHT, capProfile, keycaps, keyFinish } from './keycaps.js';
-import { resolveConfiguration } from './exteriors.js';
+import { resolveConfiguration, keyTooling } from './exteriors.js';
 
 const KB_ROWS = [
   { height: 0.72, widths: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5] },
@@ -455,9 +455,32 @@ function hingeRecessSpans(lid) {
 // have complementary mitres; only the upper piece can turn with the display.
 function crossSection(points, x0, x1) {
   const shape = new THREE.Shape(points.map(([y, z]) => new THREE.Vector2(y, z)));
-  const geo = new THREE.ExtrudeGeometry(shape, { depth: x1 - x0, bevelEnabled: false });
-  geo.rotateX(Math.PI / 2); geo.rotateZ(Math.PI / 2); geo.translate(x0, 0, 0);
-  return new THREE.Mesh(geo, MAT.case);
+  return sweepX(shape, x0, x1);
+}
+
+/** Extrudes a profile drawn in the (y, z) plane across X from x0 to x1. */
+function sweepX(shape, x0, x1, material = MAT.case, bevel = 0) {
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: x1 - x0 - 2 * bevel, bevelEnabled: bevel > 0,
+    bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 20 });
+  geo.rotateX(Math.PI / 2); geo.rotateZ(Math.PI / 2); geo.translate(x0 + bevel, 0, 0);
+  return new THREE.Mesh(geo, material);
+}
+
+/**
+ * The hinge end of a display, in the lid's (y, z) frame: the full thickness
+ * from `top` down to the axis at (axisY, axisZ), finished as a half-round
+ * about the axis so that it rolls on the deck as the display turns. `inset`
+ * shrinks the outline for a bevel to grow back.
+ */
+function hingeEndProfile(t, axisY, axisZ, top, inset = 0) {
+  const r = t / 2 - inset;
+  const s = new THREE.Shape();
+  s.moveTo(top - inset, axisZ - r);
+  s.lineTo(axisY, axisZ - r);
+  s.absarc(axisY, axisZ, r, Math.PI * 1.5, Math.PI / 2, true);
+  s.lineTo(top - inset, axisZ + r);
+  s.closePath();
+  return s;
 }
 
 function mitredHousing(lid, a, b, fixed) {
@@ -559,6 +582,37 @@ function steppedLidRim(lid, from, grade) {
 }
 
 /**
+ * The display's hinge end where it turns on plain knuckles. With a raised
+ * panel (`rise`), arms continuous with the sides carry it down to the axis
+ * at each knuckle, as on the 750 and 500; otherwise the whole lower edge is
+ * rounded about the axis, with a seam marking each hinge cover. Either way the
+ * end rolls on the deck instead of standing on it as a separate barrel.
+ */
+function addHingeEnds(group, lid, spans, { w, t, rise, axisZ, r, bevel }) {
+  const top = r + 1;
+  const edge = 0.6;
+  if (rise > 0) {
+    spans.forEach(([a, b]) => {
+      const left = a + b < w;
+      const inset = lid.hingeArms === 'inset';
+      const x0 = left && !inset && a < 0.2 * w ? 0 : a;
+      const x1 = !left && !inset && b > 0.8 * w ? w : b;
+      const arm = sweepX(hingeEndProfile(t, -rise, axisZ, top, edge), x0 - w / 2, x1 - w / 2, MAT.case, edge);
+      arm.name = 'hinge-arm';
+      group.add(arm);
+    });
+    return;
+  }
+  const end = sweepX(hingeEndProfile(t, 0, axisZ, top, bevel / 2), -w / 2, w / 2, MAT.case, bevel / 2);
+  end.name = 'hinge-end';
+  group.add(end);
+  const seam = hingeEndProfile(t + 0.12, 0, axisZ, top - 1.5);
+  spans.flat().filter((x) => x > r && x < w - r).forEach((x) => {
+    group.add(sweepX(seam, x - w / 2 - 0.3, x - w / 2 + 0.3, MAT.recess));
+  });
+}
+
+/**
  * The lid, built in its own frame: the hinge edge at y = 0, the back at
  * z = -t/2 and the face that meets the base at z = +t/2. A `skirt` stands
  * proud of the bezel round the top and sides, so the bezel lies `skirt.depth`
@@ -607,6 +661,7 @@ function buildLid(spec, featureNodes, slopedRim) {
   if (lid.knuckles) {
     // Knuckles turn about the hinge axis; between them the hinge edge is open.
     // A span may give its own radius as a third value.
+    const plain = [];
     lid.knuckles.spans.forEach(([a, b, radius], index) => {
       if (sideWall) { a = Math.max(a, sideWall); b = Math.min(b, w - sideWall); }
       if (lid.hinge?.mitre) {
@@ -624,16 +679,9 @@ function buildLid(spec, featureNodes, slopedRim) {
         group.add(shoe);
         return;
       }
-      const knuckle = new THREE.Mesh(new THREE.CylinderGeometry(kr, kr, b - a, 24), MAT.case);
-      knuckle.rotation.z = Math.PI / 2;
-      knuckle.position.set(-w / 2 + (a + b) / 2, -rise, axisZ);
-      group.add(knuckle);
-      if (rise) {
-        const foot = new THREE.Mesh(new THREE.BoxGeometry(b - a, rise, t * 0.9), MAT.case);
-        foot.position.set(knuckle.position.x, -rise / 2, axisZ);
-        group.add(foot);
-      }
+      plain.push([a, b]);
     });
+    if (plain.length) addHingeEnds(group, lid, plain, { w, t, rise, axisZ, r, bevel });
     if (lid.hinge?.mitre) {
       // The back skin returns over the sloping face of the fixed rail. The
       // rear windows stay exposed when shut; open, there is no slot of sky.
@@ -814,16 +862,61 @@ function buildLid(spec, featureNodes, slopedRim) {
   return mount.add(group);
 }
 
-function buildBoxPart(part) {
+function buildInternalPart(part) {
   const [w, h, d] = part.size;
-  const mesh = new THREE.Mesh(
-    roundedSlab(w, d, h, part.cornerRadius ?? 1.5, Math.min(0.8, h / 3)),
-    MAT[part.material] || MAT.caseSoft,
-  );
-  mesh.position.y = -h / 2;
   const g = new THREE.Group();
-  g.add(mesh);
-  g.position.set(part.at[0], part.at[1], part.at[2]);
+  const slab = (width, depth, height, radius, mat, x, y, z) => {
+    const mesh = new THREE.Mesh(roundedSlab(width, depth, height, radius, Math.min(0.7, height / 3)), mat);
+    mesh.position.set(x, y, z);
+    g.add(mesh);
+  };
+  const metalLid = part.form === 'hdd' || part.form === 'diskette';
+  const cage = part.form === 'card-cage';
+  const bodyHeight = cage ? 0.8 : metalLid ? h - 1 : h;
+  const geo = part.outline
+    ? extrudeOutline(part.outline.map(([u, v]) => [(u - 0.5) * w, (v - 0.5) * d]), h, 0.18)
+    : roundedSlab(w, d, bodyHeight, part.cornerRadius ?? 1.5, Math.min(0.8, bodyHeight / 3));
+  // A part without a stated finish is casework, such as a connector door.
+  const body = new THREE.Mesh(geo, metalLid ? MAT.rim : MAT[part.material] ?? MAT.case);
+  body.position.y = -h / 2;
+  g.add(body);
+  if (cage) {
+    // PC Cards slide along X. Leave the mouth open through the full depth
+    // of the cage rather than drawing slots on a solid metal block.
+    slab(w, d, 0.8, 1, MAT.drive, 0, h / 2 - 0.8, 0);
+    for (const side of [-1, 1]) slab(w, 1.4, h - 1.6, 0.4, MAT.rim, 0, -h / 2 + 0.8, side * (d / 2 - 0.7));
+    if (part.slots === 2) slab(w, d, 0.6, 1, MAT.drive, 0, -0.3, 0);
+  }
+  if (metalLid) {
+    slab(w - 1, d - 1, 1, 2, MAT.drive, 0, h / 2 - 1, 0);
+    if (part.form === 'hdd') {
+      const cover = new THREE.Mesh(new THREE.CylinderGeometry(d * 0.30, d * 0.31, 0.45, 32), MAT.drive);
+      cover.position.set(0, h / 2 + 0.2, 0);
+      g.add(cover);
+    }
+    for (const x of [-1, 1]) for (const z of [-1, 1]) {
+      const screw = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.3, 8), MAT.rim);
+      screw.position.set(x * (w / 2 - 4), h / 2 + 0.1, z * (d / 2 - 4));
+      g.add(screw);
+    }
+  }
+  if (part.form === 'speaker') {
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(Math.min(w, d) * 0.42, 0.7, 28), MAT.recess);
+    cone.position.y = h / 2;
+    g.add(cone);
+  }
+  for (const [u, v, width, depth] of part.packages ?? []) {
+    slab(width, depth, 1.2, 0.6, MAT.rim, (u - 0.5) * w, h / 2, (v - 0.5) * d);
+  }
+  for (const [u, v, width, depth] of part.sockets ?? []) {
+    const shape = roundedRectShape(width, depth, 0.7);
+    shape.holes.push(roundedRectShape(width - 2, depth - 2, 0.3));
+    const socket = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 2.3, bevelEnabled: false }), MAT.rim);
+    socket.rotation.x = -Math.PI / 2;
+    socket.position.set((u - 0.5) * w, h / 2, (v - 0.5) * d);
+    g.add(socket);
+  }
+  g.position.set(...part.at);
   return g;
 }
 
@@ -854,12 +947,16 @@ function buildBase(dim, chassis, well, buttonWell) {
   const r = chassis.cornerRadius ?? 6;
   const body = new THREE.Group();
   if (!(well.depth > 0)) {
-    body.add(new THREE.Mesh(roundedSlab(dim.w, dim.d, dim.h, r, chassis.bevel ?? 1.5), MAT.case));
+    const slab = new THREE.Mesh(roundedSlab(dim.w, dim.d, dim.h, r, chassis.bevel ?? 1.5), MAT.case);
+    slab.name = 'base-body';
+    body.add(slab);
     return { body, rear: null, front: null, floor: dim.h };
   }
   const drop = well.dropAt;
   const floor = dim.h - well.depth - (drop ? drop(D) : 0);
-  body.add(new THREE.Mesh(roundedSlab(dim.w, dim.d, floor, r, chassis.bevel ?? 1.5), MAT.case));
+  const slab = new THREE.Mesh(roundedSlab(dim.w, dim.d, floor, r, chassis.bevel ?? 1.5), MAT.case);
+  slab.name = 'base-body';
+  body.add(slab);
 
   const openLeft = well.x0 <= -W;
   const openRight = well.x1 >= W;
@@ -1045,13 +1142,105 @@ function buildPenDisplay(spec, nodes) {
   return { carrier, pivot };
 }
 
+// Keep the first layer fixed. Compute every offset from the assembled pose so
+// scrubbing the slider or switching modes can never accumulate displacement.
+function layerSpread(layers, travel) {
+  const heights = layers.map((node) => node.position.y);
+  return (fraction) => {
+    const step = travel * THREE.MathUtils.clamp(fraction, 0, 1) / (layers.length - 1);
+    layers.forEach((node, i) => { node.position.y = heights[i] + step * i; });
+  };
+}
+
+/** A case wall: the rounded outline less an inner one, from y0 up to y1. */
+function caseWall(w, d, radius, wall, y0, y1, material = MAT.case) {
+  const ring = roundedRectShape(w, d, radius);
+  ring.holes.push(roundedRectShape(w - 2 * wall, d - 2 * wall, Math.max(0.6, radius - wall)));
+  const mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(ring, { depth: y1 - y0, bevelEnabled: false }), material);
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = y0;
+  return mesh;
+}
+
+/** World-space bounds of the visible meshes under the given nodes. */
+function visibleBounds(nodes) {
+  const box = new THREE.Box3();
+  const piece = new THREE.Box3();
+  nodes.forEach((node) => node.traverseVisible((mesh) => {
+    if (!mesh.isMesh) return;
+    const shape = mesh.isInstancedMesh ? mesh : mesh.geometry;
+    if (!shape.boundingBox) shape.computeBoundingBox();
+    box.union(piece.copy(shape.boundingBox).applyMatrix4(mesh.matrixWorld));
+  }));
+  return box;
+}
+
+/**
+ * Lifts for an exploded stack listed top first, along the stack's axis. The
+ * `anchor` tier holds still; each tier above rises to clear the one below it
+ * by `gap`, and each tier listed after the anchor drops clear of the one above
+ * it, as a drawing shows a part fitted from underneath. Every tier moves at
+ * least `gap` more than its neighbour nearer the anchor. A span is a tier's
+ * extent along the axis, or null when it has nothing to show.
+ */
+function stackLifts(spans, anchor, gap) {
+  const lifts = spans.map(() => 0);
+  for (let k = anchor - 1; k >= 0; k--) {
+    const below = spans[k + 1], here = spans[k];
+    const clear = below && here ? below.max + lifts[k + 1] + gap - here.min : 0;
+    lifts[k] = Math.max(lifts[k + 1] + gap, clear);
+  }
+  for (let k = anchor + 1; k < spans.length; k++) {
+    const above = spans[k - 1], here = spans[k];
+    const clear = above && here ? above.min + lifts[k - 1] - gap - here.max : 0;
+    lifts[k] = Math.min(lifts[k - 1] - gap, clear);
+  }
+  return lifts;
+}
+
+/** A box's extent along a direction, or null for an empty box. */
+function spanAlong(box, axis) {
+  if (box.isEmpty()) return null;
+  let min = Infinity, max = -Infinity;
+  for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+    const d = x * axis.x + y * axis.y + z * axis.z;
+    min = Math.min(min, d); max = Math.max(max, d);
+  }
+  return { min, max };
+}
+
+/**
+ * Moves tiers of nodes apart along `axis` (top first, as the drawing lists
+ * them), the anchor tier holding still. Measured once, from the pose of the
+ * first call, so scrubbing can never accumulate displacement.
+ */
+function explodeStack(root, tiers, tierNodes, anchor, axis, gap) {
+  let stack = null;
+  return (fraction) => {
+    if (!stack) {
+      root.updateMatrixWorld(true);
+      const nodes = tiers.map((ids) => ids.flatMap((id) => tierNodes[id]));
+      stack = { nodes, origin: nodes.map((group) => group.map((node) => node.position.clone())),
+        lifts: stackLifts(nodes.map((group) => spanAlong(visibleBounds(group), axis)), anchor, gap) };
+    }
+    const f = THREE.MathUtils.clamp(fraction, 0, 1);
+    stack.nodes.forEach((group, k) => group.forEach((node, i) => {
+      node.position.copy(stack.origin[k][i]).addScaledVector(axis, stack.lifts[k] * f);
+    }));
+  };
+}
+
 function buildSlate(spec) {
   const { width: w, depth: d, height: h, cornerRadius: r } = spec.chassis;
   const s = spec.slate, root = new THREE.Group(), featureNodes = [];
   const bottom = new THREE.Mesh(roundedSlab(w - 1, d - 1, h * 0.50, r, 2.6), MAT.caseSoft);
   const top = new THREE.Mesh(roundedSlab(w, d, h * 0.50, r, 2.3), MAT.case);
   top.position.y = h / 2;
-  root.add(bottom, top);
+  const lower = tagFeature(new THREE.Group(), { id: 'base-cover', name: 'Lower housing' });
+  const upper = tagFeature(new THREE.Group(), { id: 'upper-cover', name: 'Upper housing' });
+  const display = tagFeature(new THREE.Group(), { id: 'display', name: 'Display assembly' });
+  root.add(lower, upper, display);
+  lower.add(bottom); upper.add(top);
   const sw = s.screen.diagonalIn * 25.4 * 0.8, sd = sw * 0.75;
   if (s.faceInset) {
     const { width, depth, z } = s.faceInset;
@@ -1060,7 +1249,7 @@ function buildSlate(spec) {
     const seam = new THREE.Mesh(new THREE.ShapeGeometry(outline), MAT.rim);
     seam.rotation.x = -Math.PI / 2;
     seam.position.set(0, h + 0.12, z);
-    root.add(seam);
+    upper.add(seam);
   }
   const frame = new THREE.Mesh(roundedSlab(sw + 6, sd + 6, 1.4, 2), MAT.rim);
   frame.position.set(s.screenX, h - 0.6, s.screenZ);
@@ -1071,17 +1260,50 @@ function buildSlate(spec) {
   const panel = new THREE.Mesh(glass, MAT.screen);
   panel.rotation.x = -Math.PI / 2;
   panel.position.set(s.screenX, h + 0.85, s.screenZ);
-  root.add(frame, panel);
+  display.add(frame, panel);
   for (const f of spec.features) {
     const item = makeComponent(f.type, f.options ?? {});
     placeOnFace(item, f.face, f.u, f.v, { w, d, h });
     if (f.turn) item.rotateZ(THREE.MathUtils.degToRad(f.turn));
-    root.add(tagFeature(item, featureMeta(spec, f)));
+    const owner = f.face === 'top' || (f.face !== 'bottom' && f.v >= 0.5) ? upper : lower;
+    owner.add(tagFeature(item, featureMeta(spec, f)));
     featureNodes.push(item);
   }
   root.position.y = -h / 2;
-  return { root, spec, featureNodes, ordered: [], disposeFinish() {},
+  const spread = layerSpread([lower, upper, display], d * 0.75);
+  return { root, spec, featureNodes, disposeFinish() {},
+    setCutaway(on, fraction = 0) { spread(on ? fraction : 0); },
     setFeaturesVisible(visible) { featureNodes.forEach((node) => { node.visible = visible; }); } };
+}
+
+/**
+ * The exploded stack's tiers, top first. A spec gives the order of its
+ * parts-list drawing; anything it leaves out takes its usual place: the
+ * display, keyboard and deck panels on top, the case above the internal
+ * parts (grouped by assembled height, highest first) and the bottom cover
+ * underneath, holding still.
+ */
+function explodeTiers(order, nodes, internalParts, deck) {
+  const present = (id) => Boolean(nodes[id]);
+  const tiers = (order ?? []).map((ids) => ids.filter(present)).filter((ids) => ids.length);
+  const listed = new Set(tiers.flat());
+  const missing = (ids) => ids.filter((id) => present(id) && !listed.has(id));
+  const inside = [];
+  internalParts.filter((p) => !listed.has(p.id))
+    .sort((a, b) => b.object.position.y - a.object.position.y)
+    .forEach((p) => {
+      const tier = inside[inside.length - 1];
+      if (tier && Math.abs(tier.y - p.object.position.y) <= 6) tier.ids.push(p.id);
+      else inside.push({ y: p.object.position.y, ids: [p.id] });
+    });
+  const head = missing(deck).map((id) => [id]);
+  const insideAt = tiers.findIndex((ids) => ids.some((id) => internalParts.some((p) => p.id === id)));
+  const body = [...tiers];
+  const caseTier = missing(['base-cover']).map((id) => [id]);
+  body.splice(insideAt < 0 ? body.length : insideAt, 0, ...caseTier);
+  const bottom = body.findIndex((ids) => ids.includes('bottom-cover'));
+  body.splice(bottom < 0 ? body.length : bottom, 0, ...inside.map((t) => t.ids));
+  return [...head, ...body, ...missing(['bottom-cover']).map((id) => [id])];
 }
 
 // Separate cased accessory resting on the desk, not an internal bay or FRU.
@@ -1100,9 +1322,125 @@ function externalFloppy({ width, depth, height, gap }) {
   return g.add(lower, upper, drive, badge, plug);
 }
 
+/**
+ * A machine made of blocks rather than a base and lid: the P70 luggable and
+ * the docks. Each block is a part. `box` gives its width, height and depth
+ * and `at` the centre of its underside; `corners` rounds chosen plan corners
+ * (rl, rr, fl, fr) and `radius` all four; a `profile` of [z, y] points is a
+ * side elevation swept across the block's width (faces still use the box);
+ * a `keyboard` block carries a key field of the named tooling. Features name
+ * the block whose faces carry them. Exploded, the blocks and the interior's
+ * parts separate along its `axis`, the direction its parts-list drawing
+ * shows as up, in the drawing's order, its `anchor` holding still.
+ */
+function buildUnit(spec) {
+  const root = new THREE.Group(), parts = [], featureNodes = [];
+  const register = (obj, meta) => {
+    obj.userData.partId = meta.id;
+    obj.userData.meta = meta;
+    parts.push({ id: meta.id, object: obj, meta });
+    return obj;
+  };
+  const blocks = new Map();
+  const finishes = [];
+  const footprint = new THREE.Box2();
+  for (const block of spec.unit.blocks) {
+    const [w, h, d] = block.box;
+    const group = new THREE.Group();
+    const material = MAT[block.material ?? 'case'];
+    if (block.keyboard) {
+      const { rows, units } = keyTooling(block.keyboard.keys);
+      const layout = keyboardLayout({ rows, units, width: block.keyboard.width, profile: block.keyboard.profile });
+      const keys = keyPlacements(layout);
+      const finish = keyFinish(layout, keys, spec.unit.palette);
+      finishes.push(finish);
+      group.add(new THREE.Mesh(roundedSlab(w, d, h, block.radius ?? 4, 1.5), material));
+      const field = buildKeyField(layout, keys, finish, null, MAT.rim);
+      field.position.set(0, h - layout.pan + 0.4, block.keyboard.forward ?? 0);
+      group.add(field);
+    } else if (block.profile) {
+      group.add(sweepX(new THREE.Shape(block.profile.map(([z, y]) => new THREE.Vector2(y, z))), -w / 2, w / 2, material));
+    } else if (block.corners) {
+      group.add(new THREE.Mesh(deckBlock(-w / 2, w / 2, -d / 2, d / 2, 0, h, block.corners), material));
+    } else {
+      group.add(new THREE.Mesh(roundedSlab(w, d, h, block.radius ?? 4, block.bevel ?? 1.5), material));
+    }
+    group.position.set(...block.at);
+    footprint.expandByPoint(new THREE.Vector2(block.at[0] - w / 2, block.at[2] - d / 2));
+    footprint.expandByPoint(new THREE.Vector2(block.at[0] + w / 2, block.at[2] + d / 2));
+    blocks.set(block.id, { group, w, h, d });
+    root.add(register(group, { id: block.id, name: block.name, fru: block.fru, callout: block.index,
+      view: block.index == null ? undefined : 'Catalog', section: block.section ?? spec.interior?.section }));
+  }
+  for (const f of spec.features ?? []) {
+    const block = blocks.get(f.block);
+    if (!block) throw new Error(`Feature ${f.id} names an unknown block`);
+    const c = makeComponent(f.type, f.options ?? {});
+    placeOnFace(c, f.face, f.u, f.v, { w: block.w, d: block.d, h: block.h });
+    if (f.turn) c.rotateZ(THREE.MathUtils.degToRad(f.turn));
+    // Out of the face, for a feature set on a raised panel.
+    if (f.lift) c.translateZ(f.lift);
+    block.group.add(tagFeature(c, featureMeta(spec, f)));
+    featureNodes.push(c);
+  }
+
+  const interior = spec.interior;
+  const internal = new THREE.Group();
+  internal.visible = false;
+  root.add(internal);
+  const internalParts = (interior?.parts ?? []).map((part) => {
+    const meta = { ...partMeta(part, { distance: 80 }), section: part.section ?? interior.section,
+      callout: part.index, view: part.index ? 'Catalog' : undefined };
+    const object = register(buildInternalPart(part), meta);
+    internal.add(object);
+    return { id: meta.id, object, meta };
+  });
+
+  // Centre the whole footprint, keyboard included, for the shadow and framing.
+  const centre = footprint.getCenter(new THREE.Vector2()), size = footprint.getSize(new THREE.Vector2());
+  const height = Math.max(...spec.unit.blocks.map((b) => b.at[1] + b.box[1]));
+  root.position.set(-centre.x, -height / 2, -centre.y);
+  spec.chassis = { ...spec.chassis, width: size.x, depth: size.y };
+
+  const tierNodes = {};
+  parts.forEach((p) => { tierNodes[p.id] = [p.object]; });
+  const listed = (interior?.tiers ?? []).map((ids) => ids.filter((id) => tierNodes[id])).filter((ids) => ids.length);
+  const missing = parts.map((p) => p.id).filter((id) => !listed.flat().includes(id)).map((id) => [id]);
+  const tiers = [...listed, ...missing];
+  const anchor = tiers.findIndex((ids) => ids.includes(interior?.anchor));
+  const axis = new THREE.Vector3(...(interior?.axis ?? [0, 1, 0]));
+  const spread = explodeStack(root, tiers, tierNodes, anchor < 0 ? tiers.length - 1 : anchor, axis,
+    Math.max(10, Math.min(size.x, size.y) * 0.09));
+  let exploded = false;
+  const colours = new Map();
+  for (const [key, color] of Object.entries(spec.unit.palette ?? {})) {
+    if (!MAT[key]?.isMaterial) continue;
+    const material = MAT[key].clone();
+    material.color.set(color);
+    colours.set(MAT[key], material);
+  }
+  if (colours.size) root.traverse((node) => {
+    if (colours.has(node.material)) node.material = colours.get(node.material);
+  });
+  return {
+    root, spec, parts, internalParts, featureNodes, dimensions: { w: size.x, d: size.y, h: height },
+    setCutaway(on, fraction = 0) {
+      internal.visible = on;
+      if (on || exploded) spread(on ? fraction : 0);
+      exploded = on;
+    },
+    disposeFinish() {
+      finishes.forEach((finish) => { finish.map.dispose(); finish.dispose(); });
+      colours.forEach((material) => material.dispose());
+    },
+    setFeaturesVisible(visible) { featureNodes.forEach((node) => { node.visible = visible; }); },
+  };
+}
+
 export function buildMachine(source, configuration) {
   const spec = resolveConfiguration(source, configuration);
   if (spec.slate) return buildSlate(spec);
+  if (spec.unit) return buildUnit(spec);
   const root = new THREE.Group();
   const chassis = spec.chassis;
   const dim = { w: chassis.width, d: chassis.depth, h: chassis.height };
@@ -1111,7 +1449,6 @@ export function buildMachine(source, configuration) {
   const register = (obj, meta) => {
     obj.userData.partId = meta.id;
     obj.userData.meta = meta;
-    obj.userData.homePosition = obj.position.clone();
     parts.push({ id: meta.id, object: obj, meta });
     return obj;
   };
@@ -1278,9 +1615,34 @@ export function buildMachine(source, configuration) {
   }
 
   // --- internal FRUs ------------------------------------------------------
-  (spec.parts ?? []).forEach((part) => {
-    base.add(register(buildBoxPart(part), partMeta(part, { distance: 80 })));
+  const layoutParts = spec.interior?.parts ?? spec.parts ?? [];
+  const internal = new THREE.Group();
+  root.add(internal);
+  internal.visible = !spec.interior?.parts;
+  const internalParts = layoutParts.map((part) => {
+    const meta = { ...partMeta(part, { distance: 80 }), section: part.section ?? spec.interior?.section,
+      callout: part.index, view: part.index ? 'Catalog' : undefined };
+    const object = register(buildInternalPart(part), meta);
+    internal.add(object);
+    return { id: meta.id, object, meta };
   });
+  // The intact base is solid. Exploded, it opens at a parting line into the
+  // bottom cover, which keeps each FRU in its assembled place, and the upper
+  // case, whose walls replace the solid body under the deck.
+  let tub = null, walls = null;
+  const solid = shell.getObjectByName('base-body');
+  if (internalParts.length && solid) {
+    const radius = chassis.cornerRadius ?? 6;
+    const parting = Math.max(3, Math.min(dim.h * 0.4, floor - 1));
+    tub = new THREE.Group();
+    tub.add(new THREE.Mesh(roundedSlab(dim.w, dim.d, 1.2, radius), MAT.caseSoft));
+    tub.add(caseWall(dim.w, dim.d, radius, 1.6, 1.2, parting));
+    tub.visible = false;
+    root.add(register(tub, { id: 'bottom-cover', name: 'Bottom cover' }));
+    walls = caseWall(dim.w, dim.d, radius, 1.6, parting, floor);
+    walls.visible = false;
+    shell.add(walls);
+  }
 
   // --- features -----------------------------------------------------------
   const chassisFeatures = new THREE.Group();
@@ -1363,15 +1725,57 @@ export function buildMachine(source, configuration) {
   root.position.set(0, -dim.h / 2, 0);
 
   if (spec.exteriorOnly) parts.forEach((p) => { delete p.meta.order; });
-  const ordered = spec.exteriorOnly ? [] : parts
-    .filter((p) => !p.meta.fixed)
-    .sort((a, b) => (a.meta.order ?? 0) - (b.meta.order ?? 0));
+
+  // --- exploded view ----------------------------------------------------------
+  // Tiers stack top first, in the order of the machine page's parts-list
+  // drawing (`interior.tiers`), each lifted to clear the one below. Move the
+  // hinge pivot, not the rotating lid. Where no internal layout is documented,
+  // the case, keyboard and display separate.
+  const roleId = (node) => node && parts.find((p) => p.object === node)?.id;
+  const deckIds = [roleId(lid), roleId(kbUnit), roleId(rearDeck), palmInUnit ? null : roleId(palmNode)];
+  const tierNodes = { 'base-cover': [shell, chassisFeatures] };
+  [[hingePivot], [kbUnit], [rearDeck], [palmNode]].forEach((nodes, i) => {
+    if (deckIds[i]) tierNodes[deckIds[i]] = nodes;
+  });
+  if (tub) tierNodes['bottom-cover'] = [tub];
+  internalParts.forEach((p) => { tierNodes[p.id] = [p.object]; });
+  const tiers = explodeTiers(spec.interior?.tiers, tierNodes, internalParts, deckIds.filter(Boolean));
+  // In the exploded view the case above the bottom cover is the upper case.
+  const assemblies = { ...(tub ? { 'base-cover': { name: 'Upper case' } } : {}), ...spec.interior?.assemblies };
+  // The bottom cover, or the solid case without one, holds still.
+  const fixed = tiers.findIndex((ids) => ids.includes(tub ? 'bottom-cover' : 'base-cover'));
+  const spread = explodeStack(root, tiers, tierNodes, fixed < 0 ? tiers.length - 1 : fixed,
+    new THREE.Vector3(0, 1, 0), Math.max(10, dim.d * 0.09));
+  let exploded = false;
+  let lidBeforeExplode = null;
+  const savedMeta = new Map();
+
+  function showExploded(on) {
+    if (tub) {
+      solid.visible = !on;
+      walls.visible = on;
+      tub.visible = on;
+      internal.visible = on || !spec.interior?.parts;
+    }
+    for (const [id, meta] of Object.entries(assemblies)) {
+      const node = parts.find((p) => p.id === id)?.object;
+      if (!node) continue;
+      if (on && !savedMeta.has(node)) {
+        savedMeta.set(node, node.userData.meta);
+        node.userData.meta = { ...node.userData.meta, name: meta.name ?? node.userData.meta.name,
+          fru: meta.fru, callout: meta.index, view: meta.index == null ? undefined : 'Catalog',
+          section: meta.index == null ? node.userData.meta.section : spec.interior?.section };
+      } else if (!on && savedMeta.has(node)) {
+        node.userData.meta = savedMeta.get(node);
+        savedMeta.delete(node);
+      }
+    }
+  }
 
   // The hinge's travel; a spec can stop the lid short of the slider's 140.
   const maxLidAngle = lidSpec.maxAngle ?? 140;
   const clampLid = (deg) => Math.min(Math.max(deg, 0), maxLidAngle);
   let lidAngle = clampLid(lidSpec.defaultAngle ?? 105);
-  let explode = 0;
 
   function applyLid() {
     hingePivot.rotation.x = THREE.MathUtils.degToRad(90 - lidAngle);
@@ -1390,23 +1794,7 @@ export function buildMachine(source, configuration) {
     }
   }
 
-  function applyExplode() {
-    const n = ordered.length || 1;
-    ordered.forEach((p, i) => {
-      const local = Math.min(1, Math.max(0, explode * n - i));
-      const e = p.meta.explode ?? [0, 1, 0];
-      const dist = (p.meta.distance ?? 80) * smoothstep(local);
-      const home = p.object.userData.homePosition;
-      p.object.position.set(
-        home.x + e[0] * dist,
-        home.y + e[1] * dist,
-        home.z + e[2] * dist,
-      );
-    });
-  }
-
   applyLid();
-  applyExplode();
 
   const colours = new Map();
   for (const [key, color] of Object.entries(palette ?? {})) {
@@ -1422,7 +1810,23 @@ export function buildMachine(source, configuration) {
     root,
     spec,
     parts,
-    ordered,
+    internalParts,
+    setCutaway(on, fraction = 0) {
+      if (on && lidBeforeExplode == null) {
+        lidBeforeExplode = lidAngle;
+        if (penDisplay) penDisplay.pivot.rotation.x = 0;
+        lidAngle = 0; applyLid();
+        showExploded(true);
+        exploded = true;
+      } else if (!on && lidBeforeExplode != null) {
+        spread(0);
+        showExploded(false);
+        lidAngle = lidBeforeExplode; lidBeforeExplode = null; applyLid();
+        exploded = false;
+        return;
+      }
+      if (exploded) spread(on ? fraction : 0);
+    },
     featureNodes,
     dimensions: dim,
     maxLidAngle,
@@ -1441,11 +1845,6 @@ export function buildMachine(source, configuration) {
       lidAngle = clampLid(deg); applyLid();
     },
     getLidAngle() { return lidAngle; },
-    setExplode(t) { explode = t; applyExplode(); },
-    setPartVisible(id, visible) {
-      const p = parts.find((x) => x.id === id);
-      if (p) p.object.visible = visible;
-    },
     setFeaturesVisible(visible) {
       featureNodes.forEach((node) => { node.visible = visible; });
     },

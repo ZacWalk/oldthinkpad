@@ -1,0 +1,37 @@
+{
+  "mt":"3550","model":"ThinkPad Expansion Unit","units":"mm","page":"/parts/3550",
+  "configurations":[{"id":"expansion-unit","label":"ThinkPad Expansion Unit"}],
+  "confidence":{"chassis":"estimated-from-drawings","featurePlacement":"service-drawings"},
+  "chassis":{"width":380,"depth":360,"height":104},
+  "viewDirection":[0.62,0.55,1],
+  "unit":{
+    "blocks":[
+      {"id":"base-frame","index":7,"name":"Base Frame","box":[376,8,356],"at":[0,0,0],"radius":5,"bevel":1,"material":"caseSoft"},
+      {"id":"main-cover","index":2,"name":"Main Cover","box":[380,104,360],"at":[0,0,0],
+       "profile":[[180,8],[180,72],[176,76],[-36,76],[-40,80],[-40,100],[-44,104],[-176,104],[-180,100],[-180,8]]},
+      {"id":"docking-frame","index":4,"name":"Docking Frame","box":[300,6,200],"at":[0,76,66],"radius":3,"bevel":0.8,"material":"caseSoft"}
+    ]
+  },
+  "features":[
+    {"id":"upper-bay","label":"Upper 3.5-inch bay","type":"bay","block":"main-cover","face":"front","u":0.22,"v":0.5,"options":{"width":102,"height":26},"placement":"drawing"},
+    {"id":"lower-bay","label":"Lower 3.5-inch bay","type":"bay","block":"main-cover","face":"front","u":0.22,"v":0.24,"options":{"width":102,"height":26},"placement":"drawing"},
+    {"id":"indicators","label":"LED indicators","type":"led-panel","block":"main-cover","face":"front","u":0.6,"v":0.55,"options":{"width":30,"height":8,"count":3},"placement":"drawing"},
+    {"id":"keylock","label":"Key lock","type":"keyhole","block":"main-cover","face":"front","u":0.78,"v":0.5,"options":{"width":9,"height":4},"placement":"drawing"},
+    {"id":"power","label":"Power switch","type":"switch","block":"main-cover","face":"front","u":0.88,"v":0.5,"options":{"width":12,"height":8},"placement":"drawing"},
+    {"id":"power-inlet","label":"Power inlet","type":"jack-power","block":"main-cover","face":"rear","u":0.1,"v":0.4,"placement":"drawing"},
+    {"id":"rear-vents","label":"Power supply vents","type":"vent","block":"main-cover","face":"rear","u":0.22,"v":0.7,"options":{"width":60,"height":20,"slots":8},"placement":"drawing"},
+    {"id":"parallel","label":"Parallel connector","type":"port-parallel","block":"main-cover","face":"rear","u":0.42,"v":0.5,"placement":"drawing"},
+    {"id":"serial","label":"Serial connector","type":"port-serial","block":"main-cover","face":"rear","u":0.57,"v":0.5,"placement":"drawing"},
+    {"id":"video","label":"External display connector","type":"port-video","block":"main-cover","face":"rear","u":0.68,"v":0.5,"placement":"drawing"},
+    {"id":"keyboard-mouse","label":"Keyboard and mouse connectors","type":"port-round","block":"main-cover","face":"rear","u":0.8,"v":0.5,"placement":"drawing"}
+  ],
+  "interiors":[{"drawing":"/static/images/parts/tpvol1/p349-1.svg","section":"parts-listing","anchor":"base-frame",
+    "tiers":[["main-cover"],["docking-frame"],["system-board"],["power-supply"],["base-frame"]],"parts":[
+    {"id":"system-board","index":3,"name":"System board","material":"board","at":[20,14,-10],"size":[320,3,300]},
+    {"id":"power-supply","index":5,"name":"Power supply","material":"drive","at":[-110,55,-110],"size":[130,70,120]}
+  ]}],
+  "sources":[
+    {"kind":"drawing","ref":"/parts/3550#parts-listing","note":"Exploded Expansion Unit: main cover with its tray, system board, docking frame, power supply and base frame. No dimensions are given; the case is scaled so that a ThinkPad 700 fits the docking frame, and internal positions are illustrative."},
+    {"kind":"pdf","ref":"/static/pdf/tpvol1.pdf#page=327","note":"HMM Volume 1, Expansion Unit chapter."}
+  ]
+}

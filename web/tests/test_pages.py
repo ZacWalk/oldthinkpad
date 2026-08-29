@@ -1,28 +1,26 @@
 """Rendered-page regression checks. Run from the repository root with unittest."""
 
 from collections import Counter
+import csv
 from datetime import date
 import json
 from pathlib import Path
 import re
-from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup, Doctype
 import yaml
 
-from tools.reconcile_parts import intro, restructure, specs
-from tools.reconcile_parts.verify import check_file
-from web.main import (LIBRARY_CATEGORIES, LIBRARY_DOCS_PATH, MACHINES, PDF_DIR, app,
+from tools.partsgen.sources import SOURCES
+from web.main import (FRU_INDEX_PATH, LIBRARY_CATEGORIES, LIBRARY_DOCS_PATH, MACHINES, MACHINES_BY_MT, PDF_DIR, app,
                       format_file_size, keep_units_together, load_library_documents, load_model_spec)
 
 
 WEB_DIR = Path(app.root_path)
 PARTS_DIR = WEB_DIR / "templates" / "parts"
-PUBLIC_ROUTES = ("/", "/about", "/library", "/models")
+PUBLIC_ROUTES = ("/", "/about", "/library", "/fru", "/error-codes", "/models")
 ERROR_ROUTES = ("/missing-page", "/parts/not-a-machine", "/parts/0000")
 
 
@@ -41,7 +39,7 @@ class SitePageTests(unittest.TestCase):
         }
 
     def test_every_template_is_covered(self) -> None:
-        expected = {"base.html", "index.html", "about.html", "library.html",
+        expected = {"base.html", "index.html", "about.html", "library.html", "fru.html", "error_codes.html",
                     "models.html", "404.html", "_site_cards.html", "_site_menu.html", "_model_image.html", "_parts_model.html"}
         expected.update(f"parts/{path.name}" for path in self.parts)
         actual = {
@@ -76,6 +74,8 @@ class SitePageTests(unittest.TestCase):
         expected = {
             "/": "Vintage IBM ThinkPad Manuals & Service References | OldThinkPad",
             "/library": "IBM ThinkPad Manuals & Document Library | OldThinkPad",
+            "/fru": "IBM ThinkPad FRU Part Number Lookup | OldThinkPad",
+            "/error-codes": "IBM ThinkPad Numeric Error Code Lookup | OldThinkPad",
             "/models": "Experimental ThinkPad 3D Models | OldThinkPad",
             "/about": "About the Vintage ThinkPad Archive | OldThinkPad",
         }
@@ -191,26 +191,41 @@ class SitePageTests(unittest.TestCase):
                 heading = self.pages[machine.url].find("h1").get_text(" ", strip=True)
                 self.assertEqual(" ".join(heading.split()), machine.name)
                 self.assertEqual(cards[machine.url], machine.name)
-                self.assertRegex(machine.years, r"^(199\d)(–\d\d)?$")
+                if machine.years:
+                    self.assertRegex(machine.years, r"^(19[89]\d)(–\d\d)?$")
 
     def test_card_and_parts_header_show_the_named_workbench_model(self) -> None:
-        cards = {card.select_one(".machine-card-link")["href"]: card for card in self.pages["/"].select(".machine-card")}
+        cards = {card.select_one(".machine-card-link")["href"]: card
+                 for card in self.pages["/"].select(".machine-card")}
         for machine in MACHINES:
             with self.subTest(mt=machine.mt):
+                card = cards[machine.url]
+                page = self.pages[machine.url]
+                if load_model_spec(machine.mt) is None:
+                    self.assertIsNone(card.find("img"))
+                    self.assertIsNone(page.select_one(".mt-header figure.mt-model"))
+                    continue
+
                 label = load_model_spec(machine.mt)["configurations"][0]["label"]
-                card = cards[machine.url].select_one("figure")
-                header = self.pages[machine.url].select_one(".mt-header figure.mt-model")
-                self.assertEqual(" ".join(card.figcaption.stripped_strings).replace("\u00a0", " "), label)
+                card_figure = card.select_one("figure")
+                header = page.select_one(".mt-header figure.mt-model")
+                self.assertIsNotNone(card_figure)
+                self.assertEqual(" ".join(card_figure.figcaption.stripped_strings).replace("\u00a0", " "), label)
                 self.assertIn(label, header.figcaption.get_text(" ", strip=True))
                 self.assertIn("3D reconstruction", header.figcaption.get_text())
+                self.assertIn("sr-only", header.figcaption["class"])
                 self.assertEqual(header.select_one(".mt-turntable")["data-mt"], machine.mt)
-                self.assertIsNotNone(header.select_one(".mt-orbit-tools[hidden]"))
+                # The icon row sits in the 3D panel; its buttons wait for the live model.
+                tools = header.select_one(".mt-turntable > .mt-orbit-tools")
+                self.assertIsNotNone(tools)
+                self.assertFalse(tools.has_attr("hidden"))
+                self.assertTrue(all(button.has_attr("hidden") for button in tools.select("button")))
                 self.assertEqual(bool(header.select_one('[data-view="fold"]')), machine.mt == "2630")
-                self.assertIsNone(self.pages[machine.url].select_one(".mt-header img:not(.model-render)"))
-                self.assertIsNotNone(self.pages[machine.url].select_one('script[type="module"][src$="/inline.js"]'))
+                self.assertIsNone(page.select_one(".mt-header img:not(.model-render)"))
+                self.assertIsNotNone(page.select_one('script[type="module"][src$="/inline.js"]'))
                 link = urlsplit(header.a["href"])
                 self.assertEqual((link.path, parse_qs(link.query)), ("/models", {"mt": [machine.mt]}))
-                for figure in (card, header):
+                for figure in (card_figure, header):
                     image = figure.img
                     prefix = f"/static/images/models/{machine.mt}-"
                     self.assertEqual(image["src"], f"{prefix}360.webp")
@@ -223,7 +238,13 @@ class SitePageTests(unittest.TestCase):
 
     def test_brand_art_links_to_the_butterfly_and_keeps_real_alpha(self) -> None:
         hero = self.pages["/"].select_one(".home-hero-art")
-        self.assertEqual(hero["href"].rstrip("/"), "/parts/2630")
+        self.assertEqual(hero.select_one(".mt-turntable")["data-mt"], "2630")
+        self.assertIsNotNone(hero.select_one('.mt-orbit-tools[hidden] button[data-view="fold"]'))
+        self.assertIsNotNone(hero.select_one("figcaption.sr-only .mt-orbit-hint"))
+        self.assertFalse(hero.select("figcaption a"))
+        self.assertEqual({b["aria-label"] for b in hero.select("button")},
+                         {"Rotate left", "Rotate right", "Fold keyboard", "Reset view"})
+        self.assertIsNotNone(self.pages["/"].select_one('script[type="module"][src$="/inline.js"]'))
         for item in hero.img["srcset"].split(","):
             url, width = item.split()
             data = (WEB_DIR / url.lstrip("/")).read_bytes()
@@ -236,11 +257,25 @@ class SitePageTests(unittest.TestCase):
                           ("?mt=0000", "2630")):
             with self.subTest(query=query):
                 page = BeautifulSoup(self.client.get(f"/models{query}").data, "html.parser")
-                self.assertEqual(page.select_one("#machine option[selected]")["value"], mt)
+                rail = page.select_one('#machine-rail')
+                links = rail.select('a[data-mt]')
+                self.assertCountEqual([link['data-mt'] for link in links],
+                                      [m.mt for m in MACHINES if load_model_spec(m.mt)])
+                self.assertEqual([a['data-mt'] for a in rail.select('[aria-current]')], [mt])
+                for link in links:
+                    self.assertEqual(link['href'], f"/models?mt={link['data-mt']}")
+                    self.assertIn(f"/{link['data-mt']}-360.webp", link.img['src'])
+                self.assertIsNone(page.select_one('#workbench select'))
                 poster = page.select_one("#viewer-placeholder")
                 self.assertTrue(poster.img["src"].endswith(f"/{mt}-360.webp"))
                 self.assertIn(load_model_spec(mt)["configurations"][0]["label"], poster.get_text(" ", strip=True))
                 self.assertEqual(poster.a["href"], f"/parts/{mt}")
+                # The toolbar always links back to the machine's service page.
+                service = page.select_one("#workbench .mw-toolbar a#service-page")
+                self.assertEqual(service["href"], f"/parts/{mt}")
+                self.assertIn(MACHINES_BY_MT[mt].name, service["aria-label"])
+                self.assertEqual({link["data-page"] for link in links},
+                                 {f"/parts/{link['data-mt']}" for link in links})
 
     def test_main_page_images_reserve_their_space(self) -> None:
         for route in (*PUBLIC_ROUTES, ERROR_ROUTES[0]):
@@ -292,7 +327,7 @@ class SitePageTests(unittest.TestCase):
         root = ElementTree.fromstring(response.data)
         paths = [urlsplit(loc.text).path for loc in root.findall("s:url/s:loc", namespace)]
         self.assertEqual([path for path, count in Counter(paths).items() if count > 1], [])
-        expected = {*PUBLIC_ROUTES, *(f"/parts/{path.stem}" for path in self.parts),
+        expected = {*self.routes,
                     *(document["url"] for document in load_library_documents())}
         self.assertEqual(set(paths), expected)
         for lastmod in root.findall("s:url/s:lastmod", namespace):
@@ -358,34 +393,237 @@ class SitePageTests(unittest.TestCase):
             route = f"/parts/{path.stem}"
             page = self.pages[route]
             with self.subTest(route=route):
-                self.assertEqual(check_file(path), [])
                 self.assertIsNotNone(page.select_one(".breadcrumbs"))
-                self.assertIsNotNone(page.select_one(".mt-reference-note"))
-                self.assertIsNotNone(page.select_one(".mt-toc-nav"))
-                self.assertIsNotNone(page.select_one(".mt-toc-side details:not([open]) > summary"))
-                self.assertIsNotNone(page.select_one(".mt-toc-side details > .mt-toc-nav"))
                 self.assertIsNotNone(page.select_one('details[data-site-menu]:not([open]) > summary'))
-                self.assertEqual(page.select_one(".mt-toc-heading").name, "h2")
-                self.assertEqual(page.select_one(".mt-triage-heading").name, "h2")
-                self.assertFalse(page.select_one(".mt-toc-nav").has_attr("hidden"))
-                self.assertIsNotNone(page.select_one('script[src$="/reference.js"][defer]'))
-                articles = page.select("article.doc-section[id]")
-                links = page.select('.mt-toc-nav a[href^="#"]')
-                self.assertCountEqual([link["href"][1:] for link in links],
-                                      [article["id"] for article in articles])
+                has_manual = page.select_one(".doc-manual") is not None
+                # Start here's section search replaces a contents list; it waits for JavaScript.
+                self.assertIsNone(page.select_one(".mt-toc-side, .mt-layout"))
+                search = page.select_one("#start-here .mt-find")
+                self.assertEqual(search is not None, has_manual)
+                if has_manual:
+                    self.assertTrue(search.has_attr("hidden"))
+                    self.assertIs(search.parent, page.select_one("#start-here"))
+                    self.assertIsNone(search.find_next_sibling())
+                    box = search.select_one('input[role="combobox"]')
+                    results = page.find(id=box["aria-controls"])
+                    self.assertEqual(results.get("role"), "listbox")
+                    self.assertTrue(results.has_attr("hidden"))
+                    self.assertIsNone(page.select_one("#start-here h2, #start-here h3"))
+                self.assertIsNotNone(page.select_one('script[src*="/reference.js"][defer]'))
+                for link in page.select('#start-here a[href^="#"]'):
+                    target_id = unquote(link["href"][1:])
+                    self.assertIsNotNone(page.find(id=target_id),
+                                         f"{route}: broken Start here link {link['href']}")
                 for table in page.select(".page-body table"):
                     self.assertIsNotNone(table.find_parent(class_="table-scroll"),
                                          f"{route}: table without a scroll container")
 
     def test_canonical_urls_for_reference_aliases(self) -> None:
-        for path in self.parts:
-            route = f"/parts/{path.stem}"
+        for route in (f"/parts/{p.stem}" for p in self.parts):
             with self.subTest(route=route):
                 response = self.client.get(route + "/")
                 self.assertEqual(response.status_code, 200)
                 page = BeautifulSoup(response.data, "html.parser")
                 canonical = page.find("link", rel="canonical")["href"]
                 self.assertEqual(urlsplit(canonical).path, route)
+
+    def test_reference_structured_data_repeats_what_the_page_shows(self) -> None:
+        for machine in MACHINES:
+            page = self.pages[machine.url]
+            with self.subTest(mt=machine.mt):
+                scripts = page.select('script[type="application/ld+json"]')
+                self.assertEqual(len(scripts), 1)
+                nodes = {node["@type"]: node for node in json.loads(scripts[0].string)["@graph"]}
+                article = nodes["TechArticle"]
+                self.assertEqual(f'{article["headline"]} – OldThinkPad', page.title.get_text(strip=True))
+                self.assertEqual(article["description"],
+                                 page.find("meta", attrs={"name": "description"})["content"])
+                self.assertEqual(article["about"]["name"], machine.name)
+                self.assertEqual(article["author"]["@id"], "https://zacwalk.com/#zac")
+                self.assertTrue((WEB_DIR / urlsplit(article["image"]).path.lstrip("/")).is_file())
+                self.assertEqual([item["name"] for item in nodes["BreadcrumbList"]["itemListElement"]],
+                                 [" ".join(item.get_text(" ", strip=True).split())
+                                  for item in page.select(".breadcrumbs li")])
+                # The manuals cited are the ones the page is built from and links to.
+                linked = {urlsplit(link["href"]).path for link in page.select('#documents a[href^="/static/pdf/"]')}
+                manuals = article.get("isBasedOn", [])
+                self.assertEqual(bool(manuals), page.select_one(".doc-manual") is not None)
+                for manual in manuals:
+                    self.assertIn(urlsplit(manual["url"]).path, linked)
+
+    def test_part_notices_keep_the_english_warnings_without_translations(self) -> None:
+        for path in self.parts:
+            with self.subTest(machine=path.stem):
+                page = self.pages[f"/parts/{path.stem}"]
+                self.assertFalse(page.select(".mt-doc [lang]:not([lang|=en])"))
+
+    def test_parts_pdf_links_reference_existing_document_pages(self) -> None:
+        documents = json.loads(Path(LIBRARY_DOCS_PATH).read_text(encoding="utf-8"))["documents"]
+        page_counts = {document["filename"]: document["pages"] for document in documents}
+        for path in self.parts:
+            route = f"/parts/{path.stem}"
+            page = self.pages[route]
+            for link in page.select('a[href^="/static/pdf/"]'):
+                url = urlsplit(link["href"])
+                if not url.fragment.startswith("page="):
+                    continue
+                with self.subTest(route=route, href=link["href"]):
+                    match = re.fullmatch(r"page=(\d+)", url.fragment)
+                    self.assertIsNotNone(match, "PDF page fragments must be page=N")
+                    filename = Path(unquote(url.path)).name
+                    self.assertEqual(url.path, f"/static/pdf/{filename}")
+                    self.assertIn(filename, page_counts)
+                    self.assertTrue((Path(PDF_DIR) / filename).is_file())
+                    page_number = int(match.group(1))
+                    self.assertGreaterEqual(page_number, 1)
+                    self.assertLessEqual(page_number, page_counts[filename])
+
+    def test_added_volume_one_machines_link_to_their_chapter(self) -> None:
+        chapters = {"2614": 59, "8573": 157, "2618": 217,
+                    "3550": 327, "3545": 351, "3546": 401}
+        for mt, page_number in chapters.items():
+            with self.subTest(machine=mt):
+                page = self.pages[f"/parts/{mt}"]
+                self.assertIsNotNone(page.select_one(
+                    f'#documents a[href="/static/pdf/tpvol1.pdf#page={page_number}"]'
+                ))
+
+    def test_generated_part_drawings_and_figure_legends_are_valid(self) -> None:
+        art_dir = WEB_DIR / "static" / "images" / "parts"
+        assets = sorted(art_dir.rglob("*.svg"))
+        self.assertTrue(assets, "Generated parts drawings must not be empty.")
+        for asset in assets:
+            with self.subTest(svg=asset.relative_to(art_dir).as_posix()):
+                root = ElementTree.parse(asset).getroot()
+                self.assertTrue(root.findall(".//{*}path") or root.findall(".//{*}text"), asset.name)
+                self.assertFalse(root.findall(".//{*}image"), asset.name)
+
+        for path in self.parts:
+            route = f"/parts/{path.stem}"
+            page = self.pages[route]
+            for image in page.select("figure.hmm-figure img"):
+                with self.subTest(route=route, src=image.get("src")):
+                    src = image.get("src", "")
+                    self.assertRegex(src, r"^/static/images/parts/.+\.svg$")
+                    self.assertTrue((WEB_DIR / src.lstrip("/")).is_file())
+                    self.assertTrue(image.get("width", "").strip())
+                    self.assertTrue(image.get("height", "").strip())
+                    self.assertTrue(image.get("alt", "").strip())
+                    link = image.find_parent("a")
+                    self.assertIsNotNone(link)
+                    self.assertEqual(link["href"], src)
+            for group in page.select("div.figure-legend"):
+                with self.subTest(route=route, group_id=group.get("id")):
+                    self.assertEqual(len(group.select("figure.hmm-figure")), 1)
+                    self.assertEqual(len(group.select("ol.callout-legend")), 1)
+
+    def test_overview_blocks_lead_the_page_at_full_width(self) -> None:
+        for path in self.parts:
+            page = self.pages[f"/parts/{path.stem}"]
+            with self.subTest(mt=path.stem):
+                header = page.select_one(".mt-header")
+                if load_model_spec(path.stem) is None:
+                    self.assertIsNone(page.select_one("figure.mt-model"))
+                else:
+                    model = header.select_one(":scope > figure.mt-model")
+                    self.assertIsNotNone(model)
+                    self.assertIsNotNone(model.select_one("a[href^='/models?mt=']"))
+                triage = page.select_one("#start-here")
+                if triage is not None:
+                    self.assertIs(triage.parent, header)
+                # Specifications and source documents follow the header at full width, then the manual.
+                following = [block.get("id") or " ".join(block["class"]) for block in header.find_next_siblings()]
+                expected = [anchor for anchor in ("specifications", "documents") if page.find(id=anchor)]
+                if page.select_one(".doc-manual"):
+                    expected.append("mt-doc")
+                self.assertEqual(following, expected)
+
+    def test_psref_sheets_open_from_compact_links(self) -> None:
+        for path in self.parts:
+            page = self.pages[f"/parts/{path.stem}"]
+            sheets = page.select("#documents a[data-sheet]")
+            with self.subTest(mt=path.stem):
+                self.assertEqual(bool(sheets), bool(SOURCES[path.stem].psref))
+                self.assertIsNone(page.select_one("#specifications details.psref-sheet"))
+                for link in sheets:
+                    # The link opens the sheet itself; reference.js shows it in its popover instead.
+                    popover = page.find(id=link["data-sheet"])
+                    self.assertTrue(popover.has_attr("popover"))
+                    self.assertEqual(popover.img["src"], link["href"])
+                    close = popover.select_one(f'button[popovertarget="{link["data-sheet"]}"]')
+                    self.assertEqual(close.get("popovertargetaction"), "hide")
+                    self.assertIsNotNone(popover.select_one('a[href^="/static/pdf/"]'))
+
+    def test_no_page_or_model_data_names_macdat(self) -> None:
+        # The specification survey is a build input only; the site never names it.
+        served = {route: response.get_data(as_text=True) for route, response in self.responses.items()}
+        for machine in MACHINES:
+            if load_model_spec(machine.mt):
+                route = f"/api/models/{machine.mt}.json"
+                served[route] = self.client.get(route).get_data(as_text=True)
+        for route, body in served.items():
+            with self.subTest(route=route):
+                self.assertNotIn("macdat", body.lower())
+
+    def test_fru_search_links_exact_and_shared_part_occurrences(self) -> None:
+        first = self.pages["/parts/8543"].select_one('a.fru[href="/fru?q=95F4878"]')
+        self.assertIsNotNone(first)
+        self.assertEqual(first.get_text(strip=True), "95F4878")
+
+        with Path(FRU_INDEX_PATH).open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        by_number = {}
+        for row in rows:
+            by_number.setdefault(row["number"], []).append(row)
+        unique_number = next(
+            number for number, matches in by_number.items()
+            if len({(row["machine"], row["section"]) for row in matches}) == 1
+        )
+        shared_number = next(
+            number for number, matches in by_number.items()
+            if len({row["machine"] for row in matches}) == 2
+            and len({(row["machine"], row["section"]) for row in matches}) == 2
+        )
+        unique_rows = by_number[unique_number]
+        shared_rows = by_number[shared_number]
+        self.assertEqual(len({(row["machine"], row["section"]) for row in unique_rows}), 1)
+        self.assertEqual(len({row["machine"] for row in shared_rows}), 2)
+        self.assertEqual(len({(row["machine"], row["section"]) for row in shared_rows}), 2)
+
+        def search(query):
+            response = self.client.get("/fru", query_string={"q": query})
+            self.assertEqual(response.status_code, 200)
+            result = BeautifulSoup(response.data, "html.parser")
+            return {link["href"] for link in result.select("section.doc-section a[href^='/parts/']")}
+
+        unique_query = f"{unique_number[:3].lower()}-{unique_number[3:].lower()}"
+        cases = (
+            (unique_query, {f'/parts/{row["machine"]}#{row["section"]}' for row in unique_rows}),
+            (shared_number, {f'/parts/{row["machine"]}#{row["section"]}' for row in shared_rows}),
+        )
+        for query, targets in cases:
+            with self.subTest(query=query):
+                self.assertEqual(search(query), targets)
+
+        no_result_query = "N33 standby battery"
+        if search(no_result_query):
+            no_result_query = "zz-no-such-fru-2026"
+        with self.subTest(query=no_result_query):
+            self.assertEqual(search(no_result_query), set())
+
+        self.assertEqual(len(self.pages["/fru"].select("section.doc-section")), 50)
+        self.assertIsNotNone(self.pages["/fru"].select_one('a[href*="page=2"]'))
+
+    def test_fru_csv_references_live_parts_and_numbers(self) -> None:
+        with Path(FRU_INDEX_PATH).open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        for row in rows:
+            with self.subTest(number=row["number"], machine=row["machine"], section=row["section"]):
+                page = self.pages[f'/parts/{row["machine"]}']
+                section = page.find(id=row["section"])
+                self.assertIsNotNone(section)
+                self.assertTrue(any(link.get_text(strip=True) == row["number"]
+                                    for link in section.select("a.fru")))
 
     def test_error_pages_are_not_indexed_or_reference_enhanced(self) -> None:
         for route in ERROR_ROUTES:
@@ -394,7 +632,7 @@ class SitePageTests(unittest.TestCase):
                 robots = page.find("meta", attrs={"name": "robots"})
                 self.assertIsNotNone(robots)
                 self.assertIn("noindex", robots["content"])
-                self.assertIsNone(page.select_one('script[src$="/reference.js"]'))
+                self.assertIsNone(page.select_one('script[src*="/reference.js"]'))
                 self.assertIsNone(page.find("link", rel="canonical"))
 
     def test_main_pages_use_external_styles_and_scripts(self) -> None:
@@ -419,104 +657,6 @@ class SitePageTests(unittest.TestCase):
         self.assertEqual(format_file_size(None), "")
         self.assertIsNone(re.search(r"\d MHz", self.pages["/"].get_text()))
 
-
-class ReferenceVerifierTests(unittest.TestCase):
-    def test_body_links_are_checked_in_the_current_document_wrapper(self) -> None:
-        source = """{% block title %}Test reference{% endblock %}
-{% raw %}
-<nav class="mt-toc-nav"><a href="#overview">Overview</a></nav>
-<div class="mt-doc">
-  <article class="doc-section" id="overview">
-    <h3 class="doc-section-title">Overview</h3>
-    <p id="step-one">A procedure step.</p>
-    <a href="#step-one">Existing step</a>
-    <a href="#missing-step">Missing step</a>
-  </article>
-</div>
-{% endraw %}"""
-        with TemporaryDirectory(prefix="oldthinkpad-html-test-") as directory:
-            path = Path(directory) / "test.html"
-            path.write_text(source, encoding="utf-8")
-            self.assertEqual(
-                check_file(path),
-                ["test.html: E5 body link #missing-step has no matching element"],
-            )
-
-    def test_duplicate_group_ids_are_reported(self) -> None:
-        source = """{% block title %}Test reference{% endblock %}
-{% raw %}
-<nav class="mt-toc-nav"><a href="#overview">Overview</a></nav>
-<div class="mt-doc">
-  <section id="group-overview">
-    <article class="doc-section" id="overview">
-      <h3 class="doc-section-title">Overview</h3>
-    </article>
-  </section>
-  <section id="group-overview"></section>
-</div>
-{% endraw %}"""
-        with TemporaryDirectory(prefix="oldthinkpad-html-test-") as directory:
-            path = Path(directory) / "test.html"
-            path.write_text(source, encoding="utf-8")
-            self.assertEqual(
-                check_file(path),
-                ["test.html: E11 duplicate element id #group-overview"],
-            )
-
-
-class OverviewGeneratorTests(unittest.TestCase):
-    heading = '<h2 class="doc-content-heading">Service Reference</h2>\n'
-    overview = '<article class="doc-section" id="product-overview">Overview</article>\n'
-    retained = '<article class="doc-section" id="general-notes">Preserve this.</article>\n'
-
-    def test_regeneration_preserves_other_sections_without_duplicate_groups(self) -> None:
-        for old_content in ("", self.overview, self.overview + self.retained):
-            with self.subTest(old_content=old_content), TemporaryDirectory(
-                prefix="oldthinkpad-overview-test-"
-            ) as directory:
-                path = Path(directory) / "2603.html"
-                path.write_text(
-                    self.heading + specs.OVERVIEW_OPEN + "\n" + old_content
-                    + "</section>\n" + specs.OVERVIEW_OPEN + "</section>\n",
-                    encoding="utf-8",
-                )
-                with patch.object(specs, "PARTS_DIR", Path(directory)), patch.object(
-                    specs, "build_section", return_value=self.overview.rstrip()
-                ):
-                    self.assertTrue(specs.apply_to("2603", []))
-                    output = path.read_text(encoding="utf-8")
-                    self.assertEqual(output.count('id="group-overview"'), 1)
-                    self.assertEqual(output.count('id="product-overview"'), 1)
-                    if self.retained in old_content:
-                        self.assertIn(self.retained, output)
-                    self.assertTrue(specs.apply_to("2603", []))
-                    self.assertEqual(path.read_text(encoding="utf-8"), output)
-
-    def test_ambiguous_groups_are_rejected_without_writing(self) -> None:
-        with TemporaryDirectory(prefix="oldthinkpad-overview-test-") as directory:
-            path = Path(directory) / "2603.html"
-            source = self.heading + (
-                specs.OVERVIEW_OPEN + "\n" + self.retained + "</section>\n"
-            ) * 2
-            path.write_text(source, encoding="utf-8")
-            with patch.object(specs, "PARTS_DIR", Path(directory)):
-                with self.assertRaisesRegex(ValueError, "ambiguous overview groups"):
-                    specs.apply_to("2603", [])
-            self.assertEqual(path.read_text(encoding="utf-8"), source)
-
-
-class ReferenceNavigationGeneratorTests(unittest.TestCase):
-    def test_regenerated_navigation_retains_semantic_headings(self) -> None:
-        page = intro.read_page(PARTS_DIR / "2603.html")
-        fragments = (
-            (intro.build_panel(page, ""), ".mt-triage-heading"),
-            (restructure.build_toc([], ""), ".mt-toc-heading"),
-        )
-        for source, selector in fragments:
-            with self.subTest(selector=selector):
-                heading = BeautifulSoup(source, "html.parser").select_one(selector)
-                self.assertIsNotNone(heading)
-                self.assertEqual(heading.name, "h2")
 
 
 if __name__ == "__main__":

@@ -1,11 +1,13 @@
 """
 OldThinkPad - Flask application.
 
-A field guide to early IBM portables and ThinkPads (1991-1999): pre-rendered
+A field guide to early IBM portables and ThinkPads (1989-1999): pre-rendered
 service-reference pages, a library of the original PDFs and an experimental
 3D workbench. https://oldthinkpad.com
 """
 
+from collections import defaultdict
+import csv
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 import json
@@ -15,12 +17,20 @@ from urllib.parse import quote, urlsplit
 from xml.sax.saxutils import escape as xml_escape
 
 from flask import Flask, Response, abort, redirect, render_template, request, send_from_directory
+if __package__:
+    from . import post_codes
+else:  # App Engine loads web/main.py as the top-level module "main".
+    import post_codes
 
 app = Flask(__name__)
 
 SITE_URL = os.environ.get("SITE_URL", "https://oldthinkpad.com").rstrip("/")
 REPORT_URL = "https://github.com/ZacWalk/oldthinkpad/issues"
 REPOSITORY_URL = "https://github.com/ZacWalk/oldthinkpad"
+# Structured data credits the site's author by the Person @id zacwalk.com defines,
+# which ties all of Zac Walker's sites together for search engines.
+SITE_AUTHOR = {"@type": "Person", "@id": "https://zacwalk.com/#zac", "name": "Zac Walker",
+               "url": "https://zacwalk.com/"}
 
 _IS_PROD = os.getenv("GAE_ENV", "").startswith("standard")
 
@@ -35,6 +45,8 @@ PDF_DIR = os.path.join(STATIC_DIR, "pdf")
 TEMPLATES_DIR = os.path.join(BASE_DIR, "templates")
 PARTS_TEMPLATES_DIR = os.path.join(TEMPLATES_DIR, "parts")
 LIBRARY_DOCS_PATH = os.path.join(DATA_DIR, "library_documents.json")
+FRU_INDEX_PATH = os.path.join(DATA_DIR, "fru_index.csv")
+POST_INDEX_PATH = os.path.join(DATA_DIR, "post_codes.csv")
 
 
 # ---------------------------------------------------------------------------
@@ -70,9 +82,14 @@ MACHINE_FAMILIES = (
     ("ibm-portables", "Pre-ThinkPad IBM Portables", "Pre-ThinkPad portables"),
     ("thinkpad-laptops", "ThinkPad Laptops", "ThinkPad laptops"),
     ("pen-tablets", "ThinkPad Pen Tablets", "Pen tablets"),
+    ("docks", "Docks and Expansion Units", "Docks and expansion units"),
 )
 
 MACHINES = (
+    Machine("8573", "IBM PS/2 P70 386 and P75 486", "ibm-portables", "1989–90",
+            "Micro Channel portables: the P70 with a 20 MHz 386 and VGA, and the P75 with a "
+            "33 MHz 486 and XGA graphics.",
+            keywords="P70 P75 386 486 Micro Channel"),
     Machine("8543", "IBM PS/2 L40 SX", "ibm-portables", "1991",
             "IBM’s first PS/2 laptop: a 20 MHz 386SX with a 10-inch monochrome VGA "
             "screen, weighing under 8 lb.",
@@ -81,10 +98,14 @@ MACHINES = (
             "A 20 MHz 386SX laptop with a 10.4-inch active-matrix colour screen and a "
             "built-in trackball.",
             keywords="CL57SX color TFT"),
-    Machine("8551", "IBM PS/2 Note N33 SX & N51 SX", "ibm-portables", "1991–92",
+    Machine("8551", "IBM PS/2 Note N51 SX / SLC and N33 SX", "ibm-portables", "1991–92",
             "Slim PS/2 notebooks with 9.5-inch monochrome screens: the 386SX-based "
             "N33 SX and the N51 SX and N51 SLC.",
             types=("8533", "8551"), keywords="N33SX N51SX N51SLC PS/55 Note"),
+    Machine("2614", "IBM PS/note N45 SL", "ibm-portables", "1992",
+            "A 25 MHz 386SL notebook on the AT bus, with VGA, a 3.5-inch diskette drive and a "
+            "120 MB hard disk.",
+            keywords="N45SL PS/note"),
     Machine("9552", "ThinkPad 700 / 720", "thinkpad-laptops", "1992–93",
             "The first ThinkPads: the 700 and 700C with a 25 MHz 486SLC, followed by the "
             "50 MHz 720 and 720C.",
@@ -95,6 +116,10 @@ MACHINES = (
     Machine("2603", "ThinkPad 500", "thinkpad-laptops", "1993",
             "A subnotebook under 4 lb with a 50 MHz 486SLC2 and a 7.4-inch monochrome "
             "screen."),
+    Machine("2618", "ThinkPad 350 and PS/note 425", "thinkpad-laptops", "1993",
+            "A 25 MHz 486SL notebook with a built-in diskette drive and a PCMCIA slot; the 350C "
+            "has a colour screen.",
+            keywords="350 350C PS/note 425"),
     Machine("9545", "ThinkPad 750 / 755 and 370C", "thinkpad-laptops", "1993–95",
             "IBM’s premium 486 and Pentium notebooks, from the 750 to the CD-ROM 755CD "
             "and Pentium 755CX, plus the 370C.",
@@ -157,6 +182,18 @@ MACHINES = (
             "Pen tablets for mobile field workers: the 33 MHz 486SX 730T and the faster "
             "486DX4 730TE.",
             keywords="730"),
+    Machine("3550", "ThinkPad Expansion Unit", "docks", "",
+            "IBM’s expansion unit, models 001 and 002, with its own checkout procedures, locations "
+            "and parts list.",
+            keywords="Expansion Unit 3550"),
+    Machine("3545", "ThinkPad Dock I", "docks", "",
+            "A docking station with a full-size AT slot, SCSI storage, stereo speakers and a "
+            "70-watt power supply.",
+            keywords="Dock I 3545 docking station"),
+    Machine("3546", "ThinkPad Dock II", "docks", "",
+            "A docking station for the ThinkPad 360, 750 and 755, with two AT slots, two PC Card "
+            "slots and room for two SCSI devices.",
+            keywords="Dock II 3546 docking station"),
 )
 MACHINES_BY_MT = {machine.mt: machine for machine in MACHINES}
 
@@ -181,15 +218,14 @@ class LibraryCategory:
     intro: str
 
 
-# tools/reconcile_parts/crossref.py ranks documents by these keys and gives
-# "Hardware Maintenance Manuals", "Reference" and "Marketing Materials" their
-# own weights, so keep those three names when editing the JSON.
+# The library groups documents under these keys, so keep the "category"
+# values in library_documents.json in step with them.
 LIBRARY_CATEGORIES = (
     LibraryCategory(
         "Hardware Maintenance Manuals", "maintenance-manuals", "Hardware maintenance manuals",
         "IBM’s hardware maintenance manuals (HMMs): checkout and diagnostic procedures, "
         "symptom-to-FRU (field-replaceable unit) indexes, removal steps and parts lists. "
-        "The machine references are transcribed from these."),
+        "The machine references are generated from these."),
     LibraryCategory(
         "PSREF / Withdrawal Books", "specifications", "Specifications (PSREF)",
         "Personal Systems Reference (PSREF) books: model-by-model specifications, "
@@ -349,6 +385,7 @@ def inject_site_context():
     return {
         "current_year": date.today().year,
         "site_url": SITE_URL,
+        "site_author": SITE_AUTHOR,
         "report_url": REPORT_URL,
         "repository_url": REPOSITORY_URL,
     }
@@ -419,16 +456,88 @@ def library():
     )
 
 
-@app.route("/parts/<code>")
+@app.route("/fru")
+def fru_lookup():
+    """Search source listings, not a guarantee of compatibility."""
+    query = request.args.get("q", "").strip()
+    terms = query.casefold().split()
+    number_query = re.sub(r"[\s-]", "", query).upper()
+    exact_number = bool(re.fullmatch(r"[0-9]{2}[A-Z][0-9]{4}|[0-9]{7,8}[A-Z]?", number_query))
+    page = max(1, request.args.get("page", 1, type=int))
+    machine_names = {machine.mt: machine.name for machine in MACHINES}
+    machine_names["8551"] = "IBM PS/2 Note N51 SX / N51 SLC"
+    by_number = defaultdict(list)
+    with open(FRU_INDEX_PATH, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            machine = machine_names[row["machine"]]
+            searchable = " ".join((machine, *row.values())).casefold()
+            if row["number"] == number_query or (
+                not exact_number and all(term in searchable for term in terms)
+            ):
+                by_number[row["number"]].append({**row, "name": machine})
+    page_size = 50
+    start = (page - 1) * page_size
+    return render_template(
+        "fru.html", query=query, page=page, total=len(by_number),
+        results=list(by_number.items())[start:start + page_size],
+        has_next=start + page_size < len(by_number),
+    )
+
+
+@app.route("/error-codes")
+def error_code_lookup():
+    query = request.args.get("q", "").strip()
+    needle = post_codes.normalize(query)
+    mt = request.args.get("mt", "")
+    page = max(1, request.args.get("page", 1, type=int))
+    names = {m.mt: m.name for m in MACHINES}
+    names["8551"] = "IBM PS/2 Note N51 SX / N51 SLC"
+    covered, matches = set(), defaultdict(list)
+    with open(POST_INDEX_PATH, encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            machine = row["mt"]
+            covered.add(machine)
+            if mt and machine != mt:
+                continue
+            rank = post_codes.match_rank(needle, row["pattern"]) if query else 0
+            if rank < 0:
+                continue
+            matches[machine].append({**row, "rank": rank})
+    if query:
+        # A specific entry outranks the generic catch-all for this model/test,
+        # but must not suppress a match for a different variant or diagnostic.
+        for machine, rows in matches.items():
+            best = {}
+            for r in rows:
+                key = (r["kind"], r["scope"])
+                best[key] = min(r["rank"], best.get(key, r["rank"]))
+            matches[machine] = [r for r in rows if r["rank"] == best[r["kind"], r["scope"]]]
+    groups = []
+    if query:
+        groups = [(names[key], sorted(rows, key=lambda r: (r["rank"], r["scope"], r["entry"])))
+                  for key, rows in sorted(matches.items(), key=lambda item: names[item[0]])]
+    else:
+        by_code = defaultdict(list)
+        for rows in matches.values():
+            for row in rows:
+                by_code[row["pattern"]].append(row)
+        groups = sorted(by_code.items())
+    size = 30
+    start = (page - 1) * size
+    return render_template("error_codes.html", query=query, mt=mt, page=page, names=names,
+                           groups=groups[start:start + size], total=len(groups),
+                           has_next=start + size < len(groups), uncovered=sorted(names.keys() - covered))
+
+
 @app.route("/parts/<code>/")
+@app.route("/parts/<code>")
 def parts_machine(code: str):
-    """Render one MT's pre-generated single-page service document."""
+    """Render one machine's generated service reference (tools/partsgen)."""
     if not re.fullmatch(r"[0-9]{4}", code):
         abort(404)
     template_path = os.path.join(PARTS_TEMPLATES_DIR, f"{code}.html")
     if not os.path.isfile(template_path):
         abort(404)
-
     return render_template(f"parts/{code}.html")
 
 
@@ -450,7 +559,9 @@ def model_spec(code: str):
     spec = load_model_spec(code)
     if spec is None:
         abort(404)
-    return Response(json.dumps(spec), mimetype="application/json")
+    # The sources are notes for whoever builds the models; the viewer does not use them.
+    public = {key: value for key, value in spec.items() if key != "sources"}
+    return Response(json.dumps(public), mimetype="application/json")
 
 
 @app.route("/favicon.ico")
@@ -498,6 +609,8 @@ def sitemap_entries():
     entries = [
         ("/", _lastmod(_template_path("index.html"), __file__)),
         ("/library", _lastmod(_template_path("library.html"), LIBRARY_DOCS_PATH)),
+        ("/fru", _lastmod(_template_path("fru.html"), FRU_INDEX_PATH)),
+        ("/error-codes", _lastmod(_template_path("error_codes.html"), POST_INDEX_PATH)),
         ("/about", _lastmod(_template_path("about.html"))),
     ]
     if list_model_specs():

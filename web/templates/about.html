@@ -18,24 +18,19 @@
     <header class="page-header">
       <p class="page-eyebrow">Keep the little black boxes going</p>
       <h1>About OldThinkPad</h1>
-      <p class="page-intro">An independent archive of service information for early IBM portables and ThinkPads, and of the manuals it comes from.</p>
     </header>
     <div class="about-layout">
       <div class="about-content" data-reading="stack">
         <section id="purpose" class="about-section" data-reading="panel" aria-labelledby="purpose-heading">
           <h2 id="purpose-heading">Built from a restoration bench</h2>
           <p>
-            OldThinkPad is made by <a href="https://zacwalk.com/">Zac Walker</a>, who has
-            worked in technology for three decades with a ThinkPad close at hand for much of
-            that time. Restoring several of the older machines meant hunting down their
-            service information; this site collects it so that the next person does not
-            have to.
+            I&rsquo;m <a href="https://zacwalk.com/">Zac Walker</a>. When I restored my early ThinkPads,
+            finding the right service manual was often the first job. I started this archive so
+            the next person could go straight to the page they needed.
           </p>
           <p>
-            The focus is the black-box era from 1991 to 1999, from the PS/2 L40 SX to the
-            ThinkPad 770. The aim is practical: identify a machine, find the right service
-            section quickly and get back to the source manual. The document library also
-            keeps some earlier and later material for context.
+            The references cover IBM portables from 1989 to 1999, from the PS/2 P70 to the
+            ThinkPad 770. The document library also includes earlier and later material for context.
           </p>
         </section>
         <section id="sources" class="about-section" data-reading="panel" aria-labelledby="sources-heading">
@@ -44,9 +39,11 @@
           <ul>
             <li>
               <strong><a href="{{ url_for('index') }}#machine-catalog">Machine references</a></strong>
-              are transcribed from IBM&rsquo;s hardware maintenance manuals, one page per
-              machine type (MT). An overview table lists the models each page covers, and
-              most sections link to the manual page they came from.
+              are generated from IBM&rsquo;s hardware maintenance manuals, one page per
+              machine type (MT): the text, tables and part numbers are extracted from the PDFs
+              and the service drawings are converted from IBM&rsquo;s own line art. A specifications
+              table lists the variants each page covers, and every section links to the manual page
+              it came from.
             </li>
             <li>
               <strong><a href="{{ url_for('library') }}">The document library</a></strong>
@@ -70,8 +67,8 @@
           <h2 id="limitations-heading">What to double-check</h2>
           <p>
             This is a work in progress, not a complete or independently verified service
-            database. Transcription can lose table structure, confuse characters in part
-            numbers, or drop a diagram or a warning, and IBM revised its manuals between
+            database. Automatic extraction can misread table structure, split a step or a
+            warning, or miss part of a drawing, and IBM revised its manuals between
             editions.
           </p>
           <p>

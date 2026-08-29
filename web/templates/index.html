@@ -2,55 +2,53 @@
 {% from "_model_image.html" import model_image %}
 {% block title %}Vintage IBM ThinkPad Manuals &amp; Service References | OldThinkPad{% endblock %}
 {% block meta_description %}
-  <meta name="description" content="Service references for early IBM portables and ThinkPads, 1991&ndash;1999: checkout procedures, error codes and parts lists in {{ machine_count }} machine references, with IBM&rsquo;s original manuals as PDFs.">
+  <meta name="description" content="Service references for early IBM portables and ThinkPads, 1989&ndash;1999: checkout procedures, error codes and parts lists in {{ machine_count }} machine references, with IBM&rsquo;s original manuals as PDFs.">
 {% endblock %}
 {% block og_tags %}
   <meta property="og:title" content="{{ self.title() }}">
-  <meta property="og:description" content="Machine-by-machine service references for early IBM portables and ThinkPads, from the PS/2 L40 SX to the ThinkPad 770, with IBM&rsquo;s original manuals.">
+  <meta property="og:description" content="Machine-by-machine service references for early IBM portables and ThinkPads, from the PS/2 P70 to the ThinkPad 770, with IBM&rsquo;s original manuals.">
 {% endblock %}
 {% block head %}
-  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "WebSite", "name": "OldThinkPad", "url": site_url ~ "/"}|tojson }}</script>
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": site_url ~ "/#website",
+    "name": "OldThinkPad",
+    "url": site_url ~ "/",
+    "author": site_author
+  }|tojson }}</script>
 {% endblock %}
 {% block content %}
   <section class="home-hero" aria-labelledby="home-title">
     <div class="home-hero-text">
-      <p class="page-eyebrow">IBM portables &amp; ThinkPads &middot; 1991&ndash;1999</p>
+      <p class="page-eyebrow">IBM portables &amp; ThinkPads &middot; 1989&ndash;1999</p>
       <h1 id="home-title">The Black Box Era</h1>
-      <p class="hero-lede">
-        A field guide to early ThinkPads, from the PS/2 L40 SX to the ThinkPad 770.
-        Look up a machine for its specifications, error codes and parts lists.
-      </p>
-      <p class="home-notice">These are transcriptions. Check the
-        <a href="{{ url_for('library') }}">original IBM manual</a> before ordering parts or starting a repair.</p>
+      <div class="home-hero-intro">
+        <p class="hero-lede">Look up specifications, error codes and parts lists for IBM portables,
+          from the PS/2 P70 to the ThinkPad 770.</p>
+        <p class="home-notice">These references are extracted from IBM&rsquo;s manuals. Check the
+          <a href="{{ url_for('library') }}">original IBM manual</a> before ordering parts or starting a repair.</p>
+      </div>
+      <div class="home-finder">
+        <h2 id="catalog-heading">Find your machine</h2>
+        <form id="catalog-filter" role="search" aria-labelledby="catalog-heading" hidden>
+          <div class="page-filter-row">
+            <input id="catalog-search" name="q" type="search" aria-label="Model name, machine type or year"
+                   placeholder="Model, machine type or year" autocomplete="off" spellcheck="false"
+                   aria-controls="catalog-results">
+            <button class="btn btn-secondary" type="reset">Clear</button>
+          </div>
+          <p id="catalog-result-count" class="filter-result-count" role="status">Showing all {{ machine_count }} machine references.</p>
+        </form>
+        <p id="catalog-search-fallback" class="page-filter-help">
+          <a href="#machine-catalog">Browse all {{ machine_count }} machine references</a> or use your browser&rsquo;s Find command.
+        </p>
+      </div>
     </div>
-    <a class="home-hero-art" href="{{ url_for('parts_machine', code='2630') }}" aria-label="Explore the ThinkPad 701C and its butterfly keyboard">
-      <img class="home-hero-image"
-           src="{{ url_for('static', filename='images/home/thinkpad-701c-320.webp') }}"
-           srcset="{{ url_for('static', filename='images/home/thinkpad-701c-96.webp') }} 96w, {{ url_for('static', filename='images/home/thinkpad-701c-320.webp') }} 320w, {{ url_for('static', filename='images/home/thinkpad-701c-640.webp') }} 640w"
-           sizes="(max-width: 600px) 20vw, 13rem" width="320" height="320" alt="" fetchpriority="high">
-      <span>Explore the 701C <span aria-hidden="true">&rarr;</span></span>
-    </a>
+    {% with featured=true %}{% include "_parts_model.html" %}{% endwith %}
   </section>
 
-  <section id="machine-catalog" class="home-catalog" aria-labelledby="catalog-heading">
-    <header class="catalog-header">
-      <h2 id="catalog-heading">Find your machine</h2>
-    </header>
-    <form id="catalog-filter" class="page-filter" role="search" aria-label="Machine search" hidden>
-      <label for="catalog-search">Model name or machine type</label>
-      <div class="page-filter-row">
-        <input id="catalog-search" name="q" type="search"
-               placeholder="e.g. 701, Butterfly or 2630"
-               autocomplete="off" spellcheck="false"
-               aria-describedby="catalog-help" aria-controls="catalog-results">
-        <button class="btn btn-secondary" type="reset">Clear</button>
-      </div>
-      <p id="catalog-help" class="page-filter-help">The four-digit machine type (MT) is on the identification label. You can also search by year.</p>
-      <p id="catalog-result-count" class="filter-result-count" role="status">Showing all {{ machine_count }} machine references.</p>
-    </form>
-    <p id="catalog-search-fallback" class="page-filter-help">
-      All {{ machine_count }} machine references are listed below. Choose a family or use your browser&rsquo;s Find command.
-    </p>
+  <section id="machine-catalog" class="home-catalog" aria-label="Machine catalog">
     <nav class="catalog-jumps" aria-label="Machine families">
       <ul>
         {% for family in families %}
@@ -70,8 +68,10 @@
                   <span class="machine-card-era">{{ machine.years }}</span>
                 </div>
                 <figure class="machine-portrait">
-                  {{ model_image(machine.mt, sizes='(max-width: 600px) 92vw, 340px') }}
-                  <figcaption>{{ pictured[machine.mt] }}</figcaption>
+                  {% if machine.mt in pictured %}
+                    {{ model_image(machine.mt, sizes='(max-width: 600px) 92vw, 340px') }}
+                    <figcaption>{{ pictured[machine.mt] }}</figcaption>
+                  {% endif %}
                 </figure>
                 <div class="machine-card-body">
                   <p class="machine-card-mt">MT {{ machine.type_label }}</p>
@@ -102,7 +102,7 @@
       </li>
       <li data-reading="panel">
         <a href="{{ url_for('models_workbench') }}">Experimental 3D models</a>
-        <p>The catalogue pictures are 3D reconstructions of the named configurations. Rotate a machine, compare models, or open the 701C to watch its butterfly keyboard unfold.</p>
+        <p>The catalogue pictures are 3D reconstructions of the named configurations. Rotate a machine, explode it into the parts of its service manual's parts list, or open the 701C to watch its butterfly keyboard unfold.</p>
       </li>
       <li data-reading="panel">
         <a href="{{ url_for('about') }}">About this archive</a>

@@ -1,627 +1,388 @@
-/**
- * Progressive-enhancement workbench for the local, approximate ThinkPad models.
- * The service-reference links in the page remain usable if rendering fails.
- */
+// Workbench only. The inline portraits have a separate interaction model.
 const el = (id) => document.getElementById(id);
-const viewport = el('viewport');
-const machineSelect = el('machine');
-const status = el('viewer-status');
-const placeholder = el('viewer-placeholder');
-const retry = el('viewer-retry');
-
-let THREE;
-let buildMachine;
-let studio;
-let renderer;
-let scene;
-let camera;
-let controls;
-let grid;
-let shadow;
-let machine = null;
-let reloadRequired = false;
-let loadGeneration = 0;
-let pendingRequest = null;
-let loadedSpec = null;
-let retrySelection;
-let pointerStart = null;
-const activePointers = new Set();
-const highlighted = new Set();
-const selectable = new Map();
-
-function textElement(tag, text, className) {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
-
-// A link whose arrow is decorative, so screen readers hear only the words.
-function arrowLink(text, href) {
-  const link = document.createElement('a');
-  link.href = href;
-  const arrow = textElement('span', ' →');
-  arrow.setAttribute('aria-hidden', 'true');
-  link.append(text, arrow);
-  return link;
-}
-
-// The site's canonical machine name, from the option the page rendered.
-function machineName(spec) {
-  return machineSelect.selectedOptions[0]?.dataset.name || spec?.model || 'This model';
-}
-
-function enableModelControls(enabled) {
-  el('rig-controls').disabled = !enabled || !machine?.spec.lid;
-  el('view-controls').disabled = !enabled;
-  el('service-controls').disabled = !enabled || !machine?.ordered.length;
-  el('configuration').disabled = !enabled;
-  if (controls) controls.enabled = enabled;
-  document.querySelectorAll('#part-list input, #part-list button, #feature-list button')
-    .forEach((control) => { control.disabled = !enabled; });
-}
+const bench = el('workbench'), viewport = el('viewport'), rail = el('machine-rail');
+const placeholder = el('viewer-placeholder'), tools = el('model-tools'), tip = el('part-tip');
+let active = rail.querySelector('[aria-current]');
+let THREE, studio, buildMachine, scene, camera, renderer, controls, shadow, raycaster;
+let machine, source, request, retryLoad, fatal = false, cutaway = false;
+let selected, hover, pointerStart;
+const pointers = new Set();
+const nodes = new Map();
+const pressed = (id, on) => el(id).setAttribute('aria-pressed', String(on));
+const message = (text) => { el('viewer-status').textContent = text; };
 
 function showPoster() {
-  const option = machineSelect.selectedOptions[0];
-  const image = placeholder.querySelector('img');
-  const small = new URL(`${option.value}-360.webp`, image.src);
-  const large = new URL(`${option.value}-720.webp`, image.src);
-  image.srcset = `${small} 360w, ${large} 720w`;
-  image.src = small;
-  image.alt = `Reference reconstruction of the ${option.dataset.pictured}`;
-  el('poster-caption').textContent = `Pictured: ${option.dataset.pictured}.`;
-  el('poster-reference').href = `/parts/${option.value}`;
-  el('poster-reference').textContent = `Service reference for ${option.dataset.name}`;
+  const image = placeholder.querySelector('img'), thumb = active.querySelector('img');
+  image.srcset = thumb.srcset;
+  image.src = thumb.src;
+  image.alt = `Reference reconstruction of ${active.dataset.pictured}`;
+  el('poster-caption').textContent = el('pictured').textContent = active.dataset.pictured;
+  el('poster-reference').href = active.dataset.page;
+  updateServiceLink(null);
   placeholder.hidden = false;
-  renderer?.domElement.setAttribute('aria-hidden', 'true');
+  if (renderer) renderer.domElement.hidden = true;
 }
 
-function reportFailure(message, error, fatal = false) {
-  if (fatal) {
-    reloadRequired = true;
-    loadGeneration += 1;
-    pendingRequest?.abort();
-    renderer?.setAnimationLoop(null);
-    machineSelect.disabled = true;
+// The service page for the machine, opened at the selected part's section when it has one.
+function updateServiceLink(node) {
+  const link = el('service-page'), machineName = active.getAttribute('aria-label');
+  const meta = node?.userData.meta;
+  let label = `Open the ${machineName} service page`;
+  if (meta?.section) {
+    link.href = `${active.dataset.page}#${encodeURIComponent(meta.section)}`;
+    link.dataset.part = meta.id;
+    label = `Open ${meta.name} in the ${machineName} service page`;
+  } else {
+    link.href = active.dataset.page;
+    delete link.dataset.part;
   }
-  enableModelControls(false);
-  resetDetails();
-  el('spec-meta').replaceChildren(textElement('p', 'Model details are unavailable.', 'mw-note'));
-  viewport.setAttribute('aria-busy', 'false');
-  status.textContent = message;
-  showPoster();
-  retry.hidden = false;
-  retry.textContent = fatal ? 'Reload viewer' : 'Try again';
-  if (error) console.warn('ThinkPad viewer:', error);
+  link.setAttribute('aria-label', label);
+  link.title = label;
 }
 
-function setHighlight(object, on) {
-  object.traverse((node) => {
-    if (!node.isMesh) return;
-    if (on) {
-      node.userData.originalMaterial = node.material;
-      node.material = node.material.clone();
-      node.material.color.lerp(new THREE.Color(0x2f7fd0), 0.65);
-      node.material.emissive.setHex(0x1b4f88);
-      node.material.emissiveIntensity = 0.6;
-    } else if (node.userData.originalMaterial) {
-      node.material.dispose();
-      node.material = node.userData.originalMaterial;
-      delete node.userData.originalMaterial;
-    }
+function updateLocation() {
+  const url = new URL(location.href);
+  url.searchParams.set('mt', machine.spec.mt);
+  if (machine.spec.configuration !== source.configurations[0].id) url.searchParams.set('variant', machine.spec.configuration);
+  else url.searchParams.delete('variant');
+  if (selected) url.searchParams.set('part', selected.userData.partId);
+  else url.searchParams.delete('part');
+  try { history.replaceState(null, '', url); }
+  catch (error) { console.warn('Cannot update the workbench link:', error); }
+}
+
+function clearSelection() {
+  if (selected) selected.traverse((node) => {
+    if (!node.userData.originalMaterial) return;
+    node.material.dispose();
+    node.material = node.userData.originalMaterial;
+    delete node.userData.originalMaterial;
   });
+  selected = hover = null;
+  tip.hidden = true;
+  updateServiceLink(null);
 }
 
-function clearHighlights() {
-  highlighted.forEach((object) => setHighlight(object, false));
-  highlighted.clear();
+function visible(node) {
+  for (let n = node; n; n = n.parent) if (!n.visible) return false;
+  return true;
+}
+
+function showTip(node, x = 12, y = viewport.clientHeight - 80) {
+  if (!node) { tip.hidden = true; return; }
+  const meta = node.userData.meta;
+  tip.replaceChildren(document.createTextNode(meta.name));
+  const detail = [meta.callout != null && `${meta.view ?? 'Item'} #${meta.callout}`, meta.fru && `FRU ${meta.fru}`].filter(Boolean);
+  if (detail.length) {
+    const line = document.createElement('small');
+    line.textContent = detail.join(' · ');
+    tip.append(line);
+  }
+  tip.hidden = false;
+  positionTip(x, y);
+}
+
+function positionTip(x, y) {
+  tip.style.left = `${Math.max(4, Math.min(x + 12, viewport.clientWidth - tip.offsetWidth - 5))}px`;
+  tip.style.top = `${Math.max(4, Math.min(y + 14, viewport.clientHeight - tip.offsetHeight - 5))}px`;
+}
+
+function select(node, x, y) {
+  clearSelection();
+  if (node) {
+    selected = node;
+    node.traverse((mesh) => {
+      if (!mesh.isMesh) return;
+      mesh.userData.originalMaterial = mesh.material;
+      mesh.material = mesh.material.clone();
+      mesh.material.emissive.setHex(0x19446d);
+    });
+    showTip(node, x, y);
+  }
+  updateServiceLink(selected);
+  updateLocation();
 }
 
 function disposeMachine() {
-  clearHighlights();
-  selectable.clear();
+  clearSelection();
+  nodes.clear();
   if (!machine) return;
   scene.remove(machine.root);
   const geometries = new Set();
-  machine.root.traverse((node) => {
-    if (node.geometry) geometries.add(node.geometry);
-  });
-  geometries.forEach((geometry) => geometry.dispose());
+  machine.root.traverse((node) => { if (node.geometry) geometries.add(node.geometry); });
+  geometries.forEach((g) => g.dispose());
   machine.disposeFinish();
   shadow.visible = false;
   machine = null;
 }
 
-function frameModel() {
+function frameModel(preserveDirection = false) {
   if (!machine) return;
-  controls.target.copy(studio.fitCamera(camera, machine, el('keyboard-view').checked));
+  const direction = preserveDirection === true ? camera.position.clone().sub(controls.target) : undefined;
+  controls.target.copy(studio.fitCamera(camera, machine, false, cutaway, direction));
   controls.update();
 }
 
-function moveCamera(azimuth = 0, polar = 0, zoom = 1) {
-  if (!machine || !controls.enabled) return;
-  studio.orbitStep(camera, controls, azimuth, polar, zoom);
-}
-
-function updateLocation(partId = '') {
-  if (!machine) return;
-  const url = new URL(window.location.href);
-  url.searchParams.set('mt', machine.spec.mt);
-  if (machine.spec.configuration !== loadedSpec.configurations[0].id) url.searchParams.set('variant', machine.spec.configuration);
-  else url.searchParams.delete('variant');
-  if (partId) url.searchParams.set('part', partId);
-  else url.searchParams.delete('part');
-  try {
-    window.history.replaceState(null, '', url);
-  } catch (error) {
-    // The viewer can still work in a context that disallows history updates.
-    console.warn('The model selection could not be added to the address.', error);
-  }
-}
-
-function describe(meta) {
-  const info = el('selection');
-  info.closest('section').hidden = !meta;
-  info.replaceChildren();
-  if (!meta) {
-    info.append(textElement('p', 'Select a part or feature in the model or the lists.', 'mw-note'));
-    return;
-  }
-  const rows = [
-    ['Name', meta.name],
-    meta.order != null ? ['Removal order', meta.order] : null,
-    meta.callout != null ? ['Callout', `${meta.view ?? ''} #${meta.callout}`.trim()] : null,
-    meta.fru ? ['FRU', meta.fru] : null,
-    meta.placement ? ['Placement', meta.placement] : null,
-    meta.note ? ['Note', meta.note] : null,
-  ].filter(Boolean);
-  const details = document.createElement('dl');
-  rows.forEach(([label, value]) => {
-    details.append(textElement('dt', label), textElement('dd', value));
-  });
-  info.append(details);
-  const source = document.createElement('p');
-  if (meta.section) {
-    source.append(arrowLink(
-      `Service section for ${meta.name}`,
-      `/parts/${encodeURIComponent(machine.spec.mt)}#${encodeURIComponent(meta.section)}`,
-    ));
-  } else {
-    source.className = 'mw-note';
-    source.textContent = 'No service section is linked for this selection.';
-  }
-  info.append(source);
-  // The callout's own drawing, when it is not already the linked section.
-  if (meta.legend && meta.legend !== meta.section) {
-    const drawing = document.createElement('p');
-    drawing.append(arrowLink(
-      `${meta.view ? `${meta.view[0].toUpperCase()}${meta.view.slice(1)} view` : 'Location'} drawing, callout ${meta.callout}`,
-      `/parts/${encodeURIComponent(machine.spec.mt)}#${encodeURIComponent(meta.legend)}`,
-    ));
-    info.append(drawing);
-  }
-}
-
-function selectPart(id) {
-  const part = selectable.get(id);
-  if (!part || !machine) return false;
-  clearHighlights();
-  setHighlight(part.object, true);
-  highlighted.add(part.object);
-  describe(part.meta);
-  document.querySelectorAll('#part-list li, #feature-list li').forEach((row) => {
-    const selected = row.dataset.partId === id;
-    row.classList.toggle('selected', selected);
-    row.querySelector('button')?.setAttribute('aria-pressed', String(selected));
-  });
-  updateLocation(id);
-  return true;
-}
-
-function selectionButton(part) {
-  const name = textElement('button', part.meta.name || part.id, 'part-name');
-  name.type = 'button';
-  name.setAttribute('aria-pressed', 'false');
-  name.setAttribute('aria-controls', 'selection');
-  if (part.meta.order != null) {
-    name.setAttribute('aria-label', `${part.meta.name}; removal order ${part.meta.order}`);
-  }
-  name.addEventListener('click', () => selectPart(part.id));
-  return name;
-}
-
-function setPartVisible(id, visible) {
-  machine.setPartVisible(id, visible);
-  if (id === 'lcd-assembly') {
-    el('keyboard-view').checked = !visible;
-    const entry = el('part-list').querySelector('li[data-part-id="lcd-assembly"] input');
-    if (entry) entry.checked = visible;
-    frameModel();
-  }
-}
-
-function renderPartLists() {
-  const list = el('part-list');
-  const features = el('feature-list');
-  list.replaceChildren();
-  features.replaceChildren();
-  machine.root.traverse((object) => {
-    if (object.userData.partId && object.userData.meta) {
-      selectable.set(object.userData.partId, {
-        id: object.userData.partId,
-        object,
-        meta: object.userData.meta,
-      });
-    }
-  });
-  machine.ordered.forEach((part) => {
-    const row = document.createElement('li');
-    row.dataset.partId = part.id;
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.checked = part.object.visible;
-    checkbox.setAttribute('aria-label', `Show ${part.meta.name}`);
-    checkbox.addEventListener('change', () => {
-      if (machine) setPartVisible(part.id, checkbox.checked);
-    });
-    const order = textElement('span', part.meta.order ?? '', 'part-order');
-    order.setAttribute('aria-hidden', 'true');
-    row.append(checkbox, selectionButton(part), order);
-    list.append(row);
-  });
-  const featureParts = [...selectable.values()].filter((part) => part.meta.isFeature);
-  featureParts.forEach((part) => {
-    const row = document.createElement('li');
-    row.dataset.partId = part.id;
-    row.append(selectionButton(part));
-    features.append(row);
-  });
-  if (!machine.ordered.length) list.append(textElement('li', 'No removable parts are listed.', 'mw-list-placeholder'));
-  if (!featureParts.length) features.append(textElement('li', 'No selectable features are listed.', 'mw-list-placeholder'));
-  el('part-count').textContent = machine.ordered.length;
-  el('feature-count').textContent = featureParts.length;
-}
-
-function applyWireframe() {
-  if (!machine) return;
-  machine.root.traverse((node) => {
-    if (!node.isMesh) return;
-    [node.material, node.userData.originalMaterial].filter(Boolean).forEach((material) => {
-      const materials = Array.isArray(material) ? material : [material];
-      materials.forEach((item) => { item.wireframe = el('wireframe').checked; });
-    });
-  });
-}
-
-function applyFeatures() {
-  if (!machine) return;
-  const visible = el('show-features').checked;
-  machine.setFeaturesVisible(visible);
-  selectable.forEach((part) => {
-    if (part.meta.isFeature && !part.meta.structural) part.object.visible = visible;
-  });
-}
-
-function showSpec(spec) {
-  const info = el('spec-meta');
-  const heading = document.createElement('p');
-  heading.append(textElement('strong', spec.shownAs));
-  const dimensions = textElement('p', `Model chassis: ${spec.chassis.width} × ${spec.chassis.depth} × ${spec.chassis.height} mm (approximate).`);
-  const closed = spec.lid && (spec.exteriorOnly ? +(spec.chassis.height + spec.lid.thickness).toFixed(1) : spec.calibration?.published?.heightClosed);
-  if (closed && closed !== spec.chassis.height) {
-    dimensions.textContent = `Model chassis: ${spec.chassis.width} × ${spec.chassis.depth} × ${spec.chassis.height} mm, ${closed} mm with the lid closed (approximate).`;
-  }
-  const confidence = textElement(
-    'p',
-    `Chassis data: ${(spec.confidence?.chassis ?? 'unknown').replaceAll('-', ' ')}. Feature placement: ${(spec.confidence?.featurePlacement ?? 'unknown').replaceAll('-', ' ')}.`,
-    'mw-note',
-  );
-  const source = document.createElement('p');
-  source.append(arrowLink(`Service reference for ${machineName(spec)}`, `/parts/${encodeURIComponent(spec.mt)}`));
-  info.replaceChildren(heading, dimensions);
-  const screen = (spec.lid ?? spec.slate).screen;
-  if (screen) {
-    info.append(textElement('p', `Screen in model: ${screen.diagonalIn ?? 'unknown'}″ ${screen.type ?? ''}`.trim()));
-  }
-  info.append(confidence, source);
-  const references = el('model-sources');
-  references.closest('section').hidden = false;
-  references.replaceChildren();
-  (spec.sources ?? []).filter((s) => ['drawing', 'patent', 'web'].includes(s.kind)
-    || (s.kind === 'pdf' && (spec.exterior || spec.slate))).forEach((s) => {
-    const p = document.createElement('p');
-    p.append(arrowLink(s.note, s.ref));
-    references.append(p);
-  });
-  el('lid-spread').hidden = !spec.mechanisms?.some((m) => m.type === 'butterfly');
-  el('rig-controls').hidden = !spec.lid;
-  el('pen-pose').hidden = !spec.lid?.penFrame;
-  el('service-controls').hidden = !machine.ordered.length;
-  el('removable-parts').hidden = !machine.ordered.length;
-  el('service-summary').textContent = machine.ordered.length ? 'Parts and disassembly' : 'Exterior features';
-  el('pictured').textContent = `Showing: ${spec.shownAs}.`;
-  el('pictured').hidden = false;
-  el('service-tools').hidden = false;
-  el('viewer-instructions').hidden = false;
-}
-
-function showLid(angle, pen = false) {
-  if (pen) machine.setPenMode(true);
-  else machine.setLidAngle(angle);
-  el('pen-pose').setAttribute('aria-pressed', String(pen));
-  const value = machine.getLidAngle();
-  el('lid').value = value;
-  el('lid-value').textContent = `${value}°`;
-  el('lid').setAttribute('aria-valuetext', `${value} degrees`);
-  const mechanisms = machine.spec.mechanisms ?? [];
-  const butterfly = mechanisms.find((m) => m.type === 'butterfly');
-  let help = mechanisms.some((m) => m.type === 'auto-tilt')
-    ? 'Opening the lid raises the back of the keyboard and palm rest together.'
-    : 'Move the slider to open and close the display.';
-  if (butterfly) {
-    if (value <= butterfly.spreadAngles[0]) help = 'Stowed: both stepped plates fit inside the case, with the right one two rows farther back.';
-    else if (value < butterfly.spreadAngles[1]) help = 'Spreading: the two plates slide sideways. The right plate stays toward the hinge.';
-    else if (value < butterfly.slideAngles[1]) help = 'Aligning: the left plate is in place. The right plate slides toward the typist to mesh the rows.';
-    else help = 'Deployed: the rows mesh into a full-width keyboard that overhangs both sides. The TrackPoint and its buttons ride on the left plate.';
-  }
-  el('lid-help').textContent = pen ? 'Pen position: the panel is reversed on its horizontal pivots and folded face-up over the keyboard.' : help;
-}
-
-function resetDetails() {
-  el('spec-meta').replaceChildren(textElement('p', 'Loading model details…', 'mw-note'));
-  el('part-list').replaceChildren(textElement('li', 'Parts appear when the model loads.', 'mw-list-placeholder'));
-  el('feature-list').replaceChildren(textElement('li', 'Features appear when the model loads.', 'mw-list-placeholder'));
-  el('part-count').textContent = '0';
-  el('feature-count').textContent = '0';
-  el('model-sources').replaceChildren();
-  el('model-sources').closest('section').hidden = true;
-  el('pictured').hidden = true;
-  el('configuration-picker').hidden = true;
-  el('service-tools').hidden = true;
-  el('rig-controls').hidden = true;
-  el('viewer-instructions').hidden = true;
-  el('keyboard-view').checked = false;
-  el('lid-spread').hidden = true;
-  el('lid-help').textContent = 'Opening the lid drives the keyboard mechanism.';
-  describe(null);
-}
-
-async function load(mt, requestedPart = null, notice = '', variant = null) {
-  const generation = ++loadGeneration;
-  retrySelection = { mt, requestedPart, notice, variant };
-  pendingRequest?.abort();
-  const request = new AbortController();
-  pendingRequest = request;
-  let timedOut = false;
-  const timeout = window.setTimeout(() => {
-    timedOut = true;
-    request.abort();
-  }, 15000);
-  enableModelControls(false);
-  viewport.setAttribute('aria-busy', 'true');
-  retry.hidden = true;
-  status.textContent = `Loading model for MT ${mt}…`;
-  showPoster();
-  disposeMachine();
-  resetDetails();
-  try {
-    let spec = loadedSpec;
-    if (spec?.mt !== mt) {
-      const response = await fetch(`/api/models/${encodeURIComponent(mt)}.json`, { signal: request.signal });
-      if (!response.ok) throw new Error(`Model request returned HTTP ${response.status}.`);
-      spec = await response.json();
-    }
-    if (generation !== loadGeneration) return;
-    if (String(spec.mt) !== String(mt) || !spec.chassis || (!spec.lid && !spec.slate) || !spec.configurations?.length) {
-      throw new Error('The model data is incomplete or belongs to another machine.');
-    }
-    loadedSpec = spec;
-    const picker = el('configuration');
-    picker.replaceChildren(...spec.configurations.map((c) => new Option(c.label, c.id)));
-    if (variant && spec.configurations.some((c) => c.id === variant)) picker.value = variant;
-    else if (variant) notice += ' The requested configuration is unavailable; showing the reference configuration.';
-    el('configuration-picker').hidden = spec.configurations.length < 2;
-    machine = buildMachine(spec, picker.value);
-    scene.add(machine.root);
-    showSpec(machine.spec);
-    renderPartLists();
-    if (machine.spec.lid) {
-      el('lid').max = String(machine.maxLidAngle);
-      showLid(machine.getLidAngle());
-    }
-    grid.position.y = machine.root.position.y - 2;
-    studio.groundShadow(shadow, machine);
-    el('explode').value = '0';
-    el('explode-value').textContent = '0%';
-    el('explode').setAttribute('aria-valuetext', 'Assembled, 0 percent');
-    applyWireframe();
-    applyFeatures();
-    frameModel();
-    const name = machineName(spec);
-    renderer.domElement.setAttribute('aria-label', `3D model of the ${machine.spec.shownAs}. Use the view controls to rotate or zoom.`);
-    renderer.domElement.removeAttribute('aria-hidden');
-    enableModelControls(true);
-    viewport.setAttribute('aria-busy', 'false');
-    placeholder.hidden = true;
-    status.textContent = `${name} loaded. ${notice}`.trim();
-    if (requestedPart && !selectPart(requestedPart)) {
-      status.textContent += ' The linked part was not found in this model.';
-      updateLocation();
-    } else if (!requestedPart) {
-      updateLocation();
-    }
-  } catch (error) {
-    if (generation !== loadGeneration) return;
-    disposeMachine();
-    reportFailure(
-      `${timedOut ? 'The request timed out' : `Could not load MT ${mt}`}. Try again, choose another machine, or use a service reference below.`,
-      error,
-    );
-  } finally {
-    window.clearTimeout(timeout);
-    if (pendingRequest === request) pendingRequest = null;
-  }
-}
-
 function resize() {
-  const width = viewport.clientWidth;
-  const height = viewport.clientHeight;
-  if (!width || !height) return;
-  renderer.setSize(width, height, false);
-  camera.aspect = width / height;
+  const w = viewport.clientWidth, h = viewport.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  frameModel();
 }
 
-function pickPart(event) {
-  if (!machine || !controls.enabled) return;
-  const rect = renderer.domElement.getBoundingClientRect();
-  const pointer = new THREE.Vector2(
-    ((event.clientX - rect.left) / rect.width) * 2 - 1,
-    -((event.clientY - rect.top) / rect.height) * 2 + 1,
-  );
-  const raycaster = new THREE.Raycaster();
-  raycaster.setFromCamera(pointer, camera);
-  const hit = raycaster.intersectObject(machine.root, true).find(({ object }) => {
-    for (let node = object; node; node = node.parent) {
-      if (!node.visible) return false;
+function setLid(value) {
+  machine.setLidAngle(value);
+  const angle = machine.getLidAngle();
+  el('lid').value = angle;
+  el('lid-value').textContent = `${angle}°`;
+  el('lid').setAttribute('aria-valuetext', `${angle} degrees`);
+}
+
+function setExplodeValue(percent) {
+  el('explode').value = String(percent);
+  el('explode-value').textContent = `${percent}%`;
+  el('explode').setAttribute('aria-valuetext', `${percent} percent separated`);
+}
+
+function setCutaway(on) {
+  clearSelection();
+  cutaway = on;
+  // The exploded view opens fully separated, like the parts-list drawing.
+  if (on) setExplodeValue(100);
+  machine.setCutaway(on, Number(el('explode').value) / 100);
+  pressed('normal-view', !on);
+  pressed('interior-view', on);
+  el('lid-tool').hidden = on || !machine.spec.lid;
+  el('explode-tool').hidden = !on;
+  frameModel();
+}
+
+function prepareTools() {
+  machine.root.traverse((node) => { if (node.userData.meta) nodes.set(node.userData.partId, node); });
+  el('variant-list').hidden = source.configurations.length < 2;
+  el('variant-list').replaceChildren(...source.configurations.map((c) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c.id.toUpperCase();
+    b.title = c.label;
+    b.setAttribute('aria-label', c.label);
+    b.setAttribute('aria-pressed', String(c.id === machine.spec.configuration));
+    b.addEventListener('click', () => {
+      if (c.id !== machine.spec.configuration) load(active, c.id);
+    });
+    return b;
+  }));
+  setExplodeValue(0);
+  if (machine.spec.lid) {
+    el('lid').max = machine.maxLidAngle;
+    setLid(machine.getLidAngle());
+  }
+  setCutaway(cutaway);
+}
+
+function fail(text, error, permanent = false) {
+  fatal = permanent;
+  if (permanent) {
+    request?.abort();
+    renderer?.setAnimationLoop(null);
+  }
+  if (controls) controls.enabled = false;
+  tools.hidden = true;
+  clearSelection(); showPoster();
+  viewport.setAttribute('aria-busy', 'false');
+  message(text);
+  el('viewer-retry').textContent = permanent ? 'Reload viewer' : 'Try again';
+  el('viewer-retry').hidden = false;
+  console.warn('ThinkPad workbench:', error);
+}
+
+async function load(link, variant = null, partId = null, notice = '') {
+  request?.abort();
+  const current = new AbortController();
+  request = current;
+  retryLoad = () => load(link, variant, partId, notice);
+  const timer = setTimeout(() => current.abort(), 15000);
+  active.removeAttribute('aria-current');
+  active = link;
+  active.setAttribute('aria-current', 'true');
+  active.scrollIntoView({ block: 'nearest' });
+  controls.enabled = false;
+  tools.hidden = true;
+  disposeMachine(); showPoster();
+  viewport.setAttribute('aria-busy', 'true');
+  el('viewer-retry').hidden = true;
+  message('Loading model…');
+  try {
+    const mt = active.dataset.mt;
+    if (source?.mt !== mt) {
+      const response = await fetch(`/api/models/${encodeURIComponent(mt)}.json`, { signal: current.signal });
+      if (!response.ok) throw new Error(`Model request returned HTTP ${response.status}`);
+      const data = await response.json();
+      if (current !== request || fatal) return;
+      if (data.mt !== mt || !data.configurations?.length) throw new Error('Unexpected model specification');
+      source = data;
     }
-    return true;
-  });
-  if (!hit) return;
-  let node = hit.object;
-  while (node && !node.userData.partId) node = node.parent;
-  if (node) selectPart(node.userData.partId);
+    if (variant && !source.configurations.some((c) => c.id === variant)) {
+      variant = null;
+      notice = 'Configuration unavailable. Showing the reference model.';
+    }
+    machine = buildMachine(source, variant ?? source.configurations[0].id);
+    scene.add(machine.root);
+    studio.groundShadow(shadow, machine);
+    prepareTools();
+    el('pictured').textContent = machine.spec.shownAs;
+    renderer.domElement.setAttribute('aria-label', `3D model of ${machine.spec.shownAs}`);
+    renderer.domElement.hidden = false;
+    placeholder.hidden = true;
+    viewport.setAttribute('aria-busy', 'false');
+    tools.hidden = false;
+    controls.enabled = true;
+    if (variant) el('variant-list').querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    el('variant-list').querySelector('[aria-pressed="true"]').scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (partId && machine.internalParts?.some((p) => p.id === partId)) setCutaway(true);
+    if (partId && !nodes.has(partId)) notice = 'The linked part was not found in this model.';
+    if (partId && nodes.has(partId) && !visible(nodes.get(partId))) setCutaway(false);
+    select(nodes.get(partId));
+    message(notice);
+  } catch (error) {
+    if (request !== current || fatal) return;
+    disposeMachine();
+    fail(current.signal.aborted ? 'Model request timed out. Try again or choose another machine.'
+      : 'Could not load this model. Try again or choose another machine.', error);
+  } finally { clearTimeout(timer); }
 }
 
-function bindControls() {
-  machineSelect.addEventListener('change', () => load(machineSelect.value));
-  el('configuration').addEventListener('change', (event) => load(machineSelect.value, null, '', event.target.value));
-  el('lid').addEventListener('input', (event) => showLid(Number(event.target.value)));
-  el('lid-closed').addEventListener('click', () => showLid(0));
-  el('lid-spread').addEventListener('click', () =>
-    showLid(machine.spec.mechanisms.find((m) => m.type === 'butterfly').spreadAngles[1]));
-  el('lid-typing').addEventListener('click', () => showLid(machine.spec.lid.defaultAngle ?? 105));
-  el('pen-pose').addEventListener('click', () => {
-    const enter = el('pen-pose').getAttribute('aria-pressed') !== 'true';
-    if (el('keyboard-view').checked) setPartVisible('lcd-assembly', true);
-    showLid(machine.spec.lid.defaultAngle ?? 105, enter);
-    frameModel();
-  });
-  el('keyboard-view').addEventListener('change', (event) => setPartVisible('lcd-assembly', !event.target.checked));
-  el('explode').addEventListener('input', (event) => {
-    if (!machine) return;
-    const value = Number(event.target.value);
-    machine.setExplode(value / 100);
-    el('explode-value').textContent = `${value}%`;
-    el('explode').setAttribute('aria-valuetext', value ? `${value} percent separated` : 'Assembled, 0 percent');
-  });
-  el('wireframe').addEventListener('change', applyWireframe);
-  el('show-features').addEventListener('change', applyFeatures);
-  el('grid').addEventListener('change', (event) => { grid.visible = event.target.checked; });
-  el('reframe').addEventListener('click', frameModel);
-  el('rotate-left').addEventListener('click', () => moveCamera(-Math.PI / 8));
-  el('rotate-right').addEventListener('click', () => moveCamera(Math.PI / 8));
-  el('tilt-up').addEventListener('click', () => moveCamera(0, -Math.PI / 12));
-  el('tilt-down').addEventListener('click', () => moveCamera(0, Math.PI / 12));
-  el('zoom-in').addEventListener('click', () => moveCamera(0, 0, 0.8));
-  el('zoom-out').addEventListener('click', () => moveCamera(0, 0, 1.25));
+function hitAt(x, y, rect) {
+  raycaster.setFromCamera({ x: 2 * x / rect.width - 1, y: 1 - 2 * y / rect.height }, camera);
+  const hit = raycaster.intersectObject(machine.root).find(({ object }) => visible(object));
+  let node = hit?.object;
+  while (node && !node.userData.meta) node = node.parent;
+  return node;
+}
 
-  const canvas = renderer.domElement;
+function bindCanvas(canvas) {
+  let pending, frame = 0;
+  const hideHover = () => {
+    pending = hover = null;
+    showTip(selected);
+  };
+  const inspect = (event, pin) => {
+    if (!controls.enabled || !machine) return;
+    const rect = canvas.getBoundingClientRect(), x = event.clientX - rect.left, y = event.clientY - rect.top;
+    const node = hitAt(x, y, rect);
+    if (pin) select(node, x, y);
+    else if (node !== hover) { hover = node; showTip(node ?? selected, x, y); }
+    else if (node) positionTip(x, y);
+  };
+  canvas.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch' || pointers.size || event.buttons || !controls.enabled) return;
+    pending = event;
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; if (pending) inspect(pending, false); });
+  });
+  canvas.addEventListener('pointerleave', hideHover);
   canvas.addEventListener('pointerdown', (event) => {
-    activePointers.add(event.pointerId);
-    pointerStart = activePointers.size === 1 && event.button === 0
-      ? { id: event.pointerId, x: event.clientX, y: event.clientY }
-      : null;
+    hideHover();
+    pointers.add(event.pointerId);
+    pointerStart = pointers.size === 1 && event.button === 0 ? event : null;
   });
   canvas.addEventListener('pointerup', (event) => {
-    activePointers.delete(event.pointerId);
-    if (pointerStart?.id === event.pointerId
-        && Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) < 5) {
-      pickPart(event);
-    }
+    pointers.delete(event.pointerId);
+    if (pointerStart?.pointerId === event.pointerId &&
+        Math.hypot(event.clientX - pointerStart.clientX, event.clientY - pointerStart.clientY) < 5) inspect(event, true);
     pointerStart = null;
   });
-  canvas.addEventListener('pointercancel', (event) => {
-    activePointers.delete(event.pointerId);
-    pointerStart = null;
+  canvas.addEventListener('pointercancel', (event) => { pointers.delete(event.pointerId); pointerStart = null; hideHover(); });
+  canvas.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || !controls.enabled) return;
+    const step = Math.PI / 8;
+    const moves = { ArrowLeft: [-step], ArrowRight: [step], ArrowUp: [0, -step / 2], ArrowDown: [0, step / 2],
+      '+': [0, 0, 0.85], '=': [0, 0, 0.85], '-': [0, 0, 1.18] };
+    if (e.key === 'Home') frameModel();
+    else if (Object.hasOwn(moves, e.key)) studio.orbitStep(camera, controls, ...moves[e.key]);
+    else return;
+    e.preventDefault(); hideHover();
   });
-  canvas.addEventListener('webglcontextlost', (event) => {
-    event.preventDefault();
-    reportFailure('The browser lost its graphics context. Reload the viewer, or use the service references below.', null, true);
+  controls.addEventListener('start', hideHover);
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault(); fail('The graphics context was lost. Reload to restart 3D.', e, true);
   });
+}
+
+function bindTools() {
+  rail.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-mt]');
+    if (!link || fatal || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    load(link);
+  });
+  el('lid').addEventListener('input', (e) => { setLid(Number(e.target.value)); });
+  el('explode').addEventListener('input', (e) => {
+    machine.setCutaway(true, Number(e.target.value) / 100);
+    setExplodeValue(Number(e.target.value));
+    frameModel(true);
+  });
+  for (const [id, on] of [['normal-view', false], ['interior-view', true]]) {
+    el(id).addEventListener('click', () => { if (cutaway !== on) { setCutaway(on); updateLocation(); } });
+  }
+  el('reframe').addEventListener('click', () => frameModel());
 }
 
 async function initialise() {
-  status.textContent = 'Preparing the 3D viewer…';
+  message('Preparing the 3D viewer…');
   viewport.setAttribute('aria-busy', 'true');
-  const modules = await Promise.all([
-    import('three'),
-    import('../vendor/OrbitControls.js'),
-    import('./generator.js'),
-    import('./studio.js'),
-  ]);
+  const modules = await Promise.all([import('three'), import('../vendor/OrbitControls.js'), import('./generator.js'), import('./studio.js')]);
   THREE = modules[0];
-  const { OrbitControls } = modules[1];
   ({ buildMachine } = modules[2]);
   studio = modules[3];
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.domElement.setAttribute('role', 'img');
-  renderer.domElement.setAttribute('aria-label', 'Interactive ThinkPad model preview');
-  renderer.domElement.setAttribute('aria-describedby', 'viewer-instructions');
-  viewport.append(renderer.domElement);
-
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const canvas = renderer.domElement;
+  canvas.tabIndex = 0;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-describedby', 'viewer-instructions');
+  viewport.append(canvas);
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(studio.LENS, 1, 1, 5000);
   camera.position.set(360, 260, 430);
-  controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  controls.dampingFactor = 0.08;
+  controls = new modules[1].OrbitControls(camera, canvas);
+  controls.enableDamping = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   controls.minDistance = 60;
   controls.maxDistance = 3500;
-  controls.target.set(0, 20, 0);
-  controls.enabled = false;
-
+  raycaster = new THREE.Raycaster();
   shadow = studio.lightStudio(scene);
-  grid = new THREE.GridHelper(900, 30, 0x3a4048, 0x24282d);
-  grid.position.y = -30;
-  grid.visible = el('grid').checked;
-  scene.add(grid);
-
-  bindControls();
-  window.addEventListener('resize', resize);
-  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(viewport);
+  bindTools(); bindCanvas(canvas);
+  new ResizeObserver(resize).observe(viewport);
   resize();
   renderer.setAnimationLoop(() => {
-    try {
-      controls.update();
-      renderer.render(scene, camera);
-    } catch (error) {
-      reportFailure('The graphics preview stopped working. Reload the viewer, or use the service references below.', error, true);
-    }
+    try { controls.update(); renderer.render(scene, camera); }
+    catch (error) { fail('The graphics preview stopped. Reload to restart 3D.', error, true); }
   });
-  machineSelect.disabled = false;
-  const params = new URLSearchParams(window.location.search);
-  const requestedMachine = params.get('mt');
-  const available = [...machineSelect.options].some((option) => option.value === requestedMachine);
-  if (available) machineSelect.value = requestedMachine;
-  const notice = requestedMachine && !available ? 'The requested machine type is unavailable; showing the default model.' : '';
-  await load(machineSelect.value, available || !requestedMachine ? params.get('part') : null, notice, available ? params.get('variant') : null);
+  const params = new URLSearchParams(location.search);
+  const valid = !params.has('mt') || params.get('mt') === active.dataset.mt;
+  await load(active, valid && params.get('variant'), valid && params.get('part'), valid ? '' : 'Machine unavailable. Showing the default model.');
 }
 
-retry.addEventListener('click', () => {
-  if (reloadRequired) window.location.reload();
-  else {
-    const { mt, requestedPart, notice, variant } = retrySelection;
-    load(mt, requestedPart, notice, variant);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (machine) select(null);
+});
+const full = el('fullscreen');
+full.hidden = !document.fullscreenEnabled;
+full.addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement === bench) await document.exitFullscreen();
+    else await bench.requestFullscreen();
+  } catch (error) {
+    message('Full screen is unavailable in this window.'); console.warn('Workbench fullscreen:', error);
   }
 });
-
-initialise().catch((error) => {
-  reportFailure(
-    'The 3D viewer could not start. WebGL may be unavailable, or a required local file could not load. The service references below are still available.',
-    error,
-    true,
-  );
+document.addEventListener('fullscreenchange', () => {
+  const on = document.fullscreenElement === bench;
+  pressed('fullscreen', on);
+  full.title = on ? 'Exit full screen' : 'Full screen';
+  full.setAttribute('aria-label', full.title);
 });
+el('viewer-retry').addEventListener('click', () => { if (fatal) location.reload(); else retryLoad(); });
+initialise().catch((error) => fail('Interactive 3D is unavailable. Browse the still models or reload to try again.', error, true));

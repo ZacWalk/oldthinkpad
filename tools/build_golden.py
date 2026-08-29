@@ -97,7 +97,7 @@ SPEC_COLUMNS = {
 NAME_FIXES = {"THINKPAD 254E/ED": "THINKPAD 365E/ED"}
 
 EXTRA_COLUMNS = ["bus_architecture", "cmos_ram"]
-CORRECTION_COLUMNS = ["designator", "field", "was", "value", "evidence"]
+CORRECTION_COLUMNS = ["designator", "field", "was", "value", "evidence", "source_page"]
 # A correction to the field a conflict is about settles that conflict.
 CONFLICT_FIELDS = {"cpu_speed": "cpu"}
 
@@ -787,10 +787,13 @@ def build(
             evidence.append(f"{'/'.join(extra_fields)}: {extra['evidence']}")
         for fix in fixes.get(key, []):
             field = fix["field"]
-            # `was` guards the correction: it applies only to a row whose source
-            # still says what the manual was checked against. Two survey rows
-            # can share a designator (the PS/2 and PS/55 N51 SLC).
-            if field not in raw or raw[field].strip() != fix["was"]:
+            # Two rows can share the same designator and original spec, e.g.
+            # the PS/2 and PS/55 N51 SLC. Scope those fixes to the source page.
+            if (
+                field not in raw
+                or raw[field].strip() != fix["was"]
+                or (fix["source_page"] and rec["page"] != fix["source_page"])
+            ):
                 continue
             fix["applied"] = True
             row[field] = fix["value"]

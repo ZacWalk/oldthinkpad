@@ -1,0 +1,147 @@
+/* Elements of the generated service references (tools/partsgen). */
+
+/* The manual runs the full width for its tables and drawings; running text keeps a readable measure. */
+.mt-doc .page-body :is(p, li) {
+    max-width: 90ch;
+}
+
+/* Drawings are light line art on the section background (see svg.py). */
+.page-body figure.hmm-figure {
+    margin: 0.75rem 0;
+    max-width: 100%;
+}
+.page-body figure.hmm-figure a.img-full {
+    display: inline-block;
+    max-width: 100%;
+    background: var(--thinkpad-black);
+    border: 1px solid var(--bezel-gray);
+    border-radius: var(--border-radius);
+    padding: 0.5rem;
+}
+.page-body figure.hmm-figure a.img-full:hover,
+.page-body figure.hmm-figure a.img-full:focus-visible {
+    border-color: var(--highlight-gray-hover);
+}
+.page-body figure.hmm-figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+}
+.page-body figure.hmm-figure figcaption {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* A drawing and its numbered key side by side; stacked on narrow screens. */
+.page-body .figure-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem 1.5rem;
+    margin: 0.75rem 0;
+}
+.page-body .figure-legend > figure.hmm-figure {
+    margin: 0;
+    flex: 0 1 auto;
+}
+.page-body .figure-legend > ol.callout-legend {
+    flex: 1 1 16rem;
+    margin: 0;
+}
+
+.page-body ol.callout-legend {
+    list-style: none;
+    padding-left: 0;
+    columns: 2 16rem;
+    column-gap: 1.5rem;
+}
+.page-body ol.callout-legend li {
+    break-inside: avoid;
+    margin: 0 0 0.3rem;
+    padding-left: 2.1rem;
+    text-indent: -2.1rem;
+}
+
+/* IBM's reverse-video callout numbers, reversed again for the dark page. */
+.callout-num {
+    display: inline-block;
+    min-width: 1.6rem;
+    margin-right: 0.35rem;
+    padding: 0 0.3rem;
+    border-radius: 2px;
+    background: var(--text-primary);
+    color: var(--thinkpad-black);
+    font-weight: 700;
+    font-size: 0.85em;
+    line-height: 1.45;
+    text-align: center;
+    text-indent: 0;
+}
+
+/* Step flowcharts stay drawings, inline so their text can be found. */
+.page-body .hmm-flow {
+    margin: 0.75rem 0;
+    max-width: 100%;
+    overflow-x: auto;
+}
+.page-body .hmm-flow svg {
+    display: block;
+    width: min(100%, 36rem);
+    height: auto;
+    background: var(--thinkpad-black);
+    border: 1px solid var(--bezel-gray);
+    border-radius: var(--border-radius);
+    padding: 0.5rem;
+}
+
+/* Ruled boxes such as "When Replacing". */
+.page-body .hmm-box {
+    margin: 0.75rem 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--control-border);
+    border-radius: var(--border-radius);
+}
+.page-body .hmm-box-title {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+}
+.page-body .hmm-box > :last-child {
+    margin-bottom: 0;
+}
+
+.page-body ul.dash-list {
+    list-style: "– ";
+}
+
+.page-body table.parts-table td:first-child {
+    width: 3.5rem;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+.page-body table.parts-table tr.sub-item td:nth-child(2) {
+    padding-left: 1.5rem;
+}
+.page-body table.parts-table tr.note-row td {
+    text-align: left;
+    font-weight: normal;
+}
+.page-body table.parts-table a.fru {
+    font-family: var(--font-mono);
+    white-space: nowrap;
+}
+
+.doc-manual {
+    margin-top: 2rem;
+}
+.doc-manual > .mt-source {
+    margin-top: 0;
+}
+.page-body .doc-minor {
+    margin-top: 1.25rem;
+}

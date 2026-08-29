@@ -42,7 +42,26 @@ const l40 = [
 ];
 const early700 = [...classic.slice(0, -1),
   { ...row([1.5, -1, 1.4, 5.35, 1.25, 1.5], 'Ctrl Alt Space Alt Ctrl'), cursorPad: true }];
-const layouts = { classic, compact, ps2, wide, l40, early700 };
+// A full desktop layout (the P70's keyboard): editing block and numeric keypad.
+// The keypad's tall + and Enter keys take their upper row; the space below is a gap.
+const full = [
+  { ...row([1, -1, ...ones(4), -0.5, ...ones(4), -0.5, ...ones(4), -0.5, 1, 1, 1, -4.5],
+    'Esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 PrtSc ScrLk Pause', 1.5), height: 1 },
+  row([...ones(13), 2, -0.5, 1, 1, 1, -0.5, ...ones(4)], '` 1 2 3 4 5 6 7 8 9 0 - = Backspace Ins Home PgUp Num / * -'),
+  row([1.5, ...ones(12), 1.5, -0.5, 1, 1, 1, -0.5, ...ones(4)], 'Tab Q W E R T Y U I O P [ ] \\ Del End PgDn 7 8 9 +'),
+  row([1.75, ...ones(11), 2.25, -4, 1, 1, 1, -1], "Caps A S D F G H J K L ; ' Enter 4 5 6"),
+  row([2.25, ...ones(10), 2.75, -1.5, 1, -1.5, 1, 1, 1, -1], 'Shift Z X C V B N M , . / Shift ↑ 1 2 3'),
+  row([1.5, -1, 1.5, 7, 1.5, -1, 1.5, -0.5, 1, 1, 1, -0.5, 2, 1, -1], 'Ctrl Alt Space Alt Ctrl ← ↓ → 0 .'),
+];
+const layouts = { classic, compact, ps2, wide, l40, early700, full };
+const layoutUnits = { wide: 17.35, l40: 17, full: 23 };
+
+/** A key tooling's rows and its row width in keys. */
+export function keyTooling(name) {
+  const rows = layouts[name];
+  if (!rows) throw new Error(`Unknown keyboard tooling: ${name}`);
+  return { rows, units: layoutUnits[name] ?? 15 };
+}
 
 const glass = { mono: '#65746b', blue: '#3e536a', dstn: '#505459', tft: '#403e43' };
 const panelNames = { mono: 'monochrome LCD', blue: 'monochrome LCD', dstn: 'dual-scan colour LCD', tft: 'TFT colour LCD' };
@@ -73,8 +92,9 @@ export function resolveConfiguration(source, id = source.configurations[0].id) {
   if (!config) throw new Error(`Unknown configuration ${id} for MT ${source.mt}`);
   const chassis = { ...source.chassis, ...config.chassis };
   const spec = { ...source, chassis, viewDirection: config.viewDirection ?? source.viewDirection, configuration: id, shownAs: config.label,
-    exteriorOnly: Boolean(source.exterior || source.slate) };
-  if (source.slate) return spec;
+    exteriorOnly: Boolean(source.exterior || source.slate),
+    interior: source.interiors?.find((layout) => !layout.variants || layout.variants.includes(id)) };
+  if (source.slate || source.unit) return spec;
   const e = source.exterior && { ...source.exterior, ...config.exterior };
   const lid = { ...source.lid, ...config.lid };
   if (config.closed != null) chassis.height = config.closed - lid.thickness;
@@ -86,7 +106,8 @@ export function resolveConfiguration(source, id = source.configurations[0].id) {
   }
   if (e || config.depth || config.width) {
     lid.width = chassis.width - (e?.lidInset ?? 0);
-    lid.hingeOffset = e?.hingeOffset ?? lid.hingeOffset ?? 8;
+    // Far enough in that the display's rounded hinge end stays over the base when shut.
+    lid.hingeOffset = e?.hingeOffset ?? lid.hingeOffset ?? Math.max(8, (lid.thickness ?? 0) / 2);
     lid.height = chassis.depth - lid.hingeOffset - (e?.lidFrontInset ?? 2);
   }
   if (e || config.panel || config.depth || config.width) {
@@ -108,12 +129,13 @@ export function resolveConfiguration(source, id = source.configurations[0].id) {
   spec.exterior = e;
   lid.penFrame = e.penFrame;
   lid.projector = e.projector;
+  lid.hingeArms = e.hingeArms;
   const width = lid.width;
   lid.knuckles = { radius: lid.thickness / 2,
     spans: (e.hinges ?? [[0.035, 0.15], [0.85, 0.965]]).map(([a, b]) => [a * width, b * width]) };
   const rows = layouts[e.keys];
   if (!rows) throw new Error(`Unknown keyboard tooling: ${e.keys}`);
-  const units = e.keys === 'wide' ? 17.35 : e.keys === 'l40' ? 17 : 15;
+  const units = layoutUnits[e.keys] ?? 15;
   const stick = e.point === 'stick';
   const keyboard = { width: e.keyWidth, surround: e.keySurround, profile: e.keyProfile, rows, units, trackpoint: stick
     ? { x: 6.75, row: rows.findIndex((r) => r.legends.startsWith('Shift Z')), label: 'TrackPoint', section: e.section, placement: 'estimated' } : false };

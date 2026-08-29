@@ -12,6 +12,12 @@
     {"id":"indicators","label":"System status indicators","type":"led-panel","face":"top","u":0.52,"v":0.28,"options":{"width":106,"height":9,"count":9},"placement":"drawing","section":"parts-listing"},
     {"id":"speaker","label":"Speaker grille","type":"vent","face":"top","u":0.51,"v":0.35,"options":{"width":116,"height":7,"slots":28},"placement":"estimated"}
   ],
+  "interiors":[{"drawing":"/static/images/parts/tpvol1/p153-1.svg","section":"parts-listing","assemblies":{"lcd-assembly":{"index":4,"name":"Cover, LCD Rear"},"base-cover":{"index":1,"name":"Frame, Keyboard"},"keyboard-unit":{"index":28,"name":"Keyboard"},"bottom-cover":{"index":17,"name":"Bottom Cover"}},"tiers":[["lcd-assembly"],["base-cover"],["keyboard-unit"],["io-panel"],["system-board"],["bottom-cover"],["hard-disk","diskette-unit"]],"parts":[
+    {"id":"diskette-unit","index":14,"name":"Diskette drive assembly","fru":"72X6074","material":"drive","form":"diskette","at":[92,19,7],"size":[132,22,102]},
+    {"id":"hard-disk","index":16,"name":"80 MB hard disk and bracket","fru":"95F4708","material":"drive","form":"hdd","at":[-15,16,67],"size":[72,20,102]},
+    {"id":"system-board","index":24,"name":"System board","material":"board","at":[-18,30,-47],"size":[247,2.4,153],"outline":[[0,0],[1,0],[1,0.59],[0.80,0.59],[0.80,1],[0,1]],"packages":[[0.48,0.55,24,24],[0.68,0.52,14,12]]},
+    {"id":"io-panel","index":27,"name":"I/O panel assembly","material":"board","at":[-23,22,-126],"size":[230,34,3]}
+  ]}],
   "sources":[
     {"kind":"pdf","ref":"/static/pdf/ibm-ps2modelcl57sx.pdf#page=2","note":"IBM CL57 SX brochure: trackball at the upper right of the keyboard, dark shell, display controls and diskette drive."},
     {"kind":"drawing","ref":"/parts/8554#parts-listing","note":"Exploded view of the LCD, keyboard frame, trackball and case."},

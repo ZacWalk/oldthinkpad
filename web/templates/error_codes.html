@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}IBM ThinkPad Numeric Error Code Lookup | OldThinkPad{% endblock %}
+{% set description = "Look up IBM ThinkPad POST and diagnostic error codes across machine types, then open the matching model’s service reference." %}
+{% block meta_description %}<meta name="description" content="{{ description }}">{% endblock %}
+{% block og_tags %}
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ description }}">
+{% endblock %}
+{% block content %}
+  <h1>Numeric error code lookup</h1>
+  <p>Enter the code as displayed, including leading zeros. Results link to each machine’s own service instructions. An error identifies what to check, not necessarily a part to replace.</p>
+  <form class="page-filter" role="search" aria-label="Error code lookup" action="{{ url_for('error_code_lookup') }}">
+    <label for="post-search">POST or diagnostic error code</label>
+    <div class="page-filter-row">
+      <input id="post-search" name="q" type="search" value="{{ query }}" placeholder="e.g. 161, 0211 or I9990303" autocomplete="off" spellcheck="false">
+      <button type="submit" class="btn btn-secondary">Search</button>
+    </div>
+    <label for="post-machine">Machine reference</label>
+    <select id="post-machine" name="mt" class="post-machine-select">
+      <option value="">All models</option>
+      {% for code, name in names.items() %}<option value="{{ code }}"{% if code == mt %} selected{% endif %}>{{ name }} ({{ code }})</option>{% endfor %}
+    </select>
+  </form>
+  <p><small><code>X</code> in a manual entry stands for a digit. Numeric ranges and exact codes are matched separately. PC-Doctor’s hyphenated identifiers are not ranges. POST, PQA and PC-Doctor entries are labelled separately.</small></p>
+  {% if groups %}
+    <p class="filter-result-count">{{ total }} {{ ('matching machine reference' if total == 1 else 'matching machine references') if query else ('indexed code or pattern' if total == 1 else 'indexed codes and patterns') }}{% if query %} for <strong>{{ query }}</strong>{% endif %}.</p>
+    <div class="page-body">
+      {% for title, rows in groups %}
+        <section class="doc-section">
+          <h2 class="doc-section-title">{{ title|replace('..', ' to ') }}</h2>
+          <ul>{% for row in rows %}
+            <li><a href="{{ url_for('parts_machine', code=row.mt, _anchor=row.section) }}">{{ names[row.mt] }} (MT {{ row.mt }})</a>
+              · {{ row.kind }} <code>{{ row.pattern|replace('..',' to ') }}</code>
+              {% if row.scope %} · {{ row.scope }}{% endif %}
+              {% if row.pdf %} · <a href="{{ url_for('static', filename='pdf/' ~ row.pdf) }}#page={{ row.page }}">Manual, PDF p. {{ row.page }}</a>
+              {% elif row.entry != row.pattern %}<br>{{ row.entry }}{% endif %}</li>
+          {% endfor %}</ul>
+        </section>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No indexed match on this page. Check the machine type and the complete code, or <a href="{{ url_for('error_code_lookup') }}">browse all codes</a>.</p>
+  {% endif %}
+  {% if page > 1 or has_next %}
+    <nav aria-label="Error code result pages" class="catalog-jumps"><ul>
+      {% if page > 1 %}<li><a href="{{ url_for('error_code_lookup', q=query, mt=mt, page=page-1) }}">Previous</a></li>{% endif %}
+      {% if has_next %}<li><a href="{{ url_for('error_code_lookup', q=query, mt=mt, page=page+1) }}">Next</a></li>{% endif %}
+    </ul></nav>
+  {% endif %}
+  <p><small>References without a numeric table:
+    {% for code in uncovered %}<a href="{{ url_for('parts_machine', code=code) }}">{{ names[code] }}</a>{{ ', ' if not loop.last }}{% endfor %}.
+    MT 8551 results describe the N51, not the N33 SX.</small></p>
+{% endblock %}

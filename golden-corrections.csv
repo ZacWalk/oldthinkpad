@@ -1,4 +1,4 @@
-designator,field,was,value,evidence
+designator,field,was,value,evidence,source_page
 710T,release_date,,March 1993,"twbook.pdf p.54 (PSREF ThinkPad 710T: models 2523-09Y, 302 and 303 available March 93)"
 730T,cpu,CPU Type: Soldered QFP (on daughtercard) | Intel 486SX @33MHz,"Intel 486SX, 33 MHz (soldered QFP package on a daughtercard)","twbook.pdf p.55 (PSREF ThinkPad 730T: processor 80486SX at 33 MHz. IBM's export record lists a 66 MHz 486SLC2 against both 730 models, and the model table in tpvol2.pdf p.13 repeats the 710T's 486SLC2-25 row)"
 730TE,cpu,CPU Type: Soldered QFP | Intel 486DX4 @75MHz,"Intel 486DX4, 75 MHz (soldered QFP package)",twbook.pdf p.56 (PSREF ThinkPad 730TE: processor IntelDX4 at 75/25 MHz)
@@ -37,6 +37,9 @@ N33SX(16MHZ),ram,Type: 1x 72-pin SIMM slot | Standard: 2MB | Maximum: 6MB,Standa
 N33SX(16MHZ),media_drives,"3.5"" 1.44MB Floppy Drive","External 3.5"" 1.44 MB floppy drive (included)","IBM announcement letter ZG92-0162, published at ardent-tool.com/8533 (PS/2 Model N33SX 8533-A33 and A35, 16 MHz: 3.5 inch 1.44MB external diskette drive standard)"
 N51SX,main_battery,2x NiCad Batteries,NiCad or NiMH,"tpvol1.pdf p.118 (N51 parts listing: one battery pack, index 19, nickel-cadmium 07G1242 or nickel-hydride 07G1244, not tied to either N51 model) and p.94 (the pack test checks a single pack)"
 N51SLC,main_battery,2x NiMH Batteries,NiCad or NiMH,"tpvol1.pdf p.118 (N51 parts listing: one battery pack, index 19, nickel-cadmium 07G1242 or nickel-hydride 07G1244, not tied to either N51 model) and p.94 (the pack test checks a single pack)"
+N51SX,display,"9.5"" Passive Matrix Grayscale (16 shades) LCD @640x480","9.5"" passive matrix greyscale (up to 32 shades), 640 × 480",IBM announcement letter 192-065 (https://www.ardent-tool.com/8551/192-065.txt)
+N51SLC,display,"9.5"" Passive Matrix Grayscale (16 shades) LCD @640x480","9.5"" passive matrix greyscale (up to 32 shades), 640 × 480",IBM announcement letter 192-072 (https://www.ardent-tool.com/8551/192-072.txt),ps2-note_n51
+N51SLC,release_date,March 1992,May 1992 (planned),IBM announcement letter 192-072 (https://www.ardent-tool.com/8551/192-072.txt),ps2-note_n51
 IBMPS/2CL57SX,release_date,,March 1992,"1990-1995.pdf p.13 (IBM history, 1992: IBM announces in March its first colour laptop, the PS/2 Model CL57SX)"
 IBMPS/2CL57SX,ram,Type: IC DRAM (Parity) | Standard: 1MB | Maximum: 16MB,Standard 2 MB; maximum 16 MB; IC DRAM card (parity),"ibm-ps2modelcl57sx.pdf p.4 (CL57 SX at a glance: memory standard 2 MB (80 ns), maximum 16 MB. The survey gave 1 MB)"
 IBMPS/2CL57SX,main_battery,2x NiMH Batteries,NiMH | External rechargeable pack (optional),"ibm-ps2modelcl57sx.pdf p.4 (CL57 SX at a glance: standard one-hour NiMH battery pack, optional external rechargeable battery pack. The survey gave two NiMH packs)"

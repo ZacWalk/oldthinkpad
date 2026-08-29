@@ -14,6 +14,7 @@ MARKDOWN_PATHS = (
     ROOT / "parts.md",
 )
 CONTENT_GLOBS = (
+    "docs/*.md",
     "web/templates/**/*.html",
     "web/static/**/*.md",
 )

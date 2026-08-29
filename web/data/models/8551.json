@@ -1,6 +1,7 @@
 {
   "mt":"8551","model":"PS/2 Notes N33 and N51","year":1991,"units":"mm","page":"/parts/8551",
   "configurations":[
+    {"id":"n51sx","label":"IBM PS/2 Note N51 SX","closed":51,"exterior":{"drives":[["diskette","right",0.53]],"palette":{"case":"#37363a","caseSoft":"#393839"}}},
     {"id":"n33-16","label":"IBM PS/2 Note N33 SX (16 MHz, external diskette drive)","viewDirection":[0.16,0.61,1.19],
      "exterior":{"keys":"early700","keyProfile":"early","keyWidth":274,"hinges":[[0.063,0.158],[0.843,0.938]],"bezelBadge":false,
        "externalFloppy":{"width":93,"depth":185,"height":22,"gap":11},"palette":{"case":"#343235","caseSoft":"#39373a","keys":"#302f31","glass":"#384d61"}},
@@ -11,7 +12,6 @@
        {"id":"bezel-badge","label":"Oval IBM badge","type":"ps2-badge","u":0.882,"v":0.817,"turn":18,"options":{"width":21,"height":14},"placement":"photo"}
      ]}},
     {"id":"n33-12","label":"IBM PS/2 Note N33 SX (12 MHz, hard-disk configuration)"},
-    {"id":"n51sx","label":"IBM PS/2 Note N51 SX","closed":51,"exterior":{"drives":[["diskette","right",0.53]],"palette":{"case":"#37363a","caseSoft":"#393839"}}},
     {"id":"n51slc","label":"IBM PS/2 Note N51 SLC","closed":51,"exterior":{"drives":[["diskette","right",0.53]],"palette":{"case":"#37363a","caseSoft":"#393839"}}}
   ],
   "confidence":{"chassis":"estimated-from-panel-and-photographs","featurePlacement":"photograph-and-service-manual"},
@@ -24,6 +24,12 @@
     {"variants":["n33-16"],"features":[{"id":"status","label":"Fixed indicator and switch console","type":"indicator-bank","face":"top","u":0.5,"v":0.058,"options":{"width":191,"height":13.6,"depth":12,"lampWidth":57,"offset":25,"count":5,"switchPositions":[-69,-44,-23,68]},"placement":"photo"}]},
     {"variants":["n33-12","n51sx","n51slc"],"features":[{"id":"status","label":"Indicator row","type":"led-panel","face":"top","u":0.53,"v":0.32,"options":{"width":76,"height":7},"placement":"estimated"}]}
   ],
+  "interiors":[{"variants":["n51sx","n51slc"],"drawing":"/static/images/parts/tpvol1/p117-1.svg","section":"parts-listing","assemblies":{"lcd-assembly":{"index":4,"name":"LCD Rear Cover"},"keyboard-unit":{"index":28,"name":"Keyboard"},"base-cover":{"index":31,"name":"Cover, Keyboard"},"bottom-cover":{"index":20,"name":"Bottom Cover"}},"tiers":[["lcd-assembly"],["keyboard-unit"],["base-cover"],["system-board"],["io-panel"],["diskette-unit"],["battery-pack"],["bottom-cover"]],"parts":[
+    {"id":"battery-pack","index":19,"name":"Removable battery pack","material":"battery","at":[52,11,82],"size":[174,17,44]},
+    {"id":"diskette-unit","index":13,"name":"Internal diskette drive","material":"drive","form":"diskette","at":[73,11,-7],"size":[129,16,97]},
+    {"id":"system-board","index":27,"name":"System board","material":"board","at":[-38,25,-20],"size":[191,2.4,158],"outline":[[0,0],[0.40,0],[0.40,0.09],[1,0.09],[1,0.70],[0.83,0.70],[0.83,1],[0,1]],"packages":[[0.22,0.41,17,14],[0.49,0.62,23,23],[0.71,0.35,13,13]]},
+    {"id":"io-panel","index":10,"name":"Rear I/O panel assembly","material":"board","at":[0,15,-101],"size":[241,23,3]}
+  ]}],
   "sources":[
     {"kind":"pdf","ref":"/static/pdf/tpvol1.pdf#page=113","note":"N51 exploded view: internal diskette unit, top case and display assembly."},
     {"kind":"web","ref":"https://ret.rocks/index.php/ps-notes/ps-note-n33-sx-2","note":"16 MHz N33 SX: the switch console between the hinges includes the display-invert control. The separate diskette drive is shown beside the notebook; its enclosure is fitted visually, not dimensioned in the manual."}

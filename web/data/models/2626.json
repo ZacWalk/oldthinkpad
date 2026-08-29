@@ -33,7 +33,7 @@
   "sources":[
     {"kind":"drawing","ref":"/parts/2626#status-indicators","note":"390E: battery and suspend are above the other five indicators, between the bezel speakers. The inset shows the same two indications with the cover closed. Not a 15-inch 390X drawing."},
     {"kind":"pdf","ref":"/static/pdf/390hmm.pdf#page=31","note":"The 390 manual repeats the two rows and the closed-cover view."},
-    {"kind":"drawing","ref":"/parts/2626#system-unit-parts","note":"Exploded view showing the modular bay below the palm rest."},
+    {"kind":"drawing","ref":"/parts/2626#system-unit-parts-listing","note":"Exploded view showing the modular bay below the palm rest."},
     {"kind":"pdf","ref":"/static/pdf/twbook.pdf#page=35","note":"IBM 390 through 390X footprints, panel sizes and drive options (pages 35–38)."},
     {"kind":"web","ref":"https://www.ret.rocks/index.php/thinkpad-2-3-5-6-7-8xx/300-series/390","note":"Restoration photographs show the oval button surround and compare 14- and 15-inch cases. The 15-inch model moves its speakers from the display bezel to the base."}
   ]

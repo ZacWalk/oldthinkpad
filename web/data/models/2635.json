@@ -19,7 +19,7 @@
     {"id":"latch-r","label":"Right LCD latch","type":"latch","face":"top","u":0.84,"v":0.63,"placement":"drawing"}
   ]},
   "viewDirection":[0.68,0.51,1.15],
-  "exterior":{"keys":"classic","keyWidth":278,"point":"stick","palm":51,"panel":[12.1,"tft"],"section":"product-overview","drives":[["diskette","right",0.34,0.28],["optical","right",0.34,0.67]]},
+  "exterior":{"keys":"classic","keyWidth":278,"point":"stick","palm":51,"panel":[12.1,"tft"],"section":"380xd-product-overview","drives":[["diskette","right",0.34,0.28],["optical","right",0.34,0.67]]},
   "features":[
     {"id":"status-display","label":"Status indicators","type":"led-panel","face":"top","u":0.45,"v":0.125,"options":{"width":58,"height":8},"placement":"drawing"},
     {"id":"cards","label":"PC Card slots","type":"pcmcia-slot","face":"left","u":0.49,"v":0.52,"options":{"count":2},"placement":"drawing"}
@@ -57,6 +57,13 @@
       {"id":"input","label":"External input device connector","type":"port-round","face":"rear","u":0.75,"v":0.50,"placement":"drawing"}
     ]}
   ],
+  "interiors":[{"variants":["380xd","385xd"],"drawing":"/static/images/parts/38xhmm/p115-1.svg","section":"380xd-parts-listing","assemblies":{"lcd-assembly":{"index":1,"name":"LCD Assembly"},"keyboard-unit":{"index":34,"name":"Keyboard"},"base-cover":{"index":33,"name":"Keyboard Bezel"},"bottom-cover":{"index":20,"name":"Base Cover Assembly"}},"tiers":[["lcd-assembly"],["keyboard-unit"],["base-cover"],["box-speaker"],["card-slot"],["hard-disk"],["cd-unit","diskette-unit"],["bottom-cover"]],"parts":[
+    {"id":"diskette-unit","index":14,"name":"Lower diskette unit in drive bracket","material":"drive","form":"diskette","at":[84,12.6,37.4],"size":[127,14,102]},
+    {"id":"cd-unit","index":14,"name":"Upper CD-ROM unit in drive bracket","material":"drive","at":[83,30.2,37.4],"size":[129,14,128]},
+    {"id":"card-slot","index":29,"name":"PC Card slot assembly","material":"drive","form":"card-cage","slots":2,"at":[-99,20,2],"size":[94,13,59]},
+    {"id":"hard-disk","index":24,"name":"Hard disk and pull tab","material":"drive","form":"hdd","at":[-91,15,-65],"size":[99,14,70]},
+    {"id":"box-speaker","index":30,"name":"Box speaker behind keyboard","material":"battery","at":[-90,34,-87],"size":[43,13,31]}
+  ]}],
   "sources":[
     {"kind":"web","ref":"https://www.macdat.net/laptops/details.php?brand=IBM&series=ThinkPad_380_Series","note":"The photographed machine is a 385XD. Its wide, dished button surround is used on the matching XD case, not imposed on all earlier 380s."},
     {"kind":"drawing","ref":"/parts/2635#front-view","note":"Early 380/385: one front speaker, right-side audio and volume. On CD-equipped cases the right-facing optical tray sits ABOVE the diskette opening, not end to end."},

@@ -1,0 +1,45 @@
+{
+  "mt":"8573","model":"IBM PS/2 P70 386 and P75 486","year":1989,"units":"mm","page":"/parts/8573",
+  "configurations":[
+    {"id":"p70","label":"IBM PS/2 P70 386"},
+    {"id":"p75","label":"IBM PS/2 P75 486"}
+  ],
+  "confidence":{"chassis":"published-envelope","featurePlacement":"photographs-and-parts-drawing"},
+  "chassis":{"width":465,"depth":127,"height":305},
+  "viewDirection":[-0.55,0.42,1],
+  "explodeView":[1,0.42,0.3],
+  "unit":{
+    "palette":{"case":"#e2ddd0","caseSoft":"#d7d1c2","rim":"#46443f","keys":"#ebe7dc","keyTones":{"#bdb8ab":"Esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 PrtSc ScrLk Pause Backspace Tab Caps Enter Shift Ctrl Alt Ins Home PgUp Del End PgDn ↑ ← ↓ → Num / * - +"},"ink":"#393835"},
+    "blocks":[
+      {"id":"main-cover","index":12,"name":"Cover, Main","box":[465,305,52],"at":[0,0,37.5],"radius":6,"bevel":2},
+      {"id":"rear-cover","index":5,"name":"Cover, Rear","box":[465,305,75],"at":[0,0,-26],"radius":6,"bevel":2},
+      {"id":"keyboard","name":"Keyboard","box":[465,30,190],"at":[0,0,215],"radius":5,"material":"caseSoft","keyboard":{"keys":"full","width":440,"forward":4}}
+    ]
+  },
+  "features":[
+    {"id":"display-panel","label":"Display bezel","type":"door","block":"main-cover","face":"front","u":0.375,"v":0.555,"options":{"width":320,"height":240,"seam":true,"grip":false},"placement":"photo"},
+    {"id":"plasma","label":"Gas-plasma display","type":"screen","block":"main-cover","face":"front","u":0.37,"v":0.53,"lift":1.1,"options":{"width":211,"height":158,"border":8,"glass":"#2b2523"},"placement":"photo"},
+    {"id":"display-controls","label":"Display controls","type":"button","block":"main-cover","face":"front","u":0.655,"v":0.27,"lift":1.1,"options":{"width":6,"height":11,"material":"blue"},"placement":"photo"},
+    {"id":"side-panel","label":"Right front panel","type":"door","block":"main-cover","face":"front","u":0.85,"v":0.555,"options":{"width":118,"height":240,"seam":true,"grip":false},"placement":"photo"},
+    {"id":"front-badge","label":"Round IBM badge","type":"round-button","block":"main-cover","face":"front","u":0.79,"v":0.88,"lift":1.1,"options":{"radius":8,"material":"rim"},"placement":"photo"},
+    {"id":"diskette-slot","label":"3.5-inch diskette drive","type":"diskette","block":"main-cover","face":"front","u":0.865,"v":0.5,"lift":1.1,"turn":90,"options":{"width":99,"height":16},"placement":"photo"},
+    {"id":"handle","label":"Carrying handle","type":"handle","block":"rear-cover","face":"top","u":0.5,"v":0.85,"options":{"width":186,"height":46,"radius":8},"placement":"photo"},
+    {"id":"rear-vents","label":"Cooling vents","type":"vent","block":"rear-cover","face":"rear","u":0.5,"v":0.1,"options":{"width":420,"height":24,"slots":48},"placement":"photo"},
+    {"id":"rear-badge","label":"Round IBM badge","type":"round-button","block":"rear-cover","face":"rear","u":0.08,"v":0.42,"options":{"radius":9,"material":"rim"},"placement":"photo"}
+  ],
+  "interiors":[{"variants":["p70"],"drawing":"/static/images/parts/tpvol1/p184-1.svg","section":"parts-listing-p70","axis":[0,0,-1],"anchor":"main-cover",
+    "tiers":[["rear-cover"],["power-supply"],["bus-interface"],["system-board"],["main-cover"],["plasma-display"],["hard-disk","diskette-unit"],["keyboard"]],"parts":[
+    {"id":"power-supply","index":6,"name":"Power supply","material":"drive","at":[150,160,-40],"size":[140,110,28]},
+    {"id":"bus-interface","index":4,"name":"Bus interface assembly","material":"board","at":[-130,160,-20],"size":[170,120,22]},
+    {"id":"system-board","index":2,"name":"System board","material":"board","at":[0,150,-60],"size":[420,250,3]},
+    {"id":"plasma-display","index":13,"name":"Plasma display assembly","material":"rim","at":[-55,170,48],"size":[250,205,10]},
+    {"id":"hard-disk","index":1,"name":"DASD: the hard disk drive","material":"drive","form":"hdd","at":[170,45,5],"size":[102,25,110]},
+    {"id":"diskette-unit","index":15,"name":"1.44 MB diskette drive","material":"drive","at":[175,150,10],"size":[26,102,100]}
+  ]}],
+  "sources":[
+    {"kind":"web","ref":"https://www.homecomputermuseum.nl/en/collectie/ibm/ibm-ps-2-model-p70-1/","note":"Museum photographs: ivory case, plasma display in a recessed front panel with a narrower panel to its right, carrying handle on top, full-size keyboard with keypad, vent band across the foot of the back."},
+    {"kind":"web","ref":"https://en.wikipedia.org/wiki/IBM_PS/2_portable_computers","note":"P70 envelope: 12 × 18.3 × 5 inches (height, width, depth) and 20.8 lb. The P75 is drawn in the same case."},
+    {"kind":"drawing","ref":"/parts/8573#parts-listing-p70","note":"Exploded P70, drawn face down: rear cover, power supply, bus interface and system board above the main cover, with the plasma display and drives below it. Internal positions are illustrative."},
+    {"kind":"pdf","ref":"/static/pdf/tpvol1.pdf#page=157","note":"HMM Volume 1, P70 and P75 chapter."}
+  ]
+}

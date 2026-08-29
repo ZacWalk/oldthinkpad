@@ -25,8 +25,11 @@ function softboxes() {
 // Both the workbench and the catalogue photographer use the same lighting and framing.
 export function lightStudio(scene) {
   scene.environment = softboxes();
-  scene.add(new THREE.HemisphereLight(0xf0f2f3, 0x41413f, 0.66));
-  [[0xfffaf3, 1.3, -320, 420, 340], [0xe0e9f3, 0.66, 360, 185, 210], [0xffffff, 0.94, 140, 220, -450]]
+  scene.add(new THREE.HemisphereLight(0xf0f2f3, 0xc6c3bc, 0.8));
+  // A bounce card below the turntable lights the underside during an orbit
+  // without increasing exposure on the keys or the face of the LCD.
+  [[0xfffaf3, 1.3, -320, 420, 340], [0xe0e9f3, 0.66, 360, 185, 210], [0xffffff, 0.94, 140, 220, -450],
+    [0xfffdfa, 1.55, -20, -400, 55]]
     .forEach(([colour, intensity, x, y, z]) => {
       const light = new THREE.DirectionalLight(colour, intensity);
       light.position.set(x, y, z);
@@ -39,7 +42,7 @@ export function lightStudio(scene) {
   for (let y = 0; y < 192; y++) for (let x = 0; x < 192; x++) {
     const dx = Math.abs(x - 96) - 53, dy = Math.abs(y - 96) - 52;
     const outside = Math.max(0, Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0) - 10);
-    contact.data[(y * 192 + x) * 4 + 3] = 128 * Math.exp(-((outside / 6) ** 2)) + 60 * Math.exp(-((outside / 18) ** 2));
+    contact.data[(y * 192 + x) * 4 + 3] = 67 * Math.exp(-((outside / 5) ** 2)) + 32 * Math.exp(-((outside / 17) ** 2));
   }
   ctx.putImageData(contact, 0, 0);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
@@ -70,8 +73,11 @@ export function orbitStep(camera, controls, azimuth = 0, polar = 0, zoom = 1) {
   controls.update();
 }
 
-export function fitCamera(camera, machine, study = false) {
-  const direction = new THREE.Vector3(...(study ? [0, 1, 0.15] : machine.spec.viewDirection ?? [0.7, 0.6, 1])).normalize();
+export function fitCamera(camera, machine, study = false, cutaway = false, orbitDirection) {
+  // An exploded stack is seen from lower down than the assembled machine, so its gaps
+  // read; a spec whose parts separate front to back gives its own direction.
+  const exploded = machine.spec.explodeView ?? [0.55, 0.42, 1];
+  const direction = (orbitDirection ?? new THREE.Vector3(...(cutaway ? exploded : study ? [0, 1, 0.15] : machine.spec.viewDirection ?? [0.7, 0.6, 1]))).normalize();
   const right = new THREE.Vector3().crossVectors(camera.up, direction).normalize();
   const up = new THREE.Vector3().crossVectors(direction, right);
   const basis = new THREE.Matrix4().makeBasis(right, up, direction);

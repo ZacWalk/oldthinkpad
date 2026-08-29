@@ -7,6 +7,62 @@ function expect(condition, message) {
 }
 const bounds = (node) => new THREE.Box3().setFromObject(node, true);
 
+function checkInterior(machine) {
+  const list = machine.internalParts ?? [];
+  const snapshot = () => {
+    machine.root.updateMatrixWorld(true);
+    const meshes = new Map();
+    machine.root.traverseVisible((n) => { if (n.isMesh) meshes.set(n, n.matrixWorld.clone()); });
+    return meshes;
+  };
+  const normal = snapshot();
+  machine.setCutaway(true, 0);
+  const assembled = snapshot();
+  machine.setCutaway(true, 0.5);
+  const half = snapshot();
+  machine.setCutaway(true, 1);
+  const full = snapshot();
+  // Stacks separate along their drawing's axis: up for most, front to back for the P70.
+  const moved = (from, to) => new THREE.Vector3(to.elements[12] - from.elements[12],
+    to.elements[13] - from.elements[13], to.elements[14] - from.elements[14]);
+  let maxLift = 0, fixed = false;
+  for (const [mesh, m] of assembled) {
+    const lift = moved(m, full.get(mesh));
+    maxLift = Math.max(maxLift, lift.length());
+    if (lift.length() < 0.001) fixed = true;
+    expect(moved(m, half.get(mesh)).distanceTo(lift.multiplyScalar(0.5)) < 0.001,
+      'Halfway explosion must spread the visible layers proportionally');
+  }
+  // Tiers move just clear of each other, so a thin machine's stack is short.
+  expect(fixed && maxLift >= 8, 'Every cutaway needs a fixed base and moving layers');
+  machine.setCutaway(true, 0);
+  const reset = snapshot();
+  expect([...assembled].every(([mesh, m]) => reset.get(mesh)?.equals(m)), 'Zero must repack every layer');
+  const part = (id) => list.find((p) => p.id === id).object;
+  for (const { object } of list) {
+    const mesh = object.getObjectByProperty('isMesh', true);
+    // A part the drawing shows fitted from underneath drops instead of rising.
+    expect(moved(assembled.get(mesh), full.get(mesh)).length() > 1, 'Each documented FRU must unpack');
+  }
+  if (machine.spec.mt === '8543') {
+    const hdd = bounds(part('hard-disk')), battery = bounds(part('main-battery')), fd = bounds(part('diskette-unit'));
+    const bezel = machine.featureNodes.find((n) => n.userData.meta.id === 'feature:drive-0');
+    expect(hdd.max.x < battery.min.x && battery.max.x < fd.min.x && hdd.max.z < 0 && battery.max.z < 0
+      && Math.abs(fd.getCenter(new THREE.Vector3()).z - bounds(bezel).getCenter(new THREE.Vector3()).z) < 4,
+    'L40 rear bays: disk, battery, diskette; diskette must line up with the right side bezel');
+  }
+  if (machine.spec.mt === '2630') {
+    const pcb = part('bottom-system-board');
+    const below = (x, z) => new THREE.Raycaster(new THREE.Vector3(x, 100, z), new THREE.Vector3(0, -1, 0)).intersectObject(pcb).length;
+    expect(below(76, -59) && !below(73, 13), '701 bottom PCB must support the card cage but clear the disk bay');
+  }
+  machine.setCutaway(true, 1);
+  machine.setCutaway(false);
+  const restored = snapshot();
+  expect(normal.size === restored.size && [...normal].every(([mesh, m]) => restored.get(mesh)?.equals(m)),
+    'Normal must restore the exact assembled geometry, visibility and lid pose');
+}
+
 // Probe the actual triangles from directly above a key, even on a sloping or
 // moving plate. A normal map or darker paint on flat keys cannot pass this.
 function checkKeyProfiles(machine) {
@@ -54,6 +110,7 @@ export function checkOpenModel(machine) {
   };
   expect(nodes.size === featureNodes.length, 'Duplicate feature in resolved configuration');
   machine.root.updateMatrixWorld(true);
+  checkInterior(machine);
 
   if (['2630', '8543', '9552', '2640'].includes(spec.mt)) checkKeyProfiles(machine);
   if (spec.configuration === '700c') {
@@ -66,6 +123,17 @@ export function checkOpenModel(machine) {
     }
   }
   if (spec.mt === '2630') {
+    const atlas = machine.root.getObjectByName('keycaps').material.map.image;
+    const pixels = atlas.getContext('2d').getImageData(0, 0, atlas.width, atlas.height).data;
+    const inks = new Set();
+    for (let i = 0; i < pixels.length; i += 4) {
+      const [r, g, b] = [pixels[i], pixels[i + 1], pixels[i + 2]];
+      if (r > 175 && g > 150 && r > b + 55) inks.add('gold');
+      if (g > 145 && g > r + 22 && g > b + 16) inks.add('green');
+      if (b > 170 && b > r + 45 && b > g + 17) inks.add('blue');
+      if (inks.size === 3) break;
+    }
+    expect(inks.size === 3, 'The rendered 701 key atlas lost its gold, green or blue legends');
     const lid = machine.parts.find((p) => p.id === 'lcd-assembly').object;
     const glass = lid.getObjectByProperty('material', MAT.screen);
     const topGap = spec.lid.height - glass.position.y - glass.geometry.parameters.height / 2;

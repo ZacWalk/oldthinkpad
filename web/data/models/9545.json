@@ -21,7 +21,7 @@
   "chassis":{"width":297,"depth":211,"height":33,"cornerRadius":4},
   "lid":{"thickness":18,"panelInset":14,"defaultAngle":109,"features":[{"id":"brightness","label":"Brightness adjustment","type":"slider","u":0.95,"v":0.22,"options":{"height":31},"placement":"drawing"}]},
   "viewDirection":[-0.56,0.82,1.12],
-  "exterior":{"keys":"classic","keyWidth":281,"point":"stick","palm":15,"buttons":"lip","panel":[10.4,"tft"],"topShare":0.38,"bezelBadge":[0.945,0.84],"section":"locations-2","drives":[["diskette","front",0.24]]},
+  "exterior":{"keys":"classic","keyWidth":281,"point":"stick","palm":15,"buttons":"lip","panel":[10.4,"tft"],"topShare":0.38,"bezelBadge":[0.945,0.84],"section":"system-front-view-750-750cx-755cx-370c-360x-355x","drives":[["diskette","front",0.24]]},
   "features":[
     {"id":"status","label":"Status indicator between the hinges","type":"indicator-bank","face":"top","u":0.5,"v":0.050,"options":{"width":158,"height":10,"depth":13},"placement":"drawing"},
     {"id":"pc-card","label":"PC Card slots","type":"pcmcia-slot","face":"right","u":0.63,"v":0.53,"options":{"count":2},"placement":"drawing"},
@@ -30,11 +30,11 @@
     {"id":"release-r","label":"Right LCD and keyboard latch","type":"latch","face":"right","u":0.05,"v":0.68,"placement":"drawing"}
   ],
   "featureGroups":[
-    {"variants":["750c"],"lidFeatures":[{"id":"contrast","label":"Upper LCD contrast adjustment","type":"slider","u":0.95,"v":0.45,"options":{"height":36},"placement":"photo","section":"locations-2"}]},
+    {"variants":["750c"],"lidFeatures":[{"id":"contrast","label":"Upper LCD contrast adjustment","type":"slider","u":0.95,"v":0.45,"options":{"height":36},"placement":"photo","section":"system-front-view-750-750cx-755cx-370c-360x-355x"}]},
     {"variants":["750","750cs","750p","755cs","755cse"],"lidFeatures":[{"id":"contrast","label":"Contrast adjustment","type":"slider","u":0.95,"v":0.41,"options":{"height":29},"placement":"drawing"}]},
     {"variants":["750p"],"features":[
-      {"id":"battery-door","label":"Battery compartment","type":"door","face":"front","u":0.64,"v":0.41,"options":{"width":54,"height":17},"placement":"drawing","section":"locations-3"},
-      {"id":"hdd-door","label":"Hard disk compartment","type":"door","face":"front","u":0.848,"v":0.41,"options":{"width":64,"height":17},"placement":"drawing","section":"locations-3"}
+      {"id":"battery-door","label":"Battery compartment","type":"door","face":"front","u":0.64,"v":0.41,"options":{"width":54,"height":17},"placement":"drawing","section":"system-front-view-750p-360p-360pe"},
+      {"id":"hdd-door","label":"Hard disk compartment","type":"door","face":"front","u":0.848,"v":0.41,"options":{"width":64,"height":17},"placement":"drawing","section":"system-front-view-750p-360p-360pe"}
     ]},
     {"variants":["755ce","755cse","755cv","755cx","755cd","755cdv"],"features":[
       {"id":"volume","label":"Speaker volume knob","type":"wheel","face":"top","u":0.14,"v":0.154,"placement":"drawing"},
@@ -48,11 +48,18 @@
       {"id":"speaker","label":"Built-in deck speaker","type":"speaker-grille","face":"top","u":0.25,"v":0.15,"options":{"width":38,"height":12,"pitch":2.1},"placement":"drawing"}
     ]}
   ],
+  "interiors":[{"variants":["750","750c","750cs","750p","750ce"],"drawing":"/static/images/parts/tpvol2/p313-1.svg","section":"model-750x-2","assemblies":{"lcd-assembly":{"index":1,"name":"LCD Assembly"},"base-cover":{"index":31,"name":"Upper Cover"},"keyboard-unit":{"index":29,"name":"Keyboard"},"bottom-cover":{"index":18,"name":"Base Cover Assembly"}},"tiers":[["lcd-assembly"],["base-cover"],["keyboard-unit"],["card-socket","diskette-unit"],["system-board"],["battery-pack"],["hard-disk"],["bottom-cover"]],"parts":[
+    {"id":"diskette-unit","index":25,"name":"Diskette drive in left bay","material":"drive","form":"diskette","at":[-89,12,43],"size":[99,17,120]},
+    {"id":"battery-pack","index":24,"name":"Rechargeable battery in middle bay","material":"battery","at":[14,12,44],"size":[90,20,115]},
+    {"id":"hard-disk","index":13,"name":"Hard disk in right bay","material":"drive","form":"hdd","at":[104,11,51],"size":[72,14,99]},
+    {"id":"system-board","index":11,"name":"Rear system board","material":"board","at":[0,5,-61],"size":[277,3,75]},
+    {"id":"card-socket","index":10,"name":"PCMCIA slot assembly","material":"drive","form":"card-cage","slots":2,"at":[99,14,-32],"size":[91,12,56]}
+  ]}],
   "sources":[
     {"kind":"web","ref":"https://oldcomputers.net/ibm-thinkpad.html","note":"The second machine pictured is labelled 750C, September 1993: blue diskette eject on the left front, a pair of red buttons on the lip and controls on the right bezel. These finishes are not assumed for the 755 or pen variants."},
-    {"kind":"drawing","ref":"/parts/9545#locations-2","note":"Front lip, right-side slots and latches on the conventional 750, 755C/Cs and 370C. IBM lists two 755C panels; the model depicts the one without contrast control."},
-    {"kind":"drawing","ref":"/parts/9545#locations-3","note":"The separate pen-model drawing identifies the hinged LCD frame and stylus."},
-    {"kind":"drawing","ref":"/parts/9545#thinkpad-750x-fru-p-n","note":"750 system-unit exploded view."},
+    {"kind":"drawing","ref":"/parts/9545#system-front-view-750-750cx-755cx-370c-360x-355x","note":"Front lip, right-side slots and latches on the conventional 750, 755C/Cs and 370C. IBM lists two 755C panels; the model depicts the one without contrast control."},
+    {"kind":"drawing","ref":"/parts/9545#system-front-view-750p-360p-360pe","note":"The separate pen-model drawing identifies the hinged LCD frame and stylus."},
+    {"kind":"drawing","ref":"/parts/9545#model-750x-2","note":"750 system-unit exploded view."},
     {"kind":"pdf","ref":"/static/pdf/tpvol2.pdf#page=391","note":"755CD/CDV: two decks of speaker perforations, volume knob, front IR and CD tray. The earlier 750 front view is not the CD model."},
     {"kind":"pdf","ref":"/static/pdf/tpvol2.pdf#page=468","note":"755CE/CSE/CV/CX: one deck speaker alongside the volume control and a front diskette drive instead."},
     {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=37","note":"IBM 750 dimensions and panels; pages 38–43 distinguish the CD and removable-back projection models."},

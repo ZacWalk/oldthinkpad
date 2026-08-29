@@ -5,7 +5,7 @@
   "chassis":{"width":260,"depth":202,"height":17,"cornerRadius":7,"bevel":2.8},
   "lid":{"thickness":9.6,"defaultAngle":111,"cornerRadius":6},
   "viewDirection":[0.7,0.64,1.12],
-  "exterior":{"keys":"compact","keyWidth":246,"point":"stick","palm":59,"panel":[10.4,"tft"],"buttons":"three","topShare":0.42,"palmBadge":true,"section":"product-overview","hinges":[[0.045,0.17],[0.82,0.955]]},
+  "exterior":{"keys":"compact","keyWidth":246,"point":"stick","palm":59,"panel":[10.4,"tft"],"buttons":"three","topShare":0.42,"palmBadge":true,"section":"specifications","hinges":[[0.045,0.17],[0.82,0.955]]},
   "features":[
     {"id":"power","label":"Power switch","type":"switch","face":"top","u":0.88,"v":0.12,"options":{"width":9,"height":4},"placement":"estimated"},
     {"id":"cards","label":"PC Card slot","type":"pcmcia-slot","face":"left","u":0.65,"v":0.52,"placement":"estimated"}
