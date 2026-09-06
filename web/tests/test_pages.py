@@ -1,12 +1,15 @@
 """Rendered-page regression checks. Run from the repository root with unittest."""
 
+import base64
 from collections import Counter
 import csv
 from datetime import date
+import hashlib
 import json
 from pathlib import Path
 import re
 import unittest
+from unittest import mock
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
@@ -14,9 +17,19 @@ from bs4 import BeautifulSoup, Doctype
 import yaml
 
 from tools.partsgen.sources import SOURCES
-from web.main import (FRU_INDEX_PATH, LIBRARY_CATEGORIES, LIBRARY_DOCS_PATH, MACHINES, MACHINES_BY_MT, PDF_DIR, app,
-                      format_file_size, keep_units_together, load_library_documents, load_model_spec)
-
+from web.main import (
+    FRU_INDEX_PATH,
+    LIBRARY_CATEGORIES,
+    LIBRARY_DOCS_PATH,
+    MACHINES,
+    MACHINES_BY_MT,
+    PDF_DIR,
+    app,
+    format_file_size,
+    keep_units_together,
+    load_library_documents,
+    load_model_spec,
+)
 
 WEB_DIR = Path(app.root_path)
 PARTS_DIR = WEB_DIR / "templates" / "parts"
@@ -39,8 +52,21 @@ class SitePageTests(unittest.TestCase):
         }
 
     def test_every_template_is_covered(self) -> None:
-        expected = {"base.html", "index.html", "about.html", "library.html", "fru.html", "error_codes.html",
-                    "models.html", "404.html", "_site_cards.html", "_site_menu.html", "_model_image.html", "_parts_model.html"}
+        expected = {
+            "base.html",
+            "index.html",
+            "about.html",
+            "library.html",
+            "fru.html",
+            "error_codes.html",
+            "models.html",
+            "404.html",
+            "500.html",
+            "_site_cards.html",
+            "_site_menu.html",
+            "_model_image.html",
+            "_parts_model.html",
+        }
         expected.update(f"parts/{path.name}" for path in self.parts)
         actual = {
             path.relative_to(WEB_DIR / "templates").as_posix()
@@ -52,9 +78,13 @@ class SitePageTests(unittest.TestCase):
     def test_routes_and_document_shell(self) -> None:
         for route, page in self.pages.items():
             with self.subTest(route=route):
-                self.assertEqual(self.responses[route].status_code,
-                                 404 if route in ERROR_ROUTES else 200)
-                self.assertTrue(any(isinstance(node, Doctype) for node in page.contents))
+                self.assertEqual(
+                    self.responses[route].status_code,
+                    404 if route in ERROR_ROUTES else 200,
+                )
+                self.assertTrue(
+                    any(isinstance(node, Doctype) for node in page.contents)
+                )
                 self.assertEqual(page.html.get("lang"), "en")
                 self.assertEqual(len(page.find_all("main")), 1)
                 self.assertEqual(len(page.find_all("h1")), 1)
@@ -83,8 +113,9 @@ class SitePageTests(unittest.TestCase):
             with self.subTest(route=route):
                 page = self.pages[route]
                 self.assertEqual(page.title.get_text(strip=True), title)
-                self.assertEqual(page.find("meta", property="og:title")["content"],
-                                 title)
+                self.assertEqual(
+                    page.find("meta", property="og:title")["content"], title
+                )
 
     def test_social_titles_match_the_rendered_page_title(self) -> None:
         for route in self.routes:
@@ -99,7 +130,11 @@ class SitePageTests(unittest.TestCase):
             with self.subTest(route=route):
                 ids = Counter(tag["id"] for tag in page.select("[id]"))
                 self.assertEqual([name for name, count in ids.items() if count > 1], [])
-                for attribute in ("aria-controls", "aria-labelledby", "aria-describedby"):
+                for attribute in (
+                    "aria-controls",
+                    "aria-labelledby",
+                    "aria-describedby",
+                ):
                     for element in page.find_all(attrs={attribute: True}):
                         for target in element[attribute].split():
                             self.assertIn(target, ids, f"{route}: {attribute}={target}")
@@ -107,7 +142,9 @@ class SitePageTests(unittest.TestCase):
     def test_local_links_and_assets(self) -> None:
         checked_routes = {}
         for route, page in self.pages.items():
-            for element in page.select("a[href], img[src], script[src], link[rel=stylesheet]"):
+            for element in page.select(
+                "a[href], img[src], script[src], link[rel=stylesheet]"
+            ):
                 value = element.get("href", element.get("src", ""))
                 with self.subTest(route=route, url=value):
                     self.assertTrue(value.strip(), "Empty link or asset URL")
@@ -127,7 +164,9 @@ class SitePageTests(unittest.TestCase):
                         if target_path not in checked_routes:
                             checked_routes[target_path] = self.client.get(target_path)
                         response = checked_routes[target_path]
-                    expected = 404 if target_path == route and route in ERROR_ROUTES else 200
+                    expected = (
+                        404 if target_path == route and route in ERROR_ROUTES else 200
+                    )
                     self.assertEqual(response.status_code, expected)
                     if url.fragment:
                         target_page = self.pages.get(target_path)
@@ -142,30 +181,47 @@ class SitePageTests(unittest.TestCase):
         for route, page in self.pages.items():
             with self.subTest(route=route):
                 for image in page.find_all("img"):
-                    self.assertTrue(image.has_attr("alt"), f"{route}: {image.get('src')}")
-                for control in page.select("input:not([type=hidden]), select, textarea"):
-                    control_id = control.get("id")
-                    label = page.find("label", attrs={"for": control_id}) if control_id else None
                     self.assertTrue(
-                        label or control.find_parent("label") or control.get("aria-label")
+                        image.has_attr("alt"), f"{route}: {image.get('src')}"
+                    )
+                for control in page.select(
+                    "input:not([type=hidden]), select, textarea"
+                ):
+                    control_id = control.get("id")
+                    label = (
+                        page.find("label", attrs={"for": control_id})
+                        if control_id
+                        else None
+                    )
+                    self.assertTrue(
+                        label
+                        or control.find_parent("label")
+                        or control.get("aria-label")
                         or control.get("aria-labelledby"),
                         f"{route}: unlabeled {control.name} {control_id}",
                     )
                 for button in page.find_all("button"):
                     self.assertIn(button.get("type"), ("button", "submit", "reset"))
-                    self.assertTrue(button.get_text(strip=True) or button.get("aria-label"))
+                    self.assertTrue(
+                        button.get_text(strip=True) or button.get("aria-label")
+                    )
                 for link in page.select('a[target="_blank"]'):
                     self.assertIn("noopener", link.get("rel", []))
 
     def test_primary_navigation_current_page(self) -> None:
         for route in PUBLIC_ROUTES:
             with self.subTest(route=route):
-                current = self.pages[route].select('.main-nav details[data-site-menu] a[aria-current="page"]')
+                current = self.pages[route].select(
+                    '.main-nav details[data-site-menu] a[aria-current="page"]'
+                )
                 self.assertEqual(len(current), 1)
                 self.assertEqual(current[0]["href"], route)
 
     def test_catalogue_links_to_every_machine_once(self) -> None:
-        links = [link["href"] for link in self.pages["/"].select('#machine-catalog a[href^="/parts/"]')]
+        links = [
+            link["href"]
+            for link in self.pages["/"].select('#machine-catalog a[href^="/parts/"]')
+        ]
         self.assertCountEqual(links, [f"/parts/{path.stem}" for path in self.parts])
 
     def test_home_cards_are_concise_accessible_links(self) -> None:
@@ -177,15 +233,20 @@ class SitePageTests(unittest.TestCase):
                 # One link per card, named by its heading only; the card's other
                 # text is read as ordinary content, not as one long link name.
                 self.assertEqual(len(links), 1)
-                self.assertEqual(links[0].find_parent("h4"), card.select_one("h4.machine-card-title"))
+                self.assertEqual(
+                    links[0].find_parent("h4"), card.select_one("h4.machine-card-title")
+                )
                 for image in card.find_all("img"):
                     self.assertEqual(image["alt"], "")
 
     def test_catalogue_matches_the_reference_pages(self) -> None:
-        self.assertCountEqual([machine.mt for machine in MACHINES],
-                              [path.stem for path in self.parts])
-        cards = {link["href"]: link.get_text(strip=True)
-                 for link in self.pages["/"].select("a.machine-card-link")}
+        self.assertCountEqual(
+            [machine.mt for machine in MACHINES], [path.stem for path in self.parts]
+        )
+        cards = {
+            link["href"]: link.get_text(strip=True)
+            for link in self.pages["/"].select("a.machine-card-link")
+        }
         for machine in MACHINES:
             with self.subTest(mt=machine.mt):
                 heading = self.pages[machine.url].find("h1").get_text(" ", strip=True)
@@ -195,8 +256,10 @@ class SitePageTests(unittest.TestCase):
                     self.assertRegex(machine.years, r"^(19[89]\d)(–\d\d)?$")
 
     def test_card_and_parts_header_show_the_named_workbench_model(self) -> None:
-        cards = {card.select_one(".machine-card-link")["href"]: card
-                 for card in self.pages["/"].select(".machine-card")}
+        cards = {
+            card.select_one(".machine-card-link")["href"]: card
+            for card in self.pages["/"].select(".machine-card")
+        }
         for machine in MACHINES:
             with self.subTest(mt=machine.mt):
                 card = cards[machine.url]
@@ -210,41 +273,70 @@ class SitePageTests(unittest.TestCase):
                 card_figure = card.select_one("figure")
                 header = page.select_one(".mt-header figure.mt-model")
                 self.assertIsNotNone(card_figure)
-                self.assertEqual(" ".join(card_figure.figcaption.stripped_strings).replace("\u00a0", " "), label)
+                self.assertEqual(
+                    " ".join(card_figure.figcaption.stripped_strings).replace(
+                        "\u00a0", " "
+                    ),
+                    label,
+                )
                 self.assertIn(label, header.figcaption.get_text(" ", strip=True))
                 self.assertIn("3D reconstruction", header.figcaption.get_text())
                 self.assertIn("sr-only", header.figcaption["class"])
-                self.assertEqual(header.select_one(".mt-turntable")["data-mt"], machine.mt)
+                self.assertEqual(
+                    header.select_one(".mt-turntable")["data-mt"], machine.mt
+                )
                 # The icon row sits in the 3D panel; its buttons wait for the live model.
                 tools = header.select_one(".mt-turntable > .mt-orbit-tools")
                 self.assertIsNotNone(tools)
                 self.assertFalse(tools.has_attr("hidden"))
-                self.assertTrue(all(button.has_attr("hidden") for button in tools.select("button")))
-                self.assertEqual(bool(header.select_one('[data-view="fold"]')), machine.mt == "2630")
+                self.assertTrue(
+                    all(button.has_attr("hidden") for button in tools.select("button"))
+                )
+                self.assertEqual(
+                    bool(header.select_one('[data-view="fold"]')), machine.mt == "2630"
+                )
                 self.assertIsNone(page.select_one(".mt-header img:not(.model-render)"))
-                self.assertIsNotNone(page.select_one('script[type="module"][src$="/inline.js"]'))
+                self.assertIsNotNone(
+                    page.select_one('script[type="module"][src$="/inline.js"]')
+                )
                 link = urlsplit(header.a["href"])
-                self.assertEqual((link.path, parse_qs(link.query)), ("/models", {"mt": [machine.mt]}))
+                self.assertEqual(
+                    (link.path, parse_qs(link.query)), ("/models", {"mt": [machine.mt]})
+                )
                 for figure in (card_figure, header):
                     image = figure.img
                     prefix = f"/static/images/models/{machine.mt}-"
                     self.assertEqual(image["src"], f"{prefix}360.webp")
-                    self.assertEqual([entry.strip() for entry in image["srcset"].split(",")],
-                                     [f"{prefix}{w}.webp {w}w" for w in (360, 720)])
+                    self.assertEqual(
+                        [entry.strip() for entry in image["srcset"].split(",")],
+                        [f"{prefix}{w}.webp {w}w" for w in (360, 720)],
+                    )
                 for w in (360, 720):
-                    path = WEB_DIR / "static" / "images" / "models" / f"{machine.mt}-{w}.webp"
+                    path = (
+                        WEB_DIR
+                        / "static"
+                        / "images"
+                        / "models"
+                        / f"{machine.mt}-{w}.webp"
+                    )
                     with path.open("rb") as image_file:
                         self.assertEqual(image_file.read(12)[8:], b"WEBP")
 
     def test_brand_art_links_to_the_butterfly_and_keeps_real_alpha(self) -> None:
         hero = self.pages["/"].select_one(".home-hero-art")
         self.assertEqual(hero.select_one(".mt-turntable")["data-mt"], "2630")
-        self.assertIsNotNone(hero.select_one('.mt-orbit-tools[hidden] button[data-view="fold"]'))
+        self.assertIsNotNone(
+            hero.select_one('.mt-orbit-tools[hidden] button[data-view="fold"]')
+        )
         self.assertIsNotNone(hero.select_one("figcaption.sr-only .mt-orbit-hint"))
         self.assertFalse(hero.select("figcaption a"))
-        self.assertEqual({b["aria-label"] for b in hero.select("button")},
-                         {"Rotate left", "Rotate right", "Fold keyboard", "Reset view"})
-        self.assertIsNotNone(self.pages["/"].select_one('script[type="module"][src$="/inline.js"]'))
+        self.assertEqual(
+            {b["aria-label"] for b in hero.select("button")},
+            {"Rotate left", "Rotate right", "Fold keyboard", "Reset view"},
+        )
+        self.assertIsNotNone(
+            self.pages["/"].select_one('script[type="module"][src$="/inline.js"]')
+        )
         for item in hero.img["srcset"].split(","):
             url, width = item.split()
             data = (WEB_DIR / url.lstrip("/")).read_bytes()
@@ -252,30 +344,47 @@ class SitePageTests(unittest.TestCase):
             self.assertEqual(data[8:16], b"WEBPVP8X")
             self.assertTrue(data[20] & 0x10, f"No alpha channel in {url}")
 
-    def test_workbench_poster_matches_the_requested_family_without_javascript(self) -> None:
-        for query, mt in (("", "2630"), ("?mt=2523", "2523"), ("?mt=2620&variant=360c", "2620"),
-                          ("?mt=0000", "2630")):
+    def test_workbench_poster_matches_the_requested_family_without_javascript(
+        self,
+    ) -> None:
+        for query, mt in (
+            ("", "2630"),
+            ("?mt=2523", "2523"),
+            ("?mt=2620&variant=360c", "2620"),
+            ("?mt=0000", "2630"),
+        ):
             with self.subTest(query=query):
-                page = BeautifulSoup(self.client.get(f"/models{query}").data, "html.parser")
-                rail = page.select_one('#machine-rail')
-                links = rail.select('a[data-mt]')
-                self.assertCountEqual([link['data-mt'] for link in links],
-                                      [m.mt for m in MACHINES if load_model_spec(m.mt)])
-                self.assertEqual([a['data-mt'] for a in rail.select('[aria-current]')], [mt])
+                page = BeautifulSoup(
+                    self.client.get(f"/models{query}").data, "html.parser"
+                )
+                rail = page.select_one("#machine-rail")
+                links = rail.select("a[data-mt]")
+                self.assertCountEqual(
+                    [link["data-mt"] for link in links],
+                    [m.mt for m in MACHINES if load_model_spec(m.mt)],
+                )
+                self.assertEqual(
+                    [a["data-mt"] for a in rail.select("[aria-current]")], [mt]
+                )
                 for link in links:
-                    self.assertEqual(link['href'], f"/models?mt={link['data-mt']}")
-                    self.assertIn(f"/{link['data-mt']}-360.webp", link.img['src'])
-                self.assertIsNone(page.select_one('#workbench select'))
+                    self.assertEqual(link["href"], f"/models?mt={link['data-mt']}")
+                    self.assertIn(f"/{link['data-mt']}-360.webp", link.img["src"])
+                self.assertIsNone(page.select_one("#workbench select"))
                 poster = page.select_one("#viewer-placeholder")
                 self.assertTrue(poster.img["src"].endswith(f"/{mt}-360.webp"))
-                self.assertIn(load_model_spec(mt)["configurations"][0]["label"], poster.get_text(" ", strip=True))
+                self.assertIn(
+                    load_model_spec(mt)["configurations"][0]["label"],
+                    poster.get_text(" ", strip=True),
+                )
                 self.assertEqual(poster.a["href"], f"/parts/{mt}")
                 # The toolbar always links back to the machine's service page.
                 service = page.select_one("#workbench .mw-toolbar a#service-page")
                 self.assertEqual(service["href"], f"/parts/{mt}")
                 self.assertIn(MACHINES_BY_MT[mt].name, service["aria-label"])
-                self.assertEqual({link["data-page"] for link in links},
-                                 {f"/parts/{link['data-mt']}" for link in links})
+                self.assertEqual(
+                    {link["data-page"] for link in links},
+                    {f"/parts/{link['data-mt']}" for link in links},
+                )
 
     def test_main_page_images_reserve_their_space(self) -> None:
         for route in (*PUBLIC_ROUTES, ERROR_ROUTES[0]):
@@ -287,21 +396,31 @@ class SitePageTests(unittest.TestCase):
 
     def test_library_retains_every_document(self) -> None:
         documents = load_library_documents()
-        links = [link["href"] for link in self.pages["/library"].select(".library-doc h3 a")]
+        links = [
+            link["href"] for link in self.pages["/library"].select(".library-doc h3 a")
+        ]
         self.assertCountEqual(links, [document["url"] for document in documents])
         self.assertIsNotNone(self.pages["/library"].select_one("#library-result-count"))
-        self.assertIsNotNone(self.pages["/library"].select_one("#library-empty[hidden]"))
+        self.assertIsNotNone(
+            self.pages["/library"].select_one("#library-empty[hidden]")
+        )
 
     def test_library_links_every_pdf_file(self) -> None:
-        linked = {unquote(link["href"]) for link in self.pages["/library"].select("a[href]")}
+        linked = {
+            unquote(link["href"]) for link in self.pages["/library"].select("a[href]")
+        }
         for pdf in Path(PDF_DIR).glob("*.pdf"):
             with self.subTest(pdf=pdf.name):
                 self.assertIn(f"/static/pdf/{pdf.name}", linked)
 
     def test_library_metadata_is_complete(self) -> None:
-        entries = json.loads(Path(LIBRARY_DOCS_PATH).read_text(encoding="utf-8"))["documents"]
+        entries = json.loads(Path(LIBRARY_DOCS_PATH).read_text(encoding="utf-8"))[
+            "documents"
+        ]
         names = [entry["filename"] for entry in entries]
-        self.assertEqual([name for name, count in Counter(names).items() if count > 1], [])
+        self.assertEqual(
+            [name for name, count in Counter(names).items() if count > 1], []
+        )
         self.assertCountEqual(names, [pdf.name for pdf in Path(PDF_DIR).glob("*.pdf")])
         categories = {category.key for category in LIBRARY_CATEGORIES}
         machine_types = {machine.mt for machine in MACHINES}
@@ -321,14 +440,18 @@ class SitePageTests(unittest.TestCase):
         robots = self.client.get("/robots.txt").get_data(as_text=True)
         self.assertIn("Sitemap: https://", robots)
         self.assertIn("Disallow: /api/", robots)
+        self.assertIn("Disallow: /health", robots)
         response = self.client.get("/sitemap.xml")
         self.assertEqual(response.status_code, 200)
         namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         root = ElementTree.fromstring(response.data)
-        paths = [urlsplit(loc.text).path for loc in root.findall("s:url/s:loc", namespace)]
-        self.assertEqual([path for path, count in Counter(paths).items() if count > 1], [])
-        expected = {*self.routes,
-                    *(document["url"] for document in load_library_documents())}
+        paths = [
+            urlsplit(loc.text).path for loc in root.findall("s:url/s:loc", namespace)
+        ]
+        self.assertEqual(
+            [path for path, count in Counter(paths).items() if count > 1], []
+        )
+        expected = set(self.routes)
         self.assertEqual(set(paths), expected)
         for lastmod in root.findall("s:url/s:lastmod", namespace):
             self.assertLessEqual(date.fromisoformat(lastmod.text), date.today())
@@ -370,9 +493,13 @@ class SitePageTests(unittest.TestCase):
                 )
 
     def test_other_hosts_redirect_to_the_canonical_site(self) -> None:
-        response = self.client.get("/library?q=700", base_url="https://www.oldthinkpad.com")
+        response = self.client.get(
+            "/library?q=700", base_url="https://www.oldthinkpad.com"
+        )
         self.assertEqual(response.status_code, 301)
-        self.assertEqual(response.headers["Location"], "https://oldthinkpad.com/library?q=700")
+        self.assertEqual(
+            response.headers["Location"], "https://oldthinkpad.com/library?q=700"
+        )
         response = self.client.get("/", base_url="https://oldthinkpad.com")
         self.assertEqual(response.status_code, 200)
 
@@ -394,7 +521,9 @@ class SitePageTests(unittest.TestCase):
             page = self.pages[route]
             with self.subTest(route=route):
                 self.assertIsNotNone(page.select_one(".breadcrumbs"))
-                self.assertIsNotNone(page.select_one('details[data-site-menu]:not([open]) > summary'))
+                self.assertIsNotNone(
+                    page.select_one("details[data-site-menu]:not([open]) > summary")
+                )
                 has_manual = page.select_one(".doc-manual") is not None
                 # Start here's section search replaces a contents list; it waits for JavaScript.
                 self.assertIsNone(page.select_one(".mt-toc-side, .mt-layout"))
@@ -409,23 +538,45 @@ class SitePageTests(unittest.TestCase):
                     self.assertEqual(results.get("role"), "listbox")
                     self.assertTrue(results.has_attr("hidden"))
                     self.assertIsNone(page.select_one("#start-here h2, #start-here h3"))
-                self.assertIsNotNone(page.select_one('script[src*="/reference.js"][defer]'))
+                self.assertIsNotNone(
+                    page.select_one('script[src*="/reference.js"][defer]')
+                )
                 for link in page.select('#start-here a[href^="#"]'):
                     target_id = unquote(link["href"][1:])
-                    self.assertIsNotNone(page.find(id=target_id),
-                                         f"{route}: broken Start here link {link['href']}")
+                    self.assertIsNotNone(
+                        page.find(id=target_id),
+                        f"{route}: broken Start here link {link['href']}",
+                    )
                 for table in page.select(".page-body table"):
-                    self.assertIsNotNone(table.find_parent(class_="table-scroll"),
-                                         f"{route}: table without a scroll container")
+                    self.assertIsNotNone(
+                        table.find_parent(class_="table-scroll"),
+                        f"{route}: table without a scroll container",
+                    )
 
     def test_canonical_urls_for_reference_aliases(self) -> None:
         for route in (f"/parts/{p.stem}" for p in self.parts):
             with self.subTest(route=route):
                 response = self.client.get(route + "/")
-                self.assertEqual(response.status_code, 200)
-                page = BeautifulSoup(response.data, "html.parser")
-                canonical = page.find("link", rel="canonical")["href"]
-                self.assertEqual(urlsplit(canonical).path, route)
+                self.assertEqual(response.status_code, 301)
+                self.assertEqual(response.headers["Location"], route)
+
+    def test_lookup_pages_noindex_filtered_and_paginated_views(self) -> None:
+        for path in ("/fru", "/error-codes"):
+            with self.subTest(path=path):
+                page = self.pages[path]
+                self.assertIsNone(page.find("meta", attrs={"name": "robots"}))
+        for path in (
+            "/fru?q=95F4878",
+            "/fru?page=2",
+            "/error-codes?q=161",
+            "/error-codes?mt=2630",
+            "/error-codes?page=2",
+        ):
+            with self.subTest(path=path):
+                page = BeautifulSoup(self.client.get(path).data, "html.parser")
+                robots = page.find("meta", attrs={"name": "robots"})
+                self.assertIsNotNone(robots)
+                self.assertEqual(robots["content"], "noindex, follow")
 
     def test_reference_structured_data_repeats_what_the_page_shows(self) -> None:
         for machine in MACHINES:
@@ -433,21 +584,43 @@ class SitePageTests(unittest.TestCase):
             with self.subTest(mt=machine.mt):
                 scripts = page.select('script[type="application/ld+json"]')
                 self.assertEqual(len(scripts), 1)
-                nodes = {node["@type"]: node for node in json.loads(scripts[0].string)["@graph"]}
+                nodes = {
+                    node["@type"]: node
+                    for node in json.loads(scripts[0].string)["@graph"]
+                }
                 article = nodes["TechArticle"]
-                self.assertEqual(f'{article["headline"]} – OldThinkPad', page.title.get_text(strip=True))
-                self.assertEqual(article["description"],
-                                 page.find("meta", attrs={"name": "description"})["content"])
+                self.assertEqual(
+                    f'{article["headline"]} – OldThinkPad',
+                    page.title.get_text(strip=True),
+                )
+                self.assertEqual(
+                    article["description"],
+                    page.find("meta", attrs={"name": "description"})["content"],
+                )
                 self.assertEqual(article["about"]["name"], machine.name)
                 self.assertEqual(article["author"]["@id"], "https://zacwalk.com/#zac")
-                self.assertTrue((WEB_DIR / urlsplit(article["image"]).path.lstrip("/")).is_file())
-                self.assertEqual([item["name"] for item in nodes["BreadcrumbList"]["itemListElement"]],
-                                 [" ".join(item.get_text(" ", strip=True).split())
-                                  for item in page.select(".breadcrumbs li")])
+                self.assertTrue(
+                    (WEB_DIR / urlsplit(article["image"]).path.lstrip("/")).is_file()
+                )
+                self.assertEqual(
+                    [
+                        item["name"]
+                        for item in nodes["BreadcrumbList"]["itemListElement"]
+                    ],
+                    [
+                        " ".join(item.get_text(" ", strip=True).split())
+                        for item in page.select(".breadcrumbs li")
+                    ],
+                )
                 # The manuals cited are the ones the page is built from and links to.
-                linked = {urlsplit(link["href"]).path for link in page.select('#documents a[href^="/static/pdf/"]')}
+                linked = {
+                    urlsplit(link["href"]).path
+                    for link in page.select('#documents a[href^="/static/pdf/"]')
+                }
                 manuals = article.get("isBasedOn", [])
-                self.assertEqual(bool(manuals), page.select_one(".doc-manual") is not None)
+                self.assertEqual(
+                    bool(manuals), page.select_one(".doc-manual") is not None
+                )
                 for manual in manuals:
                     self.assertIn(urlsplit(manual["url"]).path, linked)
 
@@ -458,8 +631,12 @@ class SitePageTests(unittest.TestCase):
                 self.assertFalse(page.select(".mt-doc [lang]:not([lang|=en])"))
 
     def test_parts_pdf_links_reference_existing_document_pages(self) -> None:
-        documents = json.loads(Path(LIBRARY_DOCS_PATH).read_text(encoding="utf-8"))["documents"]
-        page_counts = {document["filename"]: document["pages"] for document in documents}
+        documents = json.loads(Path(LIBRARY_DOCS_PATH).read_text(encoding="utf-8"))[
+            "documents"
+        ]
+        page_counts = {
+            document["filename"]: document["pages"] for document in documents
+        }
         for path in self.parts:
             route = f"/parts/{path.stem}"
             page = self.pages[route]
@@ -479,14 +656,22 @@ class SitePageTests(unittest.TestCase):
                     self.assertLessEqual(page_number, page_counts[filename])
 
     def test_added_volume_one_machines_link_to_their_chapter(self) -> None:
-        chapters = {"2614": 59, "8573": 157, "2618": 217,
-                    "3550": 327, "3545": 351, "3546": 401}
+        chapters = {
+            "2614": 59,
+            "8573": 157,
+            "2618": 217,
+            "3550": 327,
+            "3545": 351,
+            "3546": 401,
+        }
         for mt, page_number in chapters.items():
             with self.subTest(machine=mt):
                 page = self.pages[f"/parts/{mt}"]
-                self.assertIsNotNone(page.select_one(
-                    f'#documents a[href="/static/pdf/tpvol1.pdf#page={page_number}"]'
-                ))
+                self.assertIsNotNone(
+                    page.select_one(
+                        f'#documents a[href="/static/pdf/tpvol1.pdf#page={page_number}"]'
+                    )
+                )
 
     def test_generated_part_drawings_and_figure_legends_are_valid(self) -> None:
         art_dir = WEB_DIR / "static" / "images" / "parts"
@@ -495,7 +680,9 @@ class SitePageTests(unittest.TestCase):
         for asset in assets:
             with self.subTest(svg=asset.relative_to(art_dir).as_posix()):
                 root = ElementTree.parse(asset).getroot()
-                self.assertTrue(root.findall(".//{*}path") or root.findall(".//{*}text"), asset.name)
+                self.assertTrue(
+                    root.findall(".//{*}path") or root.findall(".//{*}text"), asset.name
+                )
                 self.assertFalse(root.findall(".//{*}image"), asset.name)
 
         for path in self.parts:
@@ -532,8 +719,15 @@ class SitePageTests(unittest.TestCase):
                 if triage is not None:
                     self.assertIs(triage.parent, header)
                 # Specifications and source documents follow the header at full width, then the manual.
-                following = [block.get("id") or " ".join(block["class"]) for block in header.find_next_siblings()]
-                expected = [anchor for anchor in ("specifications", "documents") if page.find(id=anchor)]
+                following = [
+                    block.get("id") or " ".join(block["class"])
+                    for block in header.find_next_siblings()
+                ]
+                expected = [
+                    anchor
+                    for anchor in ("specifications", "documents")
+                    if page.find(id=anchor)
+                ]
                 if page.select_one(".doc-manual"):
                     expected.append("mt-doc")
                 self.assertEqual(following, expected)
@@ -544,19 +738,26 @@ class SitePageTests(unittest.TestCase):
             sheets = page.select("#documents a[data-sheet]")
             with self.subTest(mt=path.stem):
                 self.assertEqual(bool(sheets), bool(SOURCES[path.stem].psref))
-                self.assertIsNone(page.select_one("#specifications details.psref-sheet"))
+                self.assertIsNone(
+                    page.select_one("#specifications details.psref-sheet")
+                )
                 for link in sheets:
                     # The link opens the sheet itself; reference.js shows it in its popover instead.
                     popover = page.find(id=link["data-sheet"])
                     self.assertTrue(popover.has_attr("popover"))
                     self.assertEqual(popover.img["src"], link["href"])
-                    close = popover.select_one(f'button[popovertarget="{link["data-sheet"]}"]')
+                    close = popover.select_one(
+                        f'button[popovertarget="{link["data-sheet"]}"]'
+                    )
                     self.assertEqual(close.get("popovertargetaction"), "hide")
                     self.assertIsNotNone(popover.select_one('a[href^="/static/pdf/"]'))
 
     def test_no_page_or_model_data_names_macdat(self) -> None:
         # The specification survey is a build input only; the site never names it.
-        served = {route: response.get_data(as_text=True) for route, response in self.responses.items()}
+        served = {
+            route: response.get_data(as_text=True)
+            for route, response in self.responses.items()
+        }
         for machine in MACHINES:
             if load_model_spec(machine.mt):
                 route = f"/api/models/{machine.mt}.json"
@@ -576,30 +777,45 @@ class SitePageTests(unittest.TestCase):
         for row in rows:
             by_number.setdefault(row["number"], []).append(row)
         unique_number = next(
-            number for number, matches in by_number.items()
+            number
+            for number, matches in by_number.items()
             if len({(row["machine"], row["section"]) for row in matches}) == 1
         )
         shared_number = next(
-            number for number, matches in by_number.items()
+            number
+            for number, matches in by_number.items()
             if len({row["machine"] for row in matches}) == 2
             and len({(row["machine"], row["section"]) for row in matches}) == 2
         )
         unique_rows = by_number[unique_number]
         shared_rows = by_number[shared_number]
-        self.assertEqual(len({(row["machine"], row["section"]) for row in unique_rows}), 1)
+        self.assertEqual(
+            len({(row["machine"], row["section"]) for row in unique_rows}), 1
+        )
         self.assertEqual(len({row["machine"] for row in shared_rows}), 2)
-        self.assertEqual(len({(row["machine"], row["section"]) for row in shared_rows}), 2)
+        self.assertEqual(
+            len({(row["machine"], row["section"]) for row in shared_rows}), 2
+        )
 
         def search(query):
             response = self.client.get("/fru", query_string={"q": query})
             self.assertEqual(response.status_code, 200)
             result = BeautifulSoup(response.data, "html.parser")
-            return {link["href"] for link in result.select("section.doc-section a[href^='/parts/']")}
+            return {
+                link["href"]
+                for link in result.select("section.doc-section a[href^='/parts/']")
+            }
 
         unique_query = f"{unique_number[:3].lower()}-{unique_number[3:].lower()}"
         cases = (
-            (unique_query, {f'/parts/{row["machine"]}#{row["section"]}' for row in unique_rows}),
-            (shared_number, {f'/parts/{row["machine"]}#{row["section"]}' for row in shared_rows}),
+            (
+                unique_query,
+                {f'/parts/{row["machine"]}#{row["section"]}' for row in unique_rows},
+            ),
+            (
+                shared_number,
+                {f'/parts/{row["machine"]}#{row["section"]}' for row in shared_rows},
+            ),
         )
         for query, targets in cases:
             with self.subTest(query=query):
@@ -618,12 +834,18 @@ class SitePageTests(unittest.TestCase):
         with Path(FRU_INDEX_PATH).open(encoding="utf-8", newline="") as handle:
             rows = list(csv.DictReader(handle))
         for row in rows:
-            with self.subTest(number=row["number"], machine=row["machine"], section=row["section"]):
+            with self.subTest(
+                number=row["number"], machine=row["machine"], section=row["section"]
+            ):
                 page = self.pages[f'/parts/{row["machine"]}']
                 section = page.find(id=row["section"])
                 self.assertIsNotNone(section)
-                self.assertTrue(any(link.get_text(strip=True) == row["number"]
-                                    for link in section.select("a.fru")))
+                self.assertTrue(
+                    any(
+                        link.get_text(strip=True) == row["number"]
+                        for link in section.select("a.fru")
+                    )
+                )
 
     def test_error_pages_are_not_indexed_or_reference_enhanced(self) -> None:
         for route in ERROR_ROUTES:
@@ -646,17 +868,104 @@ class SitePageTests(unittest.TestCase):
                         data = json.loads(script.string)
                         self.assertEqual(data["@context"], "https://schema.org")
                         continue
-                    self.assertTrue(script.get("src") or script.get("type") == "importmap")
+                    self.assertTrue(
+                        script.get("src") or script.get("type") == "importmap"
+                    )
 
     def test_text_filters(self) -> None:
         nbsp = "\u00a0"
-        self.assertEqual(keep_units_together("a 20 MHz 386SX under 8 lb"),
-                         f"a 20{nbsp}MHz 386SX under 8{nbsp}lb")
+        self.assertEqual(
+            keep_units_together("a 20 MHz 386SX under 8 lb"),
+            f"a 20{nbsp}MHz 386SX under 8{nbsp}lb",
+        )
         self.assertEqual(format_file_size(124274), f"121{nbsp}KB")
         self.assertEqual(format_file_size(1057862), f"1.0{nbsp}MB")
         self.assertEqual(format_file_size(None), "")
         self.assertIsNone(re.search(r"\d MHz", self.pages["/"].get_text()))
 
+    def test_health_endpoint_is_exempt_from_canonical_host_redirect(self) -> None:
+        for base_url in (
+            "http://localhost",
+            "https://oldthinkpad.com",
+            "https://www.oldthinkpad.com",
+            "https://oldthinkpad.appspot.com",
+        ):
+            with self.subTest(base_url=base_url):
+                response = self.client.get("/health", base_url=base_url)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.get_data(as_text=True), "ok")
+                self.assertEqual(response.mimetype, "text/plain")
+
+    def test_security_headers_and_csp_cover_importmaps(self) -> None:
+        for route in (*PUBLIC_ROUTES, "/parts/2630", "/health", ERROR_ROUTES[0]):
+            with self.subTest(route=route):
+                response = self.responses.get(route) or self.client.get(route)
+                csp = response.headers.get("Content-Security-Policy", "")
+                self.assertIn("default-src 'self'", csp)
+                self.assertIn("style-src 'self'", csp)
+                self.assertIn("img-src 'self' data:", csp)
+                self.assertIn("font-src 'self'", csp)
+                self.assertIn("connect-src 'self'", csp)
+                self.assertIn("object-src 'none'", csp)
+                self.assertIn("base-uri 'self'", csp)
+                self.assertIn("form-action 'self'", csp)
+                self.assertIn("frame-ancestors 'self'", csp)
+                self.assertNotIn("'unsafe-inline'", csp)
+                self.assertNotIn("'unsafe-eval'", csp)
+
+        # Every rendered importmap script must match a SHA-256 hash in script-src.
+        for route in ("/", "/models", "/parts/2630"):
+            with self.subTest(importmap_route=route):
+                csp = self.responses[route].headers["Content-Security-Policy"]
+                importmaps = self.pages[route].select('script[type="importmap"]')
+                self.assertEqual(len(importmaps), 1)
+                digest = base64.b64encode(
+                    hashlib.sha256(
+                        (importmaps[0].string or "").encode("utf-8")
+                    ).digest()
+                ).decode("ascii")
+                self.assertIn(f"'sha256-{digest}'", csp)
+
+        # Raw PDFs omit CSP in local dev so browser PDF viewers are not blocked.
+        pdf_response = self.client.head("/static/pdf/vol4hmm.pdf")
+        self.assertEqual(pdf_response.status_code, 200)
+        self.assertNotIn("Content-Security-Policy", pdf_response.headers)
+
+    def test_custom_500_error_page(self) -> None:
+        prev_testing = app.testing
+        prev_propagate = app.config.get("PROPAGATE_EXCEPTIONS")
+        app.testing = False
+        app.config["PROPAGATE_EXCEPTIONS"] = False
+        try:
+            with mock.patch(
+                "web.main.load_library_documents", side_effect=RuntimeError("boom")
+            ):
+                response = app.test_client().get("/library")
+        finally:
+            app.testing = prev_testing
+            app.config["PROPAGATE_EXCEPTIONS"] = prev_propagate
+
+        self.assertEqual(response.status_code, 500)
+        self.assertIn("Content-Security-Policy", response.headers)
+        body = response.get_data(as_text=True)
+        self.assertNotIn("macdat", body.lower())
+        page = BeautifulSoup(body, "html.parser")
+        self.assertEqual(len(page.find_all("main")), 1)
+        self.assertEqual(len(page.find_all("h1")), 1)
+        self.assertIn("Error 500", page.get_text())
+        self.assertIsNone(page.find("link", rel="canonical"))
+        self.assertIsNone(page.select_one('script[src*="/reference.js"]'))
+        self.assertIsNone(page.find("style"))
+        self.assertEqual(page.select("[style]"), [])
+        robots = page.find("meta", attrs={"name": "robots"})
+        self.assertIsNotNone(robots)
+        self.assertIn("noindex", robots["content"])
+        ids = Counter(tag["id"] for tag in page.select("[id]"))
+        self.assertEqual([name for name, count in ids.items() if count > 1], [])
+
+    def test_app_yaml_sets_scaling_cap(self) -> None:
+        config = yaml.safe_load((WEB_DIR / "app.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(config["automatic_scaling"]["max_instances"], 2)
 
 
 if __name__ == "__main__":

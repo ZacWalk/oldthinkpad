@@ -13,7 +13,7 @@
     {"id":"brightness","label":"Brightness control knob","type":"slider","u":0.35,"v":0.061,"turn":90,"options":{"height":33,"width":4},"placement":"drawing"}
   ]},
   "viewDirection":[0.61,0.53,1.16],
-  "exterior":{"keys":"classic","keyWidth":285,"point":"stick","palm":54,"panel":[13.3,"tft"],"buttons":"three","buttonPocket":{"width":101,"depth":32,"shoulder":15,"drop":2.2,"forward":4},"palmBadge":true,"section":"product-overview","topShare":0.35,"drives":[["optical","right",0.36]]},
+  "exterior":{"keys":"classic","keyWidth":285,"point":"stick","palm":54,"panel":[13.3,"tft"],"buttons":"three","buttonPocket":{"width":101,"depth":32,"shoulder":15,"drop":2.2,"forward":4},"palmBadge":true,"section":"specifications","topShare":0.35,"drives":[["optical","right",0.36]]},
   "features":[
     {"id":"left-speaker","label":"Left stereo speaker","type":"speaker-grille","face":"front","u":0.24,"v":0.51,"options":{"width":29,"height":20,"pitch":2.1,"oval":true},"placement":"drawing"},
     {"id":"right-speaker","label":"Right stereo speaker","type":"speaker-grille","face":"front","u":0.735,"v":0.51,"options":{"width":29,"height":20,"pitch":2.1,"oval":true},"placement":"drawing"},

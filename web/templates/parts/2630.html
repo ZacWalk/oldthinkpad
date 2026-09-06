@@ -7,7 +7,7 @@
   <meta property="og:title" content="ThinkPad 701 “Butterfly” (MT 2630) Service Reference – OldThinkPad">
   <meta property="og:description" content="Service reference for the ThinkPad 701 “Butterfly” (MT 2630): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.">
 {% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='4') }}">
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='13') }}">
 {% raw %}<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ThinkPad 701 “Butterfly” (MT 2630) Service Reference", "description": "Service reference for the ThinkPad 701 “Butterfly” (MT 2630): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.", "url": "https://oldthinkpad.com/parts/2630", "mainEntityOfPage": "https://oldthinkpad.com/parts/2630", "inLanguage": "en", "about": {"@type": "Thing", "name": "ThinkPad 701 “Butterfly”", "alternateName": "IBM machine type 2630"}, "author": {"@type": "Person", "@id": "https://zacwalk.com/#zac", "name": "Zac Walker", "url": "https://zacwalk.com/"}, "isPartOf": {"@type": "WebSite", "@id": "https://oldthinkpad.com/#website", "name": "OldThinkPad", "url": "https://oldthinkpad.com/"}, "image": "https://oldthinkpad.com/static/images/models/2630-720.webp", "isBasedOn": [{"@type": "DigitalDocument", "name": "Hardware Maintenance Manual Volume 2: ThinkPad Computers", "url": "https://oldthinkpad.com/static/pdf/tpvol2.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "All machines", "item": "https://oldthinkpad.com/"}, {"@type": "ListItem", "position": 2, "name": "ThinkPad 701 “Butterfly”"}]}]}</script>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}
@@ -61,7 +61,7 @@
 <nav class="mt-triage" id="start-here" aria-label="Where to start"><ul class="mt-triage-list"><li><span class="mt-triage-symptom">Not sure where to start</span><a href="#checkout-guide">Checkout Guide</a></li><li><span class="mt-triage-symptom">Won&#x27;t power on / battery problems</span><a href="#power-systems-checkout">Power Systems Checkout</a></li><li><span class="mt-triage-symptom">Error code on screen</span><a href="#numeric-error-codes">Numeric Error Codes</a></li><li><span class="mt-triage-symptom">Beeps on startup</span><a href="#beep-symptoms">Beep Symptoms</a></li><li><span class="mt-triage-symptom">Where things are</span><a href="#locations">Locations</a></li><li><span class="mt-triage-symptom">Taking it apart</span><a href="#fru-removals-and-replacements">FRU Removals and Replacements</a></li><li><span class="mt-triage-symptom">Need a part number</span><a href="#parts-listing">Parts Listing</a></li></ul><div class="mt-find" data-mt="2630" hidden><label for="section-search">Find a section</label><div class="mt-find-box"><input id="section-search" type="search" autocomplete="off" spellcheck="false" placeholder="Part, symptom or error code" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="section-results"><ul class="mt-find-results" id="section-results" role="listbox" aria-label="Matching sections" hidden></ul></div><p class="sr-only" role="status" aria-live="polite"></p></div></nav>
 </header>
 <section class="doc-group" id="specifications" aria-labelledby="specifications-heading"><h2 class="doc-section-title" id="specifications-heading">Specifications</h2><div class="page-body">
-<div class="table-scroll"><table class="data-table spec-matrix"><caption>Specifications by variant</caption><thead><tr><th scope="col">Specification</th><th scope="col">ThinkPad 701CS</th><th scope="col">ThinkPad 701C</th></tr></thead><tbody><tr><th scope="row">Released</th><td colspan="2" class="spec-common">March 1995</td></tr><tr><th scope="row">Processor</th><td colspan="2" class="spec-common"><ul><li>Intel 486DX2, 50 MHz (soldered QFP package)</li><li>Intel 486DX4, 75 MHz (soldered QFP package)</li></ul></td></tr><tr><th scope="row">Chipset</th><td colspan="2" class="spec-common">OPTi 82C465</td></tr><tr><th scope="row">Bus</th><td colspan="2" class="spec-common"><ul><li>Local bus for hard disk and video</li><li>ISA bus</li></ul></td></tr><tr><th scope="row">Memory</th><td colspan="2" class="spec-common">Standard 4 or 8 MB soldered; maximum 36 or 40 MB; 1 socket</td></tr><tr><th scope="row">CMOS RAM</th><td colspan="2" class="spec-common">128 bytes</td></tr><tr><th scope="row">Storage</th><td colspan="2" class="spec-common">2.5&quot; IDE: 360, 540 or 720 MB; drive adapter required</td></tr><tr><th scope="row">Display</th><td>10.4&quot; passive matrix colour, 640 × 480</td><td>10.4&quot; active matrix, 640 × 480</td></tr><tr><th scope="row">Graphics</th><td colspan="2" class="spec-common">Chips &amp; Technologies 65545, 1 MB video memory</td></tr><tr><th scope="row">Audio</th><td colspan="2" class="spec-common">ESS AudioDrive 688</td></tr><tr><th scope="row">Main battery</th><td colspan="2" class="spec-common">NiCad or NiMH</td></tr><tr><th scope="row">CMOS battery</th><td colspan="2" class="spec-common"><ul><li>Soldered lithium CMOS battery</li><li>1-cell Varta NiMH reserve battery</li></ul></td></tr><tr><th scope="row">Power connector</th><td colspan="2" class="spec-common">Barrel jack</td></tr><tr><th scope="row">Media drives</th><td colspan="2" class="spec-common">None</td></tr><tr><th scope="row">PC Card slots</th><td colspan="2" class="spec-common">2 × PCMCIA</td></tr><tr><th scope="row">Networking</th><td colspan="2" class="spec-common">Modem</td></tr><tr><th scope="row">Ports</th><td colspan="2" class="spec-common"><ul><li>Docking connector</li><li>External floppy/parallel port (needs a dongle)</li><li>Microphone in</li><li>Line in</li><li>Line out</li><li>Infrared</li></ul></td></tr><tr><th scope="row">BIOS</th><td colspan="2" class="spec-common">IBM BIOS</td></tr><tr><th scope="row">Pointing device</th><td colspan="2" class="spec-common">TrackPoint III</td></tr></tbody></table></div>
+<div class="table-scroll"><table class="data-table spec-matrix"><caption>Specifications by variant</caption><thead><tr><th scope="col">Specification</th><th scope="col">ThinkPad 701CS</th><th scope="col">ThinkPad 701C</th></tr></thead><tbody><tr><th scope="row">Released</th><td colspan="2" class="spec-common">March 1995</td></tr><tr><th scope="row">Processor</th><td colspan="2" class="spec-common"><ul><li>Intel 486DX2, 50 MHz (soldered QFP package)</li><li>Intel 486DX4, 75 MHz (soldered QFP package)</li></ul></td></tr><tr><th scope="row">Chipset</th><td colspan="2" class="spec-common">OPTi 82C465</td></tr><tr><th scope="row">Bus</th><td colspan="2" class="spec-common"><ul><li>Local bus for hard disk and video</li><li>ISA bus</li></ul></td></tr><tr><th scope="row">Memory</th><td colspan="2" class="spec-common">Standard 4 or 8 MB soldered; maximum 36 or 40 MB; 1 socket</td></tr><tr><th scope="row">CMOS RAM</th><td colspan="2" class="spec-common">128 bytes</td></tr><tr><th scope="row">Storage</th><td colspan="2" class="spec-common">2.5&quot; IDE: 360, 540 or 720 MB; drive adapter required</td></tr><tr><th scope="row">Display</th><td>10.4&quot; passive matrix colour, 640 × 480</td><td>10.4&quot; active matrix, 640 × 480</td></tr><tr><th scope="row">Graphics</th><td colspan="2" class="spec-common">Chips &amp; Technologies 65545, 1 MB video memory</td></tr><tr><th scope="row">Audio</th><td colspan="2" class="spec-common">ESS AudioDrive 688</td></tr><tr><th scope="row">Main battery</th><td colspan="2" class="spec-common">NiCad or NiMH</td></tr><tr><th scope="row">CMOS battery</th><td colspan="2" class="spec-common"><ul><li>Soldered lithium CMOS battery</li><li>1-cell Varta NiMH reserve battery</li></ul></td></tr><tr><th scope="row">Power connector</th><td colspan="2" class="spec-common">Barrel jack</td></tr><tr><th scope="row">Media drives</th><td colspan="2" class="spec-common">None</td></tr><tr><th scope="row">PC Card slots</th><td colspan="2" class="spec-common">2 × PCMCIA</td></tr><tr><th scope="row">Networking</th><td colspan="2" class="spec-common">Modem</td></tr><tr><th scope="row">Infrared</th><td colspan="2" class="spec-common">Integrated infrared hardware IRDA-compatible transceiver with 115.2 Kbps transmission rate.</td></tr><tr><th scope="row">Ports</th><td colspan="2" class="spec-common"><ul><li>Docking connector</li><li>External floppy/parallel port (needs a dongle)</li><li>Microphone in</li><li>Line in</li><li>Line out</li><li>Infrared</li></ul></td></tr><tr><th scope="row">BIOS</th><td colspan="2" class="spec-common">IBM BIOS</td></tr><tr><th scope="row">Pointing device</th><td colspan="2" class="spec-common">TrackPoint III</td></tr></tbody></table></div>
 <details class="model-codes"><summary>IBM model codes &mdash; 44 models of machine type 2630</summary><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Variant</th><th scope="col">Model codes</th></tr></thead><tbody><tr><th scope="row">ThinkPad 701CS</th><td>2630-2SA, 2630-2SJ, 2630-2SU, 2630-2TA, 2630-2TC, 2630-2TG, 2630-2TJ, 2630-2TL, 2630-2TU, 2630-5SA, 2630-5SC, 2630-5SF, 2630-5SU, 2630-5TA, 2630-5TC, 2630-5TF, 2630-5TG, 2630-5TJ, 2630-5TL, 2630-5TU, 2630-AS2, 2630-AS5, 2630-AT2, 2630-AT5, 2630-CS2, 2630-CT2, 2630-CT5, 2630-DS1, 2630-DS2, 2630-DS3, 2630-DS4, 2630-FT2, 2630-GT2, 2630-GT5, 2630-LT2, 2630-LT5, 2630-TF1, 2630-TF2, 2630-TF3, 2630-TF4, 2630-US2, 2630-US5, 2630-UT2, 2630-UT5</td></tr><tr><th scope="row">ThinkPad 701C</th><td>2630-2SA, 2630-2SJ, 2630-2SU, 2630-2TA, 2630-2TC, 2630-2TG, 2630-2TJ, 2630-2TL, 2630-2TU, 2630-5SA, 2630-5SC, 2630-5SF, 2630-5SU, 2630-5TA, 2630-5TC, 2630-5TF, 2630-5TG, 2630-5TJ, 2630-5TL, 2630-5TU, 2630-AS2, 2630-AS5, 2630-AT2, 2630-AT5, 2630-CS2, 2630-CT2, 2630-CT5, 2630-DS1, 2630-DS2, 2630-DS3, 2630-DS4, 2630-FT2, 2630-GT2, 2630-GT5, 2630-LT2, 2630-LT5, 2630-TF1, 2630-TF2, 2630-TF3, 2630-TF4, 2630-US2, 2630-US5, 2630-UT2, 2630-UT5</td></tr></tbody></table></div></details>
 </div></section>
 <section class="mt-sources" id="documents" aria-labelledby="documents-heading"><h2 id="documents-heading">Source documents</h2><dl><div><dt>Service manuals</dt><dd><ul class="mt-chips"><li><a href="/static/pdf/tpvol2.pdf#page=135" target="_blank" rel="noopener" title="Hardware Maintenance Manual Volume 2: ThinkPad Computers">HMM Volume 2: ThinkPad 701C and 701CS <span class="mt-chip-detail">pp. 135–204</span></a></li><li><a href="/static/pdf/IBM_ThinkPad_701_HMM.pdf" target="_blank" rel="noopener">ThinkPad 701C / 701CS (2630) Hardware Maintenance Manual</a></li></ul></dd></div><div><dt>Other documents</dt><dd><ul class="mt-chips"><li><a href="/static/pdf/ibm-thinkpad701c.pdf" target="_blank" rel="noopener">ThinkPad 701C advertisement</a></li></ul></dd></div><div><dt>IBM PSREF sheets</dt><dd><ul class="mt-chips"><li><a href="/static/images/parts/twbook/p053.svg" target="_blank" rel="noopener" title="ThinkPad 701" data-sheet="psref-53">701</a></li></ul></dd></div></dl><div class="psref-pop" id="psref-53" popover aria-label="IBM PSREF sheet: ThinkPad 701"><figure><img src="/static/images/parts/twbook/p053.svg" width="612" height="792" loading="lazy" decoding="async" alt="IBM PSREF sheet: ThinkPad 701"><figcaption><span>ThinkPad 701, PSREF page 53</span><a href="/static/pdf/twbook.pdf#page=53" target="_blank" rel="noopener">Open in the PDF</a><button type="button" popovertarget="psref-53" popovertargetaction="hide">Close</button></figcaption></figure></div></section>
@@ -162,9 +162,11 @@
 <p>If memory problems occur intermittently, use the loop option to repeat the test. For more information on running the loop test, see <a href="#running-the-diagnostics">“Running the Diagnostics” on page 156</a>. When the test detects an error, an error log is printed on the printer connected to the parallel port. See <a href="#printing-and-displaying-error-logs">“Printing and Displaying Error Logs” on page 157</a> for more information.</p>
 <p>Do not replace FRUs because of a single, nonreproducible failure. Single failures can occur for a variety of reasons that have nothing to do with a hardware defect, such as electrostatic discharge or software errors. Consider replacing a FRU only when a recurring problem exists. If you suspect that problems besides a failing FRU exist, clear the error log and run the test again. Do not replace any FRUs if errors do not reoccur.</p>
 <p id="updating-flash-memory"><strong>Updating Flash Memory:</strong> BIOS and Easy-Setup, which includes configuration programs and diagnostic tests, are stored in Flash memory. To update them, Flash memory must be updated.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p140-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p140-1.svg" width="326" height="139" alt="Drawing: Memory Checkout" loading="lazy" decoding="async"></a></figure>
-<p>Do not power-off the computer, disconnect the Vac power, or remove the battery pack during the Flash update. The system board will have to be replaced if</p>
+<div class="hmm-box">
+<p class="hmm-box-title"><strong>When Updating Flash Memory</strong></p>
+<p>Do not power-off the computer, disconnect the Vac power, or remove the battery pack during the Flash update. The system board will have to be replaced if the update is interrupted.</p>
 <p>Updating Flash memory also resets all of the customer’s configuration settings to the default values.</p>
+</div>
 <p>To update the Flash memory, perform the following steps:</p>
 <ol>
 <li><p>Within the Configuration Utility, check the “Startup Sequence” setting and make sure that it is set to <strong>Smart</strong> or <strong>Conventional</strong>. If it is set to <strong>Hard Disk</strong>, change the setting to <strong>Smart</strong> or <strong>Conventional</strong> to set the system to boot from the update diskette in the following procedure.</p>
@@ -345,8 +347,14 @@
 <p><strong>Note:</strong> Several types of AC adapters can be supplied with the ThinkPad 701C/701CS. The procedure for checking them is the same.</p>
 </div>
 <ol>
-<li><p>Unplug the AC adapter cable from the computer and measure the output voltage at the plug of the AC adapter cable. See the following figure.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p145-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p145-1.svg" width="162" height="120" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Unplug the AC adapter cable from the computer and measure the output voltage at the plug of the AC adapter cable. See the following figure.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-medium" data-diagram-title="Power Systems Checkout" data-diagram-w="107.85" data-diagram-h="80.27"><a class="img-full" href="/static/images/parts/tpvol2/p145-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p145-1.svg" width="162" height="120" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>1</td><td>+15.5 to +17.0</td></tr>
@@ -363,16 +371,23 @@
 <p><strong>Note:</strong> An audible noise from the AC adapter does not always indicate a defective adapter.</p>
 </div>
 <p id="checking-the-battery-pack"><strong>Checking the Battery Pack:</strong> Perform the following steps to check the battery:</p>
-<p><strong>Safety Notice 7: Translation on <a href="/static/pdf/tpvol2.pdf#page=22" target="_blank" rel="noopener">page 12</a></strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p146-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p146-1.svg" width="326" height="77" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 7: Translation on <a href="/static/pdf/tpvol2.pdf#page=22" target="_blank" rel="noopener">page 12</a></strong></p>
 <p>Though main batteries have low voltage, a shorted or grounded battery can produce enough current to burn combustible materials or personnel.</p>
+</div>
 <ol>
 <li><p>Remove the battery.</p>
 <div class="callout callout-note">
 <p><strong>Note:</strong> To remove the battery, end external communications if you are not using an AC adapter. Power-off the computer, and then close the lid. Unlock the battery compartment door located on the bottom of the computer. Slide the battery out of the compartment.</p>
 </div></li>
-<li><p>Measure the voltage between battery terminals 1 (+) and 4 (−). See the following figure.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p146-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p146-2.svg" width="314" height="238" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Measure the voltage between battery terminals 1 (+) and 4 (−). See the following figure.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="209.30" data-diagram-h="158.72"><a class="img-full" href="/static/images/parts/tpvol2/p146-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p146-1.svg" width="314" height="238" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Terminal</strong></th><th scope="col"><strong>Voltage (V dc) / Signal</strong></th></tr></thead><tbody>
 <tr><td><strong>1</strong></td><td>11.0 (nominal) (Range +10.0 to +16.0)</td></tr>
@@ -472,9 +487,10 @@
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=151" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 141</a></p>
 <div class="page-body">
 <p>The Symptom-to-FRU Index contains tables that list causes of symptoms. The most likely cause is listed first. Use this index to help you decide which FRUs to have available when servicing a computer.</p>
-<p><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol2.pdf#page=23" target="_blank" rel="noopener">page 13</a></strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p151-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p151-1.svg" width="326" height="92" alt="Drawing: Symptom-to-FRU Index" loading="lazy" decoding="async"></a></figure>
-<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, then disconnect any interconnecting</p>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol2.pdf#page=23" target="_blank" rel="noopener">page 13</a></strong></p>
+<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, then disconnect any interconnecting cables.</p>
+</div>
 <p>Perform the FRU replacement or actions in the sequence shown in the “FRU / Action” columns. If the replacement FRU did not solve the problem, put the original FRU back in the computer.</p>
 <div class="callout callout-note">
 <p><strong>Notes:</strong></p>
@@ -1117,7 +1133,7 @@
 <div class="page-body">
 <p>The system status indicators show the current computer status in different colors (green and yellow).</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Symbol</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Meaning</strong></th></tr></thead><tbody>
-<tr><td></td><td>Green</td><td>Battery charging.</td></tr>
+<tr><td rowspan="2"></td><td>Green</td><td>Battery charging.</td></tr>
 <tr><td>Blinking green</td><td>Battery low.</td></tr>
 <tr><td></td><td>Yellow</td><td>Hard disk drive in use.</td></tr>
 <tr><td></td><td>Green</td><td>Keys in NumLk mode.</td></tr>
@@ -1137,7 +1153,7 @@
 <li>The computer attempts to load the operating system as customized. If the computer does not find an operating system, it displays a graphic message requesting that you insert a bootable diskette in the diskette drive and press <strong>F1</strong> to resume operation.</li>
 </ol>
 <h5 class="doc-minor" id="removing-the-power-on-password"><strong>Removing the Power-On Password</strong></h5>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>This information is not available in this HMM online format. See your IBM Servicer or IBM Authorized Dealer for this procedure.</p>
 </div>
@@ -1273,51 +1289,6 @@
 
 </article>
 </section>
-<section class="doc-group" id="product-overview">
-<h3 class="doc-section-title">Product Overview <a class="anchor-link" href="#product-overview" aria-label="Permalink to Product Overview">#</a></h3>
-<p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=169" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 159</a></p>
-<div class="page-body">
-<p>The following table provides a brief overview of the system features.</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Feature</strong></th><th scope="col"><strong>Description</strong></th></tr></thead><tbody>
-<tr><td>Processor</td><td>Intel** 486** DX2 25/50MHz or DX4 25/75MHz, with math coprocessor.</td></tr>
-<tr><td>Memory (Standard)</td><td>4MB or 8MB (on the system board).</td></tr>
-<tr><td>Memory (Optional)</td><td>4, 8, or 16MB SO-DIMM.</td></tr>
-<tr><td>Bus Architecture (Two Busses)</td><td><ul>
-<li>Local bus for hard drive and video (with hardware line draw, BITBLT, cursor, and sprite support).</li>
-<li>ISA bus</li>
-</ul></td></tr>
-<tr><td>CMOS RAM</td><td>128 Bytes.</td></tr>
-<tr><td>VGA Video</td><td><ul>
-<li><strong>ThinkPad 701CS</strong> 10.4-inch, 640 × 480, 256/226K color, DS-STN LCD color.</li>
-<li><strong>ThinkPad 701C</strong> 10.4-inch, 640 × 480, 256/226K color, TFT LCD color.</li>
-</ul></td></tr>
-<tr><td>Diskette Drive</td><td>1.44MB (3-mode for Japan, 2-mode for other countries) 3.5-inch external.</td></tr>
-<tr><td>Hard Drive (Removable)</td><td><ul>
-<li>360MB, 2.5-inch</li>
-<li>540MB, 2.5-inch</li>
-<li>720MB, 2.5-inch (optional)</li>
-</ul></td></tr>
-<tr><td>Audio</td><td><ul>
-<li>Built-in speaker</li>
-<li>Built-in microphone.</li>
-<li>Microphone jack.</li>
-<li>Speaker/headphone jack.</li>
-<li>Line-in jack.</li>
-<li>Supports SoundBlaster** and SoundBlaster Pro** applications.</li>
-</ul></td></tr>
-<tr><td>Internal Modem Card</td><td>Data/Fax/Voice Modem with 14.4 Kbps transmission rate and telephony support (U.S. and Canada only).</td></tr>
-<tr><td>PCMCIA Cards</td><td><p>Accepts any of the following:</p>
-<ul>
-<li>One or two Type I.</li>
-<li>One or two Type II.</li>
-<li>One Type I and one Type II.</li>
-<li>One Type III.</li>
-</ul></td></tr>
-<tr><td>Infrared Transceiver</td><td>Integrated infrared hardware IRDA-compatible transceiver with 115.2 Kbps transmission rate.</td></tr>
-</tbody></table></div>
-</div>
-
-</section>
 <section class="doc-group" id="fru-removals-and-replacements">
 <h3 class="doc-section-title">FRU Removals and Replacements <a class="anchor-link" href="#fru-removals-and-replacements" aria-label="Permalink to FRU Removals and Replacements">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=171" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 161</a></p>
@@ -1326,27 +1297,27 @@
 <p>Follow the numerical sequence in <a href="#disassembling-the-thinkpad-701c-701cs">“Disassembling the ThinkPad 701C/701CS” on page 163</a> and the three exploded views to remove or disconnect parts in the correct order. Reverse the numerical sequence to replace FRUs. Note exceptions and special instructions for replacement throughout the FRU removal procedure.</p>
 <p>The letters in parentheses in the list indicate screw types. Consult the following screw size chart to match the letters to the correct screw type and size before replacing each screw.</p>
 <div class="table-scroll"><table class="data-table"><tbody>
-<tr><td>BA</td><td>Nut, M2.5</td><td>Silver</td></tr>
+<tr><td rowspan="2">BA</td><td>Nut, M2.5</td><td>Silver</td></tr>
 <tr><td colspan="2"></td></tr>
-<tr><td>BC</td><td>M2.5, 6 mm</td><td>Black</td></tr>
+<tr><td rowspan="2">BC</td><td>M2.5, 6 mm</td><td>Black</td></tr>
 <tr><td colspan="2"></td></tr>
-<tr><td>BD</td><td>M2.5, 8.4 mm</td><td>Black</td></tr>
+<tr><td rowspan="2">BD</td><td>M2.5, 8.4 mm</td><td>Black</td></tr>
 <tr><td colspan="2"></td></tr>
-<tr><td>BE</td><td>M2.5, 10 mm</td><td>Black</td></tr>
+<tr><td rowspan="2">BE</td><td>M2.5, 10 mm</td><td>Black</td></tr>
 <tr><td colspan="2"></td></tr>
-<tr><td>BF</td><td>M1, 3 mm</td><td>Black</td></tr>
+<tr><td rowspan="2">BF</td><td>M1, 3 mm</td><td>Black</td></tr>
 <tr><td colspan="2"></td></tr>
-<tr><td>BG</td><td colspan="2">M2.5, 7.5 mm Black</td></tr>
+<tr><td rowspan="2">BG</td><td colspan="2">M2.5, 7.5 mm Black</td></tr>
 <tr><td colspan="2"></td></tr>
-<tr><td>BH</td><td>M2.5, 8 mm</td><td>Black</td></tr>
+<tr><td rowspan="2">BH</td><td>M2.5, 8 mm</td><td>Black</td></tr>
 <tr><td colspan="2"></td></tr>
-<tr><td>BI</td><td>M2.5, 5 mm</td><td>Black</td></tr>
+<tr><td rowspan="2">BI</td><td>M2.5, 5 mm</td><td>Black</td></tr>
 <tr><td colspan="2"></td></tr>
-<tr><td>BJ</td><td>M2, 8 mm</td><td>Silver</td></tr>
+<tr><td rowspan="2">BJ</td><td>M2, 8 mm</td><td>Silver</td></tr>
 <tr><td colspan="2"></td></tr>
-<tr><td>BK</td><td>M2.5, 16 mm</td><td>Black</td></tr>
+<tr><td rowspan="2">BK</td><td>M2.5, 16 mm</td><td>Black</td></tr>
 <tr><td colspan="2"></td></tr>
-<tr><td>BL</td><td>M2.5, 6 mm</td><td>Black</td></tr>
+<tr><td rowspan="2">BL</td><td>M2.5, 6 mm</td><td>Black</td></tr>
 <tr><td colspan="2"></td></tr>
 <tr><td colspan="3"><div class="callout callout-note">
 <p><strong>Note:</strong></p>
@@ -1368,12 +1339,22 @@
 <h4 class="doc-minor" id="disassembling-the-thinkpad-701c-701cs"><strong>Disassembling the ThinkPad</strong> <strong>701C/701CS</strong></h4>
 <p>This procedure provides the steps required to completely disassemble the ThinkPad 701C/701CS.</p>
 <p>The three exploded views show the parts of the computer that are removed at various stages of the disassembly process. The numbered callouts in the figures correspond to steps in the procedure.</p>
-<p><strong>ThinkPad 701C/701CS Exploded View</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p173-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p173-1.svg" width="308" height="564" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p><strong>ThinkPad 701C/701CS Exploded View</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p174-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p174-1.svg" width="276" height="651" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p><strong>ThinkPad 701C/701CS Exploded View</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p175-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p175-1.svg" width="336" height="641" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend-group callout-explorer callout-explorer-multi figure-legend-multi" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="Exploded View 1">
+<p class="figure-slide-caption">ThinkPad 701C/701CS Exploded View</p>
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="205.39" data-diagram-h="376.19"><a class="img-full" href="/static/images/parts/tpvol2/p173-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p173-1.svg" width="308" height="564" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="Exploded View 2">
+<p class="figure-slide-caption">ThinkPad 701C/701CS Exploded View</p>
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="183.85" data-diagram-h="434.24"><a class="img-full" href="/static/images/parts/tpvol2/p174-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p174-1.svg" width="276" height="651" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="Exploded View 3">
+<p class="figure-slide-caption">ThinkPad 701C/701CS Exploded View</p>
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="223.91" data-diagram-h="427.46"><a class="img-full" href="/static/images/parts/tpvol2/p175-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p175-1.svg" width="336" height="641" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <p>If you follow all of the steps in this procedure, you completely disassemble the ThinkPad 701C/701CS.</p>
 <p>However, for some replacement operations, you may not need to completely disassemble the ThinkPad 701C/701CS. In those situations, the relative sequence of steps in this procedure is important. Some FRUs must be removed to reach the failing FRU, or to make it easier to work with another FRU.</p>
 <p>This procedure contains instructions for the following:</p>
@@ -1386,29 +1367,29 @@
 <li>Taking Apart the Base Assembly</li>
 </ul>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> <strong>Remove the battery shown in the figure on page</strong> <strong>163.</strong></li>
-<li><span class="callout-num">2</span> <strong>Remove the SO-DIMM cover and any installed</strong> <strong>SO-DIMM cards, shown in the figure on page</strong> <strong>163.</strong></li>
+<li data-callout="1"><span class="callout-num">1</span> <strong>Remove the battery shown in the figure on page</strong> <strong>163.</strong></li>
+<li data-callout="2"><span class="callout-num">2</span> <strong>Remove the SO-DIMM cover and any installed</strong> <strong>SO-DIMM cards, shown in the figure on page</strong> <strong>163.</strong></li>
 </ol>
 <p>See <a href="#removing-and-replacing-the-so-dimm-card">“Removing and Replacing the SO-DIMM Card” on page 178</a> for more detailed information.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">3</span> <strong>Remove the PCMCIA cover and filler plug</strong> <strong>shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>. Remove any</strong> <strong>installed PCMCIA cards.</strong></li>
+<li data-callout="3"><span class="callout-num">3</span> <strong>Remove the PCMCIA cover and filler plug</strong> <strong>shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>. Remove any</strong> <strong>installed PCMCIA cards.</strong></li>
 </ol>
 <p>See <a href="#removing-pcmcia-cards">“Removing PCMCIA Cards” on page 159</a> for more detailed information.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">4</span> <strong>Remove the parallel port cover, shown in the</strong> <strong>figure on <a href="#disassembling-the-thinkpad-701c-701cs">page 163</a>.</strong></li>
+<li data-callout="4"><span class="callout-num">4</span> <strong>Remove the parallel port cover, shown in the</strong> <strong>figure on <a href="#disassembling-the-thinkpad-701c-701cs">page 163</a>.</strong></li>
 </ol>
 <p><strong>Warning: Do not drop or apply any shock to the hard disk drive.</strong> The hard disk drive is sensitive to physical shock. Incorrect handling can damage it and cause permanent loss of data on the hard disk. Before removing the hard disk drive, have the user make a backup copy of all the information on the hard disk. Never remove the hard disk drive while the system is operating or while it is in Suspend mode.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">5</span> <strong>Remove the hard disk drive, shown in the figure</strong> <strong>on <a href="#disassembling-the-thinkpad-701c-701cs">page 163</a>.</strong></li>
+<li data-callout="5"><span class="callout-num">5</span> <strong>Remove the hard disk drive, shown in the figure</strong> <strong>on <a href="#disassembling-the-thinkpad-701c-701cs">page 163</a>.</strong></li>
 </ol>
 <div class="callout callout-note">
 <p><strong>Note:</strong> Remove the hard disk drive by inserting a coin in the slot and twisting until the hard disk drive is unseated. Do not apply any extra force to the hard disk drive when removing it.</p>
 </div>
 <p><strong>Removing the Keyboard Cover</strong></p>
 <ol class="callout-legend">
-<li><span class="callout-num">6</span> <strong>Remove the screw (BC) located on the right side</strong> <strong>toward the back of the computer, shown in the</strong> <strong>figure on <a href="#disassembling-the-thinkpad-701c-701cs">page 163</a>.</strong></li>
-<li><span class="callout-num">7</span> <strong>Remove the screw (BK) located on the rear</strong> <strong>bottom left of the computer shown in the figure</strong> <strong>on <a href="#disassembling-the-thinkpad-701c-701cs">page 163</a>.</strong></li>
-<li><span class="callout-num">8</span> <strong>Open the computer lid all the way (180°) and</strong> <strong>remove the keyboard shelf, shown in the figure</strong> <strong>on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="6"><span class="callout-num">6</span> <strong>Remove the screw (BC) located on the right side</strong> <strong>toward the back of the computer, shown in the</strong> <strong>figure on <a href="#disassembling-the-thinkpad-701c-701cs">page 163</a>.</strong></li>
+<li data-callout="7"><span class="callout-num">7</span> <strong>Remove the screw (BK) located on the rear</strong> <strong>bottom left of the computer shown in the figure</strong> <strong>on <a href="#disassembling-the-thinkpad-701c-701cs">page 163</a>.</strong></li>
+<li data-callout="8"><span class="callout-num">8</span> <strong>Open the computer lid all the way (180°) and</strong> <strong>remove the keyboard shelf, shown in the figure</strong> <strong>on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
 </ol>
 <p>To release the keyboard shelf from the base assembly:</p>
 <ol>
@@ -1417,15 +1398,15 @@
 </ol>
 <p><strong>Removing the Keyboard</strong></p>
 <ol class="callout-legend">
-<li><span class="callout-num">9</span> <strong>Remove the four screws (BF) located on the</strong> <strong>front, below the keyboard, shown in the figures</strong> <strong>on pages 163 and 164.</strong></li>
-<li><span class="callout-num">10</span> <strong>Remove the five remaining screws from the</strong> <strong>bottom of the base.</strong> (For the screw types that are removed in this step, see the figure on <a href="#disassembling-the-thinkpad-701c-701cs">page 163</a>.)</li>
+<li data-callout="9"><span class="callout-num">9</span> <strong>Remove the four screws (BF) located on the</strong> <strong>front, below the keyboard, shown in the figures</strong> <strong>on pages 163 and 164.</strong></li>
+<li data-callout="10"><span class="callout-num">10</span> <strong>Remove the five remaining screws from the</strong> <strong>bottom of the base.</strong> (For the screw types that are removed in this step, see the figure on <a href="#disassembling-the-thinkpad-701c-701cs">page 163</a>.)</li>
 </ol>
 <p><strong>Replacement:</strong></p>
 <div class="callout callout-caution">
 <p><strong>Warning:</strong> When you reinstall the screws, be careful when tightening the middle screw toward the rear of the computer. If you tighten the screw too much, you can break the plastic base. If you are using an electric screwdriver, set it to a low or sensitive setting to prevent breakage.</p>
 </div>
 <ol class="callout-legend">
-<li><span class="callout-num">11</span> <strong>Remove the screw (BC) located below the right</strong> <strong>hinge.</strong></li>
+<li data-callout="11"><span class="callout-num">11</span> <strong>Remove the screw (BC) located below the right</strong> <strong>hinge.</strong></li>
 </ol>
 <p><strong>Replacement:</strong> When you replace the screws in the base and the keyboard shelf, perform the steps in the following order:</p>
 <ol>
@@ -1436,7 +1417,7 @@
 <li>Replace the screws in step <span class="callout-num">10</span> .</li>
 </ol>
 <ol class="callout-legend">
-<li><span class="callout-num">12</span> <strong>Remove the keyboard, shown in the figure on</strong> <strong><a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="12"><span class="callout-num">12</span> <strong>Remove the keyboard, shown in the figure on</strong> <strong><a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
 </ol>
 <p>To remove the keyboard, push it backward slightly, and then pull it up, then forward and out.</p>
 <p><strong>Replacement:</strong> When you reinstall the keyboard, follow these steps:</p>
@@ -1453,7 +1434,7 @@
 <p><strong>Warning:</strong> Do not pull out the cable before releasing the sliding latch connector.</p>
 </div>
 <ol class="callout-legend">
-<li><span class="callout-num">13</span> <strong>Detach the three keyboard cables from the top</strong> <strong>system board shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="13"><span class="callout-num">13</span> <strong>Detach the three keyboard cables from the top</strong> <strong>system board shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
 </ol>
 <p>The keyboard cables use zero insertion force (ZIF) connectors.</p>
 <p><strong>Instructions for working with ZIF connectors:</strong></p>
@@ -1464,59 +1445,61 @@
 </div>
 <p><strong>Separating the Display and Base Units</strong></p>
 <ol class="callout-legend">
-<li><span class="callout-num">14</span> <strong>Detach the LCD cable shown in the figure on</strong> <strong><a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="14"><span class="callout-num">14</span> <strong>Detach the LCD cable shown in the figure on</strong> <strong><a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
 </ol>
 <p>Slide up the ferrite core on the cable to reach the latches.</p>
 <p>The LCD cable uses ZIF connectors.</p>
 <p><strong>Replacement:</strong> For information about reconnecting the LCD cable, see <a href="#replacing-the-lcd-assembly">“Replacing the LCD Assembly” on page 175</a>.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">15</span> <strong>Remove the ferrite core from the LCD cable</strong> <strong>shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="15"><span class="callout-num">15</span> <strong>Remove the ferrite core from the LCD cable</strong> <strong>shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
 </ol>
 <p><strong>Replacement:</strong> For information about replacing the ferrite core, see <a href="#replacing-the-lcd-assembly">“Replacing the LCD Assembly” on page 175</a>.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">16</span> <strong>Detach the microphone cable from the top</strong> <strong>system board, shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="16"><span class="callout-num">16</span> <strong>Detach the microphone cable from the top</strong> <strong>system board, shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
 </ol>
 <p><strong>Replacement:</strong> Make sure that the two aluminum spacers are in place. After you reattach the microphone cable, place any excess cable behind the PCMCIA slot assembly. For information on routing the backlight cable, see <a href="#routing-the-backlight-cable">“Routing the Backlight Cable” on page 176</a>.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">17</span> <strong>Detach the LCD backlight cable from the</strong> <strong>inverter card, shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="17"><span class="callout-num">17</span> <strong>Detach the LCD backlight cable from the</strong> <strong>inverter card, shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
 </ol>
 <p><strong>Replacement:</strong> For information on routing the backlight cable, see <a href="#routing-the-backlight-cable">“Routing the Backlight Cable” on page 176</a>.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">18</span> <strong>Detach the speaker cable from the top system</strong> <strong>board, shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="18"><span class="callout-num">18</span> <strong>Detach the speaker cable from the top system</strong> <strong>board, shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
 </ol>
 <p><strong>Replacement:</strong> After you reattach the speaker cable, place any excess cable behind the PCMCIA slot assembly.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">19</span> <strong>Remove the four hinge screws (BG) shown in</strong> <strong>the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="19"><span class="callout-num">19</span> <strong>Remove the four hinge screws (BG) shown in</strong> <strong>the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
 </ol>
 <p>Close the computer lid before removing the screws.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">20</span> <strong>Remove the LCD assembly, shown in the figure</strong> <strong>on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="20"><span class="callout-num">20</span> <strong>Remove the LCD assembly, shown in the figure</strong> <strong>on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
 </ol>
 <p><strong>Replacement:</strong> See <a href="#disassembling-the-lcd-assembly">“Disassembling the LCD Assembly” on page 172</a> for instructions on FRU removals and replacements for the LCD assembly. See <a href="#replacing-the-lcd-assembly">“Replacing the LCD Assembly” on page 175</a> for instructions on replacing the LCD assembly.</p>
 <p><strong>Removing Top System Board and Inverter Card</strong></p>
 <ol class="callout-legend">
-<li><span class="callout-num">21</span> <strong>Remove the top system board and the attached</strong> <strong>standby battery and inverter card, shown in the</strong> <strong>figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong> Reuse the rubber spacers.</li>
+<li data-callout="21"><span class="callout-num">21</span> <strong>Remove the top system board and the attached</strong> <strong>standby battery and inverter card, shown in the</strong> <strong>figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong> Reuse the rubber spacers.</li>
 </ol>
 <p>Separate the metal spacers between the top and bottom system boards. Gently pull up the front of the top system board and insert a tool at the slot located near the battery connector. Press down with the tool and gently pry up to detach the top system board from the bottom system board.</p>
 <p><strong>Replacement:</strong> See <a href="#replacing-the-top-system-board">“Replacing the Top System Board” on page 178</a> for information about replacing the top system board.</p>
-<p><strong>Safety Notice 3: Translation on <a href="/static/pdf/tpvol2.pdf#page=19" target="_blank" rel="noopener">page 9</a></strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p179-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p179-1.svg" width="326" height="138" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 3: Translation on <a href="/static/pdf/tpvol2.pdf#page=19" target="_blank" rel="noopener">page 9</a></strong></p>
 <p>The battery pack contains small amounts of nickel. Do not disassemble it, throw it into fire or water, or short-circuit it. Dispose of the battery pack as required by local ordinances or regulations. Use only the battery in the appropriate parts listing when replacing the battery pack. Use of an incorrect battery can result in ignition or explosion of the battery.</p>
+</div>
 <ol class="callout-legend">
-<li><span class="callout-num">22</span> <strong>Remove the standby battery, shown in the</strong> <strong>figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="22"><span class="callout-num">22</span> <strong>Remove the standby battery, shown in the</strong> <strong>figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
 </ol>
 <p><strong>Replacement:</strong> When you replace the standby battery, fold the cable and place the standby battery in the space beside the battery pack connector.</p>
-<p><strong>Safety Notice 6: Translation on <a href="/static/pdf/tpvol2.pdf#page=22" target="_blank" rel="noopener">page 12</a></strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p180-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p180-1.svg" width="326" height="62" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 6: Translation on <a href="/static/pdf/tpvol2.pdf#page=22" target="_blank" rel="noopener">page 12</a></strong></p>
 <p>To avoid shock, do not remove the plastic cover that surrounds the lower portion of the inverter card.</p>
+</div>
 <ol class="callout-legend">
-<li><span class="callout-num">23</span> <strong>Remove the inverter card from the top system</strong> <strong>board, shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
-<li><span class="callout-num">24</span> <strong>Remove the infrared window from the inverter</strong> <strong>card, shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="23"><span class="callout-num">23</span> <strong>Remove the inverter card from the top system</strong> <strong>board, shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
+<li data-callout="24"><span class="callout-num">24</span> <strong>Remove the infrared window from the inverter</strong> <strong>card, shown in the figure on <a href="#fru-removals-and-replacements">page 164</a>.</strong></li>
 </ol>
 <p><strong>Removing Bottom System Board and Modem</strong></p>
 <ol class="callout-legend">
-<li><span class="callout-num">25</span> <strong>Remove the screw (BL) holding in the bottom</strong> <strong>system board, shown in the figure on <a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
-<li><span class="callout-num">26</span> <strong>Remove the two screws (BC) located on the</strong> <strong>docking connector shown in the figure on page</strong> <strong>165.</strong></li>
+<li data-callout="25"><span class="callout-num">25</span> <strong>Remove the screw (BL) holding in the bottom</strong> <strong>system board, shown in the figure on <a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
+<li data-callout="26"><span class="callout-num">26</span> <strong>Remove the two screws (BC) located on the</strong> <strong>docking connector shown in the figure on page</strong> <strong>165.</strong></li>
 </ol>
 <p><strong>Replacement:</strong> When you replace these screws, use the following order:</p>
 <ol>
@@ -1524,23 +1507,24 @@
 <li>Install the bottom system board screw (from step <span class="callout-num">25</span> ).</li>
 <li>Install the other docking connector screw.</li>
 </ol>
-<p><strong>Safety Notice 4: Translation on <a href="/static/pdf/tpvol2.pdf#page=20" target="_blank" rel="noopener">page 10</a></strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p180-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p180-2.svg" width="326" height="168" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 4: Translation on <a href="/static/pdf/tpvol2.pdf#page=20" target="_blank" rel="noopener">page 10</a></strong></p>
 <p>The backup battery is a lithium battery and can cause a fire, explosion or severe burn. Do not recharge it, remove its polarized connector, disassemble it, heat it above 100 degrees C (212 degrees F), incinerate it, or expose its cell contents to water. Dispose of the battery as required by local ordinances or regulations. Use of an incorrect battery can result in ignition or explosion of the battery. Replacement batteries can be ordered from IBM or IBM Authorized Dealers.</p>
+</div>
 <ol class="callout-legend">
-<li><span class="callout-num">27</span> <strong>Remove the bottom system board and the</strong> <strong>attached modem shown in the figure on page</strong> <strong>165.</strong></li>
+<li data-callout="27"><span class="callout-num">27</span> <strong>Remove the bottom system board and the</strong> <strong>attached modem shown in the figure on page</strong> <strong>165.</strong></li>
 </ol>
 <p>To remove the bottom system board, push in lightly on the modem connector to free it from the base. Make sure that the modem connector has been freed from its slot in the base before removing the bottom system board.</p>
 <p><strong>Replacement:</strong> When you replace the bottom system board, keep the speaker cable toward the rear of the computer. Do not leave it folded under the bottom system board. Reuse the rubber spacers.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">28</span> <strong>Remove the two bolts (BJ) and nuts (BA)</strong> <strong>holding the PCMCIA slot assembly to the</strong> <strong>bottom system board, shown in the figure on</strong> <strong><a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
-<li><span class="callout-num">29</span> <strong>Remove the PCMCIA slot assembly, shown in</strong> <strong>the figure on <a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
-<li><span class="callout-num">30</span> <strong>Remove the modem shown in the figure on</strong> <strong><a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
+<li data-callout="28"><span class="callout-num">28</span> <strong>Remove the two bolts (BJ) and nuts (BA)</strong> <strong>holding the PCMCIA slot assembly to the</strong> <strong>bottom system board, shown in the figure on</strong> <strong><a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
+<li data-callout="29"><span class="callout-num">29</span> <strong>Remove the PCMCIA slot assembly, shown in</strong> <strong>the figure on <a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
+<li data-callout="30"><span class="callout-num">30</span> <strong>Remove the modem shown in the figure on</strong> <strong><a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
 </ol>
 <p>The modem is held in place with an adhesive gasket. You may need to pry gently on the modem to remove it from the bottom system board. When you reinstall the modem, you may need to apply a new adhesive gasket.</p>
 <p><strong>Taking Apart the Base Assembly</strong></p>
 <ol class="callout-legend">
-<li><span class="callout-num">31</span> <strong>Remove the power switch cover, shown in the</strong> <strong>figure on <a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
+<li data-callout="31"><span class="callout-num">31</span> <strong>Remove the power switch cover, shown in the</strong> <strong>figure on <a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
 </ol>
 <div class="callout callout-caution">
 <p><strong>Warning:</strong> The speaker can magnetize metal and corrupt a diskette.</p>
@@ -1549,11 +1533,11 @@
 <p><strong>Warning:</strong> A scratch can damage the speaker. Be careful not to damage it with screwdrivers, screws, or other objects.</p>
 </div>
 <ol class="callout-legend">
-<li><span class="callout-num">32</span> <strong>Remove the speaker, shown in the figure on</strong> <strong><a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
+<li data-callout="32"><span class="callout-num">32</span> <strong>Remove the speaker, shown in the figure on</strong> <strong><a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
 </ol>
 <p>After you have removed the speaker, carefully remove any metal particles that might have flaked off.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">33</span> <strong>Remove the adhesive gasket shown in the</strong> <strong>figure on <a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
+<li data-callout="33"><span class="callout-num">33</span> <strong>Remove the adhesive gasket shown in the</strong> <strong>figure on <a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
 </ol>
 <p><strong>Replacement:</strong> Follow these steps in order:</p>
 <ol>
@@ -1562,54 +1546,66 @@
 <li>Position the speaker cable under the bottom system board and between the inverter card and the top system board to the connector on the top system board.</li>
 </ol>
 <ol class="callout-legend">
-<li><span class="callout-num">34</span> <strong>Remove the screen over the speaker, shown in</strong> <strong>the figure on <a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
+<li data-callout="34"><span class="callout-num">34</span> <strong>Remove the screen over the speaker, shown in</strong> <strong>the figure on <a href="#fru-removals-and-replacements">page 165</a>.</strong></li>
 </ol>
 <p>If the screen over the speaker is damaged, replace it.</p>
+</div>
+</div>
 <h4 class="doc-minor" id="disassembling-the-lcd-assembly"><strong>Disassembling the LCD Assembly</strong></h4>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p182-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p182-1.svg" width="331" height="516" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p><strong>Safety Notice 5: Translation on <a href="/static/pdf/tpvol2.pdf#page=21" target="_blank" rel="noopener">page 11</a></strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p182-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p182-2.svg" width="326" height="107" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p>If the LCD breaks and the fluid from inside the LCD gets into your eyes or on your hands, immediately wash the affected areas with water for at least 15 minutes. Seek medical care if any symptoms from the</p>
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="220.67" data-diagram-h="343.68"><a class="img-full" href="/static/images/parts/tpvol2/p182-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p182-1.svg" width="331" height="516" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 5: Translation on <a href="/static/pdf/tpvol2.pdf#page=21" target="_blank" rel="noopener">page 11</a></strong></p>
+<p>If the LCD breaks and the fluid from inside the LCD gets into your eyes or on your hands, immediately wash the affected areas with water for at least 15 minutes. Seek medical care if any symptoms from the fluid are present after washing.</p>
+</div>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Remove the two bottom screws (BH).</li>
-<li><span class="callout-num">2</span> Remove the left hinge cover (cam).</li>
-<li><span class="callout-num">3</span> Remove the four bezel screws (BD).</li>
-<li><span class="callout-num">4</span> Carefully unsnap the T-shaped snaps along the bottom edge of the bezel, and lift it out.</li>
+<li data-callout="1"><span class="callout-num">1</span> Remove the two bottom screws (BH).</li>
+<li data-callout="2"><span class="callout-num">2</span> Remove the left hinge cover (cam).</li>
+<li data-callout="3"><span class="callout-num">3</span> Remove the four bezel screws (BD).</li>
+<li data-callout="4"><span class="callout-num">4</span> Carefully unsnap the T-shaped snaps along the bottom edge of the bezel, and lift it out.</li>
 </ol>
 <p>Be sure to use the correct replacement bezel for the LCD.</p>
 <p>The TFT bezel has adhesive on its top side wall. When you install a new TFT bezel, remove the backing first.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">5</span> Remove the microphone.</li>
-<li><span class="callout-num">6</span> Remove the backlight cable protective sleeve.</li>
+<li data-callout="5"><span class="callout-num">5</span> Remove the microphone.</li>
+<li data-callout="6"><span class="callout-num">6</span> Remove the backlight cable protective sleeve.</li>
 </ol>
 <p><strong>Replacement:</strong></p>
 <p>For detailed information about replacing the microphone and sleeve, see <a href="#replacing-the-microphone-and-sleeve">“Replacing the Microphone and Sleeve” on page 174</a>.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">7</span> Remove the LCD.</li>
+<li data-callout="7"><span class="callout-num">7</span> Remove the LCD.</li>
 </ol>
 <p>When you replace the LCD, be sure to replace it with the correct type of LCD (STN or TFT).</p>
 <ol class="callout-legend">
-<li><span class="callout-num">8</span> Remove the LCD cable from the LCD.</li>
-<li><span class="callout-num">9</span> Remove the latches from the bezel.</li>
-<li><span class="callout-num">10</span> Remove the latch springs from the latches.</li>
+<li data-callout="8"><span class="callout-num">8</span> Remove the LCD cable from the LCD.</li>
+<li data-callout="9"><span class="callout-num">9</span> Remove the latches from the bezel.</li>
+<li data-callout="10"><span class="callout-num">10</span> Remove the latch springs from the latches.</li>
 </ol>
 <p><strong>Replacement:</strong></p>
 <p>When replacing the latches, place the latch in the bezel, and then slide the spring over the post on the latch. Compress the spring slightly and slip it into the recess in the bezel.</p>
 <ol class="callout-legend">
-<li><span class="callout-num">11</span> Remove the two right hinge screws (BI).</li>
-<li><span class="callout-num">12</span> Remove the right hinge.</li>
+<li data-callout="11"><span class="callout-num">11</span> Remove the two right hinge screws (BI).</li>
+<li data-callout="12"><span class="callout-num">12</span> Remove the right hinge.</li>
 </ol>
 <p>The left hinge is part of the top cover assembly, and should be replaced with it as a unit.</p>
 <div class="callout callout-note">
 <p><strong>Note:</strong> To clean the LCD, use rubbing alcohol and a soft cloth.</p>
 </div>
 <p>To avoid damaging the LCD, do not scratch or apply any force to its surface.</p>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>The LCD for the ThinkPad 701C contains over 921 000 thin film transistors (TFTs). A small number of missing, discolored, or lighted dots (on all the time) is characteristic of TFT LCD technology, but excessive pixel problems can cause viewing concerns. The LCD should be replaced if the number of missing or discolored, or lighted dots in any background is 21 or more.</p>
 </div>
+</div>
+</div>
 <h4 class="doc-minor" id="replacing-the-microphone-and-sleeve"><strong>Replacing the Microphone and Sleeve</strong></h4>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p184-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p184-1.svg" width="331" height="336" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+<div class="figure-split">
+<div class="figure-split-text">
 <p>The right hinge should already be installed. To replace the microphone and cables, perform the following steps:</p>
 <ol>
 <li>Insert the microphone wires into the small slit in the backlight cable protective sleeve.</li>
@@ -1618,8 +1614,14 @@
 <li><p>Insert the microphone into the space between the hinge and the LCD, with the foam block against the right side of the space. Press the block gently to ensure that it is completely inserted.</p>
 <p>Make sure that the foam does not cover the microphone diaphragm. When installed correctly, the microphone lines up with the two small slots in the bezel.</p></li>
 </ol>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="FRU Removals and Replacements" data-diagram-w="220.67" data-diagram-h="224.27"><a class="img-full" href="/static/images/parts/tpvol2/p184-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p184-1.svg" width="331" height="336" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 <h4 class="doc-minor" id="replacing-the-lcd-assembly"><strong>Replacing the LCD Assembly</strong></h4>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p185-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p185-1.svg" width="332" height="355" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+<div class="figure-split">
+<div class="figure-split-text">
 <p>To reattach the LCD assembly, follow these steps:</p>
 <ol>
 <li>With the LCD cable flat, carefully wrap the end of the LCD cable around the attached sleeve on the cable, finishing with the end of the cable coming from behind the sleeve.</li>
@@ -1631,14 +1633,23 @@
 <li>Connect the LCD cable to the connectors on the bottom system board by inserting the flat ends of the cable. Then, push in the small sliding latch under each cable to secure the cable in the connector. Do not bend or fold the LCD cable. Press on the loop of cable around the sleeve to insert the cable ends into the connectors.</li>
 <li>Pull the ferrite core forward on the cable until the core touches the connectors and it can be pressed down flat on top of the bottom system board.</li>
 </ol>
-<h4 class="doc-minor" id="routing-the-backlight-cable"><strong>Routing the Backlight Cable</strong></h4>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p186-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p186-1.svg" width="330" height="517" alt="Drawing: FRU Removals and Replacements, callouts 1 to 2" loading="lazy" decoding="async"></a></figure>
-<ol class="callout-legend">
-<li><span class="callout-num">1</span> Brown wire.</li>
-<li><span class="callout-num">2</span> Yellow wire.</li>
-</ol>
 </div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="FRU Removals and Replacements" data-diagram-w="221.54" data-diagram-h="236.44"><a class="img-full" href="/static/images/parts/tpvol2/p185-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p185-1.svg" width="332" height="355" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<h4 class="doc-minor" id="routing-the-backlight-cable"><strong>Routing the Backlight Cable</strong></h4>
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="219.94" data-diagram-h="344.42"><a class="img-full" href="/static/images/parts/tpvol2/p186-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p186-1.svg" width="330" height="517" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
+<ol class="callout-legend">
+<li data-callout="1"><span class="callout-num">1</span> Brown wire.</li>
+<li data-callout="2"><span class="callout-num">2</span> Yellow wire.</li>
+</ol>
 <div class="callout callout-caution">
 <p><strong>Warning:</strong> Incorrect routing of the backlight cable may cause it to break after repeated opening and closing of the computer lid. Routing the cable correctly is important to prevent this breakage.</p>
 </div>
@@ -1646,18 +1657,26 @@
 <ol>
 <li>Plug the LCD backlight cable into the inverter card. Do not twist the wires.</li>
 <li>Position the brown wire behind the connector so that after it exits the connector housing, it goes down between the inverter card and back wall of the base cover. (It must be outside of the inverter insulator.)</li>
-<li><p>Loop the brown wire toward the LEDs and over the top of the connector.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p187-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p187-1.svg" width="324" height="556" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Loop the brown wire toward the LEDs and over the top of the connector.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="215.68" data-diagram-h="370.58"><a class="img-full" href="/static/images/parts/tpvol2/p187-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p187-1.svg" width="324" height="556" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <p><strong>Backlight cable routing from the rear, shown without the computer lid.</strong></p>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Brown wire.</li>
-<li><span class="callout-num">2</span> Yellow wire.</li>
+<li data-callout="1"><span class="callout-num">1</span> Brown wire.</li>
+<li data-callout="2"><span class="callout-num">2</span> Yellow wire.</li>
 </ol>
 <ol start="4">
 <li>Route the yellow wire in the same manner as the brown wire. Position the yellow wire beside the brown wire where it runs over the connector on the side toward the back of the computer. Do not allow the wires to cross.</li>
 <li>Be careful to keep the cable in the correct position as you complete the assembly of the computer.</li>
 </ol>
+</div>
+</div>
 <h4 class="doc-minor" id="replacing-the-top-system-board"><strong>Replacing the Top System Board</strong></h4>
 <p>Perform the following steps when you replace the top system board:</p>
 <ol>
@@ -1679,8 +1698,14 @@
 <li>Remove the battery.</li>
 <li>Disconnect all cables and other devices, including the AC adapter.</li>
 <li>Close the computer and turn it upside down.</li>
-<li><p>Open the SO-DIMM door.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p189-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p189-1.svg" width="270" height="302" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Open the SO-DIMM door.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="FRU Removals and Replacements" data-diagram-w="180.18" data-diagram-h="201.36"><a class="img-full" href="/static/images/parts/tpvol2/p189-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p189-1.svg" width="270" height="302" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 <li>Press the metal tabs on each side of the SO-DIMM away from the card. The card should raise slightly as the tabs are pulled away from it.</li>
 <li>Remove the card by holding it at a 15 to 20 degree angle and pulling it firmly away from the SO-DIMM socket.</li>
 <li>Replace the SO-DIMM door.</li>
@@ -1709,8 +1734,14 @@
 <p><strong>Warning:</strong> The card will not lock into place if it has not been fully inserted into the socket.</p>
 </div>
 <ol start="9">
-<li><p>Once the card is fully inserted into the socket, press the card down until it locks into place. It is held in place by two tabs, one on either side of the card.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p190-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p190-1.svg" width="274" height="306" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Once the card is fully inserted into the socket, press the card down until it locks into place. It is held in place by two tabs, one on either side of the card.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="FRU Removals and Replacements" data-diagram-w="182.98" data-diagram-h="204.27"><a class="img-full" href="/static/images/parts/tpvol2/p190-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p190-1.svg" width="274" height="306" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <ol start="10">
 <li>Replace the SO-DIMM door.</li>
@@ -1728,16 +1759,16 @@
 <h4 class="doc-section-title">System (Front View) <a class="anchor-link" href="#system-front-view" aria-label="Permalink to System (Front View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=191" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 181</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p191-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p191-1.svg" width="276" height="311" alt="Drawing: System (Front View), callouts 1 to 7" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="System (Front View)" data-diagram-w="184.00" data-diagram-h="207.63"><a class="img-full" href="/static/images/parts/tpvol2/p191-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p191-1.svg" width="276" height="311" alt="Drawing: System (Front View), callouts 1 to 7" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Latches</li>
-<li><span class="callout-num">2</span> LCD</li>
-<li><span class="callout-num">3</span> Keyboard</li>
-<li><span class="callout-num">4</span> Click Buttons</li>
-<li><span class="callout-num">5</span> TrackPoint III</li>
-<li><span class="callout-num">6</span> Fn Key</li>
-<li><span class="callout-num">7</span> Status Indicators See <a href="#reading-status-indicators">“Reading Status Indicators” on page 155</a>.</li>
+<li data-callout="1"><span class="callout-num">1</span> Latches</li>
+<li data-callout="2"><span class="callout-num">2</span> LCD</li>
+<li data-callout="3"><span class="callout-num">3</span> Keyboard</li>
+<li data-callout="4"><span class="callout-num">4</span> Click Buttons</li>
+<li data-callout="5"><span class="callout-num">5</span> TrackPoint III</li>
+<li data-callout="6"><span class="callout-num">6</span> Fn Key</li>
+<li data-callout="7"><span class="callout-num">7</span> Status Indicators See <a href="#reading-status-indicators">“Reading Status Indicators” on page 155</a>.</li>
 </ol>
 </div>
 </div>
@@ -1747,15 +1778,15 @@
 <h4 class="doc-section-title">System (Left Side View) <a class="anchor-link" href="#system-left-side-view" aria-label="Permalink to System (Left Side View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=192" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 182</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p192-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p192-1.svg" width="276" height="107" alt="Drawing: System (Left Side View), callouts 1 to 6" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure figure-wide" data-diagram-title="System (Left Side View)" data-diagram-w="184.00" data-diagram-h="71.01"><a class="img-full" href="/static/images/parts/tpvol2/p192-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p192-1.svg" width="276" height="107" alt="Drawing: System (Left Side View), callouts 1 to 6" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Power Jack</li>
-<li><span class="callout-num">2</span> Power Switch</li>
-<li><span class="callout-num">3</span> Parallel/Diskette Drive Connector</li>
-<li><span class="callout-num">4</span> Microphone-In Jack</li>
-<li><span class="callout-num">5</span> Line-In Jack</li>
-<li><span class="callout-num">6</span> Headphone-/Speaker-Out Jack</li>
+<li data-callout="1"><span class="callout-num">1</span> Power Jack</li>
+<li data-callout="2"><span class="callout-num">2</span> Power Switch</li>
+<li data-callout="3"><span class="callout-num">3</span> Parallel/Diskette Drive Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> Microphone-In Jack</li>
+<li data-callout="5"><span class="callout-num">5</span> Line-In Jack</li>
+<li data-callout="6"><span class="callout-num">6</span> Headphone-/Speaker-Out Jack</li>
 </ol>
 </div>
 </div>
@@ -1765,16 +1796,15 @@
 <h4 class="doc-section-title">System (Right Side View) <a class="anchor-link" href="#system-right-side-view" aria-label="Permalink to System (Right Side View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=192" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 182</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p192-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p192-2.svg" width="270" height="62" alt="Drawing: System (Right Side View), callouts 1 to 4" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure figure-wide" data-diagram-title="System (Right Side View)" data-diagram-w="179.92" data-diagram-h="75.46"><a class="img-full" href="/static/images/parts/tpvol2/p192-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p192-2.svg" width="270" height="113" alt="Drawing: System (Right Side View), callouts 1 to 4" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Battery Pack</li>
-<li><span class="callout-num">2</span> Hard Disk Drive</li>
-<li><span class="callout-num">3</span> PCMCIA Access Port</li>
-<li><span class="callout-num">4</span> Slot for Kensington Lock</li>
+<li data-callout="1"><span class="callout-num">1</span> Battery Pack</li>
+<li data-callout="2"><span class="callout-num">2</span> Hard Disk Drive</li>
+<li data-callout="3"><span class="callout-num">3</span> PCMCIA Access Port</li>
+<li data-callout="4"><span class="callout-num">4</span> Slot for Kensington Lock</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p192-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p192-3.svg" width="248" height="21" alt="Drawing: System (Right Side View)" loading="lazy" decoding="async"></a></figure>
 </div>
 
 </article>
@@ -1782,10 +1812,17 @@
 <h4 class="doc-section-title">System (Rear View) <a class="anchor-link" href="#system-rear-view" aria-label="Permalink to System (Rear View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=193" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 183</a></p>
 <div class="page-body">
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="System (Rear View)" data-diagram-w="183.61" data-diagram-h="146.10"><a class="img-full" href="/static/images/parts/tpvol2/p193-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p193-1.svg" width="275" height="219" alt="Drawing: System (Rear View)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Latches</li>
-<li><span class="callout-num">2</span> System Expansion Connector</li>
-<li><span class="callout-num">3</span> Docking Door</li>
+<li data-callout="1"><span class="callout-num">1</span> Latches</li>
+<li data-callout="2"><span class="callout-num">2</span> System Expansion Connector</li>
+<li data-callout="3"><span class="callout-num">3</span> Docking Door</li>
 </ol>
 <p>A MultiPort II or Dock II can be connected to this interface to support the following features:</p>
 <ul>
@@ -1802,7 +1839,8 @@
 <li>Power controls</li>
 <li>Power line</li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p193-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p193-1.svg" width="275" height="219" alt="Drawing: System (Rear View)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -1810,22 +1848,19 @@
 <h4 class="doc-section-title">Top System Board (Top View) <a class="anchor-link" href="#top-system-board-top-view" aria-label="Permalink to Top System Board (Top View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=194" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 184</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p194-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p194-1.svg" width="188" height="22" alt="Drawing: Top System Board (Top View), callouts 1 to 8" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="Top System Board (Top View)" data-diagram-w="224.92" data-diagram-h="269.60"><a class="img-full" href="/static/images/parts/tpvol2/p194-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p194-1.svg" width="337" height="404" alt="Drawing: Top System Board (Top View), callouts 1 to 8" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Keyboard Connectors</li>
-<li><span class="callout-num">2</span> Inverter Card Connector</li>
-<li><span class="callout-num">3</span> Microphone Connector</li>
-<li><span class="callout-num">4</span> Speaker Connector</li>
-<li><span class="callout-num">5</span> Battery Pack Connector</li>
-<li><span class="callout-num">6</span> Lid Close Sensor</li>
-<li><span class="callout-num">7</span> Parallel/Diskette Drive Connector</li>
-<li><span class="callout-num">8</span> TrackPoint III Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> Keyboard Connectors</li>
+<li data-callout="2"><span class="callout-num">2</span> Inverter Card Connector</li>
+<li data-callout="3"><span class="callout-num">3</span> Microphone Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> Speaker Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Battery Pack Connector</li>
+<li data-callout="6"><span class="callout-num">6</span> Lid Close Sensor</li>
+<li data-callout="7"><span class="callout-num">7</span> Parallel/Diskette Drive Connector</li>
+<li data-callout="8"><span class="callout-num">8</span> TrackPoint III Connector</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p194-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p194-2.svg" width="293" height="331" alt="Drawing: Top System Board (Top View)" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p194-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p194-3.svg" width="24" height="52" alt="Drawing: Top System Board (Top View)" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p194-4.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p194-4.svg" width="24" height="21" alt="Drawing: Top System Board (Top View)" loading="lazy" decoding="async"></a></figure>
 </div>
 
 </article>
@@ -1833,19 +1868,19 @@
 <h4 class="doc-section-title">Top System Board (Bottom View) <a class="anchor-link" href="#top-system-board-bottom-view" aria-label="Permalink to Top System Board (Bottom View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=195" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 185</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p195-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p195-1.svg" width="311" height="404" alt="Drawing: Top System Board (Bottom View), callouts 1 to 10" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="Top System Board (Bottom View)" data-diagram-w="207.56" data-diagram-h="269.21"><a class="img-full" href="/static/images/parts/tpvol2/p195-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p195-1.svg" width="311" height="404" alt="Drawing: Top System Board (Bottom View), callouts 1 to 10" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Inverter Card Connector</li>
-<li><span class="callout-num">2</span> Power Jack</li>
-<li><span class="callout-num">3</span> Power Switch</li>
-<li><span class="callout-num">4</span> Parallel/Diskette Drive Connector</li>
-<li><span class="callout-num">5</span> Microphone-In Jack</li>
-<li><span class="callout-num">6</span> Line-In Jack</li>
-<li><span class="callout-num">7</span> Headphone-/Speaker-Out Jack</li>
-<li><span class="callout-num">8</span> Standby Battery Connector</li>
-<li><span class="callout-num">9</span> Battery Pack Connector</li>
-<li><span class="callout-num">10</span> Board-to-Board Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> Inverter Card Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> Power Jack</li>
+<li data-callout="3"><span class="callout-num">3</span> Power Switch</li>
+<li data-callout="4"><span class="callout-num">4</span> Parallel/Diskette Drive Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Microphone-In Jack</li>
+<li data-callout="6"><span class="callout-num">6</span> Line-In Jack</li>
+<li data-callout="7"><span class="callout-num">7</span> Headphone-/Speaker-Out Jack</li>
+<li data-callout="8"><span class="callout-num">8</span> Standby Battery Connector</li>
+<li data-callout="9"><span class="callout-num">9</span> Battery Pack Connector</li>
+<li data-callout="10"><span class="callout-num">10</span> Board-to-Board Connector</li>
 </ol>
 </div>
 </div>
@@ -1855,16 +1890,16 @@
 <h4 class="doc-section-title">Bottom System Board (Top View) <a class="anchor-link" href="#bottom-system-board-top-view" aria-label="Permalink to Bottom System Board (Top View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=196" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 186</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p196-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p196-1.svg" width="274" height="318" alt="Drawing: Bottom System Board (Top View), callouts 1 to 7" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="Bottom System Board (Top View)" data-diagram-w="182.83" data-diagram-h="211.99"><a class="img-full" href="/static/images/parts/tpvol2/p196-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p196-1.svg" width="274" height="318" alt="Drawing: Bottom System Board (Top View), callouts 1 to 7" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> System Expansion Connector</li>
-<li><span class="callout-num">2</span> LCD Connectors</li>
-<li><span class="callout-num">3</span> PCMCIA Controller</li>
-<li><span class="callout-num">4</span> PCMCIA Slots</li>
-<li><span class="callout-num">5</span> System Controller</li>
-<li><span class="callout-num">6</span> Board-to-Board Connector</li>
-<li><span class="callout-num">7</span> Video Controller</li>
+<li data-callout="1"><span class="callout-num">1</span> System Expansion Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> LCD Connectors</li>
+<li data-callout="3"><span class="callout-num">3</span> PCMCIA Controller</li>
+<li data-callout="4"><span class="callout-num">4</span> PCMCIA Slots</li>
+<li data-callout="5"><span class="callout-num">5</span> System Controller</li>
+<li data-callout="6"><span class="callout-num">6</span> Board-to-Board Connector</li>
+<li data-callout="7"><span class="callout-num">7</span> Video Controller</li>
 </ol>
 </div>
 </div>
@@ -1874,18 +1909,18 @@
 <h4 class="doc-section-title">Bottom System Board (Bottom View) <a class="anchor-link" href="#bottom-system-board-bottom-view" aria-label="Permalink to Bottom System Board (Bottom View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=197" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 187</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p197-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p197-1.svg" width="276" height="318" alt="Drawing: Bottom System Board (Bottom View), callouts 1 to 9" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="Bottom System Board (Bottom View)" data-diagram-w="183.85" data-diagram-h="211.68"><a class="img-full" href="/static/images/parts/tpvol2/p197-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p197-1.svg" width="276" height="318" alt="Drawing: Bottom System Board (Bottom View), callouts 1 to 9" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> PCMCIA Connector</li>
-<li><span class="callout-num">2</span> Processor</li>
-<li><span class="callout-num">3</span> System Expansion Connector</li>
-<li><span class="callout-num">4</span> Modem Connector</li>
-<li><span class="callout-num">5</span> Random Access Memory</li>
-<li><span class="callout-num">6</span> SO-DIMM Connector</li>
-<li><span class="callout-num">7</span> Hard Disk Drive Connector</li>
-<li><span class="callout-num">8</span> RTC Battery</li>
-<li><span class="callout-num">9</span> Power-On Password Bypass Pads</li>
+<li data-callout="1"><span class="callout-num">1</span> PCMCIA Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> Processor</li>
+<li data-callout="3"><span class="callout-num">3</span> System Expansion Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> Modem Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Random Access Memory</li>
+<li data-callout="6"><span class="callout-num">6</span> SO-DIMM Connector</li>
+<li data-callout="7"><span class="callout-num">7</span> Hard Disk Drive Connector</li>
+<li data-callout="8"><span class="callout-num">8</span> RTC Battery</li>
+<li data-callout="9"><span class="callout-num">9</span> Power-On Password Bypass Pads</li>
 </ol>
 </div>
 </div>
@@ -1895,14 +1930,13 @@
 <h4 class="doc-section-title">Inverter Card (Front View) <a class="anchor-link" href="#inverter-card-front-view" aria-label="Permalink to Inverter Card (Front View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=198" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 188</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p198-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p198-1.svg" width="275" height="135" alt="Drawing: Inverter Card (Front View), callouts 1 to 2" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="Inverter Card (Front View)" data-diagram-w="183.55" data-diagram-h="112.58"><a class="img-full" href="/static/images/parts/tpvol2/p198-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p198-1.svg" width="275" height="169" alt="Drawing: Inverter Card (Front View), callouts 1 to 2" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Light-Emitting Diodes</li>
-<li><span class="callout-num">2</span> System Board Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> Light-Emitting Diodes</li>
+<li data-callout="2"><span class="callout-num">2</span> System Board Connector</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p198-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p198-2.svg" width="21" height="18" alt="Drawing: Inverter Card (Front View)" loading="lazy" decoding="async"></a></figure>
 </div>
 
 </article>
@@ -1910,12 +1944,12 @@
 <h4 class="doc-section-title">Inverter Card (Rear View) <a class="anchor-link" href="#inverter-card-rear-view" aria-label="Permalink to Inverter Card (Rear View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=198" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 188</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p198-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p198-3.svg" width="275" height="129" alt="Drawing: Inverter Card (Rear View), callouts 1 to 3" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="Inverter Card (Rear View)" data-diagram-w="183.15" data-diagram-h="86.10"><a class="img-full" href="/static/images/parts/tpvol2/p198-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p198-2.svg" width="275" height="129" alt="Drawing: Inverter Card (Rear View), callouts 1 to 3" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Light-Emitting Diodes</li>
-<li><span class="callout-num">2</span> Infrared Serial Port</li>
-<li><span class="callout-num">3</span> LCD Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> Light-Emitting Diodes</li>
+<li data-callout="2"><span class="callout-num">2</span> Infrared Serial Port</li>
+<li data-callout="3"><span class="callout-num">3</span> LCD Connector</li>
 </ol>
 </div>
 </div>
@@ -1925,10 +1959,10 @@
 <h4 class="doc-section-title">MultiPort II (Front View) <a class="anchor-link" href="#multiport-ii-front-view" aria-label="Permalink to MultiPort II (Front View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=199" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 189</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p199-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p199-1.svg" width="334" height="209" alt="Drawing: MultiPort II (Front View), callouts 1 to 1" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="MultiPort II (Front View)" data-diagram-w="222.54" data-diagram-h="139.46"><a class="img-full" href="/static/images/parts/tpvol2/p199-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p199-1.svg" width="334" height="209" alt="Drawing: MultiPort II (Front View), callouts 1 to 1" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Port Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> Port Connector</li>
 </ol>
 </div>
 </div>
@@ -1938,18 +1972,18 @@
 <h4 class="doc-section-title">MultiPort II (Rear View) <a class="anchor-link" href="#multiport-ii-rear-view" aria-label="Permalink to MultiPort II (Rear View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=199" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 189</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p199-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p199-2.svg" width="334" height="246" alt="Drawing: MultiPort II (Rear View), callouts 1 to 9" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="MultiPort II (Rear View)" data-diagram-w="222.47" data-diagram-h="164.18"><a class="img-full" href="/static/images/parts/tpvol2/p199-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p199-2.svg" width="334" height="246" alt="Drawing: MultiPort II (Rear View), callouts 1 to 9" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Release Lever</li>
-<li><span class="callout-num">2</span> External Display Port</li>
-<li><span class="callout-num">3</span> AC Adapter Port</li>
-<li><span class="callout-num">4</span> External Mouse/Numeric Keypad Port</li>
-<li><span class="callout-num">5</span> External Keyboard Port</li>
-<li><span class="callout-num">6</span> Audio Out</li>
-<li><span class="callout-num">7</span> Audio In</li>
-<li><span class="callout-num">8</span> Parallel Port</li>
-<li><span class="callout-num">9</span> Serial Port</li>
+<li data-callout="1"><span class="callout-num">1</span> Release Lever</li>
+<li data-callout="2"><span class="callout-num">2</span> External Display Port</li>
+<li data-callout="3"><span class="callout-num">3</span> AC Adapter Port</li>
+<li data-callout="4"><span class="callout-num">4</span> External Mouse/Numeric Keypad Port</li>
+<li data-callout="5"><span class="callout-num">5</span> External Keyboard Port</li>
+<li data-callout="6"><span class="callout-num">6</span> Audio Out</li>
+<li data-callout="7"><span class="callout-num">7</span> Audio In</li>
+<li data-callout="8"><span class="callout-num">8</span> Parallel Port</li>
+<li data-callout="9"><span class="callout-num">9</span> Serial Port</li>
 </ol>
 </div>
 </div>
@@ -1960,51 +1994,57 @@
 <h3 class="doc-section-title">Parts Listing <a class="anchor-link" href="#parts-listing" aria-label="Permalink to Parts Listing">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=200" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 701C and 701CS, page 190</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p200-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p200-1.svg" width="315" height="741" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="Parts Listing" data-diagram-w="209.84" data-diagram-h="493.95"><a class="img-full" href="/static/images/parts/tpvol2/p200-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p200-1.svg" width="315" height="741" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p><strong>System Unit (ThinkPad 701C/701CS)</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>1</td><td>Latch Kit</td><td><a class="fru" href="/fru?q=04H8327">04H8327</a></td></tr>
+<tr data-callout="1"><td>1</td><td>Latch Kit</td><td><a class="fru" href="/fru?q=04H8327">04H8327</a></td></tr>
 <tr class="sub-item"><td></td><td>(Includes logos and spring)</td><td></td></tr>
-<tr><td>2</td><td>Display Cover Assembly</td><td><a class="fru" href="/fru?q=04H8326">04H8326</a></td></tr>
-<tr><td>3</td><td>Microphone</td><td><a class="fru" href="/fru?q=04H8328">04H8328</a></td></tr>
-<tr><td>4</td><td>Right Hinge</td><td><a class="fru" href="/fru?q=04H8388">04H8388</a></td></tr>
-<tr><td>5</td><td>Color LCD (ThinkPad 701CS)</td><td><a class="fru" href="/fru?q=04H8333">04H8333</a></td></tr>
-<tr><td>5</td><td>Color LCD (ThinkPad 701C)</td><td><a class="fru" href="/fru?q=04H8331">04H8331</a></td></tr>
-<tr><td>6</td><td>LCD Bezel (ThinkPad 701CS)</td><td><a class="fru" href="/fru?q=04H8325">04H8325</a></td></tr>
-<tr><td>6</td><td>LCD Bezel (ThinkPad 701C)</td><td><a class="fru" href="/fru?q=04H8332">04H8332</a></td></tr>
-<tr><td>7a</td><td>Keyboard Cam</td><td><a class="fru" href="/fru?q=42H1505">42H1505</a></td></tr>
-<tr><td>7b</td><td>Keyboard Hinge</td><td><a class="fru" href="/fru?q=04H8389">04H8389</a></td></tr>
-<tr><td>8</td><td>Keyboard Shelf</td><td><a class="fru" href="/fru?q=04H8336">04H8336</a></td></tr>
-<tr><td>9</td><td>See Keyboard List</td><td></td></tr>
-<tr><td>10</td><td>Inverter Card/Infrared Transceiver</td><td><a class="fru" href="/fru?q=04H8347">04H8347</a></td></tr>
-<tr><td>11</td><td>Top System Board</td><td><a class="fru" href="/fru?q=04H8343">04H8343</a></td></tr>
-<tr><td>12</td><td>Bottom System Board (25/50MHz)</td><td><a class="fru" href="/fru?q=04H8342">04H8342</a></td></tr>
-<tr><td>12</td><td>Bottom System Board (25/75MHz)</td><td><a class="fru" href="/fru?q=25H4883">25H4883</a></td></tr>
-<tr><td>13</td><td>SO-DIMM</td><td></td></tr>
+<tr data-callout="2"><td>2</td><td>Display Cover Assembly</td><td><a class="fru" href="/fru?q=04H8326">04H8326</a></td></tr>
+<tr data-callout="3"><td>3</td><td>Microphone</td><td><a class="fru" href="/fru?q=04H8328">04H8328</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Right Hinge</td><td><a class="fru" href="/fru?q=04H8388">04H8388</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Color LCD (ThinkPad 701CS)</td><td><a class="fru" href="/fru?q=04H8333">04H8333</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Color LCD (ThinkPad 701C)</td><td><a class="fru" href="/fru?q=04H8331">04H8331</a></td></tr>
+<tr data-callout="6"><td>6</td><td>LCD Bezel (ThinkPad 701CS)</td><td><a class="fru" href="/fru?q=04H8325">04H8325</a></td></tr>
+<tr data-callout="6"><td>6</td><td>LCD Bezel (ThinkPad 701C)</td><td><a class="fru" href="/fru?q=04H8332">04H8332</a></td></tr>
+<tr data-callout="7a"><td>7a</td><td>Keyboard Cam</td><td><a class="fru" href="/fru?q=42H1505">42H1505</a></td></tr>
+<tr data-callout="7b"><td>7b</td><td>Keyboard Hinge</td><td><a class="fru" href="/fru?q=04H8389">04H8389</a></td></tr>
+<tr data-callout="8"><td>8</td><td>Keyboard Shelf</td><td><a class="fru" href="/fru?q=04H8336">04H8336</a></td></tr>
+<tr data-callout="9"><td>9</td><td>See Keyboard List</td><td></td></tr>
+<tr data-callout="10"><td>10</td><td>Inverter Card/Infrared Transceiver</td><td><a class="fru" href="/fru?q=04H8347">04H8347</a></td></tr>
+<tr data-callout="11"><td>11</td><td>Top System Board</td><td><a class="fru" href="/fru?q=04H8343">04H8343</a></td></tr>
+<tr data-callout="12"><td>12</td><td>Bottom System Board (25/50MHz)</td><td><a class="fru" href="/fru?q=04H8342">04H8342</a></td></tr>
+<tr data-callout="12"><td>12</td><td>Bottom System Board (25/75MHz)</td><td><a class="fru" href="/fru?q=25H4883">25H4883</a></td></tr>
+<tr data-callout="13"><td>13</td><td>SO-DIMM</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(See options list)</td><td></td></tr>
-<tr><td>14</td><td>Modem</td><td><a class="fru" href="/fru?q=04H8341">04H8341</a></td></tr>
-<tr><td>15</td><td>PCMCIA Cover</td><td><a class="fru" href="/fru?q=04H8346">04H8346</a></td></tr>
-<tr><td>16</td><td>PCMCIA Filler Plug</td><td><a class="fru" href="/fru?q=04H8348">04H8348</a></td></tr>
-<tr><td>17</td><td>360MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=04H6829">04H6829</a></td></tr>
-<tr><td>17</td><td>540MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=04H6830">04H6830</a></td></tr>
-<tr><td>17</td><td>720MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=25H4873">25H4873</a></td></tr>
-<tr><td>18</td><td>Battery Pack NiCD</td><td><a class="fru" href="/fru?q=04H6898">04H6898</a></td></tr>
+<tr data-callout="14"><td>14</td><td>Modem</td><td><a class="fru" href="/fru?q=04H8341">04H8341</a></td></tr>
+<tr data-callout="15"><td>15</td><td>PCMCIA Cover</td><td><a class="fru" href="/fru?q=04H8346">04H8346</a></td></tr>
+<tr data-callout="16"><td>16</td><td>PCMCIA Filler Plug</td><td><a class="fru" href="/fru?q=04H8348">04H8348</a></td></tr>
+<tr data-callout="17"><td>17</td><td>360MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=04H6829">04H6829</a></td></tr>
+<tr data-callout="17"><td>17</td><td>540MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=04H6830">04H6830</a></td></tr>
+<tr data-callout="17"><td>17</td><td>720MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=25H4873">25H4873</a></td></tr>
+<tr data-callout="18"><td>18</td><td>Battery Pack NiCD</td><td><a class="fru" href="/fru?q=04H6898">04H6898</a></td></tr>
 <tr class="sub-item"><td></td><td>For Worldwide Use</td><td><a class="fru" href="/fru?q=04H6902">04H6902</a></td></tr>
 <tr class="sub-item"><td></td><td>(Including Benelux)</td><td></td></tr>
-<tr><td>18</td><td>Battery Pack NiMH</td><td><a class="fru" href="/fru?q=04H6197">04H6197</a></td></tr>
-<tr><td>19</td><td>Base Assembly</td><td><a class="fru" href="/fru?q=04H8335">04H8335</a></td></tr>
-<tr><td>20</td><td>Base Feet Kit</td><td><a class="fru" href="/fru?q=04H8390">04H8390</a></td></tr>
-<tr><td>21</td><td>SO-DIMM Door</td><td><a class="fru" href="/fru?q=04H8337">04H8337</a></td></tr>
-<tr><td>22</td><td>Standby Battery Door</td><td><a class="fru" href="/fru?q=04H8338">04H8338</a></td></tr>
-<tr><td>23</td><td>Diskette Drive</td><td><a class="fru" href="/fru?q=10H4056">10H4056</a></td></tr>
+<tr data-callout="18"><td>18</td><td>Battery Pack NiMH</td><td><a class="fru" href="/fru?q=04H6197">04H6197</a></td></tr>
+<tr data-callout="19"><td>19</td><td>Base Assembly</td><td><a class="fru" href="/fru?q=04H8335">04H8335</a></td></tr>
+<tr data-callout="20"><td>20</td><td>Base Feet Kit</td><td><a class="fru" href="/fru?q=04H8390">04H8390</a></td></tr>
+<tr data-callout="21"><td>21</td><td>SO-DIMM Door</td><td><a class="fru" href="/fru?q=04H8337">04H8337</a></td></tr>
+<tr data-callout="22"><td>22</td><td>Standby Battery Door</td><td><a class="fru" href="/fru?q=04H8338">04H8338</a></td></tr>
+<tr data-callout="23"><td>23</td><td>Diskette Drive</td><td><a class="fru" href="/fru?q=10H4056">10H4056</a></td></tr>
 <tr class="sub-item"><td></td><td>For Japan</td><td><a class="fru" href="/fru?q=10H4055">10H4055</a></td></tr>
-<tr><td>24</td><td>Diskette Drive Cable</td><td><a class="fru" href="/fru?q=04H6916">04H6916</a></td></tr>
-<tr><td>25</td><td>Parallel Port Door</td><td><a class="fru" href="/fru?q=04H8340">04H8340</a></td></tr>
-<tr><td>26</td><td>Power Switch Cover</td><td><a class="fru" href="/fru?q=04H8349">04H8349</a></td></tr>
-<tr><td>27</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=04H8345">04H8345</a></td></tr>
-<tr><td>28</td><td>MultiPort II</td><td><a class="fru" href="/fru?q=04H6915">04H6915</a></td></tr>
-<tr><td>29</td><td>Speaker</td><td><a class="fru" href="/fru?q=04H8344">04H8344</a></td></tr>
-<tr><td>30</td><td>LCD Cable</td><td><a class="fru" href="/fru?q=04H8329">04H8329</a></td></tr>
+<tr data-callout="24"><td>24</td><td>Diskette Drive Cable</td><td><a class="fru" href="/fru?q=04H6916">04H6916</a></td></tr>
+<tr data-callout="25"><td>25</td><td>Parallel Port Door</td><td><a class="fru" href="/fru?q=04H8340">04H8340</a></td></tr>
+<tr data-callout="26"><td>26</td><td>Power Switch Cover</td><td><a class="fru" href="/fru?q=04H8349">04H8349</a></td></tr>
+<tr data-callout="27"><td>27</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=04H8345">04H8345</a></td></tr>
+<tr data-callout="28"><td>28</td><td>MultiPort II</td><td><a class="fru" href="/fru?q=04H6915">04H6915</a></td></tr>
+<tr data-callout="29"><td>29</td><td>Speaker</td><td><a class="fru" href="/fru?q=04H8344">04H8344</a></td></tr>
+<tr data-callout="30"><td>30</td><td>LCD Cable</td><td><a class="fru" href="/fru?q=04H8329">04H8329</a></td></tr>
 <tr><td></td><td>Parallel Port Cable</td><td><a class="fru" href="/fru?q=10H4070">10H4070</a></td></tr>
 <tr><td></td><td>Screen for Speaker</td><td><a class="fru" href="/fru?q=10H4086">10H4086</a></td></tr>
 <tr><td></td><td>Speaker Gasket</td><td><a class="fru" href="/fru?q=04H8383">04H8383</a></td></tr>
@@ -2033,6 +2073,8 @@
 <tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=04H8307">04H8307</a></td></tr>
 <tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=04H6917">04H6917</a></td></tr>
 </tbody></table></div>
+</div>
+</div>
 <h4 class="doc-minor" id="common-option-parts-list"><strong>Common/Option Parts List</strong></h4>
 <p><strong>Miscellaneous Parts</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>

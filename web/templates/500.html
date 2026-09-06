@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Server Error &ndash; OldThinkPad{% endblock %}
+{% block meta_description %}
+  <meta name="description" content="An unexpected server error occurred on OldThinkPad. Return to the machine references or the document library, or report the problem.">
+{% endblock %}
+{% block canonical %}{% endblock %}
+{% block og_tags %}
+  <meta property="og:title" content="Server Error &ndash; OldThinkPad">
+  <meta property="og:description" content="An unexpected error prevented OldThinkPad from completing this request. The machine references and document library are still here.">
+{% endblock %}
+{% block head %}
+  <meta name="robots" content="noindex, follow">
+{% endblock %}
+{% block reference_script %}{% endblock %}
+{% block content %}
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol><li><a href="{{ url_for('index') }}">Home</a></li><li aria-current="page">Server error</li></ol>
+  </nav>
+  <section class="not-found" aria-labelledby="server-error-heading">
+    <p class="page-eyebrow">Error 500</p>
+    <h1 id="server-error-heading">Something went wrong</h1>
+    <p class="page-intro">
+      An unexpected error prevented OldThinkPad from completing this request.
+      Try again in a moment, or continue from the machine references or document library below.
+    </p>
+    <div class="error-terminal" aria-hidden="true">
+      <p>OLDTHINKPAD / SYSTEM CHECK</p>
+      <p><span class="terminal-code">500</span> INTERNAL SERVER ERROR</p>
+      <p>Return to the archive to continue<span class="terminal-cursor">_</span></p>
+    </div>
+    <div class="recovery-grid">
+      <section data-reading="panel" aria-labelledby="recover-machine">
+        <h2 id="recover-machine">Looking for a machine?</h2>
+        <p>Browse by model family, or search by model name or machine type.</p>
+        <a href="{{ url_for('index') }}#machine-catalog">Open the machine index <span aria-hidden="true">&rarr;</span></a>
+      </section>
+      <section data-reading="panel" aria-labelledby="recover-manual">
+        <h2 id="recover-manual">Looking for a manual?</h2>
+        <p>Find a PDF by title, model or filename.</p>
+        <a href="{{ url_for('library') }}">Open the document library <span aria-hidden="true">&rarr;</span></a>
+      </section>
+    </div>
+    <p>If this keeps happening, include the page address you were trying to open when reporting the issue.</p>
+    <div class="page-actions">
+      <a href="{{ url_for('index') }}" class="btn btn-primary">Return home</a>
+      <a href="{{ report_url }}" class="btn btn-secondary">Report an issue</a>
+    </div>
+  </section>
+{% endblock %}

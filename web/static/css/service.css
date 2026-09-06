@@ -5,10 +5,13 @@
     max-width: 90ch;
 }
 
-/* Drawings are light line art on the section background (see svg.py). */
+/* Drawings are light line art on the section background (see svg.py). Because
+   they are vector SVGs, scale them cleanly up to fill their layout slot while
+   keeping tall drawings full-width inside scrollable/zoomable frames. */
 .page-body figure.hmm-figure {
-    margin: 0.75rem 0;
+    margin: 0.6rem 0;
     max-width: 100%;
+    position: relative;
 }
 .page-body figure.hmm-figure a.img-full {
     display: inline-block;
@@ -17,6 +20,10 @@
     border: 1px solid var(--bezel-gray);
     border-radius: var(--border-radius);
     padding: 0.5rem;
+    cursor: zoom-in;
+}
+.page-body figure.hmm-figure.hmm-figure-compact a.img-full {
+    cursor: pointer;
 }
 .page-body figure.hmm-figure a.img-full:hover,
 .page-body figure.hmm-figure a.img-full:focus-visible {
@@ -31,27 +38,586 @@
     border-radius: 0;
     padding: 0;
 }
+.page-body figure.hmm-figure:not(.hmm-figure-compact) a.img-full {
+    display: block;
+    width: min(100%, 48rem);
+}
+.page-body figure.hmm-figure.figure-medium a.img-full {
+    width: min(100%, 20rem);
+}
+.page-body figure.hmm-figure.figure-wide a.img-full {
+    width: min(100%, 56rem);
+}
+.page-body figure.hmm-figure:not(.hmm-figure-compact):not(.figure-tall):not(.figure-medium) img {
+    width: 100%;
+    max-height: clamp(24rem, 76vh, 48rem);
+    object-fit: contain;
+}
+.page-body figure.hmm-figure.figure-medium img {
+    width: 100%;
+    max-width: 18rem;
+    max-height: clamp(11rem, 32vh, 18rem);
+    object-fit: contain;
+    margin-inline: auto;
+}
+.page-body figure.hmm-figure.figure-tall img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+}
+.page-body figure.hmm-figure-compact a.img-full {
+    display: inline-block;
+    width: auto;
+}
+.page-body figure.hmm-figure-compact img {
+    width: auto;
+    max-width: 100%;
+}
 .page-body figure.hmm-figure figcaption {
     margin-top: 0.35rem;
     font-size: 0.85rem;
     color: var(--text-muted);
 }
 
-/* A drawing and its numbered key side by side; stacked on narrow screens. */
-.page-body .figure-legend {
+/* Inline diagram toolbar and live vector pan/zoom canvas (enhanced by reference.js). */
+.diagram-host {
+    border: 1px solid var(--bezel-gray);
+    border-radius: var(--border-radius);
+    background: var(--thinkpad-black);
+    overflow: hidden;
+}
+.page-body figure.hmm-figure.diagram-host > a.img-full {
+    border: 0;
+    border-radius: 0;
+    width: 100%;
+    display: block;
+}
+.page-body figure.hmm-figure.diagram-host:not(.hmm-figure-compact) {
+    width: min(100%, 48rem);
+}
+.page-body figure.hmm-figure.diagram-host.figure-medium {
+    width: min(100%, 20rem);
+}
+.page-body figure.hmm-figure.diagram-host.figure-wide {
+    width: min(100%, 56rem);
+}
+.page-body :is(.figure-row, .figure-legend, .explorer-slide, .figure-split-art) > figure.hmm-figure.diagram-host:not(.hmm-figure-compact) {
+    width: 100%;
+}
+.diagram-bar {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 0.5rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+    padding: 0.3rem 0.55rem;
+    background: var(--keyboard-gray);
+    border-bottom: 1px solid var(--bezel-gray);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+.diagram-bar-hint {
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.diagram-bar-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+}
+.diagram-bar button,
+.diagram-lightbox-bar button,
+.diagram-lightbox-bar a.diagram-bar-link {
+    min-height: 1.95rem;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    border: 1px solid var(--control-border);
+    border-radius: var(--border-radius);
+    background: var(--thinkpad-black);
+    color: var(--text-primary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+.diagram-bar button:hover,
+.diagram-lightbox-bar button:hover,
+.diagram-lightbox-bar a.diagram-bar-link:hover {
+    border-color: var(--thinkvantage-blue);
+    color: var(--link-hover);
+}
+.diagram-zoom-readout {
+    min-width: 3.1rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.diagram-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(22rem, 62vh, 42rem);
+    background: var(--thinkpad-black);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+}
+.diagram-stage:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: -2px;
+}
+.diagram-stage.is-dragging {
+    cursor: grabbing;
+}
+.diagram-stage > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.diagram-scroll-track {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.25rem;
+    bottom: 0.45rem;
+    width: 0.7rem;
+    padding: 0 0.15rem;
+    border-radius: 999px;
+    cursor: pointer;
+    z-index: 2;
+}
+.diagram-scroll-track::before {
+    content: "";
+    position: absolute;
+    inset: 0 0.175rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+}
+.diagram-scroll-thumb {
+    position: absolute;
+    left: 0.15rem;
+    right: 0.15rem;
+    border-radius: 999px;
+    background: rgba(240, 240, 240, 0.55);
+    transition: background 0.15s ease;
+}
+.diagram-scroll-track:hover .diagram-scroll-thumb,
+.diagram-scroll-track.is-scrubbing .diagram-scroll-thumb {
+    background: rgba(240, 240, 240, 0.85);
+}
+.figure-parts-art .diagram-stage {
+    height: clamp(20rem, 52vh, 36rem);
+}
+.figure-medium .diagram-stage {
+    height: clamp(16rem, 38vh, 24rem);
+}
+.figure-legend .diagram-stage {
+    height: clamp(24rem, 70vh, 44rem);
+}
+
+/* Vector callout ring drawn inside the live SVG when locating a part index. */
+.diagram-callout-ring {
+    fill: rgba(228, 0, 43, 0.2);
+    stroke: var(--trackpoint-red);
+    stroke-width: 1.8;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+}
+
+/* Full-viewport vector diagram lightbox (<dialog>). */
+dialog.diagram-lightbox {
+    margin: auto;
+    padding: 0;
+    width: min(96vw, 92rem);
+    height: min(92vh, 64rem);
+    max-width: none;
+    max-height: none;
+    border: 1px solid var(--control-border);
+    border-radius: var(--border-radius-lg);
+    background: var(--thinkpad-dark);
+    color: var(--text-primary);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+}
+dialog.diagram-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+}
+dialog.diagram-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.82);
+}
+.diagram-lightbox-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.75rem;
+    padding: 0.55rem 0.85rem;
+    background: var(--keyboard-gray);
+    border-bottom: 1px solid var(--bezel-gray);
+}
+.diagram-lightbox-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-right: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 45ch;
+}
+.diagram-lightbox-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+}
+.diagram-lightbox .diagram-stage {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+}
+.diagram-lightbox-foot {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    background: var(--thinkpad-dark);
+    border-top: 1px solid var(--bezel-gray);
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+/* Multiple consecutive figures sit side by side instead of stacking vertically. */
+.page-body .figure-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+    margin: 0.6rem 0;
+}
+.page-body .figure-row > figure.hmm-figure {
+    margin: 0;
+}
+.page-body .figure-row > figure.hmm-figure:not(.hmm-figure-compact) a.img-full {
+    display: block;
+    width: 100%;
+}
+.page-body .figure-row > figure.hmm-figure:not(.hmm-figure-compact):not(.figure-medium) img {
+    width: 100%;
+    max-height: clamp(22rem, 66vh, 40rem);
+    object-fit: contain;
+}
+
+/* Unified Callout Explorer: one shared two-pane control for every diagram +
+   numbered reference across the site (Parts Listings, FRU Removal Sequences,
+   Location Views, and Pinout/Screw Tables). */
+.page-body .callout-explorer {
+    --split-height: clamp(30rem, 78vh, 54rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
     margin: 0.75rem 0;
+    border: 1px solid var(--bezel-gray);
+    border-radius: var(--border-radius-lg);
+    background: var(--thinkpad-dark);
+    overflow: hidden;
 }
-.page-body .figure-legend > figure.hmm-figure {
-    margin: 0;
-    flex: 0 1 auto;
+.page-body .callout-explorer.figure-legend {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
 }
-.page-body .figure-legend > ol.callout-legend {
-    flex: 1 1 16rem;
+.page-body .callout-explorer.figure-parts-short {
+    align-items: start;
+}
+
+/* Left pane: diagram canvas + optional view tabs (zero double scrollbars). */
+.page-body .callout-explorer > .explorer-art,
+.page-body .callout-explorer.figure-legend > figure.hmm-figure {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     margin: 0;
+    background: var(--thinkpad-black);
+    border: 0;
+    border-radius: 0;
+    border-right: 1px solid var(--bezel-gray);
+}
+.page-body .callout-explorer > .explorer-art:not(.is-tabbed) {
+    max-height: var(--split-height);
+    overflow-y: auto;
+}
+.page-body .callout-explorer:not(.figure-parts-short) > .explorer-art.is-tabbed,
+.page-body .callout-explorer:not(.figure-parts-short) > .explorer-art:has(> .explorer-slide:only-child > figure.is-live-canvas),
+.page-body .callout-explorer.figure-legend > figure.hmm-figure.is-live-canvas {
+    height: var(--split-height);
+    overflow: hidden;
+}
+.page-body .callout-explorer.figure-parts-short > .explorer-art.is-tabbed,
+.page-body .callout-explorer.figure-parts-short > .explorer-art:has(> .explorer-slide:only-child > figure.is-live-canvas) {
+    max-height: var(--split-height);
+    overflow: hidden;
+}
+
+/* Unified view tabs when a Parts Listing or Removal Sequence spans 2+ diagrams. */
+.explorer-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--bezel-gray);
+    background: var(--thinkpad-dark);
+    flex: 0 0 auto;
+}
+.explorer-tabs button {
+    min-height: 2rem;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--text-secondary);
+}
+.explorer-tabs button:hover {
+    color: var(--text-primary);
+    border-color: var(--bezel-gray);
+}
+.explorer-tabs button[aria-selected="true"] {
+    background: var(--keyboard-gray);
+    border-color: var(--control-border);
+    color: var(--text-primary);
+}
+
+.page-body .explorer-slide {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+.page-body .explorer-art.is-tabbed > .explorer-slide,
+.page-body .explorer-art:has(> .explorer-slide:only-child > figure.is-live-canvas) > .explorer-slide {
+    flex: 1 1 0;
+}
+.page-body .figure-slide-caption {
+    margin: 0;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--thinkpad-dark);
+    border-bottom: 1px solid var(--bezel-gray);
+    flex: 0 0 auto;
+}
+.page-body .explorer-art.is-tabbed .figure-slide-caption {
+    display: none;
+}
+
+/* Diagrams sit flush inside the Callout Explorer's left pane. */
+.page-body .callout-explorer figure.hmm-figure {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+.page-body .callout-explorer figure.hmm-figure.is-live-canvas {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+}
+.page-body .callout-explorer figure.hmm-figure.is-live-canvas > .diagram-stage {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+}
+.page-body .callout-explorer.figure-parts-short figure.hmm-figure.is-live-canvas > .diagram-stage {
+    height: clamp(18rem, 44vh, 28rem);
+    flex: 0 0 auto;
+}
+.page-body .callout-explorer figure.hmm-figure:not(.hmm-figure-compact) > a.img-full {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+}
+.page-body .callout-explorer figure.hmm-figure:not(.hmm-figure-compact):not(.figure-tall):not(.figure-medium) img {
+    width: 100%;
+    max-height: calc(var(--split-height) - 4.5rem);
+    object-fit: contain;
+}
+.page-body .callout-explorer figure.hmm-figure.figure-tall img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+}
+.page-body .callout-explorer.figure-legend > figure.hmm-figure.figure-tall:not(.is-live-canvas) {
+    max-height: var(--split-height);
+    overflow-y: auto;
+}
+.diagram-stage svg text.is-callout-target {
+    cursor: pointer;
+}
+
+/* Right pane: independently scrollable FRU parts table, reference table, or callout key. */
+.page-body .callout-explorer > .explorer-key,
+.page-body .callout-explorer.figure-legend > ol.callout-legend {
+    max-height: var(--split-height);
+    overflow: auto;
+    min-width: 0;
+    background: var(--thinkpad-dark);
+}
+.page-body .callout-explorer > .figure-legend-key,
+.page-body .callout-explorer.figure-legend > ol.callout-legend {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    columns: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.page-body .callout-explorer > .figure-legend-key ol.callout-legend {
+    margin: 0 0 0.65rem;
+    columns: auto;
+}
+.page-body .callout-explorer > .figure-legend-key > :last-child {
+    margin-bottom: 0;
+}
+.page-body .callout-explorer > .figure-parts-table .table-scroll {
+    margin: 0;
+    overflow: visible;
+}
+.page-body .callout-explorer > .figure-parts-table table.data-table {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+}
+.page-body .callout-explorer > .figure-parts-table table.data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+.page-body .callout-explorer > .figure-parts-table > :not(.table-scroll) {
+    margin: 0.55rem 0.75rem;
+}
+
+/* Shared interactive callout badge & active row/item highlighting across tables and legends. */
+.page-body table.parts-table tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.05);
+}
+.page-body table.parts-table tbody tr.callout-active td {
+    background: rgba(228, 0, 43, 0.14);
+}
+.page-body ol.callout-legend li.callout-active {
+    background: rgba(228, 0, 43, 0.14);
+    border-radius: var(--border-radius);
+    padding-top: 0.15rem;
+    padding-bottom: 0.15rem;
+    padding-right: 0.35rem;
+}
+.callout-badge {
+    display: inline-block;
+    min-width: 1.75rem;
+    min-height: 1.6rem;
+    padding: 0 0.35rem;
+    border: 1px solid var(--control-border);
+    border-radius: 3px;
+    background: var(--text-primary);
+    color: var(--thinkpad-black);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.85em;
+    line-height: 1.35;
+    text-align: center;
+    text-indent: 0;
+}
+.page-body ol.callout-legend .callout-badge {
+    margin-right: 0.35rem;
+}
+.callout-badge:hover,
+.callout-badge:focus-visible {
+    border-color: var(--trackpoint-red);
+    background: #fff;
+}
+:is(tr, li).callout-active .callout-badge {
+    background: var(--trackpoint-red);
+    border-color: var(--trackpoint-red);
+    color: #fff;
+}
+
+/* Procedure text and notes paired beside their removal/service drawing(s). */
+.page-body .figure-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 1rem 1.5rem;
+    align-items: start;
+    margin: 0.65rem 0;
+}
+.page-body .figure-split-text > :first-child {
+    margin-top: 0;
+}
+.page-body .figure-split-text > :last-child {
+    margin-bottom: 0;
+}
+.page-body .figure-split-art {
+    min-width: 0;
+}
+.page-body .figure-split-art > figure.hmm-figure,
+.page-body .figure-split-art > .figure-row {
+    margin: 0;
+}
+.page-body .figure-split-art > figure.hmm-figure:not(.hmm-figure-compact) a.img-full {
+    display: block;
+    width: 100%;
+}
+.page-body .figure-split-art > figure.hmm-figure:not(.hmm-figure-compact):not(.figure-tall):not(.figure-medium) img {
+    width: 100%;
+    max-height: clamp(24rem, 72vh, 44rem);
+    object-fit: contain;
+}
+.page-body .figure-split-art > figure.hmm-figure.figure-tall img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+}
+
+@media (max-width: 900px) {
+    .page-body .callout-explorer,
+    .page-body .callout-explorer.figure-legend,
+    .page-body .figure-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .page-body .callout-explorer > .explorer-art,
+    .page-body .callout-explorer.figure-legend > figure.hmm-figure {
+        border-right: 0;
+        border-bottom: 1px solid var(--bezel-gray);
+    }
+    .page-body .callout-explorer > .explorer-art,
+    .page-body .callout-explorer:not(.figure-parts-short) > .explorer-art.is-tabbed,
+    .page-body .callout-explorer:not(.figure-parts-short) > .explorer-art:has(> .explorer-slide:only-child > figure.is-live-canvas),
+    .page-body .callout-explorer.figure-legend > figure.hmm-figure.is-live-canvas,
+    .page-body .callout-explorer.figure-legend > figure.hmm-figure.figure-tall:not(.is-live-canvas),
+    .page-body .callout-explorer > .explorer-key,
+    .page-body .callout-explorer.figure-legend > ol.callout-legend {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+    .page-body .callout-explorer > .figure-parts-table .table-scroll {
+        overflow-x: auto;
+    }
+    .page-body .callout-explorer figure.hmm-figure.is-live-canvas > .diagram-stage,
+    .figure-parts-art .diagram-stage {
+        height: clamp(20rem, 60vh, 36rem);
+        flex: 0 0 auto;
+    }
 }
 
 .page-body ol.callout-legend {
@@ -83,7 +649,7 @@
     text-indent: 0;
 }
 
-/* Step flowcharts stay drawings, inline so their text can be found. */
+/* Original IBM step flowcharts (fallback and archival tab). */
 .page-body .hmm-flow {
     margin: 0.75rem 0;
     max-width: 100%;
@@ -91,7 +657,7 @@
 }
 .page-body .hmm-flow svg {
     display: block;
-    width: min(100%, 36rem);
+    width: min(100%, 42rem);
     height: auto;
     background: var(--thinkpad-black);
     border: 1px solid var(--bezel-gray);
@@ -99,12 +665,378 @@
     padding: 0.5rem;
 }
 
-/* Ruled boxes such as "When Replacing". */
-.page-body .hmm-box {
+/* Interactive diagnostic troubleshooter (parsed from IBM MAP flowcharts). */
+.diag-flow {
+    margin: 0.85rem 0 1.1rem;
+}
+.diag-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+.diag-modes {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    border: 1px solid var(--bezel-gray);
+    border-radius: var(--border-radius);
+    background: var(--thinkpad-dark);
+}
+.diag-modes button {
+    min-height: 2.1rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+.diag-modes button:hover {
+    color: var(--text-primary);
+    border-color: var(--bezel-gray);
+}
+.diag-modes button[aria-selected="true"] {
+    background: var(--keyboard-gray);
+    border-color: var(--control-border);
+    color: var(--text-primary);
+}
+
+/* Guided troubleshooter card and live breadcrumb trail. */
+.diag-wizard {
+    border: 1px solid var(--control-border);
+    border-radius: var(--border-radius-lg);
+    background: var(--thinkpad-dark);
+    overflow: hidden;
+    max-width: 58rem;
+}
+.diag-trail-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    background: var(--keyboard-gray);
+    border-bottom: 1px solid var(--bezel-gray);
+}
+.diag-trail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.82rem;
+}
+.diag-trail li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.diag-trail li + li::before {
+    content: "›";
+    color: var(--text-muted);
+}
+.diag-trail button {
+    min-height: 1.8rem;
+    padding: 0.1rem 0.48rem;
+    font-size: 0.8rem;
+    border-color: var(--bezel-gray);
+    background: var(--thinkpad-black);
+    color: var(--thinkvantage-blue);
+}
+.diag-trail .diag-trail-current {
+    padding: 0.12rem 0.5rem;
+    border-radius: var(--border-radius);
+    background: var(--thinkpad-black);
+    border: 1px solid var(--control-border);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+.diag-trail-choice {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+.diag-trail-actions {
+    display: inline-flex;
+    gap: 0.35rem;
+    margin-left: auto;
+}
+.diag-trail-actions button {
+    min-height: 1.9rem;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.82rem;
+}
+
+.diag-card {
+    padding: 1.15rem 1.25rem;
+}
+.diag-card.is-outcome {
+    border-left: 4px solid var(--trackpoint-red);
+}
+.diag-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+.diag-step-num {
+    display: inline-block;
+    padding: 0.12rem 0.5rem;
+    border-radius: 3px;
+    background: var(--text-primary);
+    color: var(--thinkpad-black);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.84rem;
+    letter-spacing: 0.02em;
+}
+.diag-badge-outcome {
+    display: inline-block;
+    padding: 0.12rem 0.5rem;
+    border-radius: 3px;
+    background: rgba(228, 0, 43, 0.18);
+    border: 1px solid var(--trackpoint-red);
+    color: var(--text-primary);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.diag-badge-via {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+.diag-card-body > :first-child {
+    margin-top: 0;
+}
+.diag-card-body ul,
+.diag-card-body ol {
+    margin: 0.5rem 0 0.75rem 1.35rem;
+}
+.diag-card-body li {
+    margin: 0.25rem 0;
+}
+.diag-card-body figure.diag-figure {
     margin: 0.75rem 0;
+    max-width: 28rem;
+}
+.diag-or {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin: 0.5rem 0;
+}
+
+.diag-decision {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--bezel-gray);
+    border-radius: var(--border-radius);
+    background: var(--thinkpad-black);
+}
+.diag-question {
+    margin: 0 0 0.75rem;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+.diag-choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+.diag-choice-btn {
+    flex: 1 1 11rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    min-height: 2.9rem;
+    font-weight: 700;
+    border-radius: var(--border-radius);
+    background: var(--thinkpad-dark);
+}
+.diag-choice-btn.is-yes {
+    border-color: #2e8b57;
+}
+.diag-choice-btn.is-yes:hover {
+    background: rgba(46, 139, 87, 0.2);
+    border-color: #4cc380;
+}
+.diag-choice-btn.is-no {
+    border-color: #b85c2e;
+}
+.diag-choice-btn.is-no:hover {
+    background: rgba(228, 0, 43, 0.16);
+    border-color: var(--trackpoint-red);
+}
+.diag-choice-btn.is-goto {
+    border-color: var(--thinkvantage-blue);
+    flex: 0 1 auto;
+}
+.diag-choice-btn.is-goto:hover {
+    background: rgba(121, 184, 255, 0.16);
+}
+.diag-branch-target {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.diag-outcome-foot {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--bezel-gray);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+.diag-outcome-foot .diag-choice-row {
+    flex: 0 1 auto;
+}
+.diag-outcome-foot button {
+    min-height: 2.2rem;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+/* Structured "All steps" view (also the clean no-JS fallback). */
+.diag-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+.diag-step {
     padding: 0.75rem 1rem;
+    border: 1px solid var(--bezel-gray);
+    border-radius: var(--border-radius);
+    background: var(--thinkpad-dark);
+}
+.diag-step.diag-depth-1 {
+    margin-left: 1.5rem;
+    border-left: 3px solid var(--control-border);
+}
+.diag-step.diag-depth-2,
+.diag-step.diag-depth-3 {
+    margin-left: 3rem;
+    border-left: 3px solid var(--highlight-gray);
+}
+.diag-step.diag-step-outcome {
+    border-left: 3px solid var(--trackpoint-red);
+}
+.diag-step:target {
+    border-color: var(--focus-color);
+}
+.diag-step-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+}
+.diag-step-body > :first-child {
+    margin-top: 0;
+}
+.diag-step-body > :last-child {
+    margin-bottom: 0;
+}
+.diag-step-body ul,
+.diag-step-body ol {
+    margin: 0.4rem 0 0.55rem 1.35rem;
+}
+.diag-step-body figure.diag-figure {
+    max-width: 24rem;
+}
+.diag-branches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.55rem;
+}
+.diag-branch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.65rem;
     border: 1px solid var(--control-border);
     border-radius: var(--border-radius);
+    background: var(--thinkpad-black);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+.diag-branch-yes {
+    border-color: #2e8b57;
+}
+.diag-branch-no {
+    border-color: #b85c2e;
+}
+.diag-branch:hover {
+    border-color: var(--thinkvantage-blue);
+}
+
+.diag-original {
+    margin-top: 0.75rem;
+    border: 1px solid var(--bezel-gray);
+    border-radius: var(--border-radius);
+    background: var(--thinkpad-dark);
+}
+.diag-original > summary {
+    padding: 0.55rem 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+.diag-original-body {
+    padding: 0 0.9rem 0.9rem;
+}
+
+@media (max-width: 640px) {
+    .diag-step.diag-depth-1 {
+        margin-left: 0.75rem;
+    }
+    .diag-step.diag-depth-2,
+    .diag-step.diag-depth-3 {
+        margin-left: 1.5rem;
+    }
+}
+
+/* Ruled boxes such as "When Replacing", "Attention", and "Safety Notice". */
+.page-body .hmm-box {
+    margin: 0.65rem 0;
+    padding: 0.7rem 0.95rem;
+    border: 1px solid var(--control-border);
+    border-radius: var(--border-radius);
+}
+.page-body .hmm-box-caution {
+    border-left: 3px solid var(--caution-amber, #d4a017);
+}
+.page-body .hmm-box-danger {
+    border-left: 3px solid var(--trackpoint-red);
+}
+.page-body .hmm-box > .callout {
+    border: 0;
+    padding: 0;
+    margin: 0.35rem 0;
+    background: transparent;
 }
 .page-body .hmm-box-title {
     margin: 0 0 0.4rem;
@@ -137,11 +1069,24 @@
 }
 
 .doc-manual {
-    margin-top: 2rem;
+    margin-top: 1.5rem;
 }
 .doc-manual > .mt-source {
     margin-top: 0;
 }
+.mt-doc .doc-group {
+    margin-top: 1.5rem;
+}
+.mt-doc .doc-section {
+    margin-top: 1rem;
+    padding: 0.9rem 1.15rem;
+}
+.mt-doc .doc-section-title {
+    margin-bottom: 0.25rem;
+}
+.mt-doc .mt-source {
+    margin: 0 0 0.55rem;
+}
 .page-body .doc-minor {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
 }

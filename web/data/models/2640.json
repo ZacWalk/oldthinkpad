@@ -5,7 +5,7 @@
   "chassis":{"width":297,"depth":222,"height":20,"cornerRadius":5,"bevel":1.7},
   "lid":{"thickness":11,"defaultAngle":109,"features":[{"id":"brightness","label":"LCD brightness","type":"slider","u":0.965,"v":0.235,"options":{"height":29},"placement":"drawing"}]},
   "viewDirection":[0.55,0.49,1.16],
-  "exterior":{"keys":"classic","keyProfile":"low","keyWidth":278,"point":"stick","palm":61,"buttonPocket":{"width":101,"depth":21,"shoulder":12,"drop":1.8},"panel":[12.1,"tft"],"topShare":0.42,"bezelBadge":[0.965,0.75],"palmBadge":true,"section":"560x-product-overview-560x"},
+  "exterior":{"keys":"classic","keyProfile":"low","keyWidth":278,"point":"stick","palm":61,"buttonPocket":{"width":101,"depth":21,"shoulder":12,"drop":1.8},"panel":[12.1,"tft"],"topShare":0.42,"bezelBadge":[0.965,0.75],"palmBadge":true,"section":"specifications"},
   "features":[
     {"id":"indicator","label":"Indicator panel","type":"led-panel","face":"top","u":0.34,"v":0.095,"options":{"width":68,"height":6},"placement":"drawing"},
     {"id":"mic","label":"Built-in microphone","type":"hole","face":"top","u":0.49,"v":0.098,"options":{"radius":1.3},"placement":"drawing"},

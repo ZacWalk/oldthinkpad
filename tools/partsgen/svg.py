@@ -183,11 +183,17 @@ def _text(span: Span, ox: float, oy: float) -> str:
 
 def render(rect: fitz.Rect, drawings: list[dict], spans: list[Span], pad: float = 2.0,
            title: str | None = None) -> str:
-    """One standalone SVG document for the region `rect` (PDF points)."""
+    """One standalone SVG document for the region `rect` (PDF points).
+
+    Fixed `width`/`height` attributes are intentionally omitted so browsers
+    scale the vector art sharply to any viewport or zoom level instead of
+    rasterizing it at the small 72-dpi PDF point dimensions. HTML `<img>`
+    elements carry explicit pixel dimensions for layout stability.
+    """
     box = fitz.Rect(rect) + (-pad, -pad, pad, pad)
     ox, oy = box.x0, box.y0
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_num(box.width)} {_num(box.height)}" '
-           f'width="{_num(box.width)}" height="{_num(box.height)}" role="img"'
+           f'preserveAspectRatio="xMidYMid meet" role="img"'
            f'{f" aria-label=\"{escape(title)}\"" if title else ""}>']
     out.append(f'<rect width="100%" height="100%" fill="{PAPER_HEX}"/>')
     out.append(f'<g stroke-linecap="round" stroke-linejoin="round" font-family="{FONT}" fill="{INK_HEX}">')

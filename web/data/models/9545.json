@@ -48,7 +48,7 @@
       {"id":"speaker","label":"Built-in deck speaker","type":"speaker-grille","face":"top","u":0.25,"v":0.15,"options":{"width":38,"height":12,"pitch":2.1},"placement":"drawing"}
     ]}
   ],
-  "interiors":[{"variants":["750","750c","750cs","750p","750ce"],"drawing":"/static/images/parts/tpvol2/p313-1.svg","section":"model-750x-2","assemblies":{"lcd-assembly":{"index":1,"name":"LCD Assembly"},"base-cover":{"index":31,"name":"Upper Cover"},"keyboard-unit":{"index":29,"name":"Keyboard"},"bottom-cover":{"index":18,"name":"Base Cover Assembly"}},"tiers":[["lcd-assembly"],["base-cover"],["keyboard-unit"],["card-socket","diskette-unit"],["system-board"],["battery-pack"],["hard-disk"],["bottom-cover"]],"parts":[
+  "interiors":[{"variants":["750","750c","750cs","750p","750ce"],"drawing":"/static/images/parts/tpvol2/p313-1.svg","section":"model-750x","assemblies":{"lcd-assembly":{"index":1,"name":"LCD Assembly"},"base-cover":{"index":31,"name":"Upper Cover"},"keyboard-unit":{"index":29,"name":"Keyboard"},"bottom-cover":{"index":18,"name":"Base Cover Assembly"}},"tiers":[["lcd-assembly"],["base-cover"],["keyboard-unit"],["card-socket","diskette-unit"],["system-board"],["battery-pack"],["hard-disk"],["bottom-cover"]],"parts":[
     {"id":"diskette-unit","index":25,"name":"Diskette drive in left bay","material":"drive","form":"diskette","at":[-89,12,43],"size":[99,17,120]},
     {"id":"battery-pack","index":24,"name":"Rechargeable battery in middle bay","material":"battery","at":[14,12,44],"size":[90,20,115]},
     {"id":"hard-disk","index":13,"name":"Hard disk in right bay","material":"drive","form":"hdd","at":[104,11,51],"size":[72,14,99]},
@@ -59,7 +59,7 @@
     {"kind":"web","ref":"https://oldcomputers.net/ibm-thinkpad.html","note":"The second machine pictured is labelled 750C, September 1993: blue diskette eject on the left front, a pair of red buttons on the lip and controls on the right bezel. These finishes are not assumed for the 755 or pen variants."},
     {"kind":"drawing","ref":"/parts/9545#system-front-view-750-750cx-755cx-370c-360x-355x","note":"Front lip, right-side slots and latches on the conventional 750, 755C/Cs and 370C. IBM lists two 755C panels; the model depicts the one without contrast control."},
     {"kind":"drawing","ref":"/parts/9545#system-front-view-750p-360p-360pe","note":"The separate pen-model drawing identifies the hinged LCD frame and stylus."},
-    {"kind":"drawing","ref":"/parts/9545#model-750x-2","note":"750 system-unit exploded view."},
+    {"kind":"drawing","ref":"/parts/9545#model-750x","note":"750 system-unit exploded view."},
     {"kind":"pdf","ref":"/static/pdf/tpvol2.pdf#page=391","note":"755CD/CDV: two decks of speaker perforations, volume knob, front IR and CD tray. The earlier 750 front view is not the CD model."},
     {"kind":"pdf","ref":"/static/pdf/tpvol2.pdf#page=468","note":"755CE/CSE/CV/CX: one deck speaker alongside the volume control and a front diskette drive instead."},
     {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=37","note":"IBM 750 dimensions and panels; pages 38–43 distinguish the CD and removable-back projection models."},

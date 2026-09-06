@@ -7,7 +7,7 @@
   <meta property="og:title" content="ThinkPad 700 / 720 (MT 9552) Service Reference – OldThinkPad">
   <meta property="og:description" content="Service reference for the ThinkPad 700 / 720 (MT 9552): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.">
 {% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='4') }}">
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='13') }}">
 {% raw %}<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ThinkPad 700 / 720 (MT 9552) Service Reference", "description": "Service reference for the ThinkPad 700 / 720 (MT 9552): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.", "url": "https://oldthinkpad.com/parts/9552", "mainEntityOfPage": "https://oldthinkpad.com/parts/9552", "inLanguage": "en", "about": {"@type": "Thing", "name": "ThinkPad 700 / 720", "alternateName": "IBM machine type 9552"}, "author": {"@type": "Person", "@id": "https://zacwalk.com/#zac", "name": "Zac Walker", "url": "https://zacwalk.com/"}, "isPartOf": {"@type": "WebSite", "@id": "https://oldthinkpad.com/#website", "name": "OldThinkPad", "url": "https://oldthinkpad.com/"}, "image": "https://oldthinkpad.com/static/images/models/9552-720.webp", "isBasedOn": [{"@type": "DigitalDocument", "name": "Hardware Maintenance Manual Volume 2: ThinkPad Computers", "url": "https://oldthinkpad.com/static/pdf/tpvol2.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "All machines", "item": "https://oldthinkpad.com/"}, {"@type": "ListItem", "position": 2, "name": "ThinkPad 700 / 720"}]}]}</script>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}
@@ -111,8 +111,104 @@
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=80" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 70</a></p>
 <div class="page-body">
 <p>Customer diagnostics can eliminate defective memory so no memory error message appears at power-on reset. After you replace a defective base memory card or IC DRAM card, run <strong>Automatic configuration.</strong> Otherwise, the new memory will not be recognized. Power-off the computer before you remove or replace any parts.</p>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216.52 459.26" width="216.52" height="459.26" role="img" aria-label="Flowchart: Memory Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.3 3.3l22.2 0M3.6 3.5l0 14.8M25.3 3.5l0 14.8M3.3 18l22.2 0M6 101.5l0 7.7M28.2 101.5l0 7.7M25.5 109l22.3 0M6 109.2l0 14.8M25.8 109.2l0 14.8M47.5 109.2l0 14.8M25.5 123.7l22.3 0M6 124l0 30.1M6 154.1l0 7.7M3.3 161.5l22.2 0M3.6 161.8l0 14.7M25.3 161.8l0 14.7M3.3 176.2l22.2 0M6 223.6l0 7.7M28.2 223.6l0 7.7M25.5 231.1l22.3 0M6 231.3l0 14.8M25.8 231.3l0 14.8M47.5 231.3l0 14.8M25.5 245.8l22.3 0M6 246.1l0 10M6 256.1l0 7.7M3.3 263.6l22.2 0M3.6 263.8l0 14.7M25.3 263.8l0 14.7M3.3 278.3l22.2 0M6 349.7l0 7.7M28.2 349.7l0 7.7M25.5 357.2l22.3 0M6 357.4l0 14.8M25.8 357.4l0 14.8M47.5 357.4l0 14.8M25.5 371.9l22.3 0M6 372.2l0 30.1M6 402.3l0 7.7M3.3 409.7l22.2 0M3.6 410l0 14.7M25.3 410l0 14.7M3.3 424.5l22.2 0"/><text x="7.75" y="13.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">001</text><text x="3.3" y="28.29" font-size="8" textLength="210.22" lengthAdjust="spacingAndGlyphs">– Remove all IC DRAM cards from their slots (if installed).</text><text x="3.3" y="38.32" font-size="8" textLength="157.82" lengthAdjust="spacingAndGlyphs">– Power-off the computer, then power it on.</text><text x="11.75" y="48.36" font-size="8" textLength="194.71" lengthAdjust="spacingAndGlyphs">After the cursor moves to the upper right corner of the</text><text x="11.75" y="58.39" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">screen, press</text><text x="62.87" y="58.39" font-size="8" font-weight="bold" textLength="13.78" lengthAdjust="spacingAndGlyphs">Ctrl</text><text x="76.64" y="58.39" font-size="8">+</text><text x="81.04" y="58.39" font-size="8" font-weight="bold" textLength="10.66" lengthAdjust="spacingAndGlyphs">Alt</text><text x="91.7" y="58.39" font-size="8">+</text><text x="96.09" y="58.39" font-size="8" font-weight="bold" textLength="21.78" lengthAdjust="spacingAndGlyphs">Insert</text><text x="121.34" y="58.39" font-size="8" textLength="65.88" lengthAdjust="spacingAndGlyphs">to start the system</text><text x="11.75" y="68.42" font-size="8" textLength="32.01" lengthAdjust="spacingAndGlyphs">program.</text><text x="3.3" y="78.45" font-size="8" textLength="31.12" lengthAdjust="spacingAndGlyphs">– Press</text><text x="34.86" y="78.45" font-size="8" font-weight="bold" textLength="13.78" lengthAdjust="spacingAndGlyphs">Ctrl</text><text x="48.64" y="78.45" font-size="8">+</text><text x="53.03" y="78.45" font-size="8" font-weight="bold">A</text><text x="62.58" y="78.45" font-size="8" textLength="64.24" lengthAdjust="spacingAndGlyphs">at the Main Menu.</text><text x="3.3" y="88.48" font-size="8" font-weight="bold" textLength="200.42" lengthAdjust="spacingAndGlyphs">DID THE ADVANCED DIAGNOSTIC MENU APPEAR?</text><text x="3.3" y="98.52" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="119.26" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">002</text><text x="25.53" y="133.99" font-size="8" textLength="115.14" lengthAdjust="spacingAndGlyphs">Replace the base memory card.</text><text x="25.53" y="144.02" font-size="8" textLength="186.71" lengthAdjust="spacingAndGlyphs">If the problem is not corrected, go to “Undetermined</text><text x="25.53" y="154.05" font-size="8" textLength="79.58" lengthAdjust="spacingAndGlyphs">Problem” on page 93.</text><text x="7.75" y="171.8" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">003</text><text x="3.3" y="186.53" font-size="8" textLength="90.24" lengthAdjust="spacingAndGlyphs">– Run the memory tests.</text><text x="11.75" y="196.56" font-size="8" textLength="144.9" lengthAdjust="spacingAndGlyphs">Use the RUN TESTS ONE TIME option.</text><text x="3.3" y="210.59" font-size="8" font-weight="bold" textLength="209.75" lengthAdjust="spacingAndGlyphs">DID THE MEMORY TESTS END WITHOUT AN ERROR?</text><text x="3.3" y="220.62" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="241.37" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">004</text><text x="25.53" y="256.1" font-size="8" textLength="115.14" lengthAdjust="spacingAndGlyphs">Replace the base memory card.</text><text x="7.75" y="273.84" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">005</text><text x="3.3" y="292.57" font-size="8" textLength="166.25" lengthAdjust="spacingAndGlyphs">– Install the IC DRAM card into slot 1 and run</text><text x="173.74" y="292.57" font-size="8" font-weight="bold" textLength="37.6" lengthAdjust="spacingAndGlyphs">Automatic</text><text x="11.75" y="302.6" font-size="8" font-weight="bold" textLength="53.34" lengthAdjust="spacingAndGlyphs">configuration.</text><text x="3.3" y="312.64" font-size="8" textLength="86.24" lengthAdjust="spacingAndGlyphs">– Run the memory test.</text><text x="11.75" y="322.67" font-size="8" textLength="144.9" lengthAdjust="spacingAndGlyphs">Use the RUN TESTS ONE TIME option.</text><text x="3.3" y="336.7" font-size="8" font-weight="bold" textLength="209.75" lengthAdjust="spacingAndGlyphs">DID THE MEMORY TESTS END WITHOUT AN ERROR?</text><text x="3.3" y="346.73" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="367.47" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">006</text><text x="25.53" y="382.21" font-size="8" textLength="131.57" lengthAdjust="spacingAndGlyphs">Replace the IC DRAM card in slot 1.</text><text x="25.53" y="392.24" font-size="8" textLength="180.93" lengthAdjust="spacingAndGlyphs">If the problem is not corrected, replace the system</text><text x="25.53" y="402.27" font-size="8" textLength="22.68" lengthAdjust="spacingAndGlyphs">board.</text><text x="7.75" y="420.01" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="3.3" y="434.74" font-size="8" textLength="166.25" lengthAdjust="spacingAndGlyphs">– Install the IC DRAM card into slot 2 and run</text><text x="173.74" y="434.74" font-size="8" font-weight="bold" textLength="37.6" lengthAdjust="spacingAndGlyphs">Automatic</text><text x="11.75" y="444.78" font-size="8" font-weight="bold" textLength="53.34" lengthAdjust="spacingAndGlyphs">configuration.</text><text x="3.3" y="454.81" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="26.42" y="454.81" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">007</text><text x="42.03" y="454.81" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 161.83" width="220.7" height="161.83" role="img" aria-label="Flowchart: Memory Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 57.7l0 7.7M28.7 57.7l0 7.7M26.1 65.2l22.2 0M6.5 65.4l0 14.8M26.3 65.4l0 14.8M48.1 65.4l0 14.8M26.1 79.9l22.2 0M6.5 80.2l0 30.1M6.5 110.3l0 7.7M3.9 117.7l22.2 0M4.1 118l0 14.7M25.8 118l0 14.7M3.9 132.5l22.2 0"/><text x="3.85" y="10.6" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="20.75" y="10.6" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="3.85" y="20.63" font-size="8" textLength="86.24" lengthAdjust="spacingAndGlyphs">– Run the memory test.</text><text x="12.3" y="30.66" font-size="8" textLength="144.9" lengthAdjust="spacingAndGlyphs">Use the RUN TESTS ONE TIME option.</text><text x="3.85" y="44.7" font-size="8" font-weight="bold" textLength="209.75" lengthAdjust="spacingAndGlyphs">DID THE MEMORY TESTS END WITHOUT AN ERROR?</text><text x="3.85" y="54.73" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="75.47" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">008</text><text x="26.08" y="90.2" font-size="8" textLength="131.57" lengthAdjust="spacingAndGlyphs">Replace the IC DRAM card in slot 2.</text><text x="26.08" y="100.23" font-size="8" textLength="180.93" lengthAdjust="spacingAndGlyphs">If the problem is not corrected, replace the system</text><text x="26.08" y="110.27" font-size="8" textLength="22.68" lengthAdjust="spacingAndGlyphs">board.</text><text x="8.3" y="128.01" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">009</text><text x="3.85" y="145.75" font-size="8" textLength="205.37" lengthAdjust="spacingAndGlyphs">If the problem occurs intermittently, run the memory tests</text><text x="3.85" y="155.78" font-size="8" textLength="130.24" lengthAdjust="spacingAndGlyphs">multiple times to create an error log.</text></g></svg></div>
+<div class="diag-flow" id="flow-memory-checkout" data-diag-flow data-start="001" data-title="Memory Checkout">
+<div class="diag-toolbar" hidden>
+<div class="diag-modes" role="tablist" aria-label="Diagnostic view">
+<button type="button" role="tab" aria-selected="true" data-diag-mode="guided">Guided troubleshooter</button>
+<button type="button" role="tab" aria-selected="false" data-diag-mode="all">All 9 steps</button>
+<button type="button" role="tab" aria-selected="false" data-diag-mode="diagram">Original diagram</button>
+</div>
+</div>
+<div class="diag-wizard" hidden aria-live="polite"></div>
+<ol class="diag-steps">
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-001" data-step="001" data-depth="0" data-yes="003" data-no="002">
+<div class="diag-step-head"><span class="diag-step-num">Step 001</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Remove all IC DRAM cards from their slots (if installed).</li>
+<li>Power-off the computer, then power it on. After the cursor moves to the upper right corner of the screen, press <strong>Ctrl</strong>+<strong>Alt</strong>+<strong>Insert</strong> to start the system program.</li>
+<li>Press <strong>Ctrl</strong>+<strong>A</strong> at the Main Menu.</li>
+</ul>
+</div>
+<p class="diag-question">DID THE ADVANCED DIAGNOSTIC MENU APPEAR?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-memory-checkout-step-003" data-choose="yes" data-target="003">Yes <span class="diag-branch-target">Step 003</span></a><a class="diag-branch diag-branch-no" href="#flow-memory-checkout-step-002" data-choose="no" data-target="002">No <span class="diag-branch-target">Step 002</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-memory-checkout-step-002" data-step="002" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 002</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the base memory card. If the problem is not corrected, go to <a href="#undetermined-problem">“Undetermined Problem” on page 93</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-003" data-step="003" data-depth="0" data-yes="005" data-no="004">
+<div class="diag-step-head"><span class="diag-step-num">Step 003</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Run the memory tests. Use the RUN TESTS ONE TIME option.</li>
+</ul>
+</div>
+<p class="diag-question">DID THE MEMORY TESTS END WITHOUT AN ERROR?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-memory-checkout-step-005" data-choose="yes" data-target="005">Yes <span class="diag-branch-target">Step 005</span></a><a class="diag-branch diag-branch-no" href="#flow-memory-checkout-step-004" data-choose="no" data-target="004">No <span class="diag-branch-target">Step 004</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-memory-checkout-step-004" data-step="004" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 004</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the base memory card.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-005" data-step="005" data-depth="0" data-yes="007" data-no="006">
+<div class="diag-step-head"><span class="diag-step-num">Step 005</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Install the IC DRAM card into slot 1 and run <strong>Automatic</strong> <strong>configuration.</strong></li>
+<li>Run the memory test. Use the RUN TESTS ONE TIME option.</li>
+</ul>
+</div>
+<p class="diag-question">DID THE MEMORY TESTS END WITHOUT AN ERROR?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-memory-checkout-step-007" data-choose="yes" data-target="007">Yes <span class="diag-branch-target">Step 007</span></a><a class="diag-branch diag-branch-no" href="#flow-memory-checkout-step-006" data-choose="no" data-target="006">No <span class="diag-branch-target">Step 006</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-memory-checkout-step-006" data-step="006" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 006</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the IC DRAM card in slot 1. If the problem is not corrected, replace the system board.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-007" data-step="007" data-depth="0" data-yes="009" data-no="008">
+<div class="diag-step-head"><span class="diag-step-num">Step 007</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Install the IC DRAM card into slot 2 and run <strong>Automatic</strong> <strong>configuration.</strong></li>
+<li>Run the memory test. Use the RUN TESTS ONE TIME option.</li>
+</ul>
+</div>
+<p class="diag-question">DID THE MEMORY TESTS END WITHOUT AN ERROR?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-memory-checkout-step-009" data-choose="yes" data-target="009">Yes <span class="diag-branch-target">Step 009</span></a><a class="diag-branch diag-branch-no" href="#flow-memory-checkout-step-008" data-choose="no" data-target="008">No <span class="diag-branch-target">Step 008</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-memory-checkout-step-008" data-step="008" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 008</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the IC DRAM card in slot 2. If the problem is not corrected, replace the system board.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-memory-checkout-step-009" data-step="009" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 009</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>If the problem occurs intermittently, run the memory tests multiple times to create an error log.</p>
+</div>
+
+</li>
+</ol>
+<details class="diag-original">
+<summary>Original IBM flowchart diagram (2 pages)</summary>
+<div class="diag-original-body">
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216.52 459.26" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: Memory Checkout (page 1)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.3 3.3l22.2 0M3.6 3.5l0 14.8M25.3 3.5l0 14.8M3.3 18l22.2 0M6 101.5l0 7.7M28.2 101.5l0 7.7M25.5 109l22.3 0M6 109.2l0 14.8M25.8 109.2l0 14.8M47.5 109.2l0 14.8M25.5 123.7l22.3 0M6 124l0 30.1M6 154.1l0 7.7M3.3 161.5l22.2 0M3.6 161.8l0 14.7M25.3 161.8l0 14.7M3.3 176.2l22.2 0M6 223.6l0 7.7M28.2 223.6l0 7.7M25.5 231.1l22.3 0M6 231.3l0 14.8M25.8 231.3l0 14.8M47.5 231.3l0 14.8M25.5 245.8l22.3 0M6 246.1l0 10M6 256.1l0 7.7M3.3 263.6l22.2 0M3.6 263.8l0 14.7M25.3 263.8l0 14.7M3.3 278.3l22.2 0M6 349.7l0 7.7M28.2 349.7l0 7.7M25.5 357.2l22.3 0M6 357.4l0 14.8M25.8 357.4l0 14.8M47.5 357.4l0 14.8M25.5 371.9l22.3 0M6 372.2l0 30.1M6 402.3l0 7.7M3.3 409.7l22.2 0M3.6 410l0 14.7M25.3 410l0 14.7M3.3 424.5l22.2 0"/><text x="7.75" y="13.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">001</text><text x="3.3" y="28.29" font-size="8" textLength="210.22" lengthAdjust="spacingAndGlyphs">– Remove all IC DRAM cards from their slots (if installed).</text><text x="3.3" y="38.32" font-size="8" textLength="157.82" lengthAdjust="spacingAndGlyphs">– Power-off the computer, then power it on.</text><text x="11.75" y="48.36" font-size="8" textLength="194.71" lengthAdjust="spacingAndGlyphs">After the cursor moves to the upper right corner of the</text><text x="11.75" y="58.39" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">screen, press</text><text x="62.87" y="58.39" font-size="8" font-weight="bold" textLength="13.78" lengthAdjust="spacingAndGlyphs">Ctrl</text><text x="76.64" y="58.39" font-size="8">+</text><text x="81.04" y="58.39" font-size="8" font-weight="bold" textLength="10.66" lengthAdjust="spacingAndGlyphs">Alt</text><text x="91.7" y="58.39" font-size="8">+</text><text x="96.09" y="58.39" font-size="8" font-weight="bold" textLength="21.78" lengthAdjust="spacingAndGlyphs">Insert</text><text x="121.34" y="58.39" font-size="8" textLength="65.88" lengthAdjust="spacingAndGlyphs">to start the system</text><text x="11.75" y="68.42" font-size="8" textLength="32.01" lengthAdjust="spacingAndGlyphs">program.</text><text x="3.3" y="78.45" font-size="8" textLength="31.12" lengthAdjust="spacingAndGlyphs">– Press</text><text x="34.86" y="78.45" font-size="8" font-weight="bold" textLength="13.78" lengthAdjust="spacingAndGlyphs">Ctrl</text><text x="48.64" y="78.45" font-size="8">+</text><text x="53.03" y="78.45" font-size="8" font-weight="bold">A</text><text x="62.58" y="78.45" font-size="8" textLength="64.24" lengthAdjust="spacingAndGlyphs">at the Main Menu.</text><text x="3.3" y="88.48" font-size="8" font-weight="bold" textLength="200.42" lengthAdjust="spacingAndGlyphs">DID THE ADVANCED DIAGNOSTIC MENU APPEAR?</text><text x="3.3" y="98.52" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="119.26" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">002</text><text x="25.53" y="133.99" font-size="8" textLength="115.14" lengthAdjust="spacingAndGlyphs">Replace the base memory card.</text><text x="25.53" y="144.02" font-size="8" textLength="186.71" lengthAdjust="spacingAndGlyphs">If the problem is not corrected, go to “Undetermined</text><text x="25.53" y="154.05" font-size="8" textLength="79.58" lengthAdjust="spacingAndGlyphs">Problem” on page 93.</text><text x="7.75" y="171.8" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">003</text><text x="3.3" y="186.53" font-size="8" textLength="90.24" lengthAdjust="spacingAndGlyphs">– Run the memory tests.</text><text x="11.75" y="196.56" font-size="8" textLength="144.9" lengthAdjust="spacingAndGlyphs">Use the RUN TESTS ONE TIME option.</text><text x="3.3" y="210.59" font-size="8" font-weight="bold" textLength="209.75" lengthAdjust="spacingAndGlyphs">DID THE MEMORY TESTS END WITHOUT AN ERROR?</text><text x="3.3" y="220.62" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="241.37" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">004</text><text x="25.53" y="256.1" font-size="8" textLength="115.14" lengthAdjust="spacingAndGlyphs">Replace the base memory card.</text><text x="7.75" y="273.84" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">005</text><text x="3.3" y="292.57" font-size="8" textLength="166.25" lengthAdjust="spacingAndGlyphs">– Install the IC DRAM card into slot 1 and run</text><text x="173.74" y="292.57" font-size="8" font-weight="bold" textLength="37.6" lengthAdjust="spacingAndGlyphs">Automatic</text><text x="11.75" y="302.6" font-size="8" font-weight="bold" textLength="53.34" lengthAdjust="spacingAndGlyphs">configuration.</text><text x="3.3" y="312.64" font-size="8" textLength="86.24" lengthAdjust="spacingAndGlyphs">– Run the memory test.</text><text x="11.75" y="322.67" font-size="8" textLength="144.9" lengthAdjust="spacingAndGlyphs">Use the RUN TESTS ONE TIME option.</text><text x="3.3" y="336.7" font-size="8" font-weight="bold" textLength="209.75" lengthAdjust="spacingAndGlyphs">DID THE MEMORY TESTS END WITHOUT AN ERROR?</text><text x="3.3" y="346.73" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="367.47" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">006</text><text x="25.53" y="382.21" font-size="8" textLength="131.57" lengthAdjust="spacingAndGlyphs">Replace the IC DRAM card in slot 1.</text><text x="25.53" y="392.24" font-size="8" textLength="180.93" lengthAdjust="spacingAndGlyphs">If the problem is not corrected, replace the system</text><text x="25.53" y="402.27" font-size="8" textLength="22.68" lengthAdjust="spacingAndGlyphs">board.</text><text x="7.75" y="420.01" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="3.3" y="434.74" font-size="8" textLength="166.25" lengthAdjust="spacingAndGlyphs">– Install the IC DRAM card into slot 2 and run</text><text x="173.74" y="434.74" font-size="8" font-weight="bold" textLength="37.6" lengthAdjust="spacingAndGlyphs">Automatic</text><text x="11.75" y="444.78" font-size="8" font-weight="bold" textLength="53.34" lengthAdjust="spacingAndGlyphs">configuration.</text><text x="3.3" y="454.81" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="26.42" y="454.81" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">007</text><text x="42.03" y="454.81" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 161.83" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: Memory Checkout (page 2)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 57.7l0 7.7M28.7 57.7l0 7.7M26.1 65.2l22.2 0M6.5 65.4l0 14.8M26.3 65.4l0 14.8M48.1 65.4l0 14.8M26.1 79.9l22.2 0M6.5 80.2l0 30.1M6.5 110.3l0 7.7M3.9 117.7l22.2 0M4.1 118l0 14.7M25.8 118l0 14.7M3.9 132.5l22.2 0"/><text x="3.85" y="10.6" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="20.75" y="10.6" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="3.85" y="20.63" font-size="8" textLength="86.24" lengthAdjust="spacingAndGlyphs">– Run the memory test.</text><text x="12.3" y="30.66" font-size="8" textLength="144.9" lengthAdjust="spacingAndGlyphs">Use the RUN TESTS ONE TIME option.</text><text x="3.85" y="44.7" font-size="8" font-weight="bold" textLength="209.75" lengthAdjust="spacingAndGlyphs">DID THE MEMORY TESTS END WITHOUT AN ERROR?</text><text x="3.85" y="54.73" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="75.47" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">008</text><text x="26.08" y="90.2" font-size="8" textLength="131.57" lengthAdjust="spacingAndGlyphs">Replace the IC DRAM card in slot 2.</text><text x="26.08" y="100.23" font-size="8" textLength="180.93" lengthAdjust="spacingAndGlyphs">If the problem is not corrected, replace the system</text><text x="26.08" y="110.27" font-size="8" textLength="22.68" lengthAdjust="spacingAndGlyphs">board.</text><text x="8.3" y="128.01" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">009</text><text x="3.85" y="145.75" font-size="8" textLength="205.37" lengthAdjust="spacingAndGlyphs">If the problem occurs intermittently, run the memory tests</text><text x="3.85" y="155.78" font-size="8" textLength="130.24" lengthAdjust="spacingAndGlyphs">multiple times to create an error log.</text></g></svg></div>
+</div>
+</details>
+</div>
 </div>
 
 </article>
@@ -143,8 +239,14 @@
 <li><p>If any noise can be heard from the AC adapter when it is plugged into the ac power outlet, replace the AC adapter.</p>
 <p>If no noise can be heard from the AC adapter, go to step 3.</p></li>
 <li>If a noise is still heard from the new AC adapter, suspect the computer. Replace the AC adapter with the original one, then go to the next step. If no noise is heard from the new AC adapter, the original AC adapter is defective.</li>
-<li><p>Unplug the AC adapter cable from the computer and measure the output voltage at the plug of the AC adapter cable. See the following figure.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p082-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p082-1.svg" width="109" height="117" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Unplug the AC adapter cable from the computer and measure the output voltage at the plug of the AC adapter cable. See the following figure.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-medium" data-diagram-title="Power Systems Checkout" data-diagram-w="72.39" data-diagram-h="77.73"><a class="img-full" href="/static/images/parts/tpvol2/p082-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p082-1.svg" width="109" height="117" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>1</td><td>+19.0 to +21.0</td></tr>
@@ -173,11 +275,19 @@
 <p><strong>Note:</strong> If the adapter is already plugged in, be sure to unplug the adapter from the cigarette lighter socket, then plug it into the socket again.</p>
 </div></li>
 <li><p>Measure the output voltage of the car battery adapter cable. See the following figure.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p083-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p083-1.svg" width="109" height="117" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-medium" data-diagram-title="Power Systems Checkout" data-diagram-w="72.39" data-diagram-h="77.73"><a class="img-full" href="/static/images/parts/tpvol2/p083-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p083-1.svg" width="109" height="117" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>1</td><td>+19.0 to +21.0</td></tr>
 <tr><td>2</td><td>Ground</td></tr>
 </tbody></table></div>
+</div>
+</div>
 <ul>
 <li>If the voltage is correct and the power-on indicator on the car battery adapter is on all the time, the car battery is working correctly. Replace the voltage converter. If the problem is not resolved when the voltage converter is replaced, go to <a href="#checking-the-voltage-converter-700">“Checking the Voltage Converter (700, 700C)” on page 77</a> or <a href="#checking-the-voltage-converter-720">“Checking the Voltage Converter (720, 720C)” on page 78</a>.</li>
 <li><p>If the voltage is outside the normal voltage range, do one of the following:</p>
@@ -194,12 +304,20 @@
 <ol>
 <li>Carefully place the computer bottom-side up.</li>
 <li><p>Remove the battery pack and measure the voltage between the battery terminals 1 (+) and 3 (−). See the following figure.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p084-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p084-1.svg" width="211" height="150" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="140.52" data-diagram-h="99.99"><a class="img-full" href="/static/images/parts/tpvol2/p084-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p084-1.svg" width="211" height="150" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>1</td><td>+10.0 to +18.0</td></tr>
 <tr><td>2</td><td>Thermal Detection</td></tr>
 <tr><td>3</td><td>Ground</td></tr>
 </tbody></table></div>
+</div>
+</div>
 <ul>
 <li>If the voltage is less than +10.0 V dc, the battery pack has been discharged or is defective.</li>
 <li>If the voltage is more than +10.0 V dc, go to the next step.</li>
@@ -221,11 +339,19 @@
 <li>Disconnect the battery connector from the system board.</li>
 <li>Measure the voltage of the backup battery. See the following figure.</li>
 </ol>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p085-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p085-1.svg" width="235" height="240" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="156.42" data-diagram-h="160.02"><a class="img-full" href="/static/images/parts/tpvol2/p085-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p085-1.svg" width="235" height="240" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Wire</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>Red</td><td>+2.5 to +3.7</td></tr>
 <tr><td>Black</td><td>Ground</td></tr>
 </tbody></table></div>
+</div>
+</div>
 <ul>
 <li>If the voltage is correct, replace the system board.</li>
 <li>If the voltage is not correct, the backup battery has been discharged by a short circuit or it is defective.</li>
@@ -241,11 +367,19 @@
 <li>Disconnect the standby battery connector from the voltage converter.</li>
 <li>Plug the AC adapter cable into the computer and power-on the computer.</li>
 <li><p>Measure the output voltage at the connector on the voltage converter. See the following figure.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p086-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p086-1.svg" width="256" height="242" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="170.34" data-diagram-h="161.51"><a class="img-full" href="/static/images/parts/tpvol2/p086-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p086-1.svg" width="256" height="242" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>1</td><td>+4</td></tr>
 <tr><td>2</td><td>Ground</td></tr>
 </tbody></table></div>
+</div>
+</div>
 <ul>
 <li>If the voltage is less than +4 V dc, replace the voltage converter.</li>
 <li>If the voltage is more than +4 V dc, go to the next step.</li>
@@ -286,7 +420,7 @@
 <li>Carefully place the computer bottom-side up and remove the bottom cover.</li>
 <li>Plug the AC adapter cable into the computer.</li>
 <li><p>Power-on the computer.</p>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>Be careful not to actuate the suspend switch (located between the Esc key and the LCD) during the operation. When you turn the computer upside down with the LCD opened, put something under the computer to prevent accidentally actuating the suspend switch.</p>
 </div></li>
@@ -334,6 +468,8 @@
 </ul></li>
 </ol>
 <h5 class="doc-minor" id="checking-the-voltage-converter-720"><strong>Checking the Voltage Converter (720,</strong></h5>
+<div class="figure-split">
+<div class="figure-split-text">
 <p id="720c"><strong>720C):</strong> Use the following procedure to isolate a problem with the ThinkPad 720, 720C voltage converter.</p>
 <ol>
 <li>Power-off the computer.</li>
@@ -343,7 +479,9 @@
 <li>Plug the AC adapter cable into the computer.</li>
 <li>Open the LCD half-way, then stand the computer on its front edges so that the suspend switch is not activated.</li>
 <li>Power-on the computer.</li>
-<li><p>Check the voltages of the voltage converter on the system board. See the following figure.</p>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Check the voltages of the voltage converter on the system board. See the following figure.</p>
 <div class="callout callout-note">
 <p><strong>Notes:</strong></p>
 <ol type="a">
@@ -351,7 +489,11 @@
 <li>Only PG is marked on the system board. Use the following figure to locate the VA, VG, VB, VA3, and VB3 signal names.</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p089-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p089-1.svg" width="188" height="223" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="125.63" data-diagram-h="148.48"><a class="img-full" href="/static/images/parts/tpvol2/p089-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p089-1.svg" width="188" height="223" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="hmm-box">
 <p class="hmm-box-title"><strong>Signal V dc Min. V dc Max.</strong></p>
@@ -375,7 +517,11 @@
 <li>If there is a short circuit (less than 10 ohms), remove the FRUs indicated one at a time until the short circuit disappears. Replace the FRU causing the short circuit.</li>
 </ul></li>
 </ol>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p090-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p090-1.svg" width="326" height="185" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="217.60" data-diagram-h="123.39"><a class="img-full" href="/static/images/parts/tpvol2/p090-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p090-1.svg" width="326" height="185" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 <ol start="11">
 <li><p>If there is no short circuit, replace the following FRUs one at a time.</p>
 <ul>
@@ -1067,7 +1213,7 @@
 <div class="page-body">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Symbol</strong></th><th scope="col"><strong>State</strong></th><th scope="col"><strong>Status Indicated</strong></th></tr></thead><tbody>
 <tr><td></td><td>On</td><td>Speaker is enabled</td></tr>
-<tr><td>+</td><td>Green</td><td>Battery pack is fully-charged.</td></tr>
+<tr><td rowspan="5">+</td><td>Green</td><td>Battery pack is fully-charged.</td></tr>
 <tr><td>Yellow</td><td>Battery pack is half-charged.</td></tr>
 <tr><td>Orange</td><td>Battery pack is one-fourth charged.</td></tr>
 <tr><td>Blinking Orange</td><td>Battery pack is almost discharged (replace with fully charged spare).</td></tr>
@@ -1077,7 +1223,7 @@
 <li>Computer is off.</li>
 <li>Computer is using external power; car battery or AC power.</li>
 </ul></td></tr>
-<tr><td></td><td>On</td><td>Battery is charging</td></tr>
+<tr><td rowspan="2"></td><td>On</td><td>Battery is charging</td></tr>
 <tr><td>Off</td><td>Battery is full</td></tr>
 <tr><td></td><td>On</td><td>PC Card is in-use</td></tr>
 <tr><td></td><td>On</td><td>Diskette drive is active</td></tr>
@@ -1085,7 +1231,7 @@
 <tr><td></td><td>On</td><td>Keyboard is in Num Lock mode</td></tr>
 <tr><td></td><td>On</td><td>Keyboard is in Caps Lock mode</td></tr>
 <tr><td></td><td>On</td><td>Keyboard is in Scroll Lock mode</td></tr>
-<tr><td></td><td>On</td><td>Computer is in Suspend Mode</td></tr>
+<tr><td rowspan="2"></td><td>On</td><td>Computer is in Suspend Mode</td></tr>
 <tr><td>Blinking</td><td>Computer is resuming normal operation</td></tr>
 <tr><td></td><td>On</td><td>Computer is powered-on (blinking indicates temperature too high - system enters suspend mode until temperature returns to normal).</td></tr>
 </tbody></table></div>
@@ -1141,7 +1287,7 @@
 <h4 class="doc-section-title">Power-On Password (700, 700C) <a class="anchor-link" href="#power-on-password-700-700c" aria-label="Permalink to Power-On Password (700, 700C)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=107" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 97</a></p>
 <div class="page-body">
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>This information is not available in this HMM online format. See your IBM Servicer or IBM Authorized Dealer for this procedure.</p>
 </div>
@@ -1152,7 +1298,7 @@
 <h4 class="doc-section-title">Power-On Password (720, 720C) <a class="anchor-link" href="#power-on-password-720-720c" aria-label="Permalink to Power-On Password (720, 720C)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=107" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 97</a></p>
 <div class="page-body">
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>This information is not available in this HMM online format. See your IBM Servicer or IBM Authorized Dealer for this procedure.</p>
 </div>
@@ -1356,80 +1502,67 @@
 
 </article>
 </section>
-<section class="doc-group" id="product-overview">
-<h3 class="doc-section-title">Product Overview <a class="anchor-link" href="#product-overview" aria-label="Permalink to Product Overview">#</a></h3>
-<p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=112" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 102</a></p>
-<div class="page-body">
-<p>The following table provides a brief overview of the system features.</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Feature</strong></th><th scope="col"><strong>Description</strong></th></tr></thead><tbody>
-<tr><td>Processor (700, 700C)</td><td>486SLC 25-MHz</td></tr>
-<tr><td>Processor (720, 720C)</td><td>486SLC 25/50-MHz</td></tr>
-<tr><td>Bus Architecture</td><td>Micro Channel</td></tr>
-<tr><td>Memory (Standard)</td><td>4MB</td></tr>
-<tr><td>Memory (Maximum)</td><td>16MB, IC DRAM</td></tr>
-<tr><td>CMOS RAM</td><td>8KB</td></tr>
-<tr><td>Video</td><td>VGA</td></tr>
-<tr><td>Diskette Drive</td><td>3.5-inch</td></tr>
-<tr><td>Hard Drive</td><td><ul>
-<li>80MB, 2.5-inch</li>
-<li>120MB, 2.5-inch</li>
-<li>160MB, 2.5-inch</li>
-</ul></td></tr>
-<tr><td>Audio Subsystem</td><td>Yes (Standard)</td></tr>
-<tr><td>PCMCIA (720, 720C only)</td><td>One Type-III or Two Type-II</td></tr>
-</tbody></table></div>
-</div>
-
-</section>
 <section class="doc-group" id="fru-removals-and-replacements">
 <h3 class="doc-section-title">FRU Removals and Replacements <a class="anchor-link" href="#fru-removals-and-replacements" aria-label="Permalink to FRU Removals and Replacements">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=114" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 104</a></p>
 <div class="page-body">
 <p>Follow the numerical sequence in the FRU removal sequence list and in the exploded view to remove or disconnect parts in the correct order. The letters in parentheses in the list indicate screw types. See the <a href="/static/pdf/tpvol2.pdf#page=30" target="_blank" rel="noopener">“Screw Size Chart” on page 20</a> to match the letters to the correct screw type and size before replacing each screw.</p>
-<p><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol2.pdf#page=23" target="_blank" rel="noopener">page 13</a></strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p114-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p114-1.svg" width="326" height="88" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, then disconnect any interconnecting</p>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol2.pdf#page=23" target="_blank" rel="noopener">page 13</a></strong></p>
+<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, then disconnect any interconnecting cables.</p>
+</div>
+<div class="figure-legend-group callout-explorer callout-explorer-multi figure-legend-multi" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="ThinkPad 700 Exploded View">
+<p class="figure-slide-caption">ThinkPad 700 Exploded View</p>
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="164.22" data-diagram-h="433.89"><a class="img-full" href="/static/images/parts/tpvol2/p116-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p116-1.svg" width="246" height="651" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="ThinkPad 700 Exploded View (continued)">
+<p class="figure-slide-caption">ThinkPad 700 Exploded View (continued)</p>
+<figure class="hmm-figure" data-diagram-title="FRU Removals and Replacements" data-diagram-w="178.98" data-diagram-h="190.43"><a class="img-full" href="/static/images/parts/tpvol2/p117-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p117-1.svg" width="268" height="286" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="ThinkPad 720, 720C Exploded View">
+<p class="figure-slide-caption">ThinkPad 720, 720C Exploded View</p>
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="162.01" data-diagram-h="434.00"><a class="img-full" href="/static/images/parts/tpvol2/p118-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p118-1.svg" width="243" height="651" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="ThinkPad 720, 720C Exploded View (continued)">
+<p class="figure-slide-caption">ThinkPad 720, 720C Exploded View (continued)</p>
+<figure class="hmm-figure" data-diagram-title="FRU Removals and Replacements" data-diagram-w="178.98" data-diagram-h="190.43"><a class="img-full" href="/static/images/parts/tpvol2/p119-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p119-1.svg" width="268" height="286" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> <strong>Battery Pack</strong> (Press down and pull out)</li>
-<li><span class="callout-num">2</span> <strong>LED Indicator Cover</strong> (Insert front first, then press rear down.)</li>
-<li><span class="callout-num">3</span> <strong>Video Connector</strong></li>
-<li><span class="callout-num">4</span> <strong>Video Power</strong></li>
-<li><span class="callout-num">5</span> <strong>Hinge Covers</strong> (Install with bevelled edge at front.)</li>
-<li><span class="callout-num">6</span> <strong>Two Screws (C)</strong> (One at each end)</li>
-<li><span class="callout-num">7</span> <strong>Four Screws (S)</strong> (Two at each end)</li>
-<li><span class="callout-num">8</span> <strong>LED Indicator Assembly</strong> (With connector and contact shield)</li>
+<li data-callout="1"><span class="callout-num">1</span> <strong>Battery Pack</strong> (Press down and pull out)</li>
+<li data-callout="2"><span class="callout-num">2</span> <strong>LED Indicator Cover</strong> (Insert front first, then press rear down.)</li>
+<li data-callout="3"><span class="callout-num">3</span> <strong>Video Connector</strong></li>
+<li data-callout="4"><span class="callout-num">4</span> <strong>Video Power</strong></li>
+<li data-callout="5"><span class="callout-num">5</span> <strong>Hinge Covers</strong> (Install with bevelled edge at front.)</li>
+<li data-callout="6"><span class="callout-num">6</span> <strong>Two Screws (C)</strong> (One at each end)</li>
+<li data-callout="7"><span class="callout-num">7</span> <strong>Four Screws (S)</strong> (Two at each end)</li>
+<li data-callout="8"><span class="callout-num">8</span> <strong>LED Indicator Assembly</strong> (With connector and contact shield)</li>
 </ol>
 <p><strong>Lift LCD Assembly from computer</strong></p>
 <p><strong>Place computer bottom-side up</strong></p>
 <ol class="callout-legend">
-<li><span class="callout-num">9</span> <strong>Three Screws (S)</strong> (On bottom cover; two at front-right, one at rear of math coprocessor access door.)</li>
-<li><span class="callout-num">10</span> <strong>Two Memory Bracket Screws (S)</strong></li>
-<li><span class="callout-num">11</span> <strong>Five Screws (4-E, 1-V)</strong> (From processor card and video card)</li>
-<li><span class="callout-num">12</span> <strong>Memory Module</strong></li>
-<li><span class="callout-num">13</span> <strong>Ribbon Cable</strong> (At rear of diskette drive)</li>
-<li><span class="callout-num">14</span> <strong>Diskette Drive</strong> (Hold the eject button pressed while installing.) (Make sure the flexible cable gets into the holder plate opening on the IC DRAM card.)</li>
-<li><span class="callout-num">15</span> <strong>Hard Disk Drive</strong> (Have the customer backup all information before replacing the drive. Never replace the hard disk drive when the system is operating or in suspend</li>
+<li data-callout="9"><span class="callout-num">9</span> <strong>Three Screws (S)</strong> (On bottom cover; two at front-right, one at rear of math coprocessor access door.)</li>
+<li data-callout="10"><span class="callout-num">10</span> <strong>Two Memory Bracket Screws (S)</strong></li>
+<li data-callout="11"><span class="callout-num">11</span> <strong>Five Screws (4-E, 1-V)</strong> (From processor card and video card)</li>
+<li data-callout="12"><span class="callout-num">12</span> <strong>Memory Module</strong></li>
+<li data-callout="13"><span class="callout-num">13</span> <strong>Ribbon Cable</strong> (At rear of diskette drive)</li>
+<li data-callout="14"><span class="callout-num">14</span> <strong>Diskette Drive</strong> (Hold the eject button pressed while installing.) (Make sure the flexible cable gets into the holder plate opening on the IC DRAM card.)</li>
+<li data-callout="15"><span class="callout-num">15</span> <strong>Hard Disk Drive</strong> (Have the customer backup all information before replacing the drive. Never replace the hard disk drive when the system is operating or in suspend mode. Restore drive system information using the customer's backup copy of the system programs.)</li>
+<li data-callout="16"><span class="callout-num">16</span> <strong>Three Keyboard Frame Screws (S)</strong></li>
+<li data-callout="17"><span class="callout-num">17</span> <strong>Two Screws (T)</strong></li>
+<li data-callout="18"><span class="callout-num">18</span> <strong>System Board</strong> (Restore system configuration data.)</li>
+<li data-callout="19"><span class="callout-num">19</span> <strong>Five Frame Stiffener Screws (S)</strong></li>
+<li data-callout="20"><span class="callout-num">20</span> <strong>Frame Stiffener</strong></li>
+<li data-callout="21"><span class="callout-num">21</span> <strong>Four Keyboard Screws (S)</strong></li>
+<li data-callout="22"><span class="callout-num">22</span> <strong>Keyboard</strong></li>
+<li data-callout="23"><span class="callout-num">23</span> <strong>One Screw (S) and Keyboard Control Card</strong></li>
+<li data-callout="24"><span class="callout-num">24</span> <strong>Two Screws (R) and Voltage Converter with</strong> <strong>Suspend Resume Pin</strong> (Set the lever on the voltage converter to the middle position before installation. Be sure the suspend pin is installed correctly before installing the voltage converter.)</li>
 </ol>
-<p>mode. Restore drive system information using the customer's backup copy of the system programs.)</p>
-<ol class="callout-legend">
-<li><span class="callout-num">16</span> <strong>Three Keyboard Frame Screws (S)</strong></li>
-<li><span class="callout-num">17</span> <strong>Two Screws (T)</strong></li>
-<li><span class="callout-num">18</span> <strong>System Board</strong> (Restore system configuration data.)</li>
-<li><span class="callout-num">19</span> <strong>Five Frame Stiffener Screws (S)</strong></li>
-<li><span class="callout-num">20</span> <strong>Frame Stiffener</strong></li>
-<li><span class="callout-num">21</span> <strong>Four Keyboard Screws (S)</strong></li>
-<li><span class="callout-num">22</span> <strong>Keyboard</strong></li>
-<li><span class="callout-num">23</span> <strong>One Screw (S) and Keyboard Control Card</strong></li>
-<li><span class="callout-num">24</span> <strong>Two Screws (R) and Voltage Converter with</strong> <strong>Suspend Resume Pin</strong> (Set the lever on the voltage converter to the middle position before installation. Be sure the suspend pin is installed correctly before installing the voltage converter.)</li>
-</ol>
-<p><strong>ThinkPad 700 Exploded View</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p116-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p116-1.svg" width="246" height="651" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p><strong>ThinkPad 700 Exploded View (continued)</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p117-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p117-1.svg" width="268" height="286" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p><strong>ThinkPad 720, 720C Exploded View</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p118-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p118-1.svg" width="243" height="651" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p><strong>ThinkPad 720, 720C Exploded View (continued)</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p119-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p119-1.svg" width="268" height="286" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </section>
@@ -1442,23 +1575,23 @@
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=120" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 110</a></p>
 <div class="page-body">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Release Lever</li>
-<li><span class="callout-num">2</span> LCD</li>
-<li><span class="callout-num">3</span> Contrast Control</li>
-<li><span class="callout-num">4</span> Brightness Control</li>
-<li><span class="callout-num">5</span> System Status Indicator</li>
-<li><span class="callout-num">6</span> Power-On Light (green)</li>
-<li><span class="callout-num">7</span> External Input Device Connector</li>
-<li><span class="callout-num">8</span> System Power Switch</li>
-<li><span class="callout-num">9</span> Keyboard</li>
-<li><span class="callout-num">10</span> Reverse Video Switch</li>
-<li><span class="callout-num">11</span> Hard Disk Drive</li>
-<li><span class="callout-num">12</span> Integrated Pointing Stick</li>
-<li><span class="callout-num">13</span> Battery Pack</li>
-<li><span class="callout-num">14</span> Diskette-Eject Button</li>
-<li><span class="callout-num">15</span> Diskette Drive</li>
-<li><span class="callout-num">16</span> Speaker Volume</li>
-<li><span class="callout-num">17</span> Suspend Switch</li>
+<li data-callout="1"><span class="callout-num">1</span> Release Lever</li>
+<li data-callout="2"><span class="callout-num">2</span> LCD</li>
+<li data-callout="3"><span class="callout-num">3</span> Contrast Control</li>
+<li data-callout="4"><span class="callout-num">4</span> Brightness Control</li>
+<li data-callout="5"><span class="callout-num">5</span> System Status Indicator</li>
+<li data-callout="6"><span class="callout-num">6</span> Power-On Light (green)</li>
+<li data-callout="7"><span class="callout-num">7</span> External Input Device Connector</li>
+<li data-callout="8"><span class="callout-num">8</span> System Power Switch</li>
+<li data-callout="9"><span class="callout-num">9</span> Keyboard</li>
+<li data-callout="10"><span class="callout-num">10</span> Reverse Video Switch</li>
+<li data-callout="11"><span class="callout-num">11</span> Hard Disk Drive</li>
+<li data-callout="12"><span class="callout-num">12</span> Integrated Pointing Stick</li>
+<li data-callout="13"><span class="callout-num">13</span> Battery Pack</li>
+<li data-callout="14"><span class="callout-num">14</span> Diskette-Eject Button</li>
+<li data-callout="15"><span class="callout-num">15</span> Diskette Drive</li>
+<li data-callout="16"><span class="callout-num">16</span> Speaker Volume</li>
+<li data-callout="17"><span class="callout-num">17</span> Suspend Switch</li>
 </ol>
 </div>
 
@@ -1467,27 +1600,35 @@
 <h4 class="doc-section-title">System Board (700) <a class="anchor-link" href="#system-board-700" aria-label="Permalink to System Board (700)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=121" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 111</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p121-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p121-1.svg" width="311" height="206" alt="Drawing: System Board (700), callouts 1 to 15" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend-group callout-explorer callout-explorer-multi figure-legend-multi" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="View 1">
+<figure class="hmm-figure" data-diagram-title="System Board (700)" data-diagram-w="207.38" data-diagram-h="137.27"><a class="img-full" href="/static/images/parts/tpvol2/p121-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p121-1.svg" width="311" height="206" alt="Drawing: System Board (700)" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="View 2">
+<figure class="hmm-figure" data-diagram-title="System Board (700)" data-diagram-w="207.38" data-diagram-h="138.35"><a class="img-full" href="/static/images/parts/tpvol2/p121-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p121-2.svg" width="311" height="208" alt="Drawing: System Board (700)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> External Input Device Connector</li>
-<li><span class="callout-num">2</span> System-Expansion Connector (240-pin)</li>
-<li><span class="callout-num">3</span> Parallel Connector</li>
-<li><span class="callout-num">4</span> Serial Connector</li>
-<li><span class="callout-num">5</span> Diskette Drive Connector</li>
-<li><span class="callout-num">6</span> Password-override connector</li>
-<li><span class="callout-num">7</span> Base Memory Card Interface</li>
-<li><span class="callout-num">8</span> Video Card Interface</li>
-<li><span class="callout-num">9</span> Backup Battery Connector</li>
-<li><span class="callout-num">10</span> Processor Card Interface</li>
-<li><span class="callout-num">11</span> Hard Disk Drive Connector</li>
-<li><span class="callout-num">12</span> Speaker Connector</li>
-<li><span class="callout-num">13</span> Voltage Converter Interface</li>
-<li><span class="callout-num">14</span> System Status Indicator Connector</li>
-<li><span class="callout-num">15</span> Keyboard Control Card Interface</li>
+<li data-callout="1"><span class="callout-num">1</span> External Input Device Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> System-Expansion Connector (240-pin)</li>
+<li data-callout="3"><span class="callout-num">3</span> Parallel Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> Serial Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Diskette Drive Connector</li>
+<li data-callout="6"><span class="callout-num">6</span> Password-override connector</li>
+<li data-callout="7"><span class="callout-num">7</span> Base Memory Card Interface</li>
+<li data-callout="8"><span class="callout-num">8</span> Video Card Interface</li>
+<li data-callout="9"><span class="callout-num">9</span> Backup Battery Connector</li>
+<li data-callout="10"><span class="callout-num">10</span> Processor Card Interface</li>
+<li data-callout="11"><span class="callout-num">11</span> Hard Disk Drive Connector</li>
+<li data-callout="12"><span class="callout-num">12</span> Speaker Connector</li>
+<li data-callout="13"><span class="callout-num">13</span> Voltage Converter Interface</li>
+<li data-callout="14"><span class="callout-num">14</span> System Status Indicator Connector</li>
+<li data-callout="15"><span class="callout-num">15</span> Keyboard Control Card Interface</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p121-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p121-2.svg" width="311" height="208" alt="Drawing: System Board (700)" loading="lazy" decoding="async"></a></figure>
+</div>
 </div>
 
 </article>
@@ -1495,28 +1636,36 @@
 <h4 class="doc-section-title">System Board (720, 720C) <a class="anchor-link" href="#system-board-720-720c" aria-label="Permalink to System Board (720, 720C)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=122" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 112</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p122-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p122-1.svg" width="311" height="189" alt="Drawing: System Board (720, 720C), callouts 1 to 16" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend-group callout-explorer callout-explorer-multi figure-legend-multi" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="View 1">
+<figure class="hmm-figure" data-diagram-title="System Board (720, 720C)" data-diagram-w="207.38" data-diagram-h="126.23"><a class="img-full" href="/static/images/parts/tpvol2/p122-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p122-1.svg" width="311" height="189" alt="Drawing: System Board (720, 720C)" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="View 2">
+<figure class="hmm-figure" data-diagram-title="System Board (720, 720C)" data-diagram-w="207.38" data-diagram-h="126.84"><a class="img-full" href="/static/images/parts/tpvol2/p122-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p122-2.svg" width="311" height="190" alt="Drawing: System Board (720, 720C)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> External Input Device Connector</li>
-<li><span class="callout-num">2</span> System-Expansion Connector (240-pin)</li>
-<li><span class="callout-num">3</span> Parallel Connector</li>
-<li><span class="callout-num">4</span> Serial Connector</li>
-<li><span class="callout-num">5</span> Password-override Connector</li>
-<li><span class="callout-num">6</span> PCMCIA Connector</li>
-<li><span class="callout-num">7</span> Base Memory Card Interface</li>
-<li><span class="callout-num">8</span> Video Card Interface</li>
-<li><span class="callout-num">9</span> Backup Battery Connector</li>
-<li><span class="callout-num">10</span> Hard Disk Drive Connector</li>
-<li><span class="callout-num">11</span> Processor Card Interface</li>
-<li><span class="callout-num">12</span> Keyboard Control Card Interface</li>
-<li><span class="callout-num">13</span> Speaker Connector</li>
-<li><span class="callout-num">14</span> Voltage Converter Interface</li>
-<li><span class="callout-num">15</span> Diskette Drive Interface</li>
-<li><span class="callout-num">16</span> System Status Indicator Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> External Input Device Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> System-Expansion Connector (240-pin)</li>
+<li data-callout="3"><span class="callout-num">3</span> Parallel Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> Serial Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Password-override Connector</li>
+<li data-callout="6"><span class="callout-num">6</span> PCMCIA Connector</li>
+<li data-callout="7"><span class="callout-num">7</span> Base Memory Card Interface</li>
+<li data-callout="8"><span class="callout-num">8</span> Video Card Interface</li>
+<li data-callout="9"><span class="callout-num">9</span> Backup Battery Connector</li>
+<li data-callout="10"><span class="callout-num">10</span> Hard Disk Drive Connector</li>
+<li data-callout="11"><span class="callout-num">11</span> Processor Card Interface</li>
+<li data-callout="12"><span class="callout-num">12</span> Keyboard Control Card Interface</li>
+<li data-callout="13"><span class="callout-num">13</span> Speaker Connector</li>
+<li data-callout="14"><span class="callout-num">14</span> Voltage Converter Interface</li>
+<li data-callout="15"><span class="callout-num">15</span> Diskette Drive Interface</li>
+<li data-callout="16"><span class="callout-num">16</span> System Status Indicator Connector</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p122-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p122-2.svg" width="311" height="190" alt="Drawing: System Board (720, 720C)" loading="lazy" decoding="async"></a></figure>
+</div>
 </div>
 
 </article>
@@ -1524,13 +1673,13 @@
 <h4 class="doc-section-title">Video Card <a class="anchor-link" href="#video-card" aria-label="Permalink to Video Card">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=123" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 113</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p123-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p123-1.svg" width="233" height="151" alt="Drawing: Video Card, callouts 1 to 4" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="Video Card" data-diagram-w="155.49" data-diagram-h="100.38"><a class="img-full" href="/static/images/parts/tpvol2/p123-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p123-1.svg" width="233" height="151" alt="Drawing: Video Card, callouts 1 to 4" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> External Display Connector</li>
-<li><span class="callout-num">2</span> LCD Connector</li>
-<li><span class="callout-num">3</span> System Board Connector</li>
-<li><span class="callout-num">4</span> Communication Adapter Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> External Display Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> LCD Connector</li>
+<li data-callout="3"><span class="callout-num">3</span> System Board Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> Communication Adapter Connector</li>
 </ol>
 </div>
 </div>
@@ -1540,16 +1689,26 @@
 <h4 class="doc-section-title">Keyboard Control Card <a class="anchor-link" href="#keyboard-control-card" aria-label="Permalink to Keyboard Control Card">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=123" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 113</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p123-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p123-2.svg" width="232" height="123" alt="Drawing: Keyboard Control Card" loading="lazy" decoding="async"></a></figure>
-<p>(Front side)</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p123-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p123-3.svg" width="225" height="125" alt="Drawing: Keyboard Control Card" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend-group callout-explorer callout-explorer-multi figure-legend-multi" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="View 1">
+<figure class="hmm-figure" data-diagram-title="Keyboard Control Card" data-diagram-w="154.53" data-diagram-h="81.95"><a class="img-full" href="/static/images/parts/tpvol2/p123-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p123-2.svg" width="232" height="123" alt="Drawing: Keyboard Control Card" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="(Front side)">
+<p class="figure-slide-caption">(Front side)</p>
+<figure class="hmm-figure" data-diagram-title="Keyboard Control Card" data-diagram-w="150.13" data-diagram-h="83.06"><a class="img-full" href="/static/images/parts/tpvol2/p123-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p123-3.svg" width="225" height="125" alt="Drawing: Keyboard Control Card" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <p>(Rear side)</p>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Pointing Stick Connector</li>
-<li><span class="callout-num">2</span> System Board Interface</li>
-<li><span class="callout-num">3</span> Keyboard Connector</li>
-<li><span class="callout-num">4</span> Keyboard Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> Pointing Stick Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> System Board Interface</li>
+<li data-callout="3"><span class="callout-num">3</span> Keyboard Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> Keyboard Connector</li>
 </ol>
+</div>
+</div>
 </div>
 
 </article>
@@ -1557,18 +1716,25 @@
 <h4 class="doc-section-title">Voltage Converter <a class="anchor-link" href="#voltage-converter" aria-label="Permalink to Voltage Converter">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=124" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 114</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p124-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p124-1.svg" width="21" height="21" alt="Drawing: Voltage Converter" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p124-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p124-2.svg" width="277" height="140" alt="Drawing: Voltage Converter" loading="lazy" decoding="async"></a></figure>
-<p>(Front side)</p>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p124-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p124-3.svg" width="256" height="123" alt="Drawing: Voltage Converter, callouts 1 to 5" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend-group callout-explorer callout-explorer-multi figure-legend-multi" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="View 1">
+<figure class="hmm-figure" data-diagram-title="Voltage Converter" data-diagram-w="184.47" data-diagram-h="119.15"><a class="img-full" href="/static/images/parts/tpvol2/p124-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p124-1.svg" width="277" height="179" alt="Drawing: Voltage Converter" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="(Front side)">
+<p class="figure-slide-caption">(Front side)</p>
+<figure class="hmm-figure" data-diagram-title="Voltage Converter" data-diagram-w="170.42" data-diagram-h="81.92"><a class="img-full" href="/static/images/parts/tpvol2/p124-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p124-2.svg" width="256" height="123" alt="Drawing: Voltage Converter" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Power Jack</li>
-<li><span class="callout-num">2</span> Battery Pack Interface</li>
-<li><span class="callout-num">3</span> System Board Interface</li>
-<li><span class="callout-num">4</span> Standby Battery Connector</li>
-<li><span class="callout-num">5</span> Suspend/Resume Switch</li>
+<li data-callout="1"><span class="callout-num">1</span> Power Jack</li>
+<li data-callout="2"><span class="callout-num">2</span> Battery Pack Interface</li>
+<li data-callout="3"><span class="callout-num">3</span> System Board Interface</li>
+<li data-callout="4"><span class="callout-num">4</span> Standby Battery Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Suspend/Resume Switch</li>
 </ol>
+</div>
 </div>
 </div>
 
@@ -1578,35 +1744,41 @@
 <h3 class="doc-section-title">Parts Listing (700) <a class="anchor-link" href="#parts-listing-700" aria-label="Permalink to Parts Listing (700)">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=125" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 115</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p125-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p125-1.svg" width="302" height="684" alt="Drawing: Parts Listing (700)" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="Parts Listing (700)" data-diagram-w="201.12" data-diagram-h="456.30"><a class="img-full" href="/static/images/parts/tpvol2/p125-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p125-1.svg" width="302" height="684" alt="Drawing: Parts Listing (700)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>1</td><td>LCD (700) 1</td><td><a class="fru" href="/fru?q=44G3806">44G3806</a></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD (700) 1</td><td><a class="fru" href="/fru?q=44G3806">44G3806</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray) (700) 1</td><td><a class="fru" href="/fru?q=48G9321">48G9321</a></td></tr>
-<tr><td>1</td><td>LCD Bezel Assembly (700) 1</td><td><a class="fru" href="/fru?q=53G7831">53G7831</a></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Bezel Assembly (700) 1</td><td><a class="fru" href="/fru?q=53G7831">53G7831</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray) 1</td><td><a class="fru" href="/fru?q=53G7832">53G7832</a></td></tr>
 <tr><td></td><td>Contrast and Brightness Slide (700)</td><td><a class="fru" href="/fru?q=53G7803">53G7803</a></td></tr>
-<tr><td>1</td><td>LCD (700C) 1</td><td><a class="fru" href="/fru?q=48G8723">48G8723</a></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD (700C) 1</td><td><a class="fru" href="/fru?q=48G8723">48G8723</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray) (700C) 1</td><td><a class="fru" href="/fru?q=48G9909">48G9909</a></td></tr>
-<tr><td>1</td><td>LCD Hinge Kit</td><td><a class="fru" href="/fru?q=85G8199">85G8199</a></td></tr>
-<tr><td>1</td><td>LCD Case</td><td><a class="fru" href="/fru?q=44G3875">44G3875</a></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Hinge Kit</td><td><a class="fru" href="/fru?q=85G8199">85G8199</a></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Case</td><td><a class="fru" href="/fru?q=44G3875">44G3875</a></td></tr>
 <tr><td></td><td>Frame, Keyboard (700)</td><td><a class="fru" href="/fru?q=44G3797">44G3797</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray) (700)</td><td><a class="fru" href="/fru?q=48G9313">48G9313</a></td></tr>
 <tr class="sub-item"><td></td><td>For Japan (700)</td><td><a class="fru" href="/fru?q=44G3798">44G3798</a></td></tr>
-<tr><td>2</td><td>Frame, Keyboard (700C)</td><td><a class="fru" href="/fru?q=48G8945">48G8945</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Frame, Keyboard (700C)</td><td><a class="fru" href="/fru?q=48G8945">48G8945</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray) (700C)</td><td><a class="fru" href="/fru?q=48G9905">48G9905</a></td></tr>
 <tr class="sub-item"><td></td><td>For Japan (700C)</td><td><a class="fru" href="/fru?q=48G8946">48G8946</a></td></tr>
-<tr><td>3</td><td>Battery Pack, Nickel Metal Hydride</td><td><a class="fru" href="/fru?q=44G3811">44G3811</a></td></tr>
+<tr data-callout="3"><td>3</td><td>Battery Pack, Nickel Metal Hydride</td><td><a class="fru" href="/fru?q=44G3811">44G3811</a></td></tr>
 <tr class="sub-item"><td></td><td>For Benelux</td><td><a class="fru" href="/fru?q=49G2190">49G2190</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=49G2036">49G2036</a></td></tr>
 <tr class="sub-item"><td></td><td>For Swiss</td><td><a class="fru" href="/fru?q=44G3812">44G3812</a></td></tr>
-<tr><td>4</td><td>Battery Terminal Assembly</td><td><a class="fru" href="/fru?q=44G3779">44G3779</a></td></tr>
-<tr><td>5</td><td>Frame, Stiffener</td><td><a class="fru" href="/fru?q=44G3771">44G3771</a></td></tr>
-<tr><td>6</td><td>Voltage Converter w/lid susp. switch (700)</td><td><a class="fru" href="/fru?q=44G3784">44G3784</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Battery Terminal Assembly</td><td><a class="fru" href="/fru?q=44G3779">44G3779</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Frame, Stiffener</td><td><a class="fru" href="/fru?q=44G3771">44G3771</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Voltage Converter w/lid susp. switch (700)</td><td><a class="fru" href="/fru?q=44G3784">44G3784</a></td></tr>
 <tr><td></td><td>Voltage Converter w/lid susp. switch (700C)</td><td><a class="fru" href="/fru?q=48G8712">48G8712</a></td></tr>
-<tr><td>7</td><td>Keyboard Control Card, 84-key (U.S.)</td><td><a class="fru" href="/fru?q=44G3783">44G3783</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Keyboard Control Card, 84-key (U.S.)</td><td><a class="fru" href="/fru?q=44G3783">44G3783</a></td></tr>
 <tr><td></td><td>Keyboard Control Card, 85-key</td><td><a class="fru" href="/fru?q=49G2096">49G2096</a></td></tr>
 <tr><td></td><td>Keyboard Control Card, 89-key</td><td><a class="fru" href="/fru?q=49G2097">49G2097</a></td></tr>
-<tr><td>8</td><td>System Board (700)</td><td><a class="fru" href="/fru?q=44G3780">44G3780</a></td></tr>
+<tr data-callout="8"><td>8</td><td>System Board (700)</td><td><a class="fru" href="/fru?q=44G3780">44G3780</a></td></tr>
 <tr><td></td><td>System Board (700C)</td><td><a class="fru" href="/fru?q=49G1975">49G1975</a></td></tr>
 <tr><td></td><td>50MHz Upgrade System Board (700)</td><td><a class="fru" href="/fru?q=54G1046">54G1046</a></td></tr>
 <tr><td></td><td>240/340MB Upgrade System Board (700)</td><td><a class="fru" href="/fru?q=53G7822">53G7822</a></td></tr>
@@ -1618,56 +1790,56 @@
 <tr><td></td><td>Power Switch Knob/Actuator</td><td><a class="fru" href="/fru?q=49G2140">49G2140</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=49G2156">49G2156</a></td></tr>
 <tr><td></td><td>LED Flexible Plastic Cable</td><td><a class="fru" href="/fru?q=49G2142">49G2142</a></td></tr>
-<tr><td>9</td><td>Backup Battery, Lithium</td><td><a class="fru" href="/fru?q=44G3778">44G3778</a></td></tr>
-<tr><td>10</td><td>Processor Card</td><td><a class="fru" href="/fru?q=44G3781">44G3781</a></td></tr>
-<tr><td>10</td><td>50MHz Upgrade Processor Card (700,700C)</td><td><a class="fru" href="/fru?q=54G1045">54G1045</a></td></tr>
-<tr><td>11</td><td>I/O Connectors Cover Group</td><td><a class="fru" href="/fru?q=44G3769">44G3769</a></td></tr>
+<tr data-callout="9"><td>9</td><td>Backup Battery, Lithium</td><td><a class="fru" href="/fru?q=44G3778">44G3778</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Processor Card</td><td><a class="fru" href="/fru?q=44G3781">44G3781</a></td></tr>
+<tr data-callout="10"><td>10</td><td>50MHz Upgrade Processor Card (700,700C)</td><td><a class="fru" href="/fru?q=54G1045">54G1045</a></td></tr>
+<tr data-callout="11"><td>11</td><td>I/O Connectors Cover Group</td><td><a class="fru" href="/fru?q=44G3769">44G3769</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=48G9315">48G9315</a></td></tr>
-<tr><td>12</td><td>Bottom Cover Assy, U.S.,Can,LAD (700)</td><td><a class="fru" href="/fru?q=44G3800">44G3800</a></td></tr>
+<tr data-callout="12"><td>12</td><td>Bottom Cover Assy, U.S.,Can,LAD (700)</td><td><a class="fru" href="/fru?q=44G3800">44G3800</a></td></tr>
 <tr class="sub-item"><td></td><td>For Benelux</td><td><a class="fru" href="/fru?q=54G0449">54G0449</a></td></tr>
 <tr class="sub-item"><td></td><td>For European Countries</td><td><a class="fru" href="/fru?q=44G3801">44G3801</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=48G9314">48G9314</a></td></tr>
-<tr><td>12</td><td>Bottom Cover Assy, U.S.,Can,LAD (700C)</td><td><a class="fru" href="/fru?q=48G8719">48G8719</a></td></tr>
+<tr data-callout="12"><td>12</td><td>Bottom Cover Assy, U.S.,Can,LAD (700C)</td><td><a class="fru" href="/fru?q=48G8719">48G8719</a></td></tr>
 <tr class="sub-item"><td></td><td>For Benelux</td><td><a class="fru" href="/fru?q=49G2732">49G2732</a></td></tr>
 <tr class="sub-item"><td></td><td>For European Countries</td><td><a class="fru" href="/fru?q=48G8721">48G8721</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=49G1983">49G1983</a></td></tr>
 <tr class="sub-item"><td></td><td>For Japan</td><td><a class="fru" href="/fru?q=48G8722">48G8722</a></td></tr>
-<tr><td>13</td><td>Covers include spacers for LCD hinge</td><td></td></tr>
+<tr data-callout="13"><td>13</td><td>Covers include spacers for LCD hinge</td><td></td></tr>
 <tr><td></td><td>Model 700 Cover</td><td><a class="fru" href="/fru?q=53G7817">53G7817</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=48G9316">48G9316</a></td></tr>
-<tr><td>1</td><td>See <a href="#fru-service-procedures">“FRU Service Procedures” on page 124</a>.</td><td></td></tr>
+<tr data-callout="1"><td>1</td><td>See <a href="#fru-service-procedures">“FRU Service Procedures” on page 124</a>.</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Model 700C Cover</td><td><a class="fru" href="/fru?q=48G8714">48G8714</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=48G9906">48G9906</a></td></tr>
-<tr><td>14</td><td>Door, Hard Disk Drive</td><td><a class="fru" href="/fru?q=44G3777">44G3777</a></td></tr>
+<tr data-callout="14"><td>14</td><td>Door, Hard Disk Drive</td><td><a class="fru" href="/fru?q=44G3777">44G3777</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=48G9317">48G9317</a></td></tr>
-<tr><td>15</td><td>Hard Disk Drive, 80MB</td><td><a class="fru" href="/fru?q=95F4743">95F4743</a></td></tr>
+<tr data-callout="15"><td>15</td><td>Hard Disk Drive, 80MB</td><td><a class="fru" href="/fru?q=95F4743">95F4743</a></td></tr>
 <tr class="sub-item"><td></td><td>Hard Disk Drive, 120MB</td><td><a class="fru" href="/fru?q=95F4744">95F4744</a></td></tr>
 <tr class="sub-item"><td></td><td>Hard Disk Drive, 240MB</td><td><a class="fru" href="/fru?q=66G3200">66G3200</a></td></tr>
 <tr class="sub-item"><td></td><td>Hard Disk Drive, 340MB</td><td><a class="fru" href="/fru?q=53G7862">53G7862</a></td></tr>
-<tr><td>16</td><td>Cover, IC DRAM Card</td><td><a class="fru" href="/fru?q=49G1108">49G1108</a></td></tr>
+<tr data-callout="16"><td>16</td><td>Cover, IC DRAM Card</td><td><a class="fru" href="/fru?q=49G1108">49G1108</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=49G2154">49G2154</a></td></tr>
-<tr><td>17</td><td>Video Card (700)</td><td><a class="fru" href="/fru?q=44G3782">44G3782</a></td></tr>
+<tr data-callout="17"><td>17</td><td>Video Card (700)</td><td><a class="fru" href="/fru?q=44G3782">44G3782</a></td></tr>
 <tr class="sub-item"><td></td><td>Video Card (700C)</td><td><a class="fru" href="/fru?q=35G4823">35G4823</a></td></tr>
-<tr><td>18</td><td>Tray</td><td><a class="fru" href="/fru?q=44G3773">44G3773</a></td></tr>
-<tr><td>19</td><td>Guide, Modem</td><td><a class="fru" href="/fru?q=44G3774">44G3774</a></td></tr>
+<tr data-callout="18"><td>18</td><td>Tray</td><td><a class="fru" href="/fru?q=44G3773">44G3773</a></td></tr>
+<tr data-callout="19"><td>19</td><td>Guide, Modem</td><td><a class="fru" href="/fru?q=44G3774">44G3774</a></td></tr>
 <tr class="sub-item"><td></td><td>Modem Door (700)</td><td><a class="fru" href="/fru?q=53G7815">53G7815</a></td></tr>
 <tr class="sub-item"><td></td><td>Modem Door (700) (For Germany)</td><td><a class="fru" href="/fru?q=53G7816">53G7816</a></td></tr>
 <tr class="sub-item"><td></td><td>Modem Door (700C)</td><td><a class="fru" href="/fru?q=53G7817">53G7817</a></td></tr>
 <tr class="sub-item"><td></td><td>Modem Door (700C) (For Germany)</td><td><a class="fru" href="/fru?q=53G7818">53G7818</a></td></tr>
 <tr class="sub-item"><td></td><td>Telephone Cable</td><td><a class="fru" href="/fru?q=94X1540">94X1540</a></td></tr>
-<tr><td>20</td><td>Base Memory Card, 4MB</td><td><a class="fru" href="/fru?q=44G3785">44G3785</a></td></tr>
-<tr><td>21</td><td>Slot Holder, IC DRAM Card</td><td><a class="fru" href="/fru?q=44G3772">44G3772</a></td></tr>
-<tr><td>22</td><td>Diskette Drive Assembly</td><td><a class="fru" href="/fru?q=49G2198">49G2198</a></td></tr>
+<tr data-callout="20"><td>20</td><td>Base Memory Card, 4MB</td><td><a class="fru" href="/fru?q=44G3785">44G3785</a></td></tr>
+<tr data-callout="21"><td>21</td><td>Slot Holder, IC DRAM Card</td><td><a class="fru" href="/fru?q=44G3772">44G3772</a></td></tr>
+<tr data-callout="22"><td>22</td><td>Diskette Drive Assembly</td><td><a class="fru" href="/fru?q=49G2198">49G2198</a></td></tr>
 <tr class="sub-item"><td></td><td>Cable, Diskette Drive</td><td><a class="fru" href="/fru?q=44G3776">44G3776</a></td></tr>
-<tr><td>23</td><td>Keyboard (see <a href="#options-and-adapters">page 121</a>)</td><td></td></tr>
-<tr><td>24</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=44G3799">44G3799</a></td></tr>
+<tr data-callout="23"><td>23</td><td>Keyboard (see <a href="#options-and-adapters">page 121</a>)</td><td></td></tr>
+<tr data-callout="24"><td>24</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=44G3799">44G3799</a></td></tr>
 <tr class="sub-item"><td></td><td>For Benelux</td><td><a class="fru" href="/fru?q=49G1149">49G1149</a></td></tr>
 <tr class="sub-item"><td></td><td>For Swiss</td><td><a class="fru" href="/fru?q=49G2093">49G2093</a></td></tr>
-<tr><td>25</td><td>Indicator Assembly (700)</td><td><a class="fru" href="/fru?q=44G3787">44G3787</a></td></tr>
+<tr data-callout="25"><td>25</td><td>Indicator Assembly (700)</td><td><a class="fru" href="/fru?q=44G3787">44G3787</a></td></tr>
 <tr class="sub-item"><td></td><td>Standoff LED (700)</td><td><a class="fru" href="/fru?q=44G3788">44G3788</a></td></tr>
-<tr><td>25</td><td>Indicator Assembly (700C)</td><td><a class="fru" href="/fru?q=48G8729">48G8729</a></td></tr>
+<tr data-callout="25"><td>25</td><td>Indicator Assembly (700C)</td><td><a class="fru" href="/fru?q=48G8729">48G8729</a></td></tr>
 <tr class="sub-item"><td></td><td>Standoff LED (700C)</td><td><a class="fru" href="/fru?q=48G8731">48G8731</a></td></tr>
-<tr><td>26</td><td>Panel Groups include LED cover, 2-2.5 x 8mm,</td><td></td></tr>
+<tr data-callout="26"><td>26</td><td>Panel Groups include LED cover, 2-2.5 x 8mm,</td><td></td></tr>
 <tr class="sub-item"><td></td><td>left and right hinge bracket supports,</td><td></td></tr>
 <tr class="sub-item"><td></td><td>left and right hinge cover end caps</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Panel Cover Group (700)</td><td><a class="fru" href="/fru?q=44G3789">44G3789</a></td></tr>
@@ -1696,51 +1868,59 @@
 <tr class="sub-item"><td></td><td>heat sink assembly, base cover hook bracket</td><td></td></tr>
 </tbody></table></div>
 </div>
+</div>
+</div>
 
 </section>
 <section class="doc-group" id="parts-listing-720-720c">
 <h3 class="doc-section-title">Parts Listing (720, 720C) <a class="anchor-link" href="#parts-listing-720-720c" aria-label="Permalink to Parts Listing (720, 720C)">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=128" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 700 and 720, page 118</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p128-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p128-1.svg" width="291" height="628" alt="Drawing: Parts Listing (720, 720C)" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="Parts Listing (720, 720C)" data-diagram-w="194.16" data-diagram-h="418.78"><a class="img-full" href="/static/images/parts/tpvol2/p128-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p128-1.svg" width="291" height="628" alt="Drawing: Parts Listing (720, 720C)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>2</td><td>See <a href="#fru-service-procedures">“FRU Service Procedures” on page 124</a>.</td><td></td></tr>
-<tr><td>1</td><td>LCD (720) 3</td><td><a class="fru" href="/fru?q=44G3806">44G3806</a></td></tr>
+<tr data-callout="2"><td>2</td><td>See <a href="#fru-service-procedures">“FRU Service Procedures” on page 124</a>.</td><td></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD (720) 3</td><td><a class="fru" href="/fru?q=44G3806">44G3806</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray) 3</td><td><a class="fru" href="/fru?q=48G9321">48G9321</a></td></tr>
 <tr class="sub-item"><td></td><td>LCD (720C) 3</td><td><a class="fru" href="/fru?q=53G8137">53G8137</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray) 3</td><td><a class="fru" href="/fru?q=53G8138">53G8138</a></td></tr>
-<tr><td>1</td><td>LCD Bezel Assembly (720) 3</td><td><a class="fru" href="/fru?q=53G7831">53G7831</a></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Bezel Assembly (720) 3</td><td><a class="fru" href="/fru?q=53G7831">53G7831</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray) 3</td><td><a class="fru" href="/fru?q=53G7832">53G7832</a></td></tr>
-<tr><td>1</td><td>LCD Hinge Kit</td><td><a class="fru" href="/fru?q=85G8199">85G8199</a></td></tr>
-<tr><td>1</td><td>LCD Case</td><td><a class="fru" href="/fru?q=44G3875">44G3875</a></td></tr>
-<tr><td>2</td><td>Frame, Keyboard (720)</td><td><a class="fru" href="/fru?q=53G9211">53G9211</a></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Hinge Kit</td><td><a class="fru" href="/fru?q=85G8199">85G8199</a></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Case</td><td><a class="fru" href="/fru?q=44G3875">44G3875</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Frame, Keyboard (720)</td><td><a class="fru" href="/fru?q=53G9211">53G9211</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=53G9179">53G9179</a></td></tr>
 <tr class="sub-item"><td></td><td>Frame, Keyboard (720C)</td><td><a class="fru" href="/fru?q=53G9212">53G9212</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=53G9180">53G9180</a></td></tr>
 <tr class="sub-item"><td></td><td>For Japan</td><td><a class="fru" href="/fru?q=53G9209">53G9209</a></td></tr>
-<tr><td>3</td><td>Battery Pack, Nickel Metal Hydride</td><td><a class="fru" href="/fru?q=44G3811">44G3811</a></td></tr>
+<tr data-callout="3"><td>3</td><td>Battery Pack, Nickel Metal Hydride</td><td><a class="fru" href="/fru?q=44G3811">44G3811</a></td></tr>
 <tr class="sub-item"><td></td><td>For Belgian and Dutch</td><td><a class="fru" href="/fru?q=49G2190">49G2190</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=49G2036">49G2036</a></td></tr>
 <tr class="sub-item"><td></td><td>For Swiss</td><td><a class="fru" href="/fru?q=44G3812">44G3812</a></td></tr>
-<tr><td>4</td><td>Battery Terminal Assembly</td><td><a class="fru" href="/fru?q=53G9202">53G9202</a></td></tr>
-<tr><td>5</td><td>Frame, Stiffener</td><td><a class="fru" href="/fru?q=44G3771">44G3771</a></td></tr>
-<tr><td>6</td><td>Voltage Converter w/ lid suspend switch</td><td><a class="fru" href="/fru?q=53G8114">53G8114</a></td></tr>
-<tr><td>7</td><td>Keyboard Control Card</td><td></td></tr>
+<tr data-callout="4"><td>4</td><td>Battery Terminal Assembly</td><td><a class="fru" href="/fru?q=53G9202">53G9202</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Frame, Stiffener</td><td><a class="fru" href="/fru?q=44G3771">44G3771</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Voltage Converter w/ lid suspend switch</td><td><a class="fru" href="/fru?q=53G8114">53G8114</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Keyboard Control Card</td><td></td></tr>
 <tr class="sub-item"><td></td><td>84-key</td><td><a class="fru" href="/fru?q=44G3783">44G3783</a></td></tr>
 <tr class="sub-item"><td></td><td>85-key</td><td><a class="fru" href="/fru?q=49G2096">49G2096</a></td></tr>
 <tr class="sub-item"><td></td><td>89-key</td><td><a class="fru" href="/fru?q=49G2097">49G2097</a></td></tr>
-<tr><td>8</td><td>System Board (720)</td><td><a class="fru" href="/fru?q=53G9204">53G9204</a></td></tr>
-<tr><td>8</td><td>240/340MB Upgrade System Board (720)</td><td><a class="fru" href="/fru?q=53G7826">53G7826</a></td></tr>
-<tr><td>8</td><td>System Board (720C)</td><td><a class="fru" href="/fru?q=53G9205">53G9205</a></td></tr>
-<tr><td>8</td><td>240/340MB Upgrade System Board (720C)</td><td><a class="fru" href="/fru?q=53G7827">53G7827</a></td></tr>
+<tr data-callout="8"><td>8</td><td>System Board (720)</td><td><a class="fru" href="/fru?q=53G9204">53G9204</a></td></tr>
+<tr data-callout="8"><td>8</td><td>240/340MB Upgrade System Board (720)</td><td><a class="fru" href="/fru?q=53G7826">53G7826</a></td></tr>
+<tr data-callout="8"><td>8</td><td>System Board (720C)</td><td><a class="fru" href="/fru?q=53G9205">53G9205</a></td></tr>
+<tr data-callout="8"><td>8</td><td>240/340MB Upgrade System Board (720C)</td><td><a class="fru" href="/fru?q=53G7827">53G7827</a></td></tr>
 <tr class="sub-item"><td></td><td>Power Switch Knob/Actuator</td><td><a class="fru" href="/fru?q=49G2140">49G2140</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=49G2156">49G2156</a></td></tr>
 <tr class="sub-item"><td></td><td>LED Junction</td><td><a class="fru" href="/fru?q=53G9208">53G9208</a></td></tr>
-<tr><td>9</td><td>Backup Battery, Lithium</td><td><a class="fru" href="/fru?q=44G3778">44G3778</a></td></tr>
-<tr><td>10</td><td>Processor Card</td><td><a class="fru" href="/fru?q=54G1045">54G1045</a></td></tr>
-<tr><td>11</td><td>I/O Connectors Cover Group</td><td><a class="fru" href="/fru?q=44G3769">44G3769</a></td></tr>
+<tr data-callout="9"><td>9</td><td>Backup Battery, Lithium</td><td><a class="fru" href="/fru?q=44G3778">44G3778</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Processor Card</td><td><a class="fru" href="/fru?q=54G1045">54G1045</a></td></tr>
+<tr data-callout="11"><td>11</td><td>I/O Connectors Cover Group</td><td><a class="fru" href="/fru?q=44G3769">44G3769</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=48G9315">48G9315</a></td></tr>
-<tr><td>12</td><td>Bottom Cover Assembly (720)</td><td><a class="fru" href="/fru?q=53G9217">53G9217</a></td></tr>
+<tr data-callout="12"><td>12</td><td>Bottom Cover Assembly (720)</td><td><a class="fru" href="/fru?q=53G9217">53G9217</a></td></tr>
 <tr class="sub-item"><td></td><td>For European Countries</td><td><a class="fru" href="/fru?q=53G9219">53G9219</a></td></tr>
 <tr class="sub-item"><td></td><td>For Belgian and Dutch</td><td><a class="fru" href="/fru?q=53G9221">53G9221</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=53G9181">53G9181</a></td></tr>
@@ -1749,40 +1929,40 @@
 <tr class="sub-item"><td></td><td>For Belgian and Dutch</td><td><a class="fru" href="/fru?q=53G9222">53G9222</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=53G9182">53G9182</a></td></tr>
 <tr class="sub-item"><td></td><td>For Japan</td><td><a class="fru" href="/fru?q=53G9215">53G9215</a></td></tr>
-<tr><td>13</td><td>Model Unique Cover (720)</td><td><a class="fru" href="/fru?q=53G9183">53G9183</a></td></tr>
+<tr data-callout="13"><td>13</td><td>Model Unique Cover (720)</td><td><a class="fru" href="/fru?q=53G9183">53G9183</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=53G9185">53G9185</a></td></tr>
 <tr class="sub-item"><td></td><td>Model Unique Cover (720C)</td><td><a class="fru" href="/fru?q=53G9184">53G9184</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=53G9186">53G9186</a></td></tr>
-<tr><td>14</td><td>Door, Hard Disk Drive</td><td><a class="fru" href="/fru?q=53G9172">53G9172</a></td></tr>
+<tr data-callout="14"><td>14</td><td>Door, Hard Disk Drive</td><td><a class="fru" href="/fru?q=53G9172">53G9172</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=53G9173">53G9173</a></td></tr>
-<tr><td>15</td><td>Hard Disk Drive</td><td></td></tr>
+<tr data-callout="15"><td>15</td><td>Hard Disk Drive</td><td></td></tr>
 <tr class="sub-item"><td></td><td>120MB</td><td><a class="fru" href="/fru?q=95F4744">95F4744</a></td></tr>
 <tr class="sub-item"><td></td><td>160MB</td><td><a class="fru" href="/fru?q=54G0137">54G0137</a></td></tr>
 <tr class="sub-item"><td></td><td>240MB</td><td><a class="fru" href="/fru?q=66G3200">66G3200</a></td></tr>
 <tr class="sub-item"><td></td><td>340MB</td><td><a class="fru" href="/fru?q=53G7862">53G7862</a></td></tr>
-<tr><td>3</td><td>See <a href="#fru-service-procedures">“FRU Service Procedures” on page 124</a>.</td><td></td></tr>
-<tr><td>16</td><td>Cover, IC DRAM Card</td><td><a class="fru" href="/fru?q=53G9187">53G9187</a></td></tr>
+<tr data-callout="3"><td>3</td><td>See <a href="#fru-service-procedures">“FRU Service Procedures” on page 124</a>.</td><td></td></tr>
+<tr data-callout="16"><td>16</td><td>Cover, IC DRAM Card</td><td><a class="fru" href="/fru?q=53G9187">53G9187</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=53G9188">53G9188</a></td></tr>
-<tr><td>17</td><td>Video Card (720)</td><td><a class="fru" href="/fru?q=53G9206">53G9206</a></td></tr>
+<tr data-callout="17"><td>17</td><td>Video Card (720)</td><td><a class="fru" href="/fru?q=53G9206">53G9206</a></td></tr>
 <tr class="sub-item"><td></td><td>Video Card (720C)</td><td><a class="fru" href="/fru?q=53G9207">53G9207</a></td></tr>
-<tr><td>18</td><td>Cable, Diskette Drive</td><td><a class="fru" href="/fru?q=53G9201">53G9201</a></td></tr>
-<tr><td>19</td><td>PCMCIA Card Slots</td><td><a class="fru" href="/fru?q=53G9190">53G9190</a></td></tr>
-<tr><td>20</td><td>Base Memory Card, 4MB</td><td><a class="fru" href="/fru?q=53G9203">53G9203</a></td></tr>
-<tr><td>21</td><td>Slot Holder, IC DRAM Card</td><td><a class="fru" href="/fru?q=53G9189">53G9189</a></td></tr>
-<tr><td>22</td><td>Diskette Drive Assembly</td><td><a class="fru" href="/fru?q=53G9200">53G9200</a></td></tr>
-<tr><td>23</td><td>Keyboard (see <a href="#options-and-adapters">page 121</a>)</td><td></td></tr>
-<tr><td>24</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=44G3799">44G3799</a></td></tr>
+<tr data-callout="18"><td>18</td><td>Cable, Diskette Drive</td><td><a class="fru" href="/fru?q=53G9201">53G9201</a></td></tr>
+<tr data-callout="19"><td>19</td><td>PCMCIA Card Slots</td><td><a class="fru" href="/fru?q=53G9190">53G9190</a></td></tr>
+<tr data-callout="20"><td>20</td><td>Base Memory Card, 4MB</td><td><a class="fru" href="/fru?q=53G9203">53G9203</a></td></tr>
+<tr data-callout="21"><td>21</td><td>Slot Holder, IC DRAM Card</td><td><a class="fru" href="/fru?q=53G9189">53G9189</a></td></tr>
+<tr data-callout="22"><td>22</td><td>Diskette Drive Assembly</td><td><a class="fru" href="/fru?q=53G9200">53G9200</a></td></tr>
+<tr data-callout="23"><td>23</td><td>Keyboard (see <a href="#options-and-adapters">page 121</a>)</td><td></td></tr>
+<tr data-callout="24"><td>24</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=44G3799">44G3799</a></td></tr>
 <tr class="sub-item"><td></td><td>For Belgian and Dutch</td><td><a class="fru" href="/fru?q=49G1149">49G1149</a></td></tr>
 <tr class="sub-item"><td></td><td>For Swiss</td><td><a class="fru" href="/fru?q=49G2093">49G2093</a></td></tr>
-<tr><td>25</td><td>Indicator Assembly (720)</td><td><a class="fru" href="/fru?q=53G9191">53G9191</a></td></tr>
+<tr data-callout="25"><td>25</td><td>Indicator Assembly (720)</td><td><a class="fru" href="/fru?q=53G9191">53G9191</a></td></tr>
 <tr class="sub-item"><td></td><td>Indicator Assembly (720C)</td><td><a class="fru" href="/fru?q=53G9192">53G9192</a></td></tr>
 <tr class="sub-item"><td></td><td>Standoff LED (720)</td><td><a class="fru" href="/fru?q=53G9193">53G9193</a></td></tr>
 <tr class="sub-item"><td></td><td>Standoff LED (720C)</td><td><a class="fru" href="/fru?q=53G9194">53G9194</a></td></tr>
-<tr><td>26</td><td>Panel Cover Groups include LED cover,</td><td></td></tr>
+<tr data-callout="26"><td>26</td><td>Panel Cover Groups include LED cover,</td><td></td></tr>
 <tr class="sub-item"><td></td><td>two screws; 2.5 x 8mm, left and right</td><td></td></tr>
 <tr class="sub-item"><td></td><td>hinge bracket supports, hinge cover</td><td></td></tr>
 <tr class="sub-item"><td></td><td>end caps and hinge spacers</td><td></td></tr>
-<tr><td>26</td><td>Panel Cover Group (720)</td><td><a class="fru" href="/fru?q=53G9213">53G9213</a></td></tr>
+<tr data-callout="26"><td>26</td><td>Panel Cover Group (720)</td><td><a class="fru" href="/fru?q=53G9213">53G9213</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=53G9195">53G9195</a></td></tr>
 <tr class="sub-item"><td></td><td>Panel Cover Group (720C)</td><td><a class="fru" href="/fru?q=53G9214">53G9214</a></td></tr>
 <tr class="sub-item"><td></td><td>For Germany (Gray)</td><td><a class="fru" href="/fru?q=53G9196">53G9196</a></td></tr>
@@ -1809,12 +1989,21 @@
 <tr class="sub-item"><td></td><td>Cap, TrackPoint II</td><td><a class="fru" href="/fru?q=54G0439">54G0439</a></td></tr>
 <tr class="sub-item"><td></td><td>IC DRAM Card Eject Tape</td><td><a class="fru" href="/fru?q=53G9318">53G9318</a></td></tr>
 </tbody></table></div>
+</div>
+</div>
 <h4 class="doc-minor" id="options-and-adapters"><strong>Options and Adapters</strong></h4>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>When you replace the AC adapter or the Quick Charger with a new one, use the one available for the country you are in even though the system is from another country.</p>
 </div>
 <p><strong>Options and Adapters</strong></p>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="Parts Listing (720, 720C)" data-diagram-w="192.73" data-diagram-h="239.05"><a class="img-full" href="/static/images/parts/tpvol2/p133-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p133-1.svg" width="289" height="359" alt="Drawing: Parts Listing (720, 720C)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
 <tr><td></td><td>AC Adapter (50 W)</td><td><a class="fru" href="/fru?q=48G8942">48G8942</a></td></tr>
 <tr><td></td><td>AC Adapter for Japan, 3-pin</td><td><a class="fru" href="/fru?q=49G2206">49G2206</a></td></tr>
@@ -1880,24 +2069,25 @@
 <tr><td></td><td>Screwdriver Kit</td><td><a class="fru" href="/fru?q=95F3598">95F3598</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Power Cords</strong></th></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p133-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p133-1.svg" width="289" height="359" alt="Drawing: Parts Listing (720, 720C)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 <div class="callout callout-caution">
 <p><strong>Warning:</strong> Use the power cord certified for your country.</p>
 </div>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>1</td><td>Colombia, U.S., Venezuela</td><td><a class="fru" href="/fru?q=13F9959">13F9959</a></td></tr>
+<tr data-callout="1"><td>1</td><td>Colombia, U.S., Venezuela</td><td><a class="fru" href="/fru?q=13F9959">13F9959</a></td></tr>
 <tr class="sub-item"><td></td><td>Japan, 2-pin</td><td><a class="fru" href="/fru?q=6454377">6454377</a></td></tr>
 <tr class="sub-item"><td></td><td>Japan, 3-pin</td><td><a class="fru" href="/fru?q=65F0031">65F0031</a></td></tr>
-<tr><td>2</td><td>Hong Kong, Singapore, U.K.</td><td><a class="fru" href="/fru?q=14F0033">14F0033</a></td></tr>
-<tr><td>3</td><td>France, Germany, Spain</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td></tr>
-<tr><td>4</td><td>Italy</td><td><a class="fru" href="/fru?q=14F0069">14F0069</a></td></tr>
-<tr><td>5</td><td>Australia, New Zealand</td><td><a class="fru" href="/fru?q=13F9940">13F9940</a></td></tr>
-<tr><td>6</td><td>Denmark</td><td><a class="fru" href="/fru?q=13F9997">13F9997</a></td></tr>
-<tr><td>7</td><td>Israel</td><td><a class="fru" href="/fru?q=14F0087">14F0087</a></td></tr>
-<tr><td>8</td><td>Bangladesh, Pakistan,</td><td><a class="fru" href="/fru?q=14F0015">14F0015</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Hong Kong, Singapore, U.K.</td><td><a class="fru" href="/fru?q=14F0033">14F0033</a></td></tr>
+<tr data-callout="3"><td>3</td><td>France, Germany, Spain</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Italy</td><td><a class="fru" href="/fru?q=14F0069">14F0069</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Australia, New Zealand</td><td><a class="fru" href="/fru?q=13F9940">13F9940</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Denmark</td><td><a class="fru" href="/fru?q=13F9997">13F9997</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Israel</td><td><a class="fru" href="/fru?q=14F0087">14F0087</a></td></tr>
+<tr data-callout="8"><td>8</td><td>Bangladesh, Pakistan,</td><td><a class="fru" href="/fru?q=14F0015">14F0015</a></td></tr>
 <tr class="sub-item"><td></td><td>Sri Lanka, South Africa</td><td></td></tr>
-<tr><td>9</td><td>Switzerland</td><td><a class="fru" href="/fru?q=14F0051">14F0051</a></td></tr>
-<tr><td>10</td><td>Thailand</td><td><a class="fru" href="/fru?q=1838574">1838574</a></td></tr>
+<tr data-callout="9"><td>9</td><td>Switzerland</td><td><a class="fru" href="/fru?q=14F0051">14F0051</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Thailand</td><td><a class="fru" href="/fru?q=1838574">1838574</a></td></tr>
 </tbody></table></div>
 </div>
 

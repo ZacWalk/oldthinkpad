@@ -7,7 +7,7 @@
   <meta property="og:title" content="ThinkPad 340 / 345 (MT 2610) Service Reference – OldThinkPad">
   <meta property="og:description" content="Service reference for the ThinkPad 340 / 345 (MT 2610): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.">
 {% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='4') }}">
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='13') }}">
 {% raw %}<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ThinkPad 340 / 345 (MT 2610) Service Reference", "description": "Service reference for the ThinkPad 340 / 345 (MT 2610): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.", "url": "https://oldthinkpad.com/parts/2610", "mainEntityOfPage": "https://oldthinkpad.com/parts/2610", "inLanguage": "en", "about": {"@type": "Thing", "name": "ThinkPad 340 / 345", "alternateName": "IBM machine type 2610"}, "author": {"@type": "Person", "@id": "https://zacwalk.com/#zac", "name": "Zac Walker", "url": "https://zacwalk.com/"}, "isPartOf": {"@type": "WebSite", "@id": "https://oldthinkpad.com/#website", "name": "OldThinkPad", "url": "https://oldthinkpad.com/"}, "image": "https://oldthinkpad.com/static/images/models/2610-720.webp", "isBasedOn": [{"@type": "DigitalDocument", "name": "Hardware Maintenance Manual Volume 2: ThinkPad Computers", "url": "https://oldthinkpad.com/static/pdf/tpvol2.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "All machines", "item": "https://oldthinkpad.com/"}, {"@type": "ListItem", "position": 2, "name": "ThinkPad 340 / 345"}]}]}</script>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}
@@ -249,9 +249,15 @@
 </ul>
 <p id="checking-the-ac-adapter"><strong>Checking the AC Adapter:</strong> You are here because the computer fails only when the AC Adapter is used. If the power-on indicator does not turn on, check the power cord of the AC Adapter for correct continuity and installation.</p>
 <ol>
-<li><p>Unplug the AC Adapter cable from the computer and measure the output voltage at the plug of the AC Adapter cable. See the following figure.</p>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Unplug the AC Adapter cable from the computer and measure the output voltage at the plug of the AC Adapter cable. See the following figure.</p>
 <p><strong>AC Adapter (30W, 40W):</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p040-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p040-1.svg" width="135" height="135" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-medium" data-diagram-title="Power Systems Checkout" data-diagram-w="89.78" data-diagram-h="89.79"><a class="img-full" href="/static/images/parts/tpvol2/p040-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p040-1.svg" width="135" height="135" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>1</td><td>+17.1 to +18.9</td></tr>
@@ -278,10 +284,16 @@
 <h5 class="doc-minor" id="checking-the-battery-pack"><strong>Checking the Battery Pack</strong></h5>
 <ol>
 <li>Power-off the computer.</li>
-<li><p>Remove the battery pack and measure the voltage between battery terminals 1 (+) and 4 (−). See the following figure.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p041-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p041-1.svg" width="218" height="191" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Remove the battery pack and measure the voltage between battery terminals 1 (+) and 4 (−). See the following figure.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="145.62" data-diagram-h="127.20"><a class="img-full" href="/static/images/parts/tpvol2/p041-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p041-1.svg" width="218" height="191" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Terminal</strong></th><th colspan="2" scope="col"><strong>Voltage (V dc) / Signal</strong></th></tr></thead><tbody>
+<div class="table-scroll"><table class="data-table"><thead><tr><th rowspan="2" scope="col"><strong>Terminal</strong></th><th colspan="2" scope="col"><strong>Voltage (V dc) / Signal</strong></th></tr></thead><tbody>
 <tr><td><strong>340 (NiCd)</strong></td><td><strong>340CSE (NiMH)</strong></td></tr>
 <tr><td><strong>1</strong></td><td>+10.0 to +18.0</td><td>+10.0 to +16.0</td></tr>
 <tr><td><strong>2</strong></td><td>NC</td><td>0 Ω+0 ground (−)</td></tr>
@@ -304,11 +316,19 @@
 <li>Remove the backup battery.</li>
 <li>Measure the voltage of the backup battery. See the following figure.</li>
 </ol>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p042-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p042-1.svg" width="177" height="239" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="117.83" data-diagram-h="159.33"><a class="img-full" href="/static/images/parts/tpvol2/p042-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p042-1.svg" width="177" height="239" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Wire</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>Red</td><td>+2.9 to +3.3</td></tr>
 <tr><td>Black</td><td>Ground</td></tr>
 </tbody></table></div>
+</div>
+</div>
 <ul>
 <li>If the voltage is correct, replace the system board.</li>
 <li>If the voltage is not correct, the backup battery has been discharged. Replace the backup battery.</li>
@@ -324,8 +344,14 @@
 <li>If the voltage is less than 3.5 V dc, go to the next step.</li>
 </ul></li>
 <li>Plug the AC Adapter into the computer and power-on the computer.</li>
-<li><p>Measure the output voltage at the connector on the system board.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p043-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p043-1.svg" width="238" height="176" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Measure the output voltage at the connector on the system board.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="158.46" data-diagram-h="117.41"><a class="img-full" href="/static/images/parts/tpvol2/p043-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p043-1.svg" width="238" height="176" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>+</td><td>+4.0</td></tr>
@@ -887,7 +913,7 @@
 <div class="page-body">
 <p>The system status indicators show the current computer status in different colors (green, yellow, and orange).</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Symbol</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Meaning</strong></th></tr></thead><tbody>
-<tr><td></td><td>Green</td><td>Battery is fully charged.</td></tr>
+<tr><td rowspan="6"></td><td>Green</td><td>Battery is fully charged.</td></tr>
 <tr><td>Yellow (340)</td><td><p>Battery usable. Battery is charging (when the AC Adapter is used).</p>
 <div class="callout callout-note">
 <p><strong>Note:</strong> When the battery is fully charged, the indicator turns and stays green.</p>
@@ -987,8 +1013,10 @@
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=56" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 46</a></p>
 <div class="page-body">
 <p>Do the following to format the hard disk.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p056-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p056-1.svg" width="326" height="81" alt="Drawing: How to Run the Low Level Format" loading="lazy" decoding="async"></a></figure>
-<p>Make sure that the address of the drive to be formatted is correct. This procedure will erase all</p>
+<div class="hmm-box">
+<p class="hmm-box-title"><strong>Before Formatting the Hard Disk</strong></p>
+<p>Make sure that the address of the drive to be formatted is correct. This procedure will erase all information on the disk.</p>
+</div>
 <ol>
 <li>Power-off the computer.</li>
 <li><p>Insert the <strong>ThinkPad 750Ce hardware maintenance diskette</strong> into diskette drive <strong>A</strong> and power-on the computer.</p>
@@ -1051,57 +1079,6 @@
 
 </article>
 </section>
-<section class="doc-group" id="product-overview">
-<h3 class="doc-section-title">Product Overview <a class="anchor-link" href="#product-overview" aria-label="Permalink to Product Overview">#</a></h3>
-<p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=58" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 48</a></p>
-<div class="page-body">
-<p>The following table shows an overview of the system features.</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Feature</strong></th><th scope="col"><strong>Description</strong></th></tr></thead><tbody>
-<tr><td>Processor</td><td><ul>
-<li><p><strong>340</strong></p>
-<ul class="dash-list">
-<li>IBM486 SLC 25/50MHz, on the system board</li>
-</ul></li>
-<li><p><strong>340CSE</strong></p>
-<ul class="dash-list">
-<li>IBM486 SLC2 25/50MHz, on the system board</li>
-<li>IBM486 SLC2 33/66MHz, on the system board</li>
-</ul></li>
-</ul></td></tr>
-<tr><td>Memory (Standard)</td><td>4MB (on the system board)</td></tr>
-<tr><td>Memory (Option)</td><td>2MB, 4MB, 8MB, IC DRAM card (12MB is maximum)</td></tr>
-<tr><td>CMOS RAM</td><td>128 Bytes</td></tr>
-<tr><td>VGA Video</td><td><ul>
-<li><p><strong>340</strong></p>
-<ul class="dash-list">
-<li>9.4-inch, 64 gray, level DSTN LCD monochrome</li>
-</ul></li>
-<li><p><strong>340CSE</strong></p>
-<ul class="dash-list">
-<li>9.4-inch, 256 color, DSTN LCD color</li>
-<li>10.4-inch, 256 color, DSTN LCD color</li>
-</ul></li>
-</ul></td></tr>
-<tr><td>Diskette Drive</td><td><ul>
-<li>0.720MB, 1.44MB (2-mode), 3.5-inch (for U.S. and European countries)</li>
-<li>0.720MB, 1.2MB, 1.44MB (3-mode), 3.5-inch (for Japan)</li>
-</ul></td></tr>
-<tr><td>Hard Disk Drive</td><td><ul>
-<li><p><strong>340</strong></p>
-<ul class="dash-list">
-<li>125MB, 2.5-inch</li>
-</ul></li>
-<li><p><strong>340CSE</strong></p>
-<ul class="dash-list">
-<li>200MB, 2.5-inch</li>
-<li>360MB, 2.5-inch</li>
-</ul></li>
-</ul></td></tr>
-<tr><td>PCMCIA</td><td>One Type-III or Type-II</td></tr>
-</tbody></table></div>
-</div>
-
-</section>
 <section class="doc-group" id="fru-removals-and-replacements">
 <h3 class="doc-section-title">FRU Removals and Replacements <a class="anchor-link" href="#fru-removals-and-replacements" aria-label="Permalink to FRU Removals and Replacements">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=59" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 49</a></p>
@@ -1113,22 +1090,33 @@
 <li>The arrows in the “Removals and Replacements” section show the direction of movement to remove a FRU, or to turn a screw to release the FRU. The step number with the arrow shows the correct sequence of removal. The circled numbers are sub-steps of the main step.</li>
 <li>When other FRUs must be removed before removing the failing FRU, they are listed at the top of the page.</li>
 <li>To replace a FRU, reverse the removal procedure and follow any notes that pertain to replacement. See “Locations” for internal cable connections and arrangement information.</li>
-<li><p>When replacing a FRU, use the correct screw size as shown in the table of each section.</p>
-<p><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol2.pdf#page=23" target="_blank" rel="noopener">page 13</a></strong></p></li>
+<li>When replacing a FRU, use the correct screw size as shown in the table of each section.</li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p059-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p059-1.svg" width="326" height="329" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, and then disconnect any</p>
-<p><strong>Safety Notice 3: Translation on <a href="/static/pdf/tpvol2.pdf#page=19" target="_blank" rel="noopener">page 9</a></strong></p>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol2.pdf#page=23" target="_blank" rel="noopener">page 13</a></strong></p>
+<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, and then disconnect any interconnecting cables.</p>
+</div>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 3: Translation on <a href="/static/pdf/tpvol2.pdf#page=19" target="_blank" rel="noopener">page 9</a></strong></p>
 <p>The battery pack contains Cadmium. Do not disassemble it, throw it into fire or water, or short-circuit it. Dispose of the battery pack as required by local ordinances or regulations.</p>
-<p><strong>Safety Notice 1: Translation on <a href="/static/pdf/tpvol2.pdf#page=17" target="_blank" rel="noopener">page 7</a></strong></p>
+</div>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 1: Translation on <a href="/static/pdf/tpvol2.pdf#page=17" target="_blank" rel="noopener">page 7</a></strong></p>
 <p>Before the computer is powered-on after FRU replacement, make sure all screws, springs, or other small parts, are in place and are not left loose inside the computer. Verify this by shaking the computer and listening for rattling sounds. Metallic parts or metal flakes can cause electrical shorts.</p>
+</div>
 </div>
 <article class="doc-section" id="1010-rear-connector-door">
 <h4 class="doc-section-title">1010 Rear Connector Door <a class="anchor-link" href="#1010-rear-connector-door" aria-label="Permalink to 1010 Rear Connector Door">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=60" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 50</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <p>Remove the rear connector door by flexing it.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p060-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p060-1.svg" width="253" height="206" alt="Drawing: 1010 Rear Connector Door" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1010 Rear Connector Door" data-diagram-w="168.57" data-diagram-h="137.10"><a class="img-full" href="/static/images/parts/tpvol2/p060-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p060-1.svg" width="253" height="206" alt="Drawing: 1010 Rear Connector Door" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -1136,7 +1124,7 @@
 <h4 class="doc-section-title">1020 Battery Pack <a class="anchor-link" href="#1020-battery-pack" aria-label="Permalink to 1020 Battery Pack">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=60" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 50</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p060-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p060-2.svg" width="253" height="359" alt="Drawing: 1020 Battery Pack" loading="lazy" decoding="async"></a></figure>
+<figure class="hmm-figure" data-diagram-title="1020 Battery Pack" data-diagram-w="168.59" data-diagram-h="239.29"><a class="img-full" href="/static/images/parts/tpvol2/p060-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p060-2.svg" width="253" height="359" alt="Drawing: 1020 Battery Pack" loading="lazy" decoding="async"></a></figure>
 </div>
 
 </article>
@@ -1156,6 +1144,8 @@
 <h4 class="doc-section-title">1050 Standby Battery <a class="anchor-link" href="#1050-standby-battery" aria-label="Permalink to 1050 Standby Battery">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=61" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 51</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
 <li><p>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></p>
 <p><strong>Step 2:</strong> Standby Battery <strong>Step 3:</strong> IC DRAM Card <strong>Step 4:</strong> Backup Battery</p></li>
@@ -1167,7 +1157,11 @@
 <div class="callout callout-note">
 <p><strong>Note:</strong> When removing the backup battery or standby battery, use the connector extractor (P/N <a class="fru" href="/fru?q=39G9977">39G9977</a>).</p>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p061-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p061-1.svg" width="252" height="466" alt="Drawing: 1050 Standby Battery" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-tall" data-diagram-title="1050 Standby Battery" data-diagram-w="168.05" data-diagram-h="310.68"><a class="img-full" href="/static/images/parts/tpvol2/p061-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p061-1.svg" width="252" height="466" alt="Drawing: 1050 Standby Battery" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -1178,14 +1172,22 @@
 <ul>
 <li>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p062-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p062-1.svg" width="240" height="199" alt="Drawing: 1060 Top Cover" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1060 Top Cover" data-diagram-w="160.26" data-diagram-h="132.82"><a class="img-full" href="/static/images/parts/tpvol2/p062-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p062-1.svg" width="240" height="199" alt="Drawing: 1060 Top Cover" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Location (Quantity)</strong></th><th scope="col"><strong>Length</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>Base cover (3)</td><td>12 mm</td></tr>
 <tr><td colspan="3"><div class="callout callout-note">
 <p><strong>Note:</strong> Make sure you use the correct screw.</p>
 </div></td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p062-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p062-2.svg" width="295" height="460" alt="Drawing: 1060 Top Cover" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<figure class="hmm-figure figure-tall" data-diagram-title="1060 Top Cover" data-diagram-w="196.45" data-diagram-h="306.88"><a class="img-full" href="/static/images/parts/tpvol2/p062-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p062-2.svg" width="295" height="460" alt="Drawing: 1060 Top Cover" loading="lazy" decoding="async"></a></figure>
 </div>
 
 </article>
@@ -1193,11 +1195,17 @@
 <h4 class="doc-section-title">1070 Indicator Card <a class="anchor-link" href="#1070-indicator-card" aria-label="Permalink to 1070 Indicator Card">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=63" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 53</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
 <li>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></li>
 <li>Top Cover <strong>(<a href="#1060-top-cover">1060</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p063-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p063-1.svg" width="307" height="363" alt="Drawing: 1070 Indicator Card" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1070 Indicator Card" data-diagram-w="204.71" data-diagram-h="241.91"><a class="img-full" href="/static/images/parts/tpvol2/p063-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p063-1.svg" width="307" height="363" alt="Drawing: 1070 Indicator Card" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 <div class="hmm-box">
 <p class="hmm-box-title"><strong>When Replacing</strong></p>
 <p>Be careful to not break the pins of the indicator card connector.</p>
@@ -1209,6 +1217,8 @@
 <h4 class="doc-section-title">1080 Keyboard Unit <a class="anchor-link" href="#1080-keyboard-unit" aria-label="Permalink to 1080 Keyboard Unit">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=64" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 54</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
 <li>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></li>
 <li>Top Cover <strong>(<a href="#1060-top-cover">1060</a>)</strong></li>
@@ -1220,7 +1230,11 @@
 <li>The keyboard has three cables; be careful not to damage the cables when you open the keyboard and to remove them.</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p064-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p064-1.svg" width="351" height="365" alt="Drawing: 1080 Keyboard Unit" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1080 Keyboard Unit" data-diagram-w="233.96" data-diagram-h="243.63"><a class="img-full" href="/static/images/parts/tpvol2/p064-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p064-1.svg" width="351" height="365" alt="Drawing: 1080 Keyboard Unit" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 <div class="hmm-box">
 <p class="hmm-box-title"><strong>When Replacing</strong></p>
 <ul>
@@ -1237,19 +1251,31 @@
 <div class="page-body">
 <ul>
 <li>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></li>
-<li><p>Top Cover <strong>(<a href="#1060-top-cover">1060</a>)</strong></p>
-<p><strong>Safety Notice 5: Translation on <a href="/static/pdf/tpvol2.pdf#page=21" target="_blank" rel="noopener">page 11</a></strong></p></li>
+<li>Top Cover <strong>(<a href="#1060-top-cover">1060</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p065-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p065-1.svg" width="326" height="297" alt="Drawing: 1090 LCD Assembly" loading="lazy" decoding="async"></a></figure>
-<p>If the LCD breaks and the fluid from inside the LCD gets into your eyes or on your hands, immediately wash the affected areas with water for at least 15 minutes. Seek medical care if any symptoms from the</p>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 5: Translation on <a href="/static/pdf/tpvol2.pdf#page=21" target="_blank" rel="noopener">page 11</a></strong></p>
+<p>If the LCD breaks and the fluid from inside the LCD gets into your eyes or on your hands, immediately wash the affected areas with water for at least 15 minutes. Seek medical care if any symptoms from the fluid are present after washing.</p>
+</div>
+<div class="hmm-box">
+<p class="hmm-box-title"><strong>Caring for the LCD</strong></p>
 <ul>
 <li>When cleaning of the LCD becomes necessary, gently wipe the LCD with a dry, soft cloth. Do not use alcohol or detergent to clean the LCD.</li>
 <li>To avoid damage to the LCD, do not scratch or apply any force to its surface.</li>
 <li>Do not put anything on the surface of the LCD.</li>
-<li><strong>Do not pull the LCD cable.</strong> The cable can be damaged if it is disconnected without releasing</li>
+<li><strong>Do not pull the LCD cable.</strong> The cable can be damaged if it is disconnected without releasing the latch.</li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p065-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p065-2.svg" width="345" height="430" alt="Drawing: 1090 LCD Assembly" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p066-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p066-1.svg" width="285" height="247" alt="Drawing: 1090 LCD Assembly" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-parts callout-explorer figure-parts-short callout-explorer-multi" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="View 1">
+<figure class="hmm-figure" data-diagram-title="1090 LCD Assembly" data-diagram-w="229.94" data-diagram-h="286.77"><a class="img-full" href="/static/images/parts/tpvol2/p065-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p065-1.svg" width="345" height="430" alt="Drawing: 1090 LCD Assembly" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="View 2">
+<figure class="hmm-figure" data-diagram-title="1090 LCD Assembly" data-diagram-w="190.30" data-diagram-h="164.78"><a class="img-full" href="/static/images/parts/tpvol2/p066-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p066-1.svg" width="285" height="247" alt="Drawing: 1090 LCD Assembly" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p>Use the following table for reference when replacing parts.</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Location (Quantity)</strong></th><th scope="col"><strong>Length</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>LCD cable (1)</td><td>6 mm</td></tr>
@@ -1258,6 +1284,8 @@
 <p><strong>Note:</strong> Make sure you use the correct screw.</p>
 </div></td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -1286,7 +1314,13 @@
 <li>Do not drop or apply any shock or extra force to the hard disk drive or diskette drive. They are sensitive to physical shock.</li>
 </ul>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p067-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p067-1.svg" width="319" height="331" alt="Drawing: 1110 Hard Disk Drive" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1110 Hard Disk Drive" data-diagram-w="212.71" data-diagram-h="220.66"><a class="img-full" href="/static/images/parts/tpvol2/p067-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p067-1.svg" width="319" height="331" alt="Drawing: 1110 Hard Disk Drive" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p>Use the following table for reference when replacing parts.</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Location (Quantity)</strong></th><th scope="col"><strong>Length</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>Diskette Drive (2)</td><td>8 mm</td></tr>
@@ -1295,6 +1329,8 @@
 <p><strong>Note:</strong> Make sure you use the correct screw.</p>
 </div></td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -1315,8 +1351,16 @@
 <li><p>Hard Disk Drive <strong>(<a href="#1110-hard-disk-drive">1110</a>)</strong></p>
 <p><strong>Step 1, 2, 3, 4:</strong> System Board <strong>Step 4, 5:</strong> Speaker</p></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p068-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p068-1.svg" width="271" height="230" alt="Drawing: 1120 System Board/Speaker" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p068-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p068-2.svg" width="306" height="218" alt="Drawing: 1120 System Board/Speaker" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short callout-explorer-multi" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="View 1">
+<figure class="hmm-figure" data-diagram-title="1120 System Board/Speaker" data-diagram-w="180.40" data-diagram-h="153.13"><a class="img-full" href="/static/images/parts/tpvol2/p068-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p068-1.svg" width="271" height="230" alt="Drawing: 1120 System Board/Speaker" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="View 2">
+<figure class="hmm-figure" data-diagram-title="1120 System Board/Speaker" data-diagram-w="204.11" data-diagram-h="145.40"><a class="img-full" href="/static/images/parts/tpvol2/p068-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p068-2.svg" width="306" height="218" alt="Drawing: 1120 System Board/Speaker" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Location (Quantity)</strong></th><th scope="col"><strong>Length</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>I/O connector (6)</td><td>Hex-head screws</td></tr>
 <tr><td><span class="callout-num">2</span></td><td>Base cover (1)</td><td>8 mm</td></tr>
@@ -1325,6 +1369,8 @@
 <p><strong>Note:</strong> Make sure you use the correct screws.</p>
 </div></td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -1337,20 +1383,20 @@
 <h4 class="doc-section-title">System (Front View) <a class="anchor-link" href="#system-front-view" aria-label="Permalink to System (Front View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=69" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 59</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p069-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p069-1.svg" width="342" height="278" alt="Drawing: System (Front View), callouts 1 to 11" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="System (Front View)" data-diagram-w="228.32" data-diagram-h="185.03"><a class="img-full" href="/static/images/parts/tpvol2/p069-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p069-1.svg" width="342" height="278" alt="Drawing: System (Front View), callouts 1 to 11" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> LCD</li>
-<li><span class="callout-num">2</span> Contrast Control</li>
-<li><span class="callout-num">3</span> Brightness Control</li>
-<li><span class="callout-num">4</span> Status Indicator</li>
-<li><span class="callout-num">5</span> Keyboard</li>
-<li><span class="callout-num">6</span> LCD and Keyboard Latch</li>
-<li><span class="callout-num">7</span> Click Button</li>
-<li><span class="callout-num">8</span> Diskette-Eject Button</li>
-<li><span class="callout-num">9</span> Diskette Drive</li>
-<li><span class="callout-num">10</span> Fn Key</li>
-<li><span class="callout-num">11</span> TrackPoint II/III</li>
+<li data-callout="1"><span class="callout-num">1</span> LCD</li>
+<li data-callout="2"><span class="callout-num">2</span> Contrast Control</li>
+<li data-callout="3"><span class="callout-num">3</span> Brightness Control</li>
+<li data-callout="4"><span class="callout-num">4</span> Status Indicator</li>
+<li data-callout="5"><span class="callout-num">5</span> Keyboard</li>
+<li data-callout="6"><span class="callout-num">6</span> LCD and Keyboard Latch</li>
+<li data-callout="7"><span class="callout-num">7</span> Click Button</li>
+<li data-callout="8"><span class="callout-num">8</span> Diskette-Eject Button</li>
+<li data-callout="9"><span class="callout-num">9</span> Diskette Drive</li>
+<li data-callout="10"><span class="callout-num">10</span> Fn Key</li>
+<li data-callout="11"><span class="callout-num">11</span> TrackPoint II/III</li>
 </ol>
 </div>
 </div>
@@ -1360,16 +1406,16 @@
 <h4 class="doc-section-title">System (Rear View) <a class="anchor-link" href="#system-rear-view" aria-label="Permalink to System (Rear View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=70" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 60</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p070-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p070-1.svg" width="317" height="258" alt="Drawing: System (Rear View), callouts 1 to 7" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="System (Rear View)" data-diagram-w="211.00" data-diagram-h="172.02"><a class="img-full" href="/static/images/parts/tpvol2/p070-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p070-1.svg" width="317" height="258" alt="Drawing: System (Rear View), callouts 1 to 7" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> External Display Connector</li>
-<li><span class="callout-num">2</span> Serial Connector</li>
-<li><span class="callout-num">3</span> PCMCIA Slot</li>
-<li><span class="callout-num">4</span> Serial Connector</li>
-<li><span class="callout-num">5</span> Reset Pushbutton</li>
-<li><span class="callout-num">6</span> Power Jack</li>
-<li><span class="callout-num">7</span> External Input Device connector</li>
+<li data-callout="1"><span class="callout-num">1</span> External Display Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> Serial Connector</li>
+<li data-callout="3"><span class="callout-num">3</span> PCMCIA Slot</li>
+<li data-callout="4"><span class="callout-num">4</span> Serial Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Reset Pushbutton</li>
+<li data-callout="6"><span class="callout-num">6</span> Power Jack</li>
+<li data-callout="7"><span class="callout-num">7</span> External Input Device connector</li>
 </ol>
 </div>
 </div>
@@ -1379,13 +1425,13 @@
 <h4 class="doc-section-title">System (Interior View) <a class="anchor-link" href="#system-interior-view" aria-label="Permalink to System (Interior View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=70" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 60</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p070-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p070-2.svg" width="261" height="186" alt="Drawing: System (Interior View), callouts 1 to 4" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="System (Interior View)" data-diagram-w="174.08" data-diagram-h="124.28"><a class="img-full" href="/static/images/parts/tpvol2/p070-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p070-2.svg" width="261" height="186" alt="Drawing: System (Interior View), callouts 1 to 4" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Backup Battery</li>
-<li><span class="callout-num">2</span> IC DRAM Card Slot</li>
-<li><span class="callout-num">3</span> Standby Battery</li>
-<li><span class="callout-num">4</span> Battery Pack</li>
+<li data-callout="1"><span class="callout-num">1</span> Backup Battery</li>
+<li data-callout="2"><span class="callout-num">2</span> IC DRAM Card Slot</li>
+<li data-callout="3"><span class="callout-num">3</span> Standby Battery</li>
+<li data-callout="4"><span class="callout-num">4</span> Battery Pack</li>
 </ol>
 </div>
 </div>
@@ -1395,31 +1441,39 @@
 <h4 class="doc-section-title">System Board <a class="anchor-link" href="#system-board-2" aria-label="Permalink to System Board">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=71" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 61</a></p>
 <div class="page-body">
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="2 3 4 5 6 7 8 9 10 11">
+<p class="figure-slide-caption">2 3 4 5 6 7 8 9 10 11</p>
+<figure class="hmm-figure" data-diagram-title="System Board" data-diagram-w="229.24" data-diagram-h="111.38"><a class="img-full" href="/static/images/parts/tpvol2/p071-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p071-1.svg" width="344" height="167" alt="Drawing: System Board" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Internal Modem Card connector (Modem model only)</li>
-<li><span class="callout-num">2</span> External Display Connector</li>
-<li><span class="callout-num">3</span> Parallel Connector</li>
-<li><span class="callout-num">4</span> LCD connectors</li>
-<li><span class="callout-num">5</span> PCMCIA Slot</li>
-<li><span class="callout-num">6</span> Indicator Card Connector</li>
-<li><span class="callout-num">7</span> Reset Pushbutton</li>
-<li><span class="callout-num">8</span> LCD Inverter Power Connector (340CSE)</li>
-<li><span class="callout-num">9</span> Serial Connector</li>
-<li><span class="callout-num">10</span> Power Jack</li>
-<li><span class="callout-num">11</span> External Input Device Connector</li>
-<li><span class="callout-num">12</span> Keyboard Signal Connector</li>
-<li><span class="callout-num">13</span> Hard Disk Drive Connector</li>
-<li><span class="callout-num">14</span> Speaker Connector (340CSE only)</li>
-<li><span class="callout-num">15</span> Keyboard TrackPoint II/III Connector</li>
-<li><span class="callout-num">16</span> Battery Pack Terminal</li>
-<li><span class="callout-num">17</span> POP Terminal</li>
-<li><span class="callout-num">18</span> Standby Battery Connector</li>
-<li><span class="callout-num">19</span> IC DRAM Card Connector</li>
-<li><span class="callout-num">20</span> Diskette Drive Interface</li>
-<li><span class="callout-num">21</span> Backup Battery Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> Internal Modem Card connector (Modem model only)</li>
+<li data-callout="2"><span class="callout-num">2</span> External Display Connector</li>
+<li data-callout="3"><span class="callout-num">3</span> Parallel Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> LCD connectors</li>
+<li data-callout="5"><span class="callout-num">5</span> PCMCIA Slot</li>
+<li data-callout="6"><span class="callout-num">6</span> Indicator Card Connector</li>
+<li data-callout="7"><span class="callout-num">7</span> Reset Pushbutton</li>
+<li data-callout="8"><span class="callout-num">8</span> LCD Inverter Power Connector (340CSE)</li>
+<li data-callout="9"><span class="callout-num">9</span> Serial Connector</li>
+<li data-callout="10"><span class="callout-num">10</span> Power Jack</li>
+<li data-callout="11"><span class="callout-num">11</span> External Input Device Connector</li>
+<li data-callout="12"><span class="callout-num">12</span> Keyboard Signal Connector</li>
+<li data-callout="13"><span class="callout-num">13</span> Hard Disk Drive Connector</li>
+<li data-callout="14"><span class="callout-num">14</span> Speaker Connector (340CSE only)</li>
+<li data-callout="15"><span class="callout-num">15</span> Keyboard TrackPoint II/III Connector</li>
+<li data-callout="16"><span class="callout-num">16</span> Battery Pack Terminal</li>
+<li data-callout="17"><span class="callout-num">17</span> POP Terminal</li>
+<li data-callout="18"><span class="callout-num">18</span> Standby Battery Connector</li>
+<li data-callout="19"><span class="callout-num">19</span> IC DRAM Card Connector</li>
+<li data-callout="20"><span class="callout-num">20</span> Diskette Drive Interface</li>
+<li data-callout="21"><span class="callout-num">21</span> Backup Battery Connector</li>
 </ol>
-<p><strong>2 3 4 5 6 7 8 9 10 11</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p071-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p071-1.svg" width="344" height="167" alt="Drawing: System Board" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -1427,12 +1481,12 @@
 <h4 class="doc-section-title">Indicator Card <a class="anchor-link" href="#indicator-card" aria-label="Permalink to Indicator Card">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=71" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 61</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p071-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p071-2.svg" width="192" height="65" alt="Drawing: Indicator Card, callouts 1 to 3" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure figure-wide" data-diagram-title="Indicator Card" data-diagram-w="128.32" data-diagram-h="43.66"><a class="img-full" href="/static/images/parts/tpvol2/p071-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p071-2.svg" width="192" height="65" alt="Drawing: Indicator Card, callouts 1 to 3" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Resume/Suspend Switch</li>
-<li><span class="callout-num">2</span> Power Switch</li>
-<li><span class="callout-num">3</span> System board Interface</li>
+<li data-callout="1"><span class="callout-num">1</span> Resume/Suspend Switch</li>
+<li data-callout="2"><span class="callout-num">2</span> Power Switch</li>
+<li data-callout="3"><span class="callout-num">3</span> System board Interface</li>
 </ol>
 </div>
 </div>
@@ -1443,45 +1497,51 @@
 <h3 class="doc-section-title">Parts Listing <a class="anchor-link" href="#parts-listing" aria-label="Permalink to Parts Listing">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=72" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 340, page 62</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p072-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p072-1.svg" width="308" height="639" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="Parts Listing" data-diagram-w="205.41" data-diagram-h="426.09"><a class="img-full" href="/static/images/parts/tpvol2/p072-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p072-1.svg" width="308" height="639" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p><strong>System Unit Models 340 and 340CSE</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>1</td><td>LCD Assembly (340)</td><td><a class="fru" href="/fru?q=84G6678">84G6678</a></td></tr>
-<tr><td>1</td><td>LCD Assembly (340CSE)</td><td></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Assembly (340)</td><td><a class="fru" href="/fru?q=84G6678">84G6678</a></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Assembly (340CSE)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>9.4-inch</td><td><a class="fru" href="/fru?q=85G7601">85G7601</a></td></tr>
 <tr class="sub-item"><td></td><td>10.4-inch</td><td><a class="fru" href="/fru?q=85G7602">85G7602</a></td></tr>
-<tr><td>2</td><td>Top Cover (340)</td><td><a class="fru" href="/fru?q=84G6677">84G6677</a></td></tr>
-<tr><td>2</td><td>Top Cover (340CSE)</td><td><a class="fru" href="/fru?q=85G7600">85G7600</a></td></tr>
-<tr><td>3</td><td>Keyboard Assembly</td><td></td></tr>
+<tr data-callout="2"><td>2</td><td>Top Cover (340)</td><td><a class="fru" href="/fru?q=84G6677">84G6677</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Top Cover (340CSE)</td><td><a class="fru" href="/fru?q=85G7600">85G7600</a></td></tr>
+<tr data-callout="3"><td>3</td><td>Keyboard Assembly</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(See keyboard list)</td><td></td></tr>
-<tr><td>4</td><td>Modem/Fax Card (2400 bps.)</td><td><a class="fru" href="/fru?q=84G5917">84G5917</a></td></tr>
-<tr><td>5</td><td>Indicator Card</td><td><a class="fru" href="/fru?q=84G6662">84G6662</a></td></tr>
-<tr><td>6</td><td>System Board (340)</td><td><a class="fru" href="/fru?q=84G6661">84G6661</a></td></tr>
-<tr><td>6</td><td>System Board (25/50MHz)</td><td></td></tr>
+<tr data-callout="4"><td>4</td><td>Modem/Fax Card (2400 bps.)</td><td><a class="fru" href="/fru?q=84G5917">84G5917</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Indicator Card</td><td><a class="fru" href="/fru?q=84G6662">84G6662</a></td></tr>
+<tr data-callout="6"><td>6</td><td>System Board (340)</td><td><a class="fru" href="/fru?q=84G6661">84G6661</a></td></tr>
+<tr data-callout="6"><td>6</td><td>System Board (25/50MHz)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>With modem connector</td><td><a class="fru" href="/fru?q=85G7595">85G7595</a></td></tr>
 <tr class="sub-item"><td></td><td>Without modem connector</td><td><a class="fru" href="/fru?q=85G7596">85G7596</a></td></tr>
-<tr><td>6</td><td>System Board (33/66MHz)</td><td><a class="fru" href="/fru?q=85G7598">85G7598</a></td></tr>
+<tr data-callout="6"><td>6</td><td>System Board (33/66MHz)</td><td><a class="fru" href="/fru?q=85G7598">85G7598</a></td></tr>
 <tr class="sub-item"><td></td><td>Without modem connector</td><td></td></tr>
-<tr><td>7</td><td>125MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=84G6663">84G6663</a></td></tr>
+<tr data-callout="7"><td>7</td><td>125MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=84G6663">84G6663</a></td></tr>
 <tr><td></td><td>200MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=85G7606">85G7606</a></td></tr>
 <tr><td></td><td>360MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=85G7608">85G7608</a></td></tr>
-<tr><td>8</td><td>Rear Connector Cover</td><td><a class="fru" href="/fru?q=84G6676">84G6676</a></td></tr>
-<tr><td>9</td><td>Base Cover Assembly (340)</td><td><a class="fru" href="/fru?q=84G6656">84G6656</a></td></tr>
+<tr data-callout="8"><td>8</td><td>Rear Connector Cover</td><td><a class="fru" href="/fru?q=84G6676">84G6676</a></td></tr>
+<tr data-callout="9"><td>9</td><td>Base Cover Assembly (340)</td><td><a class="fru" href="/fru?q=84G6656">84G6656</a></td></tr>
 <tr class="sub-item"><td></td><td>For U.S.</td><td><a class="fru" href="/fru?q=84G6890">84G6890</a></td></tr>
 <tr class="sub-item"><td></td><td>For Japan</td><td><a class="fru" href="/fru?q=84G6659">84G6659</a></td></tr>
 <tr><td></td><td>Base Cover Assembly (340CSE)</td><td><a class="fru" href="/fru?q=85G7612">85G7612</a></td></tr>
 <tr class="sub-item"><td></td><td>For U.S., Japan</td><td><a class="fru" href="/fru?q=85G7611">85G7611</a></td></tr>
 <tr class="note-row"><td colspan="3"><strong>Note:</strong> Base cover assembly includes coil spring, insulator, foot, power switch, knob, holder, latch buttons</td></tr>
-<tr><td>10</td><td>Shield Case</td><td><a class="fru" href="/fru?q=84G6660">84G6660</a></td></tr>
-<tr><td>11</td><td>Battery Pack (Nickel Cadmium)</td><td><a class="fru" href="/fru?q=84G6672">84G6672</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Shield Case</td><td><a class="fru" href="/fru?q=84G6660">84G6660</a></td></tr>
+<tr data-callout="11"><td>11</td><td>Battery Pack (Nickel Cadmium)</td><td><a class="fru" href="/fru?q=84G6672">84G6672</a></td></tr>
 <tr class="sub-item"><td></td><td>For U.S.</td><td><a class="fru" href="/fru?q=84G6671">84G6671</a></td></tr>
 <tr class="sub-item"><td></td><td>For Japan</td><td><a class="fru" href="/fru?q=84G6674">84G6674</a></td></tr>
-<tr><td>11</td><td>Battery Pack (Nickel Metal Hydride)</td><td><a class="fru" href="/fru?q=85G7604">85G7604</a></td></tr>
-<tr><td>12</td><td>Accessory Cover</td><td><a class="fru" href="/fru?q=84G6675">84G6675</a></td></tr>
-<tr><td>13</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=84G6668">84G6668</a></td></tr>
+<tr data-callout="11"><td>11</td><td>Battery Pack (Nickel Metal Hydride)</td><td><a class="fru" href="/fru?q=85G7604">85G7604</a></td></tr>
+<tr data-callout="12"><td>12</td><td>Accessory Cover</td><td><a class="fru" href="/fru?q=84G6675">84G6675</a></td></tr>
+<tr data-callout="13"><td>13</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=84G6668">84G6668</a></td></tr>
 <tr class="sub-item"><td></td><td>For U.S.</td><td><a class="fru" href="/fru?q=84G6667">84G6667</a></td></tr>
 <tr class="sub-item"><td></td><td>For Japan</td><td><a class="fru" href="/fru?q=84G6670">84G6670</a></td></tr>
-<tr><td>14</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=84G6666">84G6666</a></td></tr>
+<tr data-callout="14"><td>14</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=84G6666">84G6666</a></td></tr>
 <tr><td></td><td>Screw Kit (Includes the following)</td><td><a class="fru" href="/fru?q=84G6764">84G6764</a></td></tr>
 <tr class="sub-item"><td></td><td>10-2.5 x 4 mm; 10-2.5 x 6 mm</td><td></td></tr>
 <tr class="sub-item"><td></td><td>10-2.5 x 8 mm, Flat head;</td><td></td></tr>
@@ -1489,11 +1549,11 @@
 <tr class="sub-item"><td></td><td>10-hex stud I/O; 10-hex stud bus</td><td></td></tr>
 <tr class="sub-item"><td></td><td>2-washers for hex stud bus</td><td></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>DASD</strong></th></tr>
-<tr><td>15</td><td>Diskette Drive (2-mode)</td><td><a class="fru" href="/fru?q=84G6664">84G6664</a></td></tr>
+<tr data-callout="15"><td>15</td><td>Diskette Drive (2-mode)</td><td><a class="fru" href="/fru?q=84G6664">84G6664</a></td></tr>
 <tr><td></td><td>Diskette Drive (3-mode)</td><td><a class="fru" href="/fru?q=84G6665">84G6665</a></td></tr>
-<tr><td>16</td><td>Speaker (360CSE)</td><td><a class="fru" href="/fru?q=85G7643">85G7643</a></td></tr>
-<tr><td>17</td><td>TrackPoint II Cap</td><td><a class="fru" href="/fru?q=66G6444">66G6444</a></td></tr>
-<tr><td>17</td><td>TrackPoint III Cap</td><td><a class="fru" href="/fru?q=84G6536">84G6536</a></td></tr>
+<tr data-callout="16"><td>16</td><td>Speaker (360CSE)</td><td><a class="fru" href="/fru?q=85G7643">85G7643</a></td></tr>
+<tr data-callout="17"><td>17</td><td>TrackPoint II Cap</td><td><a class="fru" href="/fru?q=66G6444">66G6444</a></td></tr>
+<tr data-callout="17"><td>17</td><td>TrackPoint III Cap</td><td><a class="fru" href="/fru?q=84G6536">84G6536</a></td></tr>
 <tr><td></td><td>Shield Plate (340)</td><td><a class="fru" href="/fru?q=84G6774">84G6774</a></td></tr>
 <tr><td></td><td>AC Adapter</td><td><a class="fru" href="/fru?q=84G6679">84G6679</a></td></tr>
 <tr class="sub-item"><td></td><td>For Japan</td><td><a class="fru" href="/fru?q=84G6738">84G6738</a></td></tr>
@@ -1524,6 +1584,8 @@
 <tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6869">84G6869</a></td></tr>
 <tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G6868">84G6868</a></td></tr>
 </tbody></table></div>
+</div>
+</div>
 <h4 class="doc-minor" id="option-parts-list"><strong>Option Parts List</strong></h4>
 <div class="callout callout-note">
 <p><strong>Notes:</strong></p>
@@ -1532,6 +1594,13 @@
 <li>The warranty for the system unit does not apply to all options.</li>
 </ol>
 </div>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="Parts Listing" data-diagram-w="192.73" data-diagram-h="239.05"><a class="img-full" href="/static/images/parts/tpvol2/p076-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p076-1.svg" width="289" height="359" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
 <tr><td></td><td>Basic IC DRAM CARD (no parity) 8MB</td><td><a class="fru" href="/fru?q=84G5725">84G5725</a></td></tr>
 <tr><td></td><td>Basic IC DRAM CARD (no parity) 4MB</td><td><a class="fru" href="/fru?q=84G5724">84G5724</a></td></tr>
@@ -1565,25 +1634,26 @@
 <tr><td></td><td>Audio Wrap Cable</td><td><a class="fru" href="/fru?q=66G5180">66G5180</a></td></tr>
 <tr><td></td><td>Screwdriver Kit</td><td><a class="fru" href="/fru?q=95F3598">95F3598</a></td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p076-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p076-1.svg" width="289" height="359" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 <div class="callout callout-caution">
 <p><strong>Warning:</strong> Use only the power cord certified for your country.</p>
 </div>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th><th scope="col">FRU no.</th></tr></thead><tbody>
 <tr class="group-row"><th colspan="4" scope="colgroup"><strong>30/40W 35W</strong></th></tr>
-<tr><td>1</td><td>Colombia, U.S., Venezuela</td><td><a class="fru" href="/fru?q=13F9959">13F9959</a></td><td><a class="fru" href="/fru?q=25H2207">25H2207</a></td></tr>
+<tr data-callout="1"><td>1</td><td>Colombia, U.S., Venezuela</td><td><a class="fru" href="/fru?q=13F9959">13F9959</a></td><td><a class="fru" href="/fru?q=25H2207">25H2207</a></td></tr>
 <tr><td></td><td>Japan, 2-pin</td><td><a class="fru" href="/fru?q=6454377">6454377</a></td><td><a class="fru" href="/fru?q=85G6665">85G6665</a></td></tr>
 <tr><td></td><td>Japan, 3-pin</td><td><a class="fru" href="/fru?q=65F0031">65F0031</a></td><td></td></tr>
-<tr><td>2</td><td>Hong Kong, Singapore, U.K.</td><td><a class="fru" href="/fru?q=14F0033">14F0033</a></td><td><a class="fru" href="/fru?q=25H2215">25H2215</a></td></tr>
-<tr><td>3</td><td>France, Germany, Spain</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td><td><a class="fru" href="/fru?q=25H2209">25H2209</a></td></tr>
-<tr><td>4</td><td>Italy</td><td><a class="fru" href="/fru?q=14F0069">14F0069</a></td><td><a class="fru" href="/fru?q=25H2223">25H2223</a></td></tr>
-<tr><td>5</td><td>Australia, New Zealand</td><td><a class="fru" href="/fru?q=13F9940">13F9940</a></td><td><a class="fru" href="/fru?q=25H2205">25H2205</a></td></tr>
-<tr><td>6</td><td>Denmark</td><td><a class="fru" href="/fru?q=13F9997">13F9997</a></td><td><a class="fru" href="/fru?q=25H2211">25H2211</a></td></tr>
-<tr><td>7</td><td>Israel</td><td><a class="fru" href="/fru?q=14F0087">14F0087</a></td><td><a class="fru" href="/fru?q=25H2225">25H2225</a></td></tr>
-<tr><td>8</td><td>Bangladesh, Pakistan,</td><td><a class="fru" href="/fru?q=14F0015">14F0015</a></td><td><a class="fru" href="/fru?q=25H2213">25H2213</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Hong Kong, Singapore, U.K.</td><td><a class="fru" href="/fru?q=14F0033">14F0033</a></td><td><a class="fru" href="/fru?q=25H2215">25H2215</a></td></tr>
+<tr data-callout="3"><td>3</td><td>France, Germany, Spain</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td><td><a class="fru" href="/fru?q=25H2209">25H2209</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Italy</td><td><a class="fru" href="/fru?q=14F0069">14F0069</a></td><td><a class="fru" href="/fru?q=25H2223">25H2223</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Australia, New Zealand</td><td><a class="fru" href="/fru?q=13F9940">13F9940</a></td><td><a class="fru" href="/fru?q=25H2205">25H2205</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Denmark</td><td><a class="fru" href="/fru?q=13F9997">13F9997</a></td><td><a class="fru" href="/fru?q=25H2211">25H2211</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Israel</td><td><a class="fru" href="/fru?q=14F0087">14F0087</a></td><td><a class="fru" href="/fru?q=25H2225">25H2225</a></td></tr>
+<tr data-callout="8"><td>8</td><td>Bangladesh, Pakistan,</td><td><a class="fru" href="/fru?q=14F0015">14F0015</a></td><td><a class="fru" href="/fru?q=25H2213">25H2213</a></td></tr>
 <tr><td></td><td>Sri Lanka, South Africa</td><td></td><td></td></tr>
-<tr><td>9</td><td>Switzerland</td><td><a class="fru" href="/fru?q=14F0051">14F0051</a></td><td><a class="fru" href="/fru?q=25H2221">25H2221</a></td></tr>
-<tr><td>10</td><td>Thailand</td><td><a class="fru" href="/fru?q=1838574">1838574</a></td><td><a class="fru" href="/fru?q=25H2219">25H2219</a></td></tr>
+<tr data-callout="9"><td>9</td><td>Switzerland</td><td><a class="fru" href="/fru?q=14F0051">14F0051</a></td><td><a class="fru" href="/fru?q=25H2221">25H2221</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Thailand</td><td><a class="fru" href="/fru?q=1838574">1838574</a></td><td><a class="fru" href="/fru?q=25H2219">25H2219</a></td></tr>
 <tr class="note-row"><td colspan="4"><strong>Note:</strong> The 30/40W cord is 6 feet long; the 35W cord is 6 inches.</td></tr>
 </tbody></table></div>
 </div>

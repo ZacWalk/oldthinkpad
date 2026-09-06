@@ -7,7 +7,7 @@
   <meta property="og:title" content="IBM PS/2 Note N51 SX / SLC and N33 SX (MT 8533 / 8551) Service Reference – OldThinkPad">
   <meta property="og:description" content="Service reference for the IBM PS/2 Note N51 SX / SLC and N33 SX (MT 8533 / 8551): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.">
 {% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='4') }}">
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='13') }}">
 {% raw %}<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "IBM PS/2 Note N51 SX / SLC and N33 SX (MT 8533 / 8551) Service Reference", "description": "Service reference for the IBM PS/2 Note N51 SX / SLC and N33 SX (MT 8533 / 8551): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.", "url": "https://oldthinkpad.com/parts/8551", "mainEntityOfPage": "https://oldthinkpad.com/parts/8551", "inLanguage": "en", "about": {"@type": "Thing", "name": "IBM PS/2 Note N51 SX / SLC and N33 SX", "alternateName": "IBM machine type 8533 / 8551"}, "author": {"@type": "Person", "@id": "https://zacwalk.com/#zac", "name": "Zac Walker", "url": "https://zacwalk.com/"}, "isPartOf": {"@type": "WebSite", "@id": "https://oldthinkpad.com/#website", "name": "OldThinkPad", "url": "https://oldthinkpad.com/"}, "image": "https://oldthinkpad.com/static/images/models/8551-720.webp", "isBasedOn": [{"@type": "DigitalDocument", "name": "Hardware Maintenance Manual Volume 1: Laptop, Notebook, Portable and ThinkPad Computers", "url": "https://oldthinkpad.com/static/pdf/tpvol1.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "All machines", "item": "https://oldthinkpad.com/"}, {"@type": "ListItem", "position": 2, "name": "IBM PS/2 Note N51 SX / SLC and N33 SX"}]}]}</script>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}
@@ -72,16 +72,243 @@
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=86" target="_blank" rel="noopener">Source: HMM Volume 1: Model N51, page 74</a></p>
 <div class="page-body">
 <p>The diagnostic tests are intended to test only IBM products. Non-IBM products, prototype cards, or modified options can give false errors and invalid computer responses.</p>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 458.12" width="220.7" height="458.12" role="img" aria-label="Flowchart: General Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 3.3l22.2 0M4.1 3.5l0 14.8M25.8 3.5l0 14.8M3.9 18l22.2 0M6.5 51.4l0 7.7M28.7 51.4l0 7.7M26.1 58.8l22.2 0M6.5 59.1l0 14.7M26.3 59.1l0 14.7M48.1 59.1l0 14.7M26.1 73.5l22.2 0M6.5 73.8l0 10M6.5 83.8l0 7.7M3.9 91.3l22.2 0M4.1 91.5l0 14.8M25.8 91.5l0 14.8M3.9 106l22.2 0M6.5 129.3l0 7.7M28.7 129.3l0 7.7M26.1 136.8l22.2 0M6.5 137l0 14.8M26.3 137l0 14.8M48.1 137l0 14.8M26.1 151.5l22.2 0M6.5 151.8l0 10M6.5 161.8l0 7.7M3.9 169.3l22.2 0M4.1 169.5l0 14.8M25.8 169.5l0 14.8M3.9 184l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 199.3l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 207.6l22.2 0M4.1 207.9l0 14.7M25.8 207.9l0 14.7M3.9 222.4l22.2 0M6.5 378.1l0 7.7M28.7 378.1l0 7.7M26.1 385.6l22.2 0M6.5 385.8l0 14.8M26.3 385.8l0 14.8M48.1 385.8l0 14.8M26.1 400.3l22.2 0M6.5 400.6l0 53.1"/><text x="8.3" y="13.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">001</text><text x="3.85" y="28.29" font-size="8" font-weight="bold" textLength="188.88" lengthAdjust="spacingAndGlyphs">DOES THE PROBLEM APPEAR TO BE A POWER</text><text x="3.85" y="38.32" font-size="8" font-weight="bold" textLength="74.22" lengthAdjust="spacingAndGlyphs">SUPPLY FAILURE?</text><text x="3.85" y="48.36" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="69.1" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">002</text><text x="26.08" y="83.83" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 006.</text><text x="8.3" y="101.57" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">003</text><text x="3.85" y="116.3" font-size="8" font-weight="bold" textLength="210.65" lengthAdjust="spacingAndGlyphs">DO ALL SYSTEM-STATUS INDICATORS REMAIN OFF?</text><text x="3.85" y="126.34" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="147.08" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">004</text><text x="26.08" y="161.81" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 006.</text><text x="8.3" y="179.55" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">005</text><text x="3.85" y="194.28" font-size="8" textLength="167.6" lengthAdjust="spacingAndGlyphs">Go to “Power Systems Checkout” on page 78.</text><text x="8.3" y="217.93" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">006</text><text x="3.85" y="232.66" font-size="8" textLength="182.27" lengthAdjust="spacingAndGlyphs">– Power-off the computer and all external devices.</text><text x="3.85" y="242.69" font-size="8" textLength="132.47" lengthAdjust="spacingAndGlyphs">– Check all cables and power cords.</text><text x="3.85" y="252.72" font-size="8" textLength="141.36" lengthAdjust="spacingAndGlyphs">– Make sure no diskette is in the drive.</text><text x="3.85" y="262.75" font-size="8" textLength="116.47" lengthAdjust="spacingAndGlyphs">– Power-on all external devices.</text><text x="3.85" y="272.79" font-size="8" textLength="191.61" lengthAdjust="spacingAndGlyphs">– Power-on the computer and check for the following</text><text x="12.3" y="282.82" font-size="8" textLength="39.13" lengthAdjust="spacingAndGlyphs">responses:</text><text x="16.75" y="295.86" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="30.3" y="295.86" font-size="8" textLength="180.05" lengthAdjust="spacingAndGlyphs">All system-status indicators appear once for about</text><text x="30.3" y="305.89" font-size="8" textLength="35.13" lengthAdjust="spacingAndGlyphs">1 second.</text><text x="30.3" y="318.93" font-size="8" font-weight="bold" textLength="26.66" lengthAdjust="spacingAndGlyphs">Note:</text><text x="57.4" y="318.93" font-size="8" textLength="148.93" lengthAdjust="spacingAndGlyphs">Some indicators remain on and others go</text><text x="57.4" y="328.96" font-size="8" textLength="65.36" lengthAdjust="spacingAndGlyphs">off after 1 second.</text><text x="16.75" y="342" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="30.3" y="342" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Memory test (the number increases.)</text><text x="16.75" y="352.03" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="30.3" y="352.03" font-size="8" textLength="87.14" lengthAdjust="spacingAndGlyphs">One or two short beeps.</text><text x="3.85" y="365.07" font-size="8" font-weight="bold" textLength="209.79" lengthAdjust="spacingAndGlyphs">DID YOU RECEIVE THE RESPONSES LISTED ABOVE?</text><text x="3.85" y="375.11" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="395.86" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="30.53" y="413.6" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="44.08" y="413.6" font-size="8" textLength="171.13" lengthAdjust="spacingAndGlyphs">If the memory count is incorrect, go to “Memory</text><text x="44.08" y="423.63" font-size="8" textLength="83.59" lengthAdjust="spacingAndGlyphs">Checkout” on page 77.</text><text x="30.53" y="433.66" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="44.08" y="433.66" font-size="8" textLength="159.59" lengthAdjust="spacingAndGlyphs">Go to “Symptom-to-FRU Index” on page 87.</text><text x="44.08" y="443.69" font-size="8" textLength="149.82" lengthAdjust="spacingAndGlyphs">If that does not correct the problem, go to</text><text x="44.08" y="453.73" font-size="8" textLength="135.15" lengthAdjust="spacingAndGlyphs">“Undetermined Problem” on page 94.</text></g></svg></div>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 217.47 536.91" width="217.47" height="536.91" role="img" aria-label="Flowchart: General Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6 2.3l0 7.7M3.3 9.8l22.2 0M3.6 10l0 14.7M25.3 10l0 14.7M3.3 24.5l22.2 0M6 322.7l0 7.7M28.2 322.7l0 7.7M25.5 330.1l22.3 0M6 330.4l0 14.7M25.8 330.4l0 14.7M47.5 330.4l0 14.7M25.5 344.9l22.3 0M6 345.1l0 10.1M6 355.2l0 7.7M3.3 362.6l22.2 0M3.6 362.9l0 14.7M25.3 362.9l0 14.7M3.3 377.4l22.2 0M6 466.9l0 7.7M28.2 466.9l0 7.7M25.5 474.3l22.3 0M6 474.6l0 14.7M25.8 474.6l0 14.7M47.5 474.6l0 14.7M25.5 489.1l22.3 0M6 489.3l0 43.2"/><text x="7.75" y="20.04" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">008</text><text x="3.3" y="34.77" font-size="8" textLength="31.12" lengthAdjust="spacingAndGlyphs">– Press</text><text x="34.86" y="34.77" font-size="8" font-weight="bold" textLength="13.78" lengthAdjust="spacingAndGlyphs">Ctrl</text><text x="48.64" y="34.77" font-size="8">+</text><text x="53.03" y="34.77" font-size="8" font-weight="bold" textLength="10.66" lengthAdjust="spacingAndGlyphs">Alt</text><text x="63.69" y="34.77" font-size="8">+</text><text x="68.08" y="34.77" font-size="8" font-weight="bold" textLength="12.45" lengthAdjust="spacingAndGlyphs">Del</text><text x="80.53" y="34.77" font-size="8" textLength="116.46" lengthAdjust="spacingAndGlyphs">. When the cursor moves to the</text><text x="11.75" y="44.81" font-size="8" textLength="65.35" lengthAdjust="spacingAndGlyphs">upper right, press</text><text x="77.55" y="44.81" font-size="8" font-weight="bold" textLength="13.78" lengthAdjust="spacingAndGlyphs">Ctrl</text><text x="91.32" y="44.81" font-size="8">+</text><text x="95.72" y="44.81" font-size="8" font-weight="bold" textLength="10.66" lengthAdjust="spacingAndGlyphs">Alt</text><text x="106.38" y="44.81" font-size="8">+</text><text x="110.77" y="44.81" font-size="8" font-weight="bold" textLength="11.56" lengthAdjust="spacingAndGlyphs">Ins</text><text x="125.8" y="44.81" font-size="8" textLength="65.88" lengthAdjust="spacingAndGlyphs">to start the system</text><text x="11.75" y="54.84" font-size="8" textLength="202.72" lengthAdjust="spacingAndGlyphs">program. If the IBM logo screen does not appear, insert</text><text x="11.75" y="64.87" font-size="8" textLength="190.28" lengthAdjust="spacingAndGlyphs">the backup Reference Diskette into the diskette drive</text><text x="11.75" y="74.9" font-size="8" textLength="73.81" lengthAdjust="spacingAndGlyphs">and repeat this step.</text><text x="16.2" y="87.94" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="29.75" y="87.94" font-size="8" textLength="152.93" lengthAdjust="spacingAndGlyphs">If you are not at the Main Menu, follow the</text><text x="29.75" y="97.97" font-size="8" textLength="177.83" lengthAdjust="spacingAndGlyphs">instructions on the screen to advance to the Main</text><text x="29.75" y="108.01" font-size="8" textLength="22.23" lengthAdjust="spacingAndGlyphs">Menu.</text><text x="29.75" y="121.05" font-size="8" textLength="168.5" lengthAdjust="spacingAndGlyphs">If you cannot advance to the Main Menu, go to</text><text x="29.75" y="131.08" font-size="8" textLength="136.92" lengthAdjust="spacingAndGlyphs">“Symptom-to-FRU Index” on page 87.</text><text x="40.41" y="141.11" font-size="8" textLength="17.77" lengthAdjust="spacingAndGlyphs">- or -</text><text x="29.75" y="151.14" font-size="8" textLength="149.82" lengthAdjust="spacingAndGlyphs">If that does not correct the problem, go to</text><text x="29.75" y="161.17" font-size="8" textLength="135.15" lengthAdjust="spacingAndGlyphs">“Undetermined Problem” on page 94.</text><text x="29.75" y="174.21" font-size="8" font-weight="bold" textLength="24.89" lengthAdjust="spacingAndGlyphs">Notes:</text><text x="34.2" y="187.25" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">a.</text><text x="47.75" y="187.25" font-size="8" textLength="160.04" lengthAdjust="spacingAndGlyphs">If the computer has an incorrect keyboard or</text><text x="47.75" y="197.29" font-size="8" textLength="150.26" lengthAdjust="spacingAndGlyphs">numeric keypad response, go to “External</text><text x="47.75" y="207.32" font-size="8" textLength="164.94" lengthAdjust="spacingAndGlyphs">Keyboard/Auxiliary Input Device Checkout” on</text><text x="47.75" y="217.35" font-size="8" textLength="37.36" lengthAdjust="spacingAndGlyphs">page 465.</text><text x="34.2" y="230.39" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">b.</text><text x="47.75" y="230.39" font-size="8" textLength="155.15" lengthAdjust="spacingAndGlyphs">If the printer has incorrect responses, go to</text><text x="47.75" y="240.42" font-size="8" textLength="116.93" lengthAdjust="spacingAndGlyphs">“Printer Checkout” on page 468.</text><text x="34.64" y="253.46" font-size="8" textLength="6.22" lengthAdjust="spacingAndGlyphs">c.</text><text x="47.75" y="253.46" font-size="8" textLength="158.7" lengthAdjust="spacingAndGlyphs">If the external display has problems such as</text><text x="47.75" y="263.49" font-size="8" textLength="163.6" lengthAdjust="spacingAndGlyphs">jittering, rolling, shifting, or being out-of-focus,</text><text x="47.75" y="273.53" font-size="8" textLength="130.69" lengthAdjust="spacingAndGlyphs">go to “External Display Self-Test” on</text><text x="47.75" y="283.56" font-size="8" textLength="37.36" lengthAdjust="spacingAndGlyphs">page 464.</text><text x="16.2" y="296.6" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="29.75" y="296.6" font-size="8" textLength="22.67" lengthAdjust="spacingAndGlyphs">Press</text><text x="52.86" y="296.6" font-size="8" font-weight="bold" textLength="13.78" lengthAdjust="spacingAndGlyphs">Ctrl</text><text x="66.64" y="296.6" font-size="8">+</text><text x="71.03" y="296.6" font-size="8" font-weight="bold">A</text><text x="80.56" y="296.6" font-size="8" textLength="105.16" lengthAdjust="spacingAndGlyphs">and run the system checkout.</text><text x="3.3" y="309.64" font-size="8" font-weight="bold" textLength="192.44" lengthAdjust="spacingAndGlyphs">IS THE LIST OF INSTALLED DEVICES CORRECT?</text><text x="3.3" y="319.67" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="340.43" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">009</text><text x="25.53" y="355.16" font-size="8" textLength="172.05" lengthAdjust="spacingAndGlyphs">Go to “Checking Installed Devices” on page 95.</text><text x="7.75" y="372.9" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">010</text><text x="3.3" y="387.63" font-size="8" textLength="97.37" lengthAdjust="spacingAndGlyphs">– Run the diagnostic tests.</text><text x="3.3" y="397.67" font-size="8" font-weight="bold" textLength="145.32" lengthAdjust="spacingAndGlyphs">DID THE TEST IDENTIFY A FAILURE?</text><text x="3.3" y="410.71" font-size="8" font-weight="bold" textLength="26.66" lengthAdjust="spacingAndGlyphs">Note:</text><text x="30.4" y="410.71" font-size="8" textLength="177.85" lengthAdjust="spacingAndGlyphs">If the test stops and you cannot continue, replace</text><text x="30.4" y="420.74" font-size="8" textLength="78.7" lengthAdjust="spacingAndGlyphs">the last device tested.</text><text x="41.07" y="430.77" font-size="8" textLength="17.77" lengthAdjust="spacingAndGlyphs">- or -</text><text x="30.4" y="440.8" font-size="8" textLength="138.7" lengthAdjust="spacingAndGlyphs">If any POST error code appears, go to</text><text x="30.4" y="450.83" font-size="8" textLength="136.92" lengthAdjust="spacingAndGlyphs">“Symptom-to-FRU Index” on page 87.</text><text x="3.3" y="463.87" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="484.62" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">011</text><text x="25.53" y="499.35" font-size="8" textLength="144.04" lengthAdjust="spacingAndGlyphs">You might have an intermittent problem:</text><text x="30.43" y="512.39" font-size="8">•</text><text x="43.53" y="512.39" font-size="8" textLength="156.5" lengthAdjust="spacingAndGlyphs">Check for damaged cables and connectors.</text><text x="30.43" y="522.42" font-size="8">•</text><text x="43.53" y="522.42" font-size="8" textLength="149.38" lengthAdjust="spacingAndGlyphs">Reseat all adapters, drives, and modules.</text><text x="25.53" y="532.46" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="48.65" y="532.46" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">011</text><text x="64.26" y="532.46" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 156.74" width="220.7" height="156.74" role="img" aria-label="Flowchart: General Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 24.3l0 92.1M6.5 116.4l0 7.7M3.9 123.8l22.2 0M4.1 124.1l0 14.7M25.8 124.1l0 14.7M3.9 138.6l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 153.9l213 0"/><text x="8.09" y="9.53" font-size="7" textLength="46.69" lengthAdjust="spacingAndGlyphs">(CONTINUED)</text><text x="26.08" y="33.1" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">011</text><text x="42.98" y="33.1" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="30.98" y="43.13" font-size="8">•</text><text x="44.08" y="43.13" font-size="8" textLength="155.14" lengthAdjust="spacingAndGlyphs">Start an error log and run the tests multiple</text><text x="44.08" y="53.17" font-size="8" textLength="21.34" lengthAdjust="spacingAndGlyphs">times.</text><text x="30.98" y="63.2" font-size="8">•</text><text x="44.08" y="63.2" font-size="8" textLength="166.26" lengthAdjust="spacingAndGlyphs">Check the power supply in use when the error</text><text x="44.08" y="73.23" font-size="8" textLength="168.47" lengthAdjust="spacingAndGlyphs">is reported (see “Power Systems Checkout” on</text><text x="44.08" y="83.26" font-size="8" textLength="35.58" lengthAdjust="spacingAndGlyphs">page 78).</text><text x="30.98" y="93.29" font-size="8">•</text><text x="44.08" y="93.29" font-size="8" textLength="172.03" lengthAdjust="spacingAndGlyphs">Check “Symptom-to-FRU Index” on page 87. If</text><text x="44.08" y="103.33" font-size="8" textLength="125.37" lengthAdjust="spacingAndGlyphs">this does not fix the problem, go to</text><text x="44.08" y="113.36" font-size="8" textLength="135.15" lengthAdjust="spacingAndGlyphs">“Undetermined Problem” on page 94.</text><text x="8.3" y="134.11" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">012</text><text x="3.85" y="148.84" font-size="8" textLength="159.59" lengthAdjust="spacingAndGlyphs">Go to “Symptom-to-FRU Index” on page 87.</text></g></svg></div>
+<div class="diag-flow" id="flow-general-checkout" data-diag-flow data-start="001" data-title="General Checkout">
+<div class="diag-toolbar" hidden>
+<div class="diag-modes" role="tablist" aria-label="Diagnostic view">
+<button type="button" role="tab" aria-selected="true" data-diag-mode="guided">Guided troubleshooter</button>
+<button type="button" role="tab" aria-selected="false" data-diag-mode="all">All 12 steps</button>
+<button type="button" role="tab" aria-selected="false" data-diag-mode="diagram">Original diagram</button>
+</div>
+</div>
+<div class="diag-wizard" hidden aria-live="polite"></div>
+<ol class="diag-steps">
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-001" data-step="001" data-depth="0" data-yes="003" data-no="002">
+<div class="diag-step-head"><span class="diag-step-num">Step 001</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">DOES THE PROBLEM APPEAR TO BE A POWER SUPPLY FAILURE?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-003" data-choose="yes" data-target="003">Yes <span class="diag-branch-target">Step 003</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-002" data-choose="no" data-target="002">No <span class="diag-branch-target">Step 002</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-general-checkout-step-002" data-step="002" data-depth="1" data-goto="006" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 002</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-general-checkout-step-006" data-goto-step="006">Step 006</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-003" data-step="003" data-depth="0" data-yes="005" data-no="004">
+<div class="diag-step-head"><span class="diag-step-num">Step 003</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">DO ALL SYSTEM-STATUS INDICATORS REMAIN OFF?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-005" data-choose="yes" data-target="005">Yes <span class="diag-branch-target">Step 005</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-004" data-choose="no" data-target="004">No <span class="diag-branch-target">Step 004</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-general-checkout-step-004" data-step="004" data-depth="1" data-goto="006" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 004</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-general-checkout-step-006" data-goto-step="006">Step 006</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-general-checkout-step-005" data-step="005" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 005</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Go to <a href="#power-systems-checkout">“Power Systems Checkout” on page 78</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-006" data-step="006" data-depth="0" data-yes="008" data-no="007">
+<div class="diag-step-head"><span class="diag-step-num">Step 006</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Power-off the computer and all external devices.</li>
+<li>Check all cables and power cords.</li>
+<li>Make sure no diskette is in the drive.</li>
+<li>Power-on all external devices.</li>
+<li>Power-on the computer and check for the following responses:</li>
+</ul>
+<ol>
+<li>ll system-status indicators appear once for about 1 second.</li>
+</ol>
+<div class="callout callout-note"><p><strong>Note:</strong> Some indicators remain on and others go off after 1 second.</p></div>
+<ol>
+<li>emory test (the number increases.)</li>
+<li>ne or two short beeps.</li>
+</ol>
+</div>
+<p class="diag-question">DID YOU RECEIVE THE RESPONSES LISTED ABOVE?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-008" data-choose="yes" data-target="008">Yes <span class="diag-branch-target">Step 008</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-007" data-choose="no" data-target="007">No <span class="diag-branch-target">Step 007</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-007" data-step="007" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 007</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<ol>
+<li>f the memory count is incorrect, go to <a href="#memory-checkout">“Memory Checkout” on page 77</a>.</li>
+<li>o to <a href="#symptom-to-fru-index">“Symptom-to-FRU Index” on page 87</a>. If that does not correct the problem, go to <a href="#undetermined-problem">“Undetermined Problem” on page 94</a>.</li>
+</ol>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-008" data-step="008" data-depth="0" data-yes="010" data-no="009">
+<div class="diag-step-head"><span class="diag-step-num">Step 008</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Press <strong>Ctrl</strong>+<strong>Alt</strong>+<strong>Del</strong>. When the cursor moves to the upper right, press <strong>Ctrl</strong>+<strong>Alt</strong>+<strong>Ins</strong> to start the system program. If the IBM logo screen does not appear, insert the backup Reference Diskette into the diskette drive and repeat this step.</li>
+</ul>
+<ol>
+<li>f you are not at the Main Menu, follow the instructions on the screen to advance to the Main Menu.</li>
+</ol>
+<p>If you cannot advance to the Main Menu, go to <a href="#symptom-to-fru-index">“Symptom-to-FRU Index” on page 87</a>.</p>
+<p class="diag-or">or</p>
+<p>If that does not correct the problem, go to <a href="#undetermined-problem">“Undetermined Problem” on page 94</a>.</p>
+<p><strong>Notes:</strong></p>
+<p>a. If the computer has an incorrect keyboard or</p>
+<p>numeric keypad response, go to <a href="/static/pdf/tpvol1.pdf#page=477" target="_blank" rel="noopener">“External Keyboard/Auxiliary Input Device Checkout” on page 465</a>.</p>
+<p>b. If the printer has incorrect responses, go to</p>
+<p><a href="/static/pdf/tpvol1.pdf#page=480" target="_blank" rel="noopener">“Printer Checkout” on page 468</a>.</p>
+<p>c. If the external display has problems such as</p>
+<p>jittering, rolling, shifting, or being out-of-focus, go to <a href="/static/pdf/tpvol1.pdf#page=476" target="_blank" rel="noopener">“External Display Self-Test” on page 464</a>.</p>
+<ol>
+<li>ress <strong>Ctrl</strong>+<strong>A</strong> and run the system checkout.</li>
+</ol>
+</div>
+<p class="diag-question">IS THE LIST OF INSTALLED DEVICES CORRECT?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-010" data-choose="yes" data-target="010">Yes <span class="diag-branch-target">Step 010</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-009" data-choose="no" data-target="009">No <span class="diag-branch-target">Step 009</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-009" data-step="009" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 009</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Go to <a href="#checking-installed-devices">“Checking Installed Devices” on page 95</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-010" data-step="010" data-depth="0" data-yes="012" data-no="011">
+<div class="diag-step-head"><span class="diag-step-num">Step 010</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Run the diagnostic tests. <strong>DID THE TEST IDENTIFY A FAILURE?</strong></li>
+</ul>
+<div class="callout callout-note"><p><strong>Note:</strong> If the test stops and you cannot continue, replace the last device tested.</p></div>
+<p class="diag-or">or</p>
+<p>If any POST error code appears, go to <a href="#symptom-to-fru-index">“Symptom-to-FRU Index” on page 87</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-011" data-step="011" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 011</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>You might have an intermittent problem:</p>
+<ul>
+<li>heck for damaged cables and connectors.</li>
+<li>eseat all adapters, drives, and modules.</li>
+<li>tart an error log and run the tests multiple times.</li>
+<li>heck the power supply in use when the error is reported (see <a href="#power-systems-checkout">“Power Systems Checkout” on page 78</a>).</li>
+<li>heck <a href="#symptom-to-fru-index">“Symptom-to-FRU Index” on page 87</a>. If this does not fix the problem, go to <a href="#undetermined-problem">“Undetermined Problem” on page 94</a>.</li>
+</ul>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-general-checkout-step-012" data-step="012" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 012</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Go to <a href="#symptom-to-fru-index">“Symptom-to-FRU Index” on page 87</a>.</p>
+</div>
+
+</li>
+</ol>
+<details class="diag-original">
+<summary>Original IBM flowchart diagram (3 pages)</summary>
+<div class="diag-original-body">
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 458.12" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: General Checkout (page 1)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 3.3l22.2 0M4.1 3.5l0 14.8M25.8 3.5l0 14.8M3.9 18l22.2 0M6.5 51.4l0 7.7M28.7 51.4l0 7.7M26.1 58.8l22.2 0M6.5 59.1l0 14.7M26.3 59.1l0 14.7M48.1 59.1l0 14.7M26.1 73.5l22.2 0M6.5 73.8l0 10M6.5 83.8l0 7.7M3.9 91.3l22.2 0M4.1 91.5l0 14.8M25.8 91.5l0 14.8M3.9 106l22.2 0M6.5 129.3l0 7.7M28.7 129.3l0 7.7M26.1 136.8l22.2 0M6.5 137l0 14.8M26.3 137l0 14.8M48.1 137l0 14.8M26.1 151.5l22.2 0M6.5 151.8l0 10M6.5 161.8l0 7.7M3.9 169.3l22.2 0M4.1 169.5l0 14.8M25.8 169.5l0 14.8M3.9 184l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 199.3l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 207.6l22.2 0M4.1 207.9l0 14.7M25.8 207.9l0 14.7M3.9 222.4l22.2 0M6.5 378.1l0 7.7M28.7 378.1l0 7.7M26.1 385.6l22.2 0M6.5 385.8l0 14.8M26.3 385.8l0 14.8M48.1 385.8l0 14.8M26.1 400.3l22.2 0M6.5 400.6l0 53.1"/><text x="8.3" y="13.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">001</text><text x="3.85" y="28.29" font-size="8" font-weight="bold" textLength="188.88" lengthAdjust="spacingAndGlyphs">DOES THE PROBLEM APPEAR TO BE A POWER</text><text x="3.85" y="38.32" font-size="8" font-weight="bold" textLength="74.22" lengthAdjust="spacingAndGlyphs">SUPPLY FAILURE?</text><text x="3.85" y="48.36" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="69.1" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">002</text><text x="26.08" y="83.83" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 006.</text><text x="8.3" y="101.57" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">003</text><text x="3.85" y="116.3" font-size="8" font-weight="bold" textLength="210.65" lengthAdjust="spacingAndGlyphs">DO ALL SYSTEM-STATUS INDICATORS REMAIN OFF?</text><text x="3.85" y="126.34" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="147.08" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">004</text><text x="26.08" y="161.81" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 006.</text><text x="8.3" y="179.55" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">005</text><text x="3.85" y="194.28" font-size="8" textLength="167.6" lengthAdjust="spacingAndGlyphs">Go to “Power Systems Checkout” on page 78.</text><text x="8.3" y="217.93" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">006</text><text x="3.85" y="232.66" font-size="8" textLength="182.27" lengthAdjust="spacingAndGlyphs">– Power-off the computer and all external devices.</text><text x="3.85" y="242.69" font-size="8" textLength="132.47" lengthAdjust="spacingAndGlyphs">– Check all cables and power cords.</text><text x="3.85" y="252.72" font-size="8" textLength="141.36" lengthAdjust="spacingAndGlyphs">– Make sure no diskette is in the drive.</text><text x="3.85" y="262.75" font-size="8" textLength="116.47" lengthAdjust="spacingAndGlyphs">– Power-on all external devices.</text><text x="3.85" y="272.79" font-size="8" textLength="191.61" lengthAdjust="spacingAndGlyphs">– Power-on the computer and check for the following</text><text x="12.3" y="282.82" font-size="8" textLength="39.13" lengthAdjust="spacingAndGlyphs">responses:</text><text x="16.75" y="295.86" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="30.3" y="295.86" font-size="8" textLength="180.05" lengthAdjust="spacingAndGlyphs">All system-status indicators appear once for about</text><text x="30.3" y="305.89" font-size="8" textLength="35.13" lengthAdjust="spacingAndGlyphs">1 second.</text><text x="30.3" y="318.93" font-size="8" font-weight="bold" textLength="26.66" lengthAdjust="spacingAndGlyphs">Note:</text><text x="57.4" y="318.93" font-size="8" textLength="148.93" lengthAdjust="spacingAndGlyphs">Some indicators remain on and others go</text><text x="57.4" y="328.96" font-size="8" textLength="65.36" lengthAdjust="spacingAndGlyphs">off after 1 second.</text><text x="16.75" y="342" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="30.3" y="342" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Memory test (the number increases.)</text><text x="16.75" y="352.03" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="30.3" y="352.03" font-size="8" textLength="87.14" lengthAdjust="spacingAndGlyphs">One or two short beeps.</text><text x="3.85" y="365.07" font-size="8" font-weight="bold" textLength="209.79" lengthAdjust="spacingAndGlyphs">DID YOU RECEIVE THE RESPONSES LISTED ABOVE?</text><text x="3.85" y="375.11" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="395.86" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="30.53" y="413.6" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="44.08" y="413.6" font-size="8" textLength="171.13" lengthAdjust="spacingAndGlyphs">If the memory count is incorrect, go to “Memory</text><text x="44.08" y="423.63" font-size="8" textLength="83.59" lengthAdjust="spacingAndGlyphs">Checkout” on page 77.</text><text x="30.53" y="433.66" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="44.08" y="433.66" font-size="8" textLength="159.59" lengthAdjust="spacingAndGlyphs">Go to “Symptom-to-FRU Index” on page 87.</text><text x="44.08" y="443.69" font-size="8" textLength="149.82" lengthAdjust="spacingAndGlyphs">If that does not correct the problem, go to</text><text x="44.08" y="453.73" font-size="8" textLength="135.15" lengthAdjust="spacingAndGlyphs">“Undetermined Problem” on page 94.</text></g></svg></div>
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 217.47 536.91" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: General Checkout (page 2)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6 2.3l0 7.7M3.3 9.8l22.2 0M3.6 10l0 14.7M25.3 10l0 14.7M3.3 24.5l22.2 0M6 322.7l0 7.7M28.2 322.7l0 7.7M25.5 330.1l22.3 0M6 330.4l0 14.7M25.8 330.4l0 14.7M47.5 330.4l0 14.7M25.5 344.9l22.3 0M6 345.1l0 10.1M6 355.2l0 7.7M3.3 362.6l22.2 0M3.6 362.9l0 14.7M25.3 362.9l0 14.7M3.3 377.4l22.2 0M6 466.9l0 7.7M28.2 466.9l0 7.7M25.5 474.3l22.3 0M6 474.6l0 14.7M25.8 474.6l0 14.7M47.5 474.6l0 14.7M25.5 489.1l22.3 0M6 489.3l0 43.2"/><text x="7.75" y="20.04" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">008</text><text x="3.3" y="34.77" font-size="8" textLength="31.12" lengthAdjust="spacingAndGlyphs">– Press</text><text x="34.86" y="34.77" font-size="8" font-weight="bold" textLength="13.78" lengthAdjust="spacingAndGlyphs">Ctrl</text><text x="48.64" y="34.77" font-size="8">+</text><text x="53.03" y="34.77" font-size="8" font-weight="bold" textLength="10.66" lengthAdjust="spacingAndGlyphs">Alt</text><text x="63.69" y="34.77" font-size="8">+</text><text x="68.08" y="34.77" font-size="8" font-weight="bold" textLength="12.45" lengthAdjust="spacingAndGlyphs">Del</text><text x="80.53" y="34.77" font-size="8" textLength="116.46" lengthAdjust="spacingAndGlyphs">. When the cursor moves to the</text><text x="11.75" y="44.81" font-size="8" textLength="65.35" lengthAdjust="spacingAndGlyphs">upper right, press</text><text x="77.55" y="44.81" font-size="8" font-weight="bold" textLength="13.78" lengthAdjust="spacingAndGlyphs">Ctrl</text><text x="91.32" y="44.81" font-size="8">+</text><text x="95.72" y="44.81" font-size="8" font-weight="bold" textLength="10.66" lengthAdjust="spacingAndGlyphs">Alt</text><text x="106.38" y="44.81" font-size="8">+</text><text x="110.77" y="44.81" font-size="8" font-weight="bold" textLength="11.56" lengthAdjust="spacingAndGlyphs">Ins</text><text x="125.8" y="44.81" font-size="8" textLength="65.88" lengthAdjust="spacingAndGlyphs">to start the system</text><text x="11.75" y="54.84" font-size="8" textLength="202.72" lengthAdjust="spacingAndGlyphs">program. If the IBM logo screen does not appear, insert</text><text x="11.75" y="64.87" font-size="8" textLength="190.28" lengthAdjust="spacingAndGlyphs">the backup Reference Diskette into the diskette drive</text><text x="11.75" y="74.9" font-size="8" textLength="73.81" lengthAdjust="spacingAndGlyphs">and repeat this step.</text><text x="16.2" y="87.94" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="29.75" y="87.94" font-size="8" textLength="152.93" lengthAdjust="spacingAndGlyphs">If you are not at the Main Menu, follow the</text><text x="29.75" y="97.97" font-size="8" textLength="177.83" lengthAdjust="spacingAndGlyphs">instructions on the screen to advance to the Main</text><text x="29.75" y="108.01" font-size="8" textLength="22.23" lengthAdjust="spacingAndGlyphs">Menu.</text><text x="29.75" y="121.05" font-size="8" textLength="168.5" lengthAdjust="spacingAndGlyphs">If you cannot advance to the Main Menu, go to</text><text x="29.75" y="131.08" font-size="8" textLength="136.92" lengthAdjust="spacingAndGlyphs">“Symptom-to-FRU Index” on page 87.</text><text x="40.41" y="141.11" font-size="8" textLength="17.77" lengthAdjust="spacingAndGlyphs">- or -</text><text x="29.75" y="151.14" font-size="8" textLength="149.82" lengthAdjust="spacingAndGlyphs">If that does not correct the problem, go to</text><text x="29.75" y="161.17" font-size="8" textLength="135.15" lengthAdjust="spacingAndGlyphs">“Undetermined Problem” on page 94.</text><text x="29.75" y="174.21" font-size="8" font-weight="bold" textLength="24.89" lengthAdjust="spacingAndGlyphs">Notes:</text><text x="34.2" y="187.25" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">a.</text><text x="47.75" y="187.25" font-size="8" textLength="160.04" lengthAdjust="spacingAndGlyphs">If the computer has an incorrect keyboard or</text><text x="47.75" y="197.29" font-size="8" textLength="150.26" lengthAdjust="spacingAndGlyphs">numeric keypad response, go to “External</text><text x="47.75" y="207.32" font-size="8" textLength="164.94" lengthAdjust="spacingAndGlyphs">Keyboard/Auxiliary Input Device Checkout” on</text><text x="47.75" y="217.35" font-size="8" textLength="37.36" lengthAdjust="spacingAndGlyphs">page 465.</text><text x="34.2" y="230.39" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">b.</text><text x="47.75" y="230.39" font-size="8" textLength="155.15" lengthAdjust="spacingAndGlyphs">If the printer has incorrect responses, go to</text><text x="47.75" y="240.42" font-size="8" textLength="116.93" lengthAdjust="spacingAndGlyphs">“Printer Checkout” on page 468.</text><text x="34.64" y="253.46" font-size="8" textLength="6.22" lengthAdjust="spacingAndGlyphs">c.</text><text x="47.75" y="253.46" font-size="8" textLength="158.7" lengthAdjust="spacingAndGlyphs">If the external display has problems such as</text><text x="47.75" y="263.49" font-size="8" textLength="163.6" lengthAdjust="spacingAndGlyphs">jittering, rolling, shifting, or being out-of-focus,</text><text x="47.75" y="273.53" font-size="8" textLength="130.69" lengthAdjust="spacingAndGlyphs">go to “External Display Self-Test” on</text><text x="47.75" y="283.56" font-size="8" textLength="37.36" lengthAdjust="spacingAndGlyphs">page 464.</text><text x="16.2" y="296.6" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="29.75" y="296.6" font-size="8" textLength="22.67" lengthAdjust="spacingAndGlyphs">Press</text><text x="52.86" y="296.6" font-size="8" font-weight="bold" textLength="13.78" lengthAdjust="spacingAndGlyphs">Ctrl</text><text x="66.64" y="296.6" font-size="8">+</text><text x="71.03" y="296.6" font-size="8" font-weight="bold">A</text><text x="80.56" y="296.6" font-size="8" textLength="105.16" lengthAdjust="spacingAndGlyphs">and run the system checkout.</text><text x="3.3" y="309.64" font-size="8" font-weight="bold" textLength="192.44" lengthAdjust="spacingAndGlyphs">IS THE LIST OF INSTALLED DEVICES CORRECT?</text><text x="3.3" y="319.67" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="340.43" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">009</text><text x="25.53" y="355.16" font-size="8" textLength="172.05" lengthAdjust="spacingAndGlyphs">Go to “Checking Installed Devices” on page 95.</text><text x="7.75" y="372.9" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">010</text><text x="3.3" y="387.63" font-size="8" textLength="97.37" lengthAdjust="spacingAndGlyphs">– Run the diagnostic tests.</text><text x="3.3" y="397.67" font-size="8" font-weight="bold" textLength="145.32" lengthAdjust="spacingAndGlyphs">DID THE TEST IDENTIFY A FAILURE?</text><text x="3.3" y="410.71" font-size="8" font-weight="bold" textLength="26.66" lengthAdjust="spacingAndGlyphs">Note:</text><text x="30.4" y="410.71" font-size="8" textLength="177.85" lengthAdjust="spacingAndGlyphs">If the test stops and you cannot continue, replace</text><text x="30.4" y="420.74" font-size="8" textLength="78.7" lengthAdjust="spacingAndGlyphs">the last device tested.</text><text x="41.07" y="430.77" font-size="8" textLength="17.77" lengthAdjust="spacingAndGlyphs">- or -</text><text x="30.4" y="440.8" font-size="8" textLength="138.7" lengthAdjust="spacingAndGlyphs">If any POST error code appears, go to</text><text x="30.4" y="450.83" font-size="8" textLength="136.92" lengthAdjust="spacingAndGlyphs">“Symptom-to-FRU Index” on page 87.</text><text x="3.3" y="463.87" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="484.62" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">011</text><text x="25.53" y="499.35" font-size="8" textLength="144.04" lengthAdjust="spacingAndGlyphs">You might have an intermittent problem:</text><text x="30.43" y="512.39" font-size="8">•</text><text x="43.53" y="512.39" font-size="8" textLength="156.5" lengthAdjust="spacingAndGlyphs">Check for damaged cables and connectors.</text><text x="30.43" y="522.42" font-size="8">•</text><text x="43.53" y="522.42" font-size="8" textLength="149.38" lengthAdjust="spacingAndGlyphs">Reseat all adapters, drives, and modules.</text><text x="25.53" y="532.46" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="48.65" y="532.46" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">011</text><text x="64.26" y="532.46" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 156.74" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: General Checkout (page 3)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 24.3l0 92.1M6.5 116.4l0 7.7M3.9 123.8l22.2 0M4.1 124.1l0 14.7M25.8 124.1l0 14.7M3.9 138.6l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 153.9l213 0"/><text x="8.09" y="9.53" font-size="7" textLength="46.69" lengthAdjust="spacingAndGlyphs">(CONTINUED)</text><text x="26.08" y="33.1" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">011</text><text x="42.98" y="33.1" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="30.98" y="43.13" font-size="8">•</text><text x="44.08" y="43.13" font-size="8" textLength="155.14" lengthAdjust="spacingAndGlyphs">Start an error log and run the tests multiple</text><text x="44.08" y="53.17" font-size="8" textLength="21.34" lengthAdjust="spacingAndGlyphs">times.</text><text x="30.98" y="63.2" font-size="8">•</text><text x="44.08" y="63.2" font-size="8" textLength="166.26" lengthAdjust="spacingAndGlyphs">Check the power supply in use when the error</text><text x="44.08" y="73.23" font-size="8" textLength="168.47" lengthAdjust="spacingAndGlyphs">is reported (see “Power Systems Checkout” on</text><text x="44.08" y="83.26" font-size="8" textLength="35.58" lengthAdjust="spacingAndGlyphs">page 78).</text><text x="30.98" y="93.29" font-size="8">•</text><text x="44.08" y="93.29" font-size="8" textLength="172.03" lengthAdjust="spacingAndGlyphs">Check “Symptom-to-FRU Index” on page 87. If</text><text x="44.08" y="103.33" font-size="8" textLength="125.37" lengthAdjust="spacingAndGlyphs">this does not fix the problem, go to</text><text x="44.08" y="113.36" font-size="8" textLength="135.15" lengthAdjust="spacingAndGlyphs">“Undetermined Problem” on page 94.</text><text x="8.3" y="134.11" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">012</text><text x="3.85" y="148.84" font-size="8" textLength="159.59" lengthAdjust="spacingAndGlyphs">Go to “Symptom-to-FRU Index” on page 87.</text></g></svg></div>
+</div>
+</details>
+</div>
 </div>
 <article class="doc-section" id="memory-checkout">
 <h4 class="doc-section-title">Memory Checkout <a class="anchor-link" href="#memory-checkout" aria-label="Permalink to Memory Checkout">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=89" target="_blank" rel="noopener">Source: HMM Volume 1: Model N51, page 77</a></p>
 <div class="page-body">
 <p>Customer diagnostics can eliminate defective memory so no memory error code appears at power-on reset. After you replace a defective memory module kit, run <strong>5. Automatic configuration</strong> or the new memory will not be recognized. (If you have to run configuration with your own diskette, be sure the customer has all the correct option diskettes available.) Power-off the computer before removing or replacing parts.</p>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 393.53" width="220.7" height="393.53" role="img" aria-label="Flowchart: Memory Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 3.3l22.2 0M4.1 3.5l0 14.8M25.8 3.5l0 14.8M3.9 18l22.2 0M6.5 81.5l0 7.7M28.7 81.5l0 7.7M26.1 88.9l22.2 0M6.5 89.2l0 14.7M26.3 89.2l0 14.7M48.1 89.2l0 14.7M26.1 103.6l22.2 0M6.5 103.9l0 10M6.5 113.9l0 7.7M3.9 121.4l22.2 0M4.1 121.6l0 14.8M25.8 121.6l0 14.8M3.9 136.1l22.2 0M6.5 169.5l0 7.7M28.7 169.5l0 7.7M26.1 176.9l22.2 0M6.5 177.2l0 14.7M26.3 177.2l0 14.7M48.1 177.2l0 14.7M26.1 191.7l22.2 0M6.5 191.9l0 10M6.5 201.9l0 7.7M3.9 209.4l22.2 0M4.1 209.6l0 14.8M25.8 209.6l0 14.8M3.9 224.1l22.2 0M6.5 287.6l0 7.7M28.7 287.6l0 7.7M26.1 295l22.2 0M6.5 295.3l0 14.7M26.3 295.3l0 14.7M48.1 295.3l0 14.7M26.1 309.8l22.2 0M6.5 310l0 30.1M6.5 340.1l0 7.7M3.9 347.6l22.2 0M4.1 347.8l0 14.8M25.8 347.8l0 14.8M3.9 362.3l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 390.7l213 0"/><text x="8.3" y="13.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">001</text><text x="3.85" y="28.29" font-size="8" textLength="190.26" lengthAdjust="spacingAndGlyphs">– Remove the memory module kit in the connector if</text><text x="12.3" y="38.32" font-size="8" textLength="31.57" lengthAdjust="spacingAndGlyphs">installed.</text><text x="3.85" y="48.36" font-size="8" textLength="90.24" lengthAdjust="spacingAndGlyphs">– Run the memory tests.</text><text x="12.3" y="58.39" font-size="8" textLength="144.9" lengthAdjust="spacingAndGlyphs">Use the RUN TESTS ONE TIME option.</text><text x="3.85" y="68.42" font-size="8" font-weight="bold" textLength="209.75" lengthAdjust="spacingAndGlyphs">DID THE MEMORY TESTS END WITHOUT AN ERROR?</text><text x="3.85" y="78.45" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="99.19" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">002</text><text x="26.08" y="113.93" font-size="8" textLength="96.47" lengthAdjust="spacingAndGlyphs">Replace the system board.</text><text x="8.3" y="131.67" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">003</text><text x="3.85" y="146.4" font-size="8" font-weight="bold" textLength="210.65" lengthAdjust="spacingAndGlyphs">DID YOU REMOVE THE MEMORY MODULE KIT IN THE</text><text x="3.85" y="156.43" font-size="8" font-weight="bold" textLength="56.44" lengthAdjust="spacingAndGlyphs">CONNECTOR?</text><text x="3.85" y="166.46" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="187.21" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">004</text><text x="26.08" y="201.94" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 007.</text><text x="8.3" y="219.68" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">005</text><text x="3.85" y="234.41" font-size="8" textLength="200.49" lengthAdjust="spacingAndGlyphs">– Reinstall the memory module kit in the connector and</text><text x="12.3" y="244.44" font-size="8" textLength="11.56" lengthAdjust="spacingAndGlyphs">run</text><text x="27.74" y="244.44" font-size="8" font-weight="bold" textLength="101" lengthAdjust="spacingAndGlyphs">5. Automatic configuration</text><text x="128.75" y="244.44" font-size="8">.</text><text x="3.85" y="254.48" font-size="8" textLength="86.24" lengthAdjust="spacingAndGlyphs">– Run the memory test.</text><text x="12.3" y="264.51" font-size="8" textLength="144.9" lengthAdjust="spacingAndGlyphs">Use the RUN TESTS ONE TIME option.</text><text x="3.85" y="274.54" font-size="8" font-weight="bold" textLength="209.75" lengthAdjust="spacingAndGlyphs">DID THE MEMORY TESTS END WITHOUT AN ERROR?</text><text x="3.85" y="284.57" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="305.31" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">006</text><text x="26.08" y="320.05" font-size="8" textLength="176.93" lengthAdjust="spacingAndGlyphs">Replace the memory module kit in the connector.</text><text x="26.08" y="330.08" font-size="8" textLength="171.61" lengthAdjust="spacingAndGlyphs">If that does not correct the problem, replace the</text><text x="26.08" y="340.11" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">system board.</text><text x="8.3" y="357.85" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="3.85" y="375.59" font-size="8" textLength="205.37" lengthAdjust="spacingAndGlyphs">If the problem occurs intermittently, run the memory tests</text><text x="3.85" y="385.63" font-size="8" textLength="125.35" lengthAdjust="spacingAndGlyphs">multiple times to have an error log.</text></g></svg></div>
+<div class="diag-flow" id="flow-memory-checkout" data-diag-flow data-start="001" data-title="Memory Checkout">
+<div class="diag-toolbar" hidden>
+<div class="diag-modes" role="tablist" aria-label="Diagnostic view">
+<button type="button" role="tab" aria-selected="true" data-diag-mode="guided">Guided troubleshooter</button>
+<button type="button" role="tab" aria-selected="false" data-diag-mode="all">All 7 steps</button>
+<button type="button" role="tab" aria-selected="false" data-diag-mode="diagram">Original diagram</button>
+</div>
+</div>
+<div class="diag-wizard" hidden aria-live="polite"></div>
+<ol class="diag-steps">
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-001" data-step="001" data-depth="0" data-yes="003" data-no="002">
+<div class="diag-step-head"><span class="diag-step-num">Step 001</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Remove the memory module kit in the connector if installed.</li>
+<li>Run the memory tests. Use the RUN TESTS ONE TIME option.</li>
+</ul>
+</div>
+<p class="diag-question">DID THE MEMORY TESTS END WITHOUT AN ERROR?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-memory-checkout-step-003" data-choose="yes" data-target="003">Yes <span class="diag-branch-target">Step 003</span></a><a class="diag-branch diag-branch-no" href="#flow-memory-checkout-step-002" data-choose="no" data-target="002">No <span class="diag-branch-target">Step 002</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-memory-checkout-step-002" data-step="002" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 002</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the system board.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-003" data-step="003" data-depth="0" data-yes="005" data-no="004">
+<div class="diag-step-head"><span class="diag-step-num">Step 003</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">DID YOU REMOVE THE MEMORY MODULE KIT IN THE CONNECTOR?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-memory-checkout-step-005" data-choose="yes" data-target="005">Yes <span class="diag-branch-target">Step 005</span></a><a class="diag-branch diag-branch-no" href="#flow-memory-checkout-step-004" data-choose="no" data-target="004">No <span class="diag-branch-target">Step 004</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-memory-checkout-step-004" data-step="004" data-depth="1" data-goto="007" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 004</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-memory-checkout-step-007" data-goto-step="007">Step 007</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-005" data-step="005" data-depth="0" data-yes="007" data-no="006">
+<div class="diag-step-head"><span class="diag-step-num">Step 005</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Reinstall the memory module kit in the connector and run <strong>5. Automatic configuration</strong>.</li>
+<li>Run the memory test. Use the RUN TESTS ONE TIME option.</li>
+</ul>
+</div>
+<p class="diag-question">DID THE MEMORY TESTS END WITHOUT AN ERROR?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-memory-checkout-step-007" data-choose="yes" data-target="007">Yes <span class="diag-branch-target">Step 007</span></a><a class="diag-branch diag-branch-no" href="#flow-memory-checkout-step-006" data-choose="no" data-target="006">No <span class="diag-branch-target">Step 006</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-memory-checkout-step-006" data-step="006" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 006</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the memory module kit in the connector. If that does not correct the problem, replace the system board.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-memory-checkout-step-007" data-step="007" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 007</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>If the problem occurs intermittently, run the memory tests multiple times to have an error log.</p>
+</div>
+
+</li>
+</ol>
+<details class="diag-original">
+<summary>Original IBM flowchart diagram (1 page)</summary>
+<div class="diag-original-body">
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 393.53" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: Memory Checkout (page 1)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 3.3l22.2 0M4.1 3.5l0 14.8M25.8 3.5l0 14.8M3.9 18l22.2 0M6.5 81.5l0 7.7M28.7 81.5l0 7.7M26.1 88.9l22.2 0M6.5 89.2l0 14.7M26.3 89.2l0 14.7M48.1 89.2l0 14.7M26.1 103.6l22.2 0M6.5 103.9l0 10M6.5 113.9l0 7.7M3.9 121.4l22.2 0M4.1 121.6l0 14.8M25.8 121.6l0 14.8M3.9 136.1l22.2 0M6.5 169.5l0 7.7M28.7 169.5l0 7.7M26.1 176.9l22.2 0M6.5 177.2l0 14.7M26.3 177.2l0 14.7M48.1 177.2l0 14.7M26.1 191.7l22.2 0M6.5 191.9l0 10M6.5 201.9l0 7.7M3.9 209.4l22.2 0M4.1 209.6l0 14.8M25.8 209.6l0 14.8M3.9 224.1l22.2 0M6.5 287.6l0 7.7M28.7 287.6l0 7.7M26.1 295l22.2 0M6.5 295.3l0 14.7M26.3 295.3l0 14.7M48.1 295.3l0 14.7M26.1 309.8l22.2 0M6.5 310l0 30.1M6.5 340.1l0 7.7M3.9 347.6l22.2 0M4.1 347.8l0 14.8M25.8 347.8l0 14.8M3.9 362.3l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 390.7l213 0"/><text x="8.3" y="13.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">001</text><text x="3.85" y="28.29" font-size="8" textLength="190.26" lengthAdjust="spacingAndGlyphs">– Remove the memory module kit in the connector if</text><text x="12.3" y="38.32" font-size="8" textLength="31.57" lengthAdjust="spacingAndGlyphs">installed.</text><text x="3.85" y="48.36" font-size="8" textLength="90.24" lengthAdjust="spacingAndGlyphs">– Run the memory tests.</text><text x="12.3" y="58.39" font-size="8" textLength="144.9" lengthAdjust="spacingAndGlyphs">Use the RUN TESTS ONE TIME option.</text><text x="3.85" y="68.42" font-size="8" font-weight="bold" textLength="209.75" lengthAdjust="spacingAndGlyphs">DID THE MEMORY TESTS END WITHOUT AN ERROR?</text><text x="3.85" y="78.45" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="99.19" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">002</text><text x="26.08" y="113.93" font-size="8" textLength="96.47" lengthAdjust="spacingAndGlyphs">Replace the system board.</text><text x="8.3" y="131.67" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">003</text><text x="3.85" y="146.4" font-size="8" font-weight="bold" textLength="210.65" lengthAdjust="spacingAndGlyphs">DID YOU REMOVE THE MEMORY MODULE KIT IN THE</text><text x="3.85" y="156.43" font-size="8" font-weight="bold" textLength="56.44" lengthAdjust="spacingAndGlyphs">CONNECTOR?</text><text x="3.85" y="166.46" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="187.21" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">004</text><text x="26.08" y="201.94" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 007.</text><text x="8.3" y="219.68" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">005</text><text x="3.85" y="234.41" font-size="8" textLength="200.49" lengthAdjust="spacingAndGlyphs">– Reinstall the memory module kit in the connector and</text><text x="12.3" y="244.44" font-size="8" textLength="11.56" lengthAdjust="spacingAndGlyphs">run</text><text x="27.74" y="244.44" font-size="8" font-weight="bold" textLength="101" lengthAdjust="spacingAndGlyphs">5. Automatic configuration</text><text x="128.75" y="244.44" font-size="8">.</text><text x="3.85" y="254.48" font-size="8" textLength="86.24" lengthAdjust="spacingAndGlyphs">– Run the memory test.</text><text x="12.3" y="264.51" font-size="8" textLength="144.9" lengthAdjust="spacingAndGlyphs">Use the RUN TESTS ONE TIME option.</text><text x="3.85" y="274.54" font-size="8" font-weight="bold" textLength="209.75" lengthAdjust="spacingAndGlyphs">DID THE MEMORY TESTS END WITHOUT AN ERROR?</text><text x="3.85" y="284.57" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="305.31" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">006</text><text x="26.08" y="320.05" font-size="8" textLength="176.93" lengthAdjust="spacingAndGlyphs">Replace the memory module kit in the connector.</text><text x="26.08" y="330.08" font-size="8" textLength="171.61" lengthAdjust="spacingAndGlyphs">If that does not correct the problem, replace the</text><text x="26.08" y="340.11" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">system board.</text><text x="8.3" y="357.85" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="3.85" y="375.59" font-size="8" textLength="205.37" lengthAdjust="spacingAndGlyphs">If the problem occurs intermittently, run the memory tests</text><text x="3.85" y="385.63" font-size="8" textLength="125.35" lengthAdjust="spacingAndGlyphs">multiple times to have an error log.</text></g></svg></div>
+</div>
+</details>
+</div>
 </div>
 
 </article>
@@ -100,15 +327,236 @@
 <p>The test procedures for each power supply are found on the following pages.</p>
 <p><a href="/static/pdf/tpvol1.pdf#page=93" target="_blank" rel="noopener">“Testing the AC Adapter” on page 81</a>. <a href="#testing-the-battery-pack">“Testing the Battery Pack” on page 82</a>. <a href="#testing-the-backup-battery">“Testing the Backup Battery” on page 83</a>. <a href="#testing-the-standby-battery">“Testing the Standby Battery” on page 83</a>. <a href="#testing-the-quick-charger">“Testing the Quick Charger” on page 84</a>. <a href="#testing-the-car-battery-adapter">“Testing the Car Battery Adapter” on page 85</a>. <a href="#testing-the-voltage-converter">“Testing the Voltage Converter” on page 85</a>.</p>
 <p>None of the above? Follow the steps below.</p>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 311.6" width="220.7" height="311.6" role="img" aria-label="Flowchart: Power Systems Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 3.3l22.2 0M4.1 3.5l0 14.8M25.8 3.5l0 14.8M3.9 18l22.2 0M6.5 51.4l0 7.7M28.7 51.4l0 7.7M26.1 58.8l22.2 0M6.5 59.1l0 14.7M26.3 59.1l0 14.7M48.1 59.1l0 14.7M26.1 73.5l22.2 0M6.5 73.8l0 10M6.5 83.8l0 7.7M3.9 91.3l22.2 0M4.1 91.5l0 14.8M25.8 91.5l0 14.8M3.9 106l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 144.4l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 152.7l22.2 0M4.1 153l0 14.7M25.8 153l0 14.7M3.9 167.5l22.2 0M6.5 200.8l0 7.7M28.7 200.8l0 7.7M26.1 208.3l22.2 0M6.5 208.5l0 14.8M26.3 208.5l0 14.8M48.1 208.5l0 14.8M26.1 223l22.2 0M6.5 223.3l0 10M6.5 233.3l0 7.7M3.9 240.8l22.2 0M4.1 241l0 14.7M25.8 241l0 14.7M3.9 255.5l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 273.8l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 282.1l22.2 0M4.1 282.4l0 14.7M25.8 282.4l0 14.7M3.9 296.9l22.2 0"/><text x="8.3" y="13.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">001</text><text x="3.85" y="28.29" font-size="8" font-weight="bold" textLength="205.75" lengthAdjust="spacingAndGlyphs">DID THE PROBLEM OCCUR ONLY WHEN USING THE</text><text x="3.85" y="38.32" font-size="8" font-weight="bold" textLength="57.77" lengthAdjust="spacingAndGlyphs">AC ADAPTER?</text><text x="3.85" y="48.36" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="69.1" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">002</text><text x="26.08" y="83.83" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 004.</text><text x="8.3" y="101.57" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">003</text><text x="3.85" y="119.31" font-size="8" textLength="200.94" lengthAdjust="spacingAndGlyphs">Go to “Testing the AC Adapter” on page 81. If “Testing</text><text x="3.85" y="129.35" font-size="8" textLength="209.39" lengthAdjust="spacingAndGlyphs">the AC Adapter” does not correct the problem, replace the</text><text x="3.85" y="139.38" font-size="8" textLength="64.02" lengthAdjust="spacingAndGlyphs">voltage converter.</text><text x="8.3" y="163.02" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">004</text><text x="3.85" y="177.75" font-size="8" font-weight="bold" textLength="205.75" lengthAdjust="spacingAndGlyphs">DID THE PROBLEM OCCUR ONLY WHEN USING THE</text><text x="3.85" y="187.78" font-size="8" font-weight="bold" textLength="103.98" lengthAdjust="spacingAndGlyphs">CAR BATTERY ADAPTER?</text><text x="3.85" y="197.82" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="218.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">005</text><text x="26.08" y="233.29" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 007.</text><text x="8.3" y="251.03" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">006</text><text x="3.85" y="268.77" font-size="8" textLength="189.39" lengthAdjust="spacingAndGlyphs">Go to “Testing the Car Battery Adapter” on page 85.</text><text x="8.3" y="292.42" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="3.85" y="307.15" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="26.97" y="307.15" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">007</text><text x="42.58" y="307.15" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 545.86" width="220.7" height="545.86" role="img" aria-label="Flowchart: Power Systems Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 43.7l0 7.7M28.7 43.7l0 7.7M26.1 51.2l22.2 0M6.5 51.4l0 14.7M26.3 51.4l0 14.7M48.1 51.4l0 14.7M26.1 65.9l22.2 0M6.5 66.1l0 10.1M6.5 76.2l0 7.7M3.9 83.6l22.2 0M4.1 83.9l0 14.7M25.8 83.9l0 14.7M3.9 98.4l22.2 0M6.5 131.7l0 7.7M28.7 131.7l0 7.7M26.1 139.2l22.2 0M6.5 139.4l0 14.7M26.3 139.4l0 14.7M48.1 139.4l0 14.7M26.1 153.9l22.2 0M6.5 154.1l0 10.1M6.5 164.2l0 7.7M3.9 171.6l22.2 0M4.1 171.9l0 14.7M25.8 171.9l0 14.7M3.9 186.4l22.2 0M6.5 229.8l0 7.7M28.7 229.8l0 7.7M26.1 237.2l22.2 0M6.5 237.5l0 14.7M26.3 237.5l0 14.7M48.1 237.5l0 14.7M26.1 251.9l22.2 0M6.5 252.2l0 30.1M6.5 282.3l0 7.7M3.9 289.8l22.2 0M4.1 290l0 14.7M25.8 290l0 14.7M3.9 304.5l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 339.9l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 348.2l22.2 0M4.1 348.4l0 14.8M25.8 348.4l0 14.8M3.9 362.9l22.2 0M6.5 456.5l0 7.7M28.7 456.5l0 7.7M26.1 463.9l22.2 0M6.5 464.2l0 14.7M26.3 464.2l0 14.7M48.1 464.2l0 14.7M26.1 478.6l22.2 0M6.5 478.9l0 10M6.5 488.9l0 7.7M3.9 496.4l22.2 0M4.1 496.6l0 14.8M25.8 496.6l0 14.8M3.9 511.1l22.2 0"/><text x="3.85" y="10.6" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="20.75" y="10.6" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="3.85" y="20.63" font-size="8" font-weight="bold" textLength="205.75" lengthAdjust="spacingAndGlyphs">DID THE PROBLEM OCCUR ONLY WHEN USING THE</text><text x="3.85" y="30.66" font-size="8" font-weight="bold" textLength="42.66" lengthAdjust="spacingAndGlyphs">BATTERY?</text><text x="3.85" y="40.7" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="61.44" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">008</text><text x="26.08" y="76.17" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 014.</text><text x="8.3" y="93.91" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">009</text><text x="3.85" y="108.64" font-size="8" font-weight="bold" textLength="193.76" lengthAdjust="spacingAndGlyphs">DOES A FULLY-CHARGED BATTERY DISCHARGE</text><text x="3.85" y="118.68" font-size="8" font-weight="bold" textLength="40.89" lengthAdjust="spacingAndGlyphs">QUICKLY?</text><text x="3.85" y="128.71" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="149.45" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">010</text><text x="26.08" y="164.18" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 013.</text><text x="8.3" y="181.92" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">011</text><text x="3.85" y="196.66" font-size="8" textLength="204.94" lengthAdjust="spacingAndGlyphs">– Run advanced diagnostics for all devices using the AC</text><text x="12.3" y="206.69" font-size="8" textLength="177.8" lengthAdjust="spacingAndGlyphs">adapter. Use the ‘RUN TEST ONE TIME’ option.</text><text x="3.85" y="216.72" font-size="8" font-weight="bold" textLength="189.3" lengthAdjust="spacingAndGlyphs">DID ALL THE TESTS END WITHOUT AN ERROR?</text><text x="3.85" y="226.75" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="247.49" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">012</text><text x="26.08" y="262.23" font-size="8" textLength="134.26" lengthAdjust="spacingAndGlyphs">Follow the instructions on the screen.</text><text x="26.08" y="272.26" font-size="8" textLength="190.28" lengthAdjust="spacingAndGlyphs">If the instructions do not appear or do not correct the</text><text x="26.08" y="282.29" font-size="8" textLength="127.14" lengthAdjust="spacingAndGlyphs">problem, replace the system board.</text><text x="8.3" y="300.03" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">013</text><text x="3.85" y="314.76" font-size="8" textLength="163.61" lengthAdjust="spacingAndGlyphs">Go to “Testing the Battery Pack” on page 82.</text><text x="3.85" y="324.8" font-size="8" textLength="209.38" lengthAdjust="spacingAndGlyphs">If “Testing the Battery Pack” does not correct the problem,</text><text x="3.85" y="334.83" font-size="8" textLength="180.95" lengthAdjust="spacingAndGlyphs">go to “Testing the Voltage Converter” on page 85.</text><text x="8.3" y="358.47" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">014</text><text x="3.85" y="373.2" font-size="8" textLength="120.04" lengthAdjust="spacingAndGlyphs">– Unplug the AC adapter if used.</text><text x="3.85" y="383.23" font-size="8" textLength="207.18" lengthAdjust="spacingAndGlyphs">– Remove the bottom cover and disconnect the flat cable</text><text x="12.3" y="393.27" font-size="8" textLength="186.71" lengthAdjust="spacingAndGlyphs">from connector CN6 on the voltage converter. (See</text><text x="12.3" y="403.3" font-size="8" textLength="128.05" lengthAdjust="spacingAndGlyphs">page 86 for the connector location.)</text><text x="3.85" y="413.33" font-size="8" textLength="202.27" lengthAdjust="spacingAndGlyphs">– Check that the resistance at connector CN5 is greater</text><text x="12.3" y="423.36" font-size="8" textLength="200.96" lengthAdjust="spacingAndGlyphs">than 5 ohms between pins 7 and 1, and also between 7</text><text x="12.3" y="433.39" font-size="8" textLength="22.68" lengthAdjust="spacingAndGlyphs">and 3.</text><text x="3.85" y="443.43" font-size="8" font-weight="bold" textLength="127.55" lengthAdjust="spacingAndGlyphs">IS THE RESISTANCE CORRECT?</text><text x="3.85" y="453.46" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="474.2" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">015</text><text x="26.08" y="488.93" font-size="8" textLength="102.27" lengthAdjust="spacingAndGlyphs">Go to Step 017 on page 80.</text><text x="8.3" y="506.67" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">016</text><text x="3.85" y="521.41" font-size="8" textLength="192.5" lengthAdjust="spacingAndGlyphs">Go to “Testing the Voltage Converter” on page 85. If</text><text x="3.85" y="531.44" font-size="8" textLength="187.61" lengthAdjust="spacingAndGlyphs">“Testing the Voltage Converter” does not correct the</text><text x="3.85" y="541.47" font-size="8" textLength="134.28" lengthAdjust="spacingAndGlyphs">problem, go to Step 017 on page 80.</text></g></svg></div>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 428.57" width="220.7" height="428.57" role="img" aria-label="Flowchart: Power Systems Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 28.8l22.2 0M4.1 29l0 14.7M25.8 29l0 14.7M3.9 43.5l22.2 0M6.5 233.3l0 7.7M28.7 233.3l0 7.7M26.1 240.8l22.2 0M6.5 241l0 14.8M26.3 241l0 14.8M48.1 241l0 14.8M26.1 255.5l22.2 0M6.5 255.8l0 59.2M6.5 315l0 7.7M3.9 322.4l22.2 0M4.1 322.7l0 14.7M25.8 322.7l0 14.7M3.9 337.2l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 425.7l213 0"/><text x="8.09" y="9.53" font-size="7" textLength="46.69" lengthAdjust="spacingAndGlyphs">(CONTINUED)</text><text x="8.3" y="39.04" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">017</text><text x="3.85" y="53.77" font-size="8" textLength="126.7" lengthAdjust="spacingAndGlyphs">– Remove the following if installed:</text><text x="17.19" y="66.81" font-size="8">•</text><text x="30.3" y="66.81" font-size="8" textLength="44.9" lengthAdjust="spacingAndGlyphs">Battery pack</text><text x="17.19" y="76.84" font-size="8">•</text><text x="30.3" y="76.84" font-size="8" textLength="56.47" lengthAdjust="spacingAndGlyphs">Standby battery</text><text x="17.19" y="86.87" font-size="8">•</text><text x="30.3" y="86.87" font-size="8" textLength="53.8" lengthAdjust="spacingAndGlyphs">Backup battery</text><text x="17.19" y="96.9" font-size="8">•</text><text x="30.3" y="96.9" font-size="8" textLength="68.45" lengthAdjust="spacingAndGlyphs">Memory module kit</text><text x="17.19" y="106.93" font-size="8">•</text><text x="30.3" y="106.93" font-size="8" textLength="91.14" lengthAdjust="spacingAndGlyphs">Internal Data/Fax modem</text><text x="17.19" y="116.97" font-size="8">•</text><text x="30.3" y="116.97" font-size="8" textLength="50.24" lengthAdjust="spacingAndGlyphs">Serial adapter</text><text x="17.19" y="127" font-size="8">•</text><text x="30.3" y="127" font-size="8" textLength="58.23" lengthAdjust="spacingAndGlyphs">Numeric keypad</text><text x="17.19" y="137.03" font-size="8">•</text><text x="30.3" y="137.03" font-size="8" textLength="24.01" lengthAdjust="spacingAndGlyphs">Mouse</text><text x="17.19" y="147.06" font-size="8">•</text><text x="30.3" y="147.06" font-size="8" textLength="56.9" lengthAdjust="spacingAndGlyphs">External display</text><text x="17.19" y="157.1" font-size="8">•</text><text x="30.3" y="157.1" font-size="8" textLength="54.22" lengthAdjust="spacingAndGlyphs">Hard disk drive</text><text x="17.19" y="167.13" font-size="8">•</text><text x="30.3" y="167.13" font-size="8" textLength="48.9" lengthAdjust="spacingAndGlyphs">Diskette drive</text><text x="17.19" y="177.16" font-size="8">•</text><text x="30.3" y="177.16" font-size="8" textLength="67.12" lengthAdjust="spacingAndGlyphs">LCD inverter cable</text><text x="17.19" y="187.19" font-size="8">•</text><text x="30.3" y="187.19" font-size="8" textLength="62.24" lengthAdjust="spacingAndGlyphs">LCD panel cable.</text><text x="3.85" y="200.23" font-size="8" textLength="200.04" lengthAdjust="spacingAndGlyphs">– Make sure the voltage converter is correctly installed.</text><text x="3.85" y="210.26" font-size="8" textLength="194.73" lengthAdjust="spacingAndGlyphs">– Plug in the AC adapter and power-on the computer.</text><text x="3.85" y="220.3" font-size="8" font-weight="bold" textLength="206.21" lengthAdjust="spacingAndGlyphs">DID YOU HEAR ONE LONG OR TWO SHORT BEEPS?</text><text x="3.85" y="230.33" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="251.07" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">018</text><text x="26.08" y="268.81" font-size="8" textLength="181.37" lengthAdjust="spacingAndGlyphs">Replace the following FRUs one at a time until the</text><text x="26.08" y="278.85" font-size="8" textLength="75.57" lengthAdjust="spacingAndGlyphs">problem is corrected.</text><text x="30.98" y="291.89" font-size="8">•</text><text x="44.08" y="291.89" font-size="8" textLength="63.14" lengthAdjust="spacingAndGlyphs">Voltage converter</text><text x="30.98" y="301.92" font-size="8">•</text><text x="44.08" y="301.92" font-size="8" textLength="69.35" lengthAdjust="spacingAndGlyphs">I/O panel assembly</text><text x="30.98" y="311.95" font-size="8">•</text><text x="44.08" y="311.95" font-size="8" textLength="49.79" lengthAdjust="spacingAndGlyphs">System board</text><text x="8.3" y="332.7" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">019</text><text x="3.85" y="350.45" font-size="8" textLength="188.94" lengthAdjust="spacingAndGlyphs">Replace the voltage converter to verify the fix. If the</text><text x="3.85" y="360.48" font-size="8" textLength="137.8" lengthAdjust="spacingAndGlyphs">problem still remains, do the following.</text><text x="3.85" y="370.51" font-size="8" textLength="212.06" lengthAdjust="spacingAndGlyphs">– Suspect one of the options or devices. Reinstall each of</text><text x="12.3" y="380.54" font-size="8" textLength="190.72" lengthAdjust="spacingAndGlyphs">the options or devices to the computer one at a time,</text><text x="12.3" y="390.57" font-size="8" textLength="204.5" lengthAdjust="spacingAndGlyphs">and power-on the computer to see if the original problem</text><text x="12.3" y="400.61" font-size="8" textLength="25.78" lengthAdjust="spacingAndGlyphs">occurs.</text><text x="3.85" y="410.64" font-size="8" textLength="194.28" lengthAdjust="spacingAndGlyphs">– Replace the last installed option or device when the</text><text x="12.3" y="420.67" font-size="8" textLength="57.34" lengthAdjust="spacingAndGlyphs">problem occurs.</text></g></svg></div>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219.6 436.26" width="219.6" height="436.26" role="img" aria-label="Flowchart: Power Systems Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.25" d="M59.7 178.9c2.6 2.3 5.6 4.1 9 4.3l3.5 .2c2.4 .1 4.7 1.1 6.6 2.6l2 1.6c.2 .1 .3 .2 .5 .4M78.8 192.6l-2.6-2.1c-1.4-1.2-3.3-1.9-5.1-2l-3.4-.2c-2.7-.1-5.3-1-7.4-2.6l-3-2.2M132.6 212.5c.1-1.5-.1-3.3-1.5-4.1M121.6 224.8l-42.5-25.4c-.6-.9-.8-1.9-.8-2.9c0-5.6 4.4-12.5 10.1-13.2l42.7 25.1c-.4-.3-.8-.4-1.4-.4c-5.4 .1-9.6 8.6-9.6 13.2c0 1.3 .3 2.9 1.5 3.6c1.4 .8 3.1 0 4.4-.8M142.3 218.2c-.2-.1-.4-.1-.6-.1c-3.8 0-6.8 6-6.8 9.3c0 .8 .3 1.7 .9 2.2M143.9 221.6c-2.7 0-4.8 4.2-4.7 6.5c0 .8 .3 1.9 1.3 1.9c2.8-.1 4.8-4.2 4.8-6.5c0-.9-.4-1.9-1.4-1.9M138.9 231.5l-15.8-9.1c-.9-.5-1.1-1.6-1.1-2.5c-.1-3.2 2.9-9.2 6.8-9.2c.3 0 .6 0 .9 .2l15.8 9.1c-.2-.1-.6-.2-.9-.2c-3.8 .1-6.7 6-6.7 9.3c0 .9 .2 2 1 2.4c.3 .1 .6 .3 .9 .2c3.9 0 6.8-5.9 6.8-9.2c0-.9-.3-1.9-1.1-2.5M160.2 210.5l-17.6 14.8M131.8 227.6l-13.9 18.5"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.3 260.3l213 0M3.6 260.6l0 12.4M110 260.6l0 12.4M216 260.6l0 12.4M3.3 273.3l213 0M3.6 273.5l0 12.5M110 273.5l0 12.5M216 273.5l0 12.5M3.3 286.2l213 0M3.6 286.5l0 12.5M110 286.5l0 12.5M216 286.5l0 12.5M3.3 299.2l213 0"/><text x="3.3" y="12.7" font-size="10" font-weight="bold" textLength="123.88" lengthAdjust="spacingAndGlyphs">Testing the AC Adapter:</text><text x="127.73" y="12.7" font-size="8" textLength="56.9" lengthAdjust="spacingAndGlyphs">If the Power-On</text><text x="3.3" y="22.73" font-size="8" textLength="212.94" lengthAdjust="spacingAndGlyphs">indicator is not on, check the power cord of the AC adapter</text><text x="3.3" y="32.76" font-size="8" textLength="130.26" lengthAdjust="spacingAndGlyphs">for proper installation and continuity.</text><text x="7.75" y="45.8" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="21.3" y="45.8" font-size="8" textLength="189.83" lengthAdjust="spacingAndGlyphs">If any noise can be heard from the AC adapter when</text><text x="21.3" y="55.84" font-size="8" textLength="191.17" lengthAdjust="spacingAndGlyphs">it is plugged into line voltage, replace the AC adapter</text><text x="21.3" y="65.87" font-size="8" textLength="56.9" lengthAdjust="spacingAndGlyphs">with a new one.</text><text x="21.3" y="78.91" font-size="8" textLength="192.51" lengthAdjust="spacingAndGlyphs">If no noise can be heard from the adapter, go to Step</text><text x="21.3" y="88.94" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="7.75" y="98.97" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="21.3" y="98.97" font-size="8" textLength="176.03" lengthAdjust="spacingAndGlyphs">If the noise still comes from the new AC adapter,</text><text x="21.3" y="109" font-size="8" textLength="188.5" lengthAdjust="spacingAndGlyphs">suspect the computer. Replace the AC adapter with</text><text x="21.3" y="119.04" font-size="8" textLength="191.62" lengthAdjust="spacingAndGlyphs">the original one, then go to the next step. If no noise</text><text x="21.3" y="129.07" font-size="8" textLength="192.94" lengthAdjust="spacingAndGlyphs">comes from the new adapter, the original adapter has</text><text x="21.3" y="139.1" font-size="8" textLength="44.9" lengthAdjust="spacingAndGlyphs">the problem.</text><text x="7.75" y="149.13" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="21.3" y="149.13" font-size="8" textLength="188.94" lengthAdjust="spacingAndGlyphs">Unplug the AC adapter cable from the computer and</text><text x="21.3" y="159.16" font-size="8" textLength="176.06" lengthAdjust="spacingAndGlyphs">measure the output voltage at the plug of the AC</text><text x="21.3" y="169.2" font-size="8" textLength="51.14" lengthAdjust="spacingAndGlyphs">adapter cable.</text><text x="160.81" y="211.35" font-size="4.3">1</text><text x="116.19" y="250.02" font-size="4.3">2</text><text x="11.8" y="269.37" font-size="7" font-weight="bold" textLength="10.89" lengthAdjust="spacingAndGlyphs">Pin</text><text x="118.3" y="269.37" font-size="7" font-weight="bold" textLength="47.45" lengthAdjust="spacingAndGlyphs">Voltage (V dc)</text><text x="11.8" y="282.32" font-size="7">1</text><text x="118.3" y="282.32" font-size="7">+</text><text x="122.14" y="282.32" font-size="7" textLength="23.74" lengthAdjust="spacingAndGlyphs">19.0 to</text><text x="146.27" y="282.32" font-size="7">+</text><text x="150.12" y="282.32" font-size="7" textLength="13.62" lengthAdjust="spacingAndGlyphs">21.0</text><text x="11.8" y="295.28" font-size="7">2</text><text x="118.3" y="295.28" font-size="7" textLength="23.34" lengthAdjust="spacingAndGlyphs">Ground</text><text x="8.2" y="315.5" font-size="8">•</text><text x="21.3" y="315.5" font-size="8" textLength="98.25" lengthAdjust="spacingAndGlyphs">If the voltage is not correct:</text><text x="25.75" y="325.54" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="39.3" y="325.54" font-size="8" textLength="172.94" lengthAdjust="spacingAndGlyphs">Unplug the AC adapter from the ac power outlet</text><text x="39.3" y="335.57" font-size="8" textLength="108.91" lengthAdjust="spacingAndGlyphs">and leave it for a few minutes.</text><text x="25.75" y="345.6" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="39.3" y="345.6" font-size="8" textLength="138.27" lengthAdjust="spacingAndGlyphs">Plug the AC adapter into the ac outlet.</text><text x="25.75" y="355.63" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="39.3" y="355.63" font-size="8" textLength="167.18" lengthAdjust="spacingAndGlyphs">Measure the output voltage of the AC adapter.</text><text x="25.75" y="365.66" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">4.</text><text x="39.3" y="365.66" font-size="8" textLength="168.92" lengthAdjust="spacingAndGlyphs">If the voltage is still not correct, replace the AC</text><text x="39.3" y="375.7" font-size="8" textLength="29.35" lengthAdjust="spacingAndGlyphs">adapter.</text><text x="8.2" y="385.73" font-size="8">•</text><text x="21.3" y="385.73" font-size="8" textLength="190.28" lengthAdjust="spacingAndGlyphs">If the voltage is OK, plug the cable into the computer</text><text x="21.3" y="395.76" font-size="8" textLength="122.71" lengthAdjust="spacingAndGlyphs">and try the failing operation again.</text><text x="3.3" y="411.81" font-size="8" textLength="206.71" lengthAdjust="spacingAndGlyphs">If the problem still remains, replace the voltage converter.</text><text x="3.3" y="421.84" font-size="8" textLength="199.18" lengthAdjust="spacingAndGlyphs">If the problem disappeared, suspect the installation and</text><text x="3.3" y="431.87" font-size="8" textLength="124.49" lengthAdjust="spacingAndGlyphs">continuity of the AC adapter cable.</text></g></svg></div>
+<div class="diag-flow" id="flow-power-systems-checkout" data-diag-flow data-start="001" data-title="Power Systems Checkout">
+<div class="diag-toolbar" hidden>
+<div class="diag-modes" role="tablist" aria-label="Diagnostic view">
+<button type="button" role="tab" aria-selected="true" data-diag-mode="guided">Guided troubleshooter</button>
+<button type="button" role="tab" aria-selected="false" data-diag-mode="all">All 19 steps</button>
+<button type="button" role="tab" aria-selected="false" data-diag-mode="diagram">Original diagram</button>
+</div>
+</div>
+<div class="diag-wizard" hidden aria-live="polite"></div>
+<ol class="diag-steps">
+<li class="diag-step diag-depth-0" id="flow-power-systems-checkout-step-001" data-step="001" data-depth="0" data-yes="003" data-no="002">
+<div class="diag-step-head"><span class="diag-step-num">Step 001</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">DID THE PROBLEM OCCUR ONLY WHEN USING THE AC ADAPTER?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-power-systems-checkout-step-003" data-choose="yes" data-target="003">Yes <span class="diag-branch-target">Step 003</span></a><a class="diag-branch diag-branch-no" href="#flow-power-systems-checkout-step-002" data-choose="no" data-target="002">No <span class="diag-branch-target">Step 002</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-power-systems-checkout-step-002" data-step="002" data-depth="1" data-goto="004" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 002</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-power-systems-checkout-step-004" data-goto-step="004">Step 004</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-power-systems-checkout-step-003" data-step="003" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 003</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Go to <a href="/static/pdf/tpvol1.pdf#page=93" target="_blank" rel="noopener">“Testing the AC Adapter” on page 81</a>. If “Testing the AC Adapter” does not correct the problem, replace the voltage converter.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-power-systems-checkout-step-004" data-step="004" data-depth="0" data-yes="006" data-no="005">
+<div class="diag-step-head"><span class="diag-step-num">Step 004</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">DID THE PROBLEM OCCUR ONLY WHEN USING THE CAR BATTERY ADAPTER?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-power-systems-checkout-step-006" data-choose="yes" data-target="006">Yes <span class="diag-branch-target">Step 006</span></a><a class="diag-branch diag-branch-no" href="#flow-power-systems-checkout-step-005" data-choose="no" data-target="005">No <span class="diag-branch-target">Step 005</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-power-systems-checkout-step-005" data-step="005" data-depth="1" data-goto="007" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 005</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-power-systems-checkout-step-007" data-goto-step="007">Step 007</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-power-systems-checkout-step-006" data-step="006" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 006</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Go to <a href="#testing-the-car-battery-adapter">“Testing the Car Battery Adapter” on page 85</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-power-systems-checkout-step-007" data-step="007" data-depth="0" data-yes="009" data-no="008">
+<div class="diag-step-head"><span class="diag-step-num">Step 007</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">DID THE PROBLEM OCCUR ONLY WHEN USING THE BATTERY?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-power-systems-checkout-step-009" data-choose="yes" data-target="009">Yes <span class="diag-branch-target">Step 009</span></a><a class="diag-branch diag-branch-no" href="#flow-power-systems-checkout-step-008" data-choose="no" data-target="008">No <span class="diag-branch-target">Step 008</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-power-systems-checkout-step-008" data-step="008" data-depth="1" data-goto="014" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 008</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-power-systems-checkout-step-014" data-goto-step="014">Step 014</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-power-systems-checkout-step-009" data-step="009" data-depth="0" data-yes="011" data-no="010">
+<div class="diag-step-head"><span class="diag-step-num">Step 009</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">DOES A FULLY-CHARGED BATTERY DISCHARGE QUICKLY?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-power-systems-checkout-step-011" data-choose="yes" data-target="011">Yes <span class="diag-branch-target">Step 011</span></a><a class="diag-branch diag-branch-no" href="#flow-power-systems-checkout-step-010" data-choose="no" data-target="010">No <span class="diag-branch-target">Step 010</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-power-systems-checkout-step-010" data-step="010" data-depth="1" data-goto="013" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 010</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-power-systems-checkout-step-013" data-goto-step="013">Step 013</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-power-systems-checkout-step-011" data-step="011" data-depth="0" data-yes="013" data-no="012">
+<div class="diag-step-head"><span class="diag-step-num">Step 011</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Run advanced diagnostics for all devices using the AC adapter. Use the ‘RUN TEST ONE TIME’ option.</li>
+</ul>
+</div>
+<p class="diag-question">DID ALL THE TESTS END WITHOUT AN ERROR?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-power-systems-checkout-step-013" data-choose="yes" data-target="013">Yes <span class="diag-branch-target">Step 013</span></a><a class="diag-branch diag-branch-no" href="#flow-power-systems-checkout-step-012" data-choose="no" data-target="012">No <span class="diag-branch-target">Step 012</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-power-systems-checkout-step-012" data-step="012" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 012</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Follow the instructions on the screen. If the instructions do not appear or do not correct the problem, replace the system board.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-power-systems-checkout-step-013" data-step="013" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 013</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Go to <a href="#testing-the-battery-pack">“Testing the Battery Pack” on page 82</a>. If “Testing the Battery Pack” does not correct the problem, go to <a href="#testing-the-voltage-converter">“Testing the Voltage Converter” on page 85</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-power-systems-checkout-step-014" data-step="014" data-depth="0" data-yes="016" data-no="015">
+<div class="diag-step-head"><span class="diag-step-num">Step 014</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Unplug the AC adapter if used.</li>
+<li>Remove the bottom cover and disconnect the flat cable from connector CN6 on the voltage converter. (See <a href="#power-systems-checkout">page 86</a> for the connector location.)</li>
+<li>Check that the resistance at connector CN5 is greater than 5 ohms between pins 7 and 1, and also between 7 and 3.</li>
+</ul>
+</div>
+<p class="diag-question">IS THE RESISTANCE CORRECT?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-power-systems-checkout-step-016" data-choose="yes" data-target="016">Yes <span class="diag-branch-target">Step 016</span></a><a class="diag-branch diag-branch-no" href="#flow-power-systems-checkout-step-015" data-choose="no" data-target="015">No <span class="diag-branch-target">Step 015</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-power-systems-checkout-step-015" data-step="015" data-depth="1" data-goto="017" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 015</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-power-systems-checkout-step-017" data-goto-step="017">Step 017</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-power-systems-checkout-step-016" data-step="016" data-depth="0" data-goto="017">
+<div class="diag-step-head"><span class="diag-step-num">Step 016</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Go to <a href="#testing-the-voltage-converter">“Testing the Voltage Converter” on page 85</a>. If “Testing the Voltage Converter” does not correct the problem, go to <a class="diag-step-link" href="#flow-power-systems-checkout-step-017" data-goto-step="017">Step 017</a>.</p>
+</div>
+<div class="diag-branches"><a class="diag-branch diag-branch-goto" href="#flow-power-systems-checkout-step-017" data-choose="goto" data-target="017">Continue to Step 017</a></div>
+</li>
+<li class="diag-step diag-depth-0" id="flow-power-systems-checkout-step-017" data-step="017" data-depth="0" data-yes="019" data-no="018">
+<div class="diag-step-head"><span class="diag-step-num">Step 017</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Remove the following if installed:</li>
+<li>attery pack</li>
+<li>tandby battery</li>
+<li>ackup battery</li>
+<li>emory module kit</li>
+<li>nternal Data/Fax modem</li>
+<li>erial adapter</li>
+<li>umeric keypad</li>
+<li>ouse</li>
+<li>xternal display</li>
+<li>ard disk drive</li>
+<li>iskette drive</li>
+<li>CD inverter cable</li>
+<li>CD panel cable.</li>
+<li>Make sure the voltage converter is correctly installed.</li>
+<li>Plug in the AC adapter and power-on the computer.</li>
+</ul>
+</div>
+<p class="diag-question">DID YOU HEAR ONE LONG OR TWO SHORT BEEPS?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-power-systems-checkout-step-019" data-choose="yes" data-target="019">Yes <span class="diag-branch-target">Step 019</span></a><a class="diag-branch diag-branch-no" href="#flow-power-systems-checkout-step-018" data-choose="no" data-target="018">No <span class="diag-branch-target">Step 018</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-power-systems-checkout-step-018" data-step="018" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 018</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the following FRUs one at a time until the problem is corrected.</p>
+<ul>
+<li>oltage converter</li>
+<li>/O panel assembly</li>
+<li>ystem board</li>
+</ul>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-power-systems-checkout-step-019" data-step="019" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 019</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the voltage converter to verify the fix. If the problem still remains, do the following.</p>
+<ul>
+<li>Suspect one of the options or devices. Reinstall each of the options or devices to the computer one at a time, and power-on the computer to see if the original problem occurs.</li>
+<li>Replace the last installed option or device when the problem occurs.</li>
+</ul>
+<p><strong>Testing the AC Adapter:</strong> If the Power-On indicator is not on, check the power cord of the AC adapter for proper installation and continuity.</p>
+<ol>
+<li>f any noise can be heard from the AC adapter when it is plugged into line voltage, replace the AC adapter with a new one.</li>
+</ol>
+<p>If no noise can be heard from the adapter, go to Step 3.</p>
+<ol>
+<li>f the noise still comes from the new AC adapter, suspect the computer. Replace the AC adapter with the original one, then go to the next step. If no noise comes from the new adapter, the original adapter has the problem.</li>
+<li>nplug the AC adapter cable from the computer and measure the output voltage at the plug of the AC adapter cable.</li>
+</ol>
+<p><strong>Pin Voltage (V dc)</strong></p>
+<p>1 +19.0 to +21.0</p>
+<p>2 Ground</p>
+<ul>
+<li>f the voltage is not correct:</li>
+</ul>
+<ol>
+<li>nplug the AC adapter from the ac power outlet and leave it for a few minutes.</li>
+<li>lug the AC adapter into the ac outlet.</li>
+<li>easure the output voltage of the AC adapter.</li>
+<li>f the voltage is still not correct, replace the AC adapter.</li>
+</ol>
+<ul>
+<li>f the voltage is OK, plug the cable into the computer and try the failing operation again.</li>
+</ul>
+<p>If the problem still remains, replace the voltage converter. If the problem disappeared, suspect the installation and continuity of the AC adapter cable.</p>
+<figure class="hmm-figure diag-figure" data-diagram-title="Diagram for Power Systems Checkout, Step 019" data-diagram-w="107.52" data-diagram-h="71.73"><a class="img-full" href="/static/images/parts/tpvol1/p093-flow1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p093-flow1.svg" width="161" height="108" alt="Diagram for Power Systems Checkout, Step 019" loading="lazy" decoding="async"></a></figure>
+</div>
+
+</li>
+</ol>
+<details class="diag-original">
+<summary>Original IBM flowchart diagram (4 pages)</summary>
+<div class="diag-original-body">
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 311.6" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: Power Systems Checkout (page 1)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 3.3l22.2 0M4.1 3.5l0 14.8M25.8 3.5l0 14.8M3.9 18l22.2 0M6.5 51.4l0 7.7M28.7 51.4l0 7.7M26.1 58.8l22.2 0M6.5 59.1l0 14.7M26.3 59.1l0 14.7M48.1 59.1l0 14.7M26.1 73.5l22.2 0M6.5 73.8l0 10M6.5 83.8l0 7.7M3.9 91.3l22.2 0M4.1 91.5l0 14.8M25.8 91.5l0 14.8M3.9 106l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 144.4l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 152.7l22.2 0M4.1 153l0 14.7M25.8 153l0 14.7M3.9 167.5l22.2 0M6.5 200.8l0 7.7M28.7 200.8l0 7.7M26.1 208.3l22.2 0M6.5 208.5l0 14.8M26.3 208.5l0 14.8M48.1 208.5l0 14.8M26.1 223l22.2 0M6.5 223.3l0 10M6.5 233.3l0 7.7M3.9 240.8l22.2 0M4.1 241l0 14.7M25.8 241l0 14.7M3.9 255.5l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 273.8l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 282.1l22.2 0M4.1 282.4l0 14.7M25.8 282.4l0 14.7M3.9 296.9l22.2 0"/><text x="8.3" y="13.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">001</text><text x="3.85" y="28.29" font-size="8" font-weight="bold" textLength="205.75" lengthAdjust="spacingAndGlyphs">DID THE PROBLEM OCCUR ONLY WHEN USING THE</text><text x="3.85" y="38.32" font-size="8" font-weight="bold" textLength="57.77" lengthAdjust="spacingAndGlyphs">AC ADAPTER?</text><text x="3.85" y="48.36" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="69.1" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">002</text><text x="26.08" y="83.83" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 004.</text><text x="8.3" y="101.57" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">003</text><text x="3.85" y="119.31" font-size="8" textLength="200.94" lengthAdjust="spacingAndGlyphs">Go to “Testing the AC Adapter” on page 81. If “Testing</text><text x="3.85" y="129.35" font-size="8" textLength="209.39" lengthAdjust="spacingAndGlyphs">the AC Adapter” does not correct the problem, replace the</text><text x="3.85" y="139.38" font-size="8" textLength="64.02" lengthAdjust="spacingAndGlyphs">voltage converter.</text><text x="8.3" y="163.02" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">004</text><text x="3.85" y="177.75" font-size="8" font-weight="bold" textLength="205.75" lengthAdjust="spacingAndGlyphs">DID THE PROBLEM OCCUR ONLY WHEN USING THE</text><text x="3.85" y="187.78" font-size="8" font-weight="bold" textLength="103.98" lengthAdjust="spacingAndGlyphs">CAR BATTERY ADAPTER?</text><text x="3.85" y="197.82" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="218.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">005</text><text x="26.08" y="233.29" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 007.</text><text x="8.3" y="251.03" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">006</text><text x="3.85" y="268.77" font-size="8" textLength="189.39" lengthAdjust="spacingAndGlyphs">Go to “Testing the Car Battery Adapter” on page 85.</text><text x="8.3" y="292.42" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="3.85" y="307.15" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="26.97" y="307.15" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">007</text><text x="42.58" y="307.15" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 545.86" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: Power Systems Checkout (page 2)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 43.7l0 7.7M28.7 43.7l0 7.7M26.1 51.2l22.2 0M6.5 51.4l0 14.7M26.3 51.4l0 14.7M48.1 51.4l0 14.7M26.1 65.9l22.2 0M6.5 66.1l0 10.1M6.5 76.2l0 7.7M3.9 83.6l22.2 0M4.1 83.9l0 14.7M25.8 83.9l0 14.7M3.9 98.4l22.2 0M6.5 131.7l0 7.7M28.7 131.7l0 7.7M26.1 139.2l22.2 0M6.5 139.4l0 14.7M26.3 139.4l0 14.7M48.1 139.4l0 14.7M26.1 153.9l22.2 0M6.5 154.1l0 10.1M6.5 164.2l0 7.7M3.9 171.6l22.2 0M4.1 171.9l0 14.7M25.8 171.9l0 14.7M3.9 186.4l22.2 0M6.5 229.8l0 7.7M28.7 229.8l0 7.7M26.1 237.2l22.2 0M6.5 237.5l0 14.7M26.3 237.5l0 14.7M48.1 237.5l0 14.7M26.1 251.9l22.2 0M6.5 252.2l0 30.1M6.5 282.3l0 7.7M3.9 289.8l22.2 0M4.1 290l0 14.7M25.8 290l0 14.7M3.9 304.5l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 339.9l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 348.2l22.2 0M4.1 348.4l0 14.8M25.8 348.4l0 14.8M3.9 362.9l22.2 0M6.5 456.5l0 7.7M28.7 456.5l0 7.7M26.1 463.9l22.2 0M6.5 464.2l0 14.7M26.3 464.2l0 14.7M48.1 464.2l0 14.7M26.1 478.6l22.2 0M6.5 478.9l0 10M6.5 488.9l0 7.7M3.9 496.4l22.2 0M4.1 496.6l0 14.8M25.8 496.6l0 14.8M3.9 511.1l22.2 0"/><text x="3.85" y="10.6" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="20.75" y="10.6" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="3.85" y="20.63" font-size="8" font-weight="bold" textLength="205.75" lengthAdjust="spacingAndGlyphs">DID THE PROBLEM OCCUR ONLY WHEN USING THE</text><text x="3.85" y="30.66" font-size="8" font-weight="bold" textLength="42.66" lengthAdjust="spacingAndGlyphs">BATTERY?</text><text x="3.85" y="40.7" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="61.44" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">008</text><text x="26.08" y="76.17" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 014.</text><text x="8.3" y="93.91" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">009</text><text x="3.85" y="108.64" font-size="8" font-weight="bold" textLength="193.76" lengthAdjust="spacingAndGlyphs">DOES A FULLY-CHARGED BATTERY DISCHARGE</text><text x="3.85" y="118.68" font-size="8" font-weight="bold" textLength="40.89" lengthAdjust="spacingAndGlyphs">QUICKLY?</text><text x="3.85" y="128.71" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="149.45" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">010</text><text x="26.08" y="164.18" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 013.</text><text x="8.3" y="181.92" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">011</text><text x="3.85" y="196.66" font-size="8" textLength="204.94" lengthAdjust="spacingAndGlyphs">– Run advanced diagnostics for all devices using the AC</text><text x="12.3" y="206.69" font-size="8" textLength="177.8" lengthAdjust="spacingAndGlyphs">adapter. Use the ‘RUN TEST ONE TIME’ option.</text><text x="3.85" y="216.72" font-size="8" font-weight="bold" textLength="189.3" lengthAdjust="spacingAndGlyphs">DID ALL THE TESTS END WITHOUT AN ERROR?</text><text x="3.85" y="226.75" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="247.49" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">012</text><text x="26.08" y="262.23" font-size="8" textLength="134.26" lengthAdjust="spacingAndGlyphs">Follow the instructions on the screen.</text><text x="26.08" y="272.26" font-size="8" textLength="190.28" lengthAdjust="spacingAndGlyphs">If the instructions do not appear or do not correct the</text><text x="26.08" y="282.29" font-size="8" textLength="127.14" lengthAdjust="spacingAndGlyphs">problem, replace the system board.</text><text x="8.3" y="300.03" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">013</text><text x="3.85" y="314.76" font-size="8" textLength="163.61" lengthAdjust="spacingAndGlyphs">Go to “Testing the Battery Pack” on page 82.</text><text x="3.85" y="324.8" font-size="8" textLength="209.38" lengthAdjust="spacingAndGlyphs">If “Testing the Battery Pack” does not correct the problem,</text><text x="3.85" y="334.83" font-size="8" textLength="180.95" lengthAdjust="spacingAndGlyphs">go to “Testing the Voltage Converter” on page 85.</text><text x="8.3" y="358.47" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">014</text><text x="3.85" y="373.2" font-size="8" textLength="120.04" lengthAdjust="spacingAndGlyphs">– Unplug the AC adapter if used.</text><text x="3.85" y="383.23" font-size="8" textLength="207.18" lengthAdjust="spacingAndGlyphs">– Remove the bottom cover and disconnect the flat cable</text><text x="12.3" y="393.27" font-size="8" textLength="186.71" lengthAdjust="spacingAndGlyphs">from connector CN6 on the voltage converter. (See</text><text x="12.3" y="403.3" font-size="8" textLength="128.05" lengthAdjust="spacingAndGlyphs">page 86 for the connector location.)</text><text x="3.85" y="413.33" font-size="8" textLength="202.27" lengthAdjust="spacingAndGlyphs">– Check that the resistance at connector CN5 is greater</text><text x="12.3" y="423.36" font-size="8" textLength="200.96" lengthAdjust="spacingAndGlyphs">than 5 ohms between pins 7 and 1, and also between 7</text><text x="12.3" y="433.39" font-size="8" textLength="22.68" lengthAdjust="spacingAndGlyphs">and 3.</text><text x="3.85" y="443.43" font-size="8" font-weight="bold" textLength="127.55" lengthAdjust="spacingAndGlyphs">IS THE RESISTANCE CORRECT?</text><text x="3.85" y="453.46" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="474.2" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">015</text><text x="26.08" y="488.93" font-size="8" textLength="102.27" lengthAdjust="spacingAndGlyphs">Go to Step 017 on page 80.</text><text x="8.3" y="506.67" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">016</text><text x="3.85" y="521.41" font-size="8" textLength="192.5" lengthAdjust="spacingAndGlyphs">Go to “Testing the Voltage Converter” on page 85. If</text><text x="3.85" y="531.44" font-size="8" textLength="187.61" lengthAdjust="spacingAndGlyphs">“Testing the Voltage Converter” does not correct the</text><text x="3.85" y="541.47" font-size="8" textLength="134.28" lengthAdjust="spacingAndGlyphs">problem, go to Step 017 on page 80.</text></g></svg></div>
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 428.57" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: Power Systems Checkout (page 3)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 28.8l22.2 0M4.1 29l0 14.7M25.8 29l0 14.7M3.9 43.5l22.2 0M6.5 233.3l0 7.7M28.7 233.3l0 7.7M26.1 240.8l22.2 0M6.5 241l0 14.8M26.3 241l0 14.8M48.1 241l0 14.8M26.1 255.5l22.2 0M6.5 255.8l0 59.2M6.5 315l0 7.7M3.9 322.4l22.2 0M4.1 322.7l0 14.7M25.8 322.7l0 14.7M3.9 337.2l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 425.7l213 0"/><text x="8.09" y="9.53" font-size="7" textLength="46.69" lengthAdjust="spacingAndGlyphs">(CONTINUED)</text><text x="8.3" y="39.04" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">017</text><text x="3.85" y="53.77" font-size="8" textLength="126.7" lengthAdjust="spacingAndGlyphs">– Remove the following if installed:</text><text x="17.19" y="66.81" font-size="8">•</text><text x="30.3" y="66.81" font-size="8" textLength="44.9" lengthAdjust="spacingAndGlyphs">Battery pack</text><text x="17.19" y="76.84" font-size="8">•</text><text x="30.3" y="76.84" font-size="8" textLength="56.47" lengthAdjust="spacingAndGlyphs">Standby battery</text><text x="17.19" y="86.87" font-size="8">•</text><text x="30.3" y="86.87" font-size="8" textLength="53.8" lengthAdjust="spacingAndGlyphs">Backup battery</text><text x="17.19" y="96.9" font-size="8">•</text><text x="30.3" y="96.9" font-size="8" textLength="68.45" lengthAdjust="spacingAndGlyphs">Memory module kit</text><text x="17.19" y="106.93" font-size="8">•</text><text x="30.3" y="106.93" font-size="8" textLength="91.14" lengthAdjust="spacingAndGlyphs">Internal Data/Fax modem</text><text x="17.19" y="116.97" font-size="8">•</text><text x="30.3" y="116.97" font-size="8" textLength="50.24" lengthAdjust="spacingAndGlyphs">Serial adapter</text><text x="17.19" y="127" font-size="8">•</text><text x="30.3" y="127" font-size="8" textLength="58.23" lengthAdjust="spacingAndGlyphs">Numeric keypad</text><text x="17.19" y="137.03" font-size="8">•</text><text x="30.3" y="137.03" font-size="8" textLength="24.01" lengthAdjust="spacingAndGlyphs">Mouse</text><text x="17.19" y="147.06" font-size="8">•</text><text x="30.3" y="147.06" font-size="8" textLength="56.9" lengthAdjust="spacingAndGlyphs">External display</text><text x="17.19" y="157.1" font-size="8">•</text><text x="30.3" y="157.1" font-size="8" textLength="54.22" lengthAdjust="spacingAndGlyphs">Hard disk drive</text><text x="17.19" y="167.13" font-size="8">•</text><text x="30.3" y="167.13" font-size="8" textLength="48.9" lengthAdjust="spacingAndGlyphs">Diskette drive</text><text x="17.19" y="177.16" font-size="8">•</text><text x="30.3" y="177.16" font-size="8" textLength="67.12" lengthAdjust="spacingAndGlyphs">LCD inverter cable</text><text x="17.19" y="187.19" font-size="8">•</text><text x="30.3" y="187.19" font-size="8" textLength="62.24" lengthAdjust="spacingAndGlyphs">LCD panel cable.</text><text x="3.85" y="200.23" font-size="8" textLength="200.04" lengthAdjust="spacingAndGlyphs">– Make sure the voltage converter is correctly installed.</text><text x="3.85" y="210.26" font-size="8" textLength="194.73" lengthAdjust="spacingAndGlyphs">– Plug in the AC adapter and power-on the computer.</text><text x="3.85" y="220.3" font-size="8" font-weight="bold" textLength="206.21" lengthAdjust="spacingAndGlyphs">DID YOU HEAR ONE LONG OR TWO SHORT BEEPS?</text><text x="3.85" y="230.33" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="251.07" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">018</text><text x="26.08" y="268.81" font-size="8" textLength="181.37" lengthAdjust="spacingAndGlyphs">Replace the following FRUs one at a time until the</text><text x="26.08" y="278.85" font-size="8" textLength="75.57" lengthAdjust="spacingAndGlyphs">problem is corrected.</text><text x="30.98" y="291.89" font-size="8">•</text><text x="44.08" y="291.89" font-size="8" textLength="63.14" lengthAdjust="spacingAndGlyphs">Voltage converter</text><text x="30.98" y="301.92" font-size="8">•</text><text x="44.08" y="301.92" font-size="8" textLength="69.35" lengthAdjust="spacingAndGlyphs">I/O panel assembly</text><text x="30.98" y="311.95" font-size="8">•</text><text x="44.08" y="311.95" font-size="8" textLength="49.79" lengthAdjust="spacingAndGlyphs">System board</text><text x="8.3" y="332.7" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">019</text><text x="3.85" y="350.45" font-size="8" textLength="188.94" lengthAdjust="spacingAndGlyphs">Replace the voltage converter to verify the fix. If the</text><text x="3.85" y="360.48" font-size="8" textLength="137.8" lengthAdjust="spacingAndGlyphs">problem still remains, do the following.</text><text x="3.85" y="370.51" font-size="8" textLength="212.06" lengthAdjust="spacingAndGlyphs">– Suspect one of the options or devices. Reinstall each of</text><text x="12.3" y="380.54" font-size="8" textLength="190.72" lengthAdjust="spacingAndGlyphs">the options or devices to the computer one at a time,</text><text x="12.3" y="390.57" font-size="8" textLength="204.5" lengthAdjust="spacingAndGlyphs">and power-on the computer to see if the original problem</text><text x="12.3" y="400.61" font-size="8" textLength="25.78" lengthAdjust="spacingAndGlyphs">occurs.</text><text x="3.85" y="410.64" font-size="8" textLength="194.28" lengthAdjust="spacingAndGlyphs">– Replace the last installed option or device when the</text><text x="12.3" y="420.67" font-size="8" textLength="57.34" lengthAdjust="spacingAndGlyphs">problem occurs.</text></g></svg></div>
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219.6 436.26" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: Power Systems Checkout (page 4)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.25" d="M59.7 178.9c2.6 2.3 5.6 4.1 9 4.3l3.5 .2c2.4 .1 4.7 1.1 6.6 2.6l2 1.6c.2 .1 .3 .2 .5 .4M78.8 192.6l-2.6-2.1c-1.4-1.2-3.3-1.9-5.1-2l-3.4-.2c-2.7-.1-5.3-1-7.4-2.6l-3-2.2M132.6 212.5c.1-1.5-.1-3.3-1.5-4.1M121.6 224.8l-42.5-25.4c-.6-.9-.8-1.9-.8-2.9c0-5.6 4.4-12.5 10.1-13.2l42.7 25.1c-.4-.3-.8-.4-1.4-.4c-5.4 .1-9.6 8.6-9.6 13.2c0 1.3 .3 2.9 1.5 3.6c1.4 .8 3.1 0 4.4-.8M142.3 218.2c-.2-.1-.4-.1-.6-.1c-3.8 0-6.8 6-6.8 9.3c0 .8 .3 1.7 .9 2.2M143.9 221.6c-2.7 0-4.8 4.2-4.7 6.5c0 .8 .3 1.9 1.3 1.9c2.8-.1 4.8-4.2 4.8-6.5c0-.9-.4-1.9-1.4-1.9M138.9 231.5l-15.8-9.1c-.9-.5-1.1-1.6-1.1-2.5c-.1-3.2 2.9-9.2 6.8-9.2c.3 0 .6 0 .9 .2l15.8 9.1c-.2-.1-.6-.2-.9-.2c-3.8 .1-6.7 6-6.7 9.3c0 .9 .2 2 1 2.4c.3 .1 .6 .3 .9 .2c3.9 0 6.8-5.9 6.8-9.2c0-.9-.3-1.9-1.1-2.5M160.2 210.5l-17.6 14.8M131.8 227.6l-13.9 18.5"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.3 260.3l213 0M3.6 260.6l0 12.4M110 260.6l0 12.4M216 260.6l0 12.4M3.3 273.3l213 0M3.6 273.5l0 12.5M110 273.5l0 12.5M216 273.5l0 12.5M3.3 286.2l213 0M3.6 286.5l0 12.5M110 286.5l0 12.5M216 286.5l0 12.5M3.3 299.2l213 0"/><text x="3.3" y="12.7" font-size="10" font-weight="bold" textLength="123.88" lengthAdjust="spacingAndGlyphs">Testing the AC Adapter:</text><text x="127.73" y="12.7" font-size="8" textLength="56.9" lengthAdjust="spacingAndGlyphs">If the Power-On</text><text x="3.3" y="22.73" font-size="8" textLength="212.94" lengthAdjust="spacingAndGlyphs">indicator is not on, check the power cord of the AC adapter</text><text x="3.3" y="32.76" font-size="8" textLength="130.26" lengthAdjust="spacingAndGlyphs">for proper installation and continuity.</text><text x="7.75" y="45.8" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="21.3" y="45.8" font-size="8" textLength="189.83" lengthAdjust="spacingAndGlyphs">If any noise can be heard from the AC adapter when</text><text x="21.3" y="55.84" font-size="8" textLength="191.17" lengthAdjust="spacingAndGlyphs">it is plugged into line voltage, replace the AC adapter</text><text x="21.3" y="65.87" font-size="8" textLength="56.9" lengthAdjust="spacingAndGlyphs">with a new one.</text><text x="21.3" y="78.91" font-size="8" textLength="192.51" lengthAdjust="spacingAndGlyphs">If no noise can be heard from the adapter, go to Step</text><text x="21.3" y="88.94" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="7.75" y="98.97" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="21.3" y="98.97" font-size="8" textLength="176.03" lengthAdjust="spacingAndGlyphs">If the noise still comes from the new AC adapter,</text><text x="21.3" y="109" font-size="8" textLength="188.5" lengthAdjust="spacingAndGlyphs">suspect the computer. Replace the AC adapter with</text><text x="21.3" y="119.04" font-size="8" textLength="191.62" lengthAdjust="spacingAndGlyphs">the original one, then go to the next step. If no noise</text><text x="21.3" y="129.07" font-size="8" textLength="192.94" lengthAdjust="spacingAndGlyphs">comes from the new adapter, the original adapter has</text><text x="21.3" y="139.1" font-size="8" textLength="44.9" lengthAdjust="spacingAndGlyphs">the problem.</text><text x="7.75" y="149.13" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="21.3" y="149.13" font-size="8" textLength="188.94" lengthAdjust="spacingAndGlyphs">Unplug the AC adapter cable from the computer and</text><text x="21.3" y="159.16" font-size="8" textLength="176.06" lengthAdjust="spacingAndGlyphs">measure the output voltage at the plug of the AC</text><text x="21.3" y="169.2" font-size="8" textLength="51.14" lengthAdjust="spacingAndGlyphs">adapter cable.</text><text x="160.81" y="211.35" font-size="4.3">1</text><text x="116.19" y="250.02" font-size="4.3">2</text><text x="11.8" y="269.37" font-size="7" font-weight="bold" textLength="10.89" lengthAdjust="spacingAndGlyphs">Pin</text><text x="118.3" y="269.37" font-size="7" font-weight="bold" textLength="47.45" lengthAdjust="spacingAndGlyphs">Voltage (V dc)</text><text x="11.8" y="282.32" font-size="7">1</text><text x="118.3" y="282.32" font-size="7">+</text><text x="122.14" y="282.32" font-size="7" textLength="23.74" lengthAdjust="spacingAndGlyphs">19.0 to</text><text x="146.27" y="282.32" font-size="7">+</text><text x="150.12" y="282.32" font-size="7" textLength="13.62" lengthAdjust="spacingAndGlyphs">21.0</text><text x="11.8" y="295.28" font-size="7">2</text><text x="118.3" y="295.28" font-size="7" textLength="23.34" lengthAdjust="spacingAndGlyphs">Ground</text><text x="8.2" y="315.5" font-size="8">•</text><text x="21.3" y="315.5" font-size="8" textLength="98.25" lengthAdjust="spacingAndGlyphs">If the voltage is not correct:</text><text x="25.75" y="325.54" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="39.3" y="325.54" font-size="8" textLength="172.94" lengthAdjust="spacingAndGlyphs">Unplug the AC adapter from the ac power outlet</text><text x="39.3" y="335.57" font-size="8" textLength="108.91" lengthAdjust="spacingAndGlyphs">and leave it for a few minutes.</text><text x="25.75" y="345.6" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="39.3" y="345.6" font-size="8" textLength="138.27" lengthAdjust="spacingAndGlyphs">Plug the AC adapter into the ac outlet.</text><text x="25.75" y="355.63" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="39.3" y="355.63" font-size="8" textLength="167.18" lengthAdjust="spacingAndGlyphs">Measure the output voltage of the AC adapter.</text><text x="25.75" y="365.66" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">4.</text><text x="39.3" y="365.66" font-size="8" textLength="168.92" lengthAdjust="spacingAndGlyphs">If the voltage is still not correct, replace the AC</text><text x="39.3" y="375.7" font-size="8" textLength="29.35" lengthAdjust="spacingAndGlyphs">adapter.</text><text x="8.2" y="385.73" font-size="8">•</text><text x="21.3" y="385.73" font-size="8" textLength="190.28" lengthAdjust="spacingAndGlyphs">If the voltage is OK, plug the cable into the computer</text><text x="21.3" y="395.76" font-size="8" textLength="122.71" lengthAdjust="spacingAndGlyphs">and try the failing operation again.</text><text x="3.3" y="411.81" font-size="8" textLength="206.71" lengthAdjust="spacingAndGlyphs">If the problem still remains, replace the voltage converter.</text><text x="3.3" y="421.84" font-size="8" textLength="199.18" lengthAdjust="spacingAndGlyphs">If the problem disappeared, suspect the installation and</text><text x="3.3" y="431.87" font-size="8" textLength="124.49" lengthAdjust="spacingAndGlyphs">continuity of the AC adapter cable.</text></g></svg></div>
+</div>
+</details>
+</div>
 <h5 class="doc-minor" id="testing-the-battery-pack"><strong>Testing the Battery Pack</strong></h5>
 <ol>
 <li>Place the computer bottom-side up.</li>
-<li><p>Remove the battery pack and measure the voltage at the battery terminals between 1 (+) and 3 (−).</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p094-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p094-1.svg" width="168" height="114" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Remove the battery pack and measure the voltage at the battery terminals between 1 (+) and 3 (−).</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-medium" data-diagram-title="Power Systems Checkout" data-diagram-w="112.30" data-diagram-h="76.08"><a class="img-full" href="/static/images/parts/tpvol1/p094-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p094-1.svg" width="168" height="114" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>1</td><td>+8.5 to +18.0</td></tr>
@@ -122,8 +570,14 @@
 <ol start="3">
 <li>Using a low-power ohm meter, measure the resistance at the battery terminals between 2 (T) and 3 (−). The resistance must be 4 kilohms to 30 kilohms. If the resistance is out of range, replace the battery pack.</li>
 <li>Remove the bottom cover and set the battery pack in place without connecting any external power devices.</li>
-<li><p>Measure the voltage at the connector between terminals 1 (+) and 3 (−) on the voltage converter and note the voltage.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p094-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p094-2.svg" width="178" height="113" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Measure the voltage at the connector between terminals 1 (+) and 3 (−) on the voltage converter and note the voltage.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="118.88" data-diagram-h="75.37"><a class="img-full" href="/static/images/parts/tpvol1/p094-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p094-2.svg" width="178" height="113" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 <li><p>Using the AC adapter, apply external power to the computer.</p>
 <div class="callout callout-caution">
 <p><strong>Warning:</strong> Be careful not to cause a short circuit while doing the following steps. The charging circuit is active even if the computer power switch is set to off.</p>
@@ -140,8 +594,14 @@
 <li>Place the computer bottom-side up.</li>
 <li>Remove the bottom cover.</li>
 <li>Disconnect the battery connector from the voltage converter.</li>
-<li><p>Measure the voltage of the backup battery.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p095-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p095-1.svg" width="219" height="149" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Measure the voltage of the backup battery.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="146.03" data-diagram-h="99.22"><a class="img-full" href="/static/images/parts/tpvol1/p095-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p095-1.svg" width="219" height="149" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Wire</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>Red</td><td>+2.5 to +3.7</td></tr>
@@ -154,8 +614,14 @@
 <li>Remove the battery pack from the computer and remove the bottom cover.</li>
 <li>Disconnect the battery connector from the voltage converter.</li>
 <li>Plug the AC adapter into the computer and power-on the computer.</li>
-<li><p>Measure the output voltage at the connector on the voltage converter.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p096-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p096-1.svg" width="233" height="206" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Measure the output voltage at the connector on the voltage converter.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="155.11" data-diagram-h="137.66"><a class="img-full" href="/static/images/parts/tpvol1/p096-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p096-1.svg" width="233" height="206" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>1</td><td>+4</td></tr>
@@ -193,8 +659,14 @@
 <div class="callout callout-note">
 <p><strong>Note:</strong> If the adapter is already plugged in, be sure to unplug the adapter from the cigarette lighter socket, then plug it into the socket again.</p>
 </div></li>
-<li><p>Measure the output voltage of the car battery adapter.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p097-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p097-1.svg" width="165" height="115" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Measure the output voltage of the car battery adapter.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-medium" data-diagram-title="Power Systems Checkout" data-diagram-w="110.25" data-diagram-h="76.66"><a class="img-full" href="/static/images/parts/tpvol1/p097-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p097-1.svg" width="165" height="115" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>1</td><td>+19.0 to +21.0</td></tr>
@@ -218,12 +690,18 @@
 <li>Disconnect the standby-battery connector and the flexible cable from connector CN6 on the voltage converter.</li>
 <li>Power-off the computer.</li>
 <li><p>Plug the AC adapter into the computer.</p>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>The computer goes into suspend mode in about 20 seconds after plugging in the AC adapter. The following procedure must be performed during this period. If the computer is already in suspend mode, unplug the AC adapter and plug it in again to reactivate it.</p>
 </div></li>
-<li><p>Check the voltages of the voltage converter using the following table.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p098-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p098-1.svg" width="172" height="189" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Check the voltages of the voltage converter using the following table.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="114.88" data-diagram-h="126.18"><a class="img-full" href="/static/images/parts/tpvol1/p098-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p098-1.svg" width="172" height="189" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Connector</strong></th><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Signal</strong></th><th scope="col"><strong>V dc Min.</strong></th><th scope="col"><strong>V dc Max.</strong></th></tr></thead><tbody>
 <tr><td>CN5</td><td>1 3 7, 8 9, 10 13 21 32</td><td>VCCA VCCB GND GND +20 V dc POWER_GD POWER_ON#</td><td>+4.9 +4.7 – – +19.0 +4.0 0</td><td>+5.3 +5.3 – – +21.0 +5.3 +0.5</td></tr>
@@ -720,7 +1198,7 @@
 <h4 class="doc-section-title">Power-on Password <a class="anchor-link" href="#power-on-password" aria-label="Permalink to Power-on Password">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=108" target="_blank" rel="noopener">Source: HMM Volume 1: Model N51, page 96</a></p>
 <div class="page-body">
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>This information is not available in this HMM online format. See your IBM Servicer or IBM Authorized Dealer for this procedure.</p>
 </div>
@@ -778,88 +1256,66 @@
 
 </article>
 </section>
-<section class="doc-group" id="product-overview-n51-sx">
-<h3 class="doc-section-title">Product Overview (N51 SX) <a class="anchor-link" href="#product-overview-n51-sx" aria-label="Permalink to Product Overview (N51 SX)">#</a></h3>
-<p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=110" target="_blank" rel="noopener">Source: HMM Volume 1: Model N51, page 98</a></p>
-<div class="page-body">
-<p>The following table provides a brief overview of the computer features.</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Feature</strong></th><th scope="col"><strong>Description</strong></th></tr></thead><tbody>
-<tr><td>Processor (MHz)</td><td>386SX 16-Mhz</td></tr>
-<tr><td>Bus Architecture</td><td>Micro Channel</td></tr>
-<tr><td>Memory (Standard)</td><td>2MB</td></tr>
-<tr><td>Memory (Maximum)</td><td>10MB</td></tr>
-<tr><td>Video</td><td>VGA</td></tr>
-<tr><td>Diskette Drive</td><td>3.5-inch</td></tr>
-<tr><td>Hard Drive</td><td>40MB, 2.5-inch</td></tr>
-<tr><td colspan="2"></td></tr>
-</tbody></table></div>
-</div>
-
-</section>
-<section class="doc-group" id="product-overview-n51-slc">
-<h3 class="doc-section-title">Product Overview (N51 SLC) <a class="anchor-link" href="#product-overview-n51-slc" aria-label="Permalink to Product Overview (N51 SLC)">#</a></h3>
-<p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=110" target="_blank" rel="noopener">Source: HMM Volume 1: Model N51, page 98</a></p>
-<div class="page-body">
-<p>The following table provides a brief overview of the computer features.</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Feature</strong></th><th scope="col"><strong>Description</strong></th></tr></thead><tbody>
-<tr><td>Processor (MHz)</td><td>386SLC 16-Mhz</td></tr>
-<tr><td>Bus Architecture</td><td>Micro Channel</td></tr>
-<tr><td>Memory (Standard)</td><td>2MB</td></tr>
-<tr><td>Memory (Maximum)</td><td>10MB</td></tr>
-<tr><td>Video</td><td>VGA</td></tr>
-<tr><td>Diskette Drive</td><td>3.5-inch</td></tr>
-<tr><td>Hard Drive</td><td>80MB, 2.5-inch</td></tr>
-</tbody></table></div>
-</div>
-
-</section>
 <section class="doc-group" id="fru-removals-and-replacements">
 <h3 class="doc-section-title">FRU Removals and Replacements <a class="anchor-link" href="#fru-removals-and-replacements" aria-label="Permalink to FRU Removals and Replacements">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=111" target="_blank" rel="noopener">Source: HMM Volume 1: Model N51, page 99</a></p>
 <div class="page-body">
 <p>Follow the numerical sequence in the FRU removal sequence list and the exploded view to remove or disconnect parts in the correct order. The letters in parentheses in the list indicate screw types. See the <a href="/static/pdf/tpvol1.pdf#page=31" target="_blank" rel="noopener">“Screw Size Chart” on page 19</a> to match the letters to the correct screw type and size before replacing each screw.</p>
-<p><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol1.pdf#page=25" target="_blank" rel="noopener">page 13</a></strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p111-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p111-1.svg" width="326" height="228" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, then disconnect any interconnecting</p>
-<p><strong>Safety Notice 1: Translation on <a href="/static/pdf/tpvol1.pdf#page=19" target="_blank" rel="noopener">page 7</a></strong></p>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol1.pdf#page=25" target="_blank" rel="noopener">page 13</a></strong></p>
+<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, then disconnect any interconnecting cables.</p>
+</div>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 1: Translation on <a href="/static/pdf/tpvol1.pdf#page=19" target="_blank" rel="noopener">page 7</a></strong></p>
 <p>Before the computer is powered-on after FRU replacement, make sure all screws, springs, or other small parts are in place and are not left loose inside the computer. Verify this by shaking the computer and listening for rattling sounds. Metallic parts or metal flakes can cause electrical shorts.</p>
+</div>
+<div class="figure-legend-group callout-explorer callout-explorer-multi figure-legend-multi" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="Model N51 Exploded View">
+<p class="figure-slide-caption">Model N51 Exploded View</p>
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="204.47" data-diagram-h="494.42"><a class="img-full" href="/static/images/parts/tpvol1/p113-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p113-1.svg" width="307" height="742" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="Model N51 Exploded View (continued)">
+<p class="figure-slide-caption">Model N51 Exploded View (continued)</p>
+<figure class="hmm-figure" data-diagram-title="FRU Removals and Replacements" data-diagram-w="206.56" data-diagram-h="189.21"><a class="img-full" href="/static/images/parts/tpvol1/p114-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p114-1.svg" width="310" height="284" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> <strong>Battery Pack</strong></li>
-<li><span class="callout-num">2</span> <strong>LCD Hinge Covers</strong> (Press down on the hinge cover and slide it forward until the tabs clear the bezel.)</li>
-<li><span class="callout-num">3</span> <strong>Two Screws (T) with Flat Washers</strong> (At bottom of bezel plate)</li>
-<li><span class="callout-num">4</span> <strong>Screen Bezel Plate</strong></li>
-<li><span class="callout-num">5</span> <strong>Four Screws (2-T, 2-H)</strong> (At display corners) <strong>Upper Right Screen Cable</strong> <strong>Left Center Screen Cable</strong> <strong>Lower Right Screen Cable</strong></li>
-<li><span class="callout-num">6</span> <strong>Two Hinge Screws (V) with Flat Washers</strong> (One on each hinge)</li>
-<li><span class="callout-num">7</span> <strong>Screen Sub-Assembly</strong></li>
-<li><span class="callout-num">8</span> <strong>Backup and Standby Batteries</strong> (When installing backup battery, align wires with edge of voltage converter. Ensure wires do not extend beyond edge of voltage converter or they might be damaged when you replace bottom cover.)</li>
-<li><span class="callout-num">9</span> <strong>Five Screws (4-E, 1-V)</strong> (On bottom cover)</li>
-<li><span class="callout-num">10</span> <strong>Bottom Cover</strong> <strong>Ribbon Cable from Diskette Drive</strong> <strong>Battery Cable</strong> <strong>Voltage Converter Cable</strong></li>
-<li><span class="callout-num">11</span> <strong>Keyboard Cables</strong></li>
-<li><span class="callout-num">12</span> <strong>Three Voltage Converter Screws (2-H, 1-T)</strong></li>
-<li><span class="callout-num">13</span> <strong>Voltage Converter</strong> (Voltage converter consists of three boards. Gently lift voltage converter up to unplug two connectors from system board.)</li>
-<li><span class="callout-num">14</span> <strong>Four Diskette Drive Cables</strong> (These cables are very fragile. Be very careful when disconnecting them.) <strong>Four Diskette Drive Screws (H)</strong></li>
-<li><span class="callout-num">15</span> <strong>Diskette Drive</strong></li>
-<li><span class="callout-num">16</span> <strong>Speaker</strong></li>
-<li><span class="callout-num">17</span> <strong>Two Battery Bracket Screws (B)</strong></li>
-<li><span class="callout-num">18</span> <strong>Battery Bracket</strong></li>
-<li><span class="callout-num">19</span> <strong>Two Hard Disk Drive Cables</strong> (These cables are very fragile. Be very careful when disconnecting them.) <strong>Two Hard Disk Drive Screws (H)</strong></li>
-<li><span class="callout-num">20</span> <strong>Hard Disk Drive</strong> (Have customer backup all information on hard disk drive before removal. When replacing hard disk drive, use customer's backup Reference Diskette to restore system partition.)</li>
-<li><span class="callout-num">21</span> <strong>Upper Left System Board Cable</strong> <strong>Six System Board Screws (2-L, 4-H)</strong> <strong>Lower Left System Board Cable</strong> <strong>Upper Left System Board Cable</strong> <strong>Upper Right System Board Cable</strong> <strong>Two Cables, System Board Top Edge</strong></li>
-<li><span class="callout-num">22</span> <strong>Two Screws (T) and Keyboard Control Card</strong> (When replacing keyboard control card, make sure that switch setting on card is correct for type of keyboard used.)</li>
-<li><span class="callout-num">23</span> <strong>System Board</strong> (Run Automatic Configuration and set time and date.)</li>
-<li><span class="callout-num">24</span> <strong>Two Battery Connector Card Screws (H)</strong></li>
-<li><span class="callout-num">25</span> <strong>Battery Connector Card</strong></li>
-<li><span class="callout-num">26</span> <strong>Six Keyboard Screws (H)</strong> (Four front and two rear keyboard assembly screws. Two rear screws are located in line with two battery connector card screws.)</li>
-<li><span class="callout-num">27</span> <strong>Two Speaker Bracket Screws (B)</strong></li>
-<li><span class="callout-num">28</span> <strong>Speaker Bracket</strong></li>
-<li><span class="callout-num">29</span> <strong>Keyboard Assembly</strong></li>
-<li><span class="callout-num">30</span> <strong>Three PC Board Screws (H)</strong></li>
-<li><span class="callout-num">31</span> <strong>Rear Panel PC Board</strong></li>
+<li data-callout="1"><span class="callout-num">1</span> <strong>Battery Pack</strong></li>
+<li data-callout="2"><span class="callout-num">2</span> <strong>LCD Hinge Covers</strong> (Press down on the hinge cover and slide it forward until the tabs clear the bezel.)</li>
+<li data-callout="3"><span class="callout-num">3</span> <strong>Two Screws (T) with Flat Washers</strong> (At bottom of bezel plate)</li>
+<li data-callout="4"><span class="callout-num">4</span> <strong>Screen Bezel Plate</strong></li>
+<li data-callout="5"><span class="callout-num">5</span> <strong>Four Screws (2-T, 2-H)</strong> (At display corners) <strong>Upper Right Screen Cable</strong> <strong>Left Center Screen Cable</strong> <strong>Lower Right Screen Cable</strong></li>
+<li data-callout="6"><span class="callout-num">6</span> <strong>Two Hinge Screws (V) with Flat Washers</strong> (One on each hinge)</li>
+<li data-callout="7"><span class="callout-num">7</span> <strong>Screen Sub-Assembly</strong></li>
+<li data-callout="8"><span class="callout-num">8</span> <strong>Backup and Standby Batteries</strong> (When installing backup battery, align wires with edge of voltage converter. Ensure wires do not extend beyond edge of voltage converter or they might be damaged when you replace bottom cover.)</li>
+<li data-callout="9"><span class="callout-num">9</span> <strong>Five Screws (4-E, 1-V)</strong> (On bottom cover)</li>
+<li data-callout="10"><span class="callout-num">10</span> <strong>Bottom Cover</strong> <strong>Ribbon Cable from Diskette Drive</strong> <strong>Battery Cable</strong> <strong>Voltage Converter Cable</strong></li>
+<li data-callout="11"><span class="callout-num">11</span> <strong>Keyboard Cables</strong></li>
+<li data-callout="12"><span class="callout-num">12</span> <strong>Three Voltage Converter Screws (2-H, 1-T)</strong></li>
+<li data-callout="13"><span class="callout-num">13</span> <strong>Voltage Converter</strong> (Voltage converter consists of three boards. Gently lift voltage converter up to unplug two connectors from system board.)</li>
+<li data-callout="14"><span class="callout-num">14</span> <strong>Four Diskette Drive Cables</strong> (These cables are very fragile. Be very careful when disconnecting them.) <strong>Four Diskette Drive Screws (H)</strong></li>
+<li data-callout="15"><span class="callout-num">15</span> <strong>Diskette Drive</strong></li>
+<li data-callout="16"><span class="callout-num">16</span> <strong>Speaker</strong></li>
+<li data-callout="17"><span class="callout-num">17</span> <strong>Two Battery Bracket Screws (B)</strong></li>
+<li data-callout="18"><span class="callout-num">18</span> <strong>Battery Bracket</strong></li>
+<li data-callout="19"><span class="callout-num">19</span> <strong>Two Hard Disk Drive Cables</strong> (These cables are very fragile. Be very careful when disconnecting them.) <strong>Two Hard Disk Drive Screws (H)</strong></li>
+<li data-callout="20"><span class="callout-num">20</span> <strong>Hard Disk Drive</strong> (Have customer backup all information on hard disk drive before removal. When replacing hard disk drive, use customer's backup Reference Diskette to restore system partition.)</li>
+<li data-callout="21"><span class="callout-num">21</span> <strong>Upper Left System Board Cable</strong> <strong>Six System Board Screws (2-L, 4-H)</strong> <strong>Lower Left System Board Cable</strong> <strong>Upper Left System Board Cable</strong> <strong>Upper Right System Board Cable</strong> <strong>Two Cables, System Board Top Edge</strong></li>
+<li data-callout="22"><span class="callout-num">22</span> <strong>Two Screws (T) and Keyboard Control Card</strong> (When replacing keyboard control card, make sure that switch setting on card is correct for type of keyboard used.)</li>
+<li data-callout="23"><span class="callout-num">23</span> <strong>System Board</strong> (Run Automatic Configuration and set time and date.)</li>
+<li data-callout="24"><span class="callout-num">24</span> <strong>Two Battery Connector Card Screws (H)</strong></li>
+<li data-callout="25"><span class="callout-num">25</span> <strong>Battery Connector Card</strong></li>
+<li data-callout="26"><span class="callout-num">26</span> <strong>Six Keyboard Screws (H)</strong> (Four front and two rear keyboard assembly screws. Two rear screws are located in line with two battery connector card screws.)</li>
+<li data-callout="27"><span class="callout-num">27</span> <strong>Two Speaker Bracket Screws (B)</strong></li>
+<li data-callout="28"><span class="callout-num">28</span> <strong>Speaker Bracket</strong></li>
+<li data-callout="29"><span class="callout-num">29</span> <strong>Keyboard Assembly</strong></li>
+<li data-callout="30"><span class="callout-num">30</span> <strong>Three PC Board Screws (H)</strong></li>
+<li data-callout="31"><span class="callout-num">31</span> <strong>Rear Panel PC Board</strong></li>
 </ol>
-<p><strong>Model N51 Exploded View</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p113-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p113-1.svg" width="307" height="742" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p><strong>Model N51 Exploded View (continued)</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p114-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p114-1.svg" width="310" height="284" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </section>
@@ -868,34 +1324,34 @@
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=115" target="_blank" rel="noopener">Source: HMM Volume 1: Model N51, page 103</a></p>
 <div class="page-body">
 <h4 class="doc-minor" id="system-board-top-view"><strong>System Board (Top View)</strong></h4>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p115-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p115-1.svg" width="302" height="398" alt="Drawing: Locations, callouts 1 to 6" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="Locations" data-diagram-w="201.38" data-diagram-h="265.32"><a class="img-full" href="/static/images/parts/tpvol1/p115-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p115-1.svg" width="302" height="398" alt="Drawing: Locations, callouts 1 to 6" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> LCD Interface Connector</li>
-<li><span class="callout-num">2</span> System-Expansion Port (120-pin)</li>
-<li><span class="callout-num">3</span> Keyboard-Control Card Connector</li>
-<li><span class="callout-num">4</span> Battery Presence Switch</li>
-<li><span class="callout-num">5</span> LCD Interface Connector</li>
-<li><span class="callout-num">6</span> LCD Interface Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> LCD Interface Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> System-Expansion Port (120-pin)</li>
+<li data-callout="3"><span class="callout-num">3</span> Keyboard-Control Card Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> Battery Presence Switch</li>
+<li data-callout="5"><span class="callout-num">5</span> LCD Interface Connector</li>
+<li data-callout="6"><span class="callout-num">6</span> LCD Interface Connector</li>
 </ol>
 </div>
 <p>(Top View)</p>
 <h4 class="doc-minor" id="system-board-bottom-view"><strong>System Board (Bottom View)</strong></h4>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p116-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p116-1.svg" width="306" height="442" alt="Drawing: Locations, callouts 1 to 12" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="Locations" data-diagram-w="204.04" data-diagram-h="294.58"><a class="img-full" href="/static/images/parts/tpvol1/p116-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p116-1.svg" width="306" height="442" alt="Drawing: Locations, callouts 1 to 12" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> I/O Panel Connector</li>
-<li><span class="callout-num">2</span> Voltage Converter Connector</li>
-<li><span class="callout-num">3</span> System Expansion Port (120-pin)</li>
-<li><span class="callout-num">4</span> Password-Override Connector</li>
-<li><span class="callout-num">5</span> Memory-Module Kit Connector</li>
-<li><span class="callout-num">6</span> Hard-Disk Drive Connector</li>
-<li><span class="callout-num">7</span> Voltage Converter Connector</li>
-<li><span class="callout-num">8</span> Hard-Disk Drive Connector</li>
-<li><span class="callout-num">9</span> Diskette-Drive Connector</li>
-<li><span class="callout-num">10</span> Diskette-Drive Connector</li>
-<li><span class="callout-num">11</span> I/O Panel Connector</li>
-<li><span class="callout-num">12</span> I/O Panel Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> I/O Panel Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> Voltage Converter Connector</li>
+<li data-callout="3"><span class="callout-num">3</span> System Expansion Port (120-pin)</li>
+<li data-callout="4"><span class="callout-num">4</span> Password-Override Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Memory-Module Kit Connector</li>
+<li data-callout="6"><span class="callout-num">6</span> Hard-Disk Drive Connector</li>
+<li data-callout="7"><span class="callout-num">7</span> Voltage Converter Connector</li>
+<li data-callout="8"><span class="callout-num">8</span> Hard-Disk Drive Connector</li>
+<li data-callout="9"><span class="callout-num">9</span> Diskette-Drive Connector</li>
+<li data-callout="10"><span class="callout-num">10</span> Diskette-Drive Connector</li>
+<li data-callout="11"><span class="callout-num">11</span> I/O Panel Connector</li>
+<li data-callout="12"><span class="callout-num">12</span> I/O Panel Connector</li>
 </ol>
 </div>
 <p>(Bottom View)</p>
@@ -906,50 +1362,56 @@
 <h3 class="doc-section-title">Parts Listing <a class="anchor-link" href="#parts-listing" aria-label="Permalink to Parts Listing">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=117" target="_blank" rel="noopener">Source: HMM Volume 1: Model N51, page 105</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p117-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p117-1.svg" width="337" height="718" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="Parts Listing" data-diagram-w="224.82" data-diagram-h="478.65"><a class="img-full" href="/static/images/parts/tpvol1/p117-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p117-1.svg" width="337" height="718" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p><strong>System Unit</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>1</td><td>LCD Bezel, N51 SX</td><td><a class="fru" href="/fru?q=07G1741">07G1741</a></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Bezel, N51 SX</td><td><a class="fru" href="/fru?q=07G1741">07G1741</a></td></tr>
 <tr class="sub-item"><td></td><td>(Includes contrast and brightness slides)</td><td></td></tr>
 <tr><td></td><td>LCD Bezel, N51 SX (Japan only)</td><td><a class="fru" href="/fru?q=07G1842">07G1842</a></td></tr>
-<tr><td>1</td><td>LCD Bezel, N51 SLC</td><td><a class="fru" href="/fru?q=35G3229">35G3229</a></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Bezel, N51 SLC</td><td><a class="fru" href="/fru?q=35G3229">35G3229</a></td></tr>
 <tr><td></td><td>LCD Bezel, N51 SLC (Japan only)</td><td><a class="fru" href="/fru?q=35G3230">35G3230</a></td></tr>
-<tr><td>2</td><td>Bumper, Rubber</td><td><a class="fru" href="/fru?q=07G1742">07G1742</a></td></tr>
-<tr><td>3</td><td>LCD Panel</td><td><a class="fru" href="/fru?q=07G1737">07G1737</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Bumper, Rubber</td><td><a class="fru" href="/fru?q=07G1742">07G1742</a></td></tr>
+<tr data-callout="3"><td>3</td><td>LCD Panel</td><td><a class="fru" href="/fru?q=07G1737">07G1737</a></td></tr>
 <tr><td></td><td>Cable, LCD</td><td><a class="fru" href="/fru?q=07G1739">07G1739</a></td></tr>
-<tr><td>4</td><td>LCD Rear Cover, N51 SX</td><td><a class="fru" href="/fru?q=07G1740">07G1740</a></td></tr>
+<tr data-callout="4"><td>4</td><td>LCD Rear Cover, N51 SX</td><td><a class="fru" href="/fru?q=07G1740">07G1740</a></td></tr>
 <tr><td></td><td>LCD Rear Cover, N51 SX (Japan only)</td><td><a class="fru" href="/fru?q=07G1841">07G1841</a></td></tr>
-<tr><td>4</td><td>LCD Rear Cover, N51 SLC</td><td><a class="fru" href="/fru?q=35G3231">35G3231</a></td></tr>
+<tr data-callout="4"><td>4</td><td>LCD Rear Cover, N51 SLC</td><td><a class="fru" href="/fru?q=35G3231">35G3231</a></td></tr>
 <tr><td></td><td>LCD Rear Cover, N51 SLC (Japan only)</td><td><a class="fru" href="/fru?q=35G3232">35G3232</a></td></tr>
-<tr><td>5</td><td>Inverter, LCD</td><td><a class="fru" href="/fru?q=07G1738">07G1738</a></td></tr>
-<tr><td>6</td><td>LCD Hinge Cover, Left</td><td><a class="fru" href="/fru?q=07G1745">07G1745</a></td></tr>
-<tr><td>7</td><td>LCD Hinge Cover, Right</td><td><a class="fru" href="/fru?q=07G1744">07G1744</a></td></tr>
-<tr><td>8</td><td>LCD Hinge, Right/Left</td><td><a class="fru" href="/fru?q=07G1210">07G1210</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Inverter, LCD</td><td><a class="fru" href="/fru?q=07G1738">07G1738</a></td></tr>
+<tr data-callout="6"><td>6</td><td>LCD Hinge Cover, Left</td><td><a class="fru" href="/fru?q=07G1745">07G1745</a></td></tr>
+<tr data-callout="7"><td>7</td><td>LCD Hinge Cover, Right</td><td><a class="fru" href="/fru?q=07G1744">07G1744</a></td></tr>
+<tr data-callout="8"><td>8</td><td>LCD Hinge, Right/Left</td><td><a class="fru" href="/fru?q=07G1210">07G1210</a></td></tr>
 <tr><td></td><td>LCD Cover Kit</td><td><a class="fru" href="/fru?q=35G3335">35G3335</a></td></tr>
 <tr class="sub-item"><td></td><td>Left/right latch cover release, 2 latchsprings</td><td></td></tr>
-<tr><td>9</td><td>Lid Switch with Holder</td><td><a class="fru" href="/fru?q=07G1211">07G1211</a></td></tr>
-<tr><td>10</td><td>I/O Panel Assembly</td><td><a class="fru" href="/fru?q=07G1216">07G1216</a></td></tr>
-<tr><td>11</td><td>Terminal Assembly, Battery</td><td><a class="fru" href="/fru?q=07G1223">07G1223</a></td></tr>
-<tr><td>14</td><td>Backup Battery, Lithium</td><td><a class="fru" href="/fru?q=07G1225">07G1225</a></td></tr>
+<tr data-callout="9"><td>9</td><td>Lid Switch with Holder</td><td><a class="fru" href="/fru?q=07G1211">07G1211</a></td></tr>
+<tr data-callout="10"><td>10</td><td>I/O Panel Assembly</td><td><a class="fru" href="/fru?q=07G1216">07G1216</a></td></tr>
+<tr data-callout="11"><td>11</td><td>Terminal Assembly, Battery</td><td><a class="fru" href="/fru?q=07G1223">07G1223</a></td></tr>
+<tr data-callout="14"><td>14</td><td>Backup Battery, Lithium</td><td><a class="fru" href="/fru?q=07G1225">07G1225</a></td></tr>
 <tr><td></td><td>Holder, Backup Battery</td><td><a class="fru" href="/fru?q=07G1736">07G1736</a></td></tr>
-<tr><td>15</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=07G1240">07G1240</a></td></tr>
+<tr data-callout="15"><td>15</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=07G1240">07G1240</a></td></tr>
 <tr><td></td><td>Standby Battery, Benelux</td><td><a class="fru" href="/fru?q=07G1503">07G1503</a></td></tr>
 <tr><td></td><td>Standby Battery, Switzerland</td><td><a class="fru" href="/fru?q=07G1241">07G1241</a></td></tr>
-<tr><td>16</td><td>Door, Bus Connector</td><td><a class="fru" href="/fru?q=07G1212">07G1212</a></td></tr>
+<tr data-callout="16"><td>16</td><td>Door, Bus Connector</td><td><a class="fru" href="/fru?q=07G1212">07G1212</a></td></tr>
 <tr><td></td><td>Door, Bus Connector</td><td><a class="fru" href="/fru?q=07G1954">07G1954</a></td></tr>
-<tr><td>17</td><td>Door, I/O Connector</td><td><a class="fru" href="/fru?q=07G1213">07G1213</a></td></tr>
-<tr><td>18</td><td>Bezel, Diskette Drive</td><td><a class="fru" href="/fru?q=07G1227">07G1227</a></td></tr>
-<tr><td>19</td><td>Battery Pack, Nickel-Cadmium</td><td><a class="fru" href="/fru?q=07G1242">07G1242</a></td></tr>
+<tr data-callout="17"><td>17</td><td>Door, I/O Connector</td><td><a class="fru" href="/fru?q=07G1213">07G1213</a></td></tr>
+<tr data-callout="18"><td>18</td><td>Bezel, Diskette Drive</td><td><a class="fru" href="/fru?q=07G1227">07G1227</a></td></tr>
+<tr data-callout="19"><td>19</td><td>Battery Pack, Nickel-Cadmium</td><td><a class="fru" href="/fru?q=07G1242">07G1242</a></td></tr>
 <tr class="sub-item"><td></td><td>Sweden</td><td><a class="fru" href="/fru?q=07G1194">07G1194</a></td></tr>
 <tr class="sub-item"><td></td><td>Benelux</td><td><a class="fru" href="/fru?q=07G1497">07G1497</a></td></tr>
 <tr class="sub-item"><td></td><td>Switzerland</td><td><a class="fru" href="/fru?q=07G1243">07G1243</a></td></tr>
-<tr><td>19</td><td>Battery Pack, Nickel-Hydride</td><td><a class="fru" href="/fru?q=07G1244">07G1244</a></td></tr>
+<tr data-callout="19"><td>19</td><td>Battery Pack, Nickel-Hydride</td><td><a class="fru" href="/fru?q=07G1244">07G1244</a></td></tr>
 <tr class="sub-item"><td></td><td>Sweden</td><td><a class="fru" href="/fru?q=07G1195">07G1195</a></td></tr>
 <tr class="sub-item"><td></td><td>Benelux</td><td><a class="fru" href="/fru?q=07G1500">07G1500</a></td></tr>
 <tr class="sub-item"><td></td><td>Switzerland</td><td><a class="fru" href="/fru?q=07G1245">07G1245</a></td></tr>
-<tr><td>20</td><td>Bottom Cover</td><td><a class="fru" href="/fru?q=07G1209">07G1209</a></td></tr>
-<tr><td>21</td><td>Cover, Memory-Module Kit</td><td><a class="fru" href="/fru?q=07G1222">07G1222</a></td></tr>
-<tr><td>22</td><td>Communication Adapters:</td><td></td></tr>
+<tr data-callout="20"><td>20</td><td>Bottom Cover</td><td><a class="fru" href="/fru?q=07G1209">07G1209</a></td></tr>
+<tr data-callout="21"><td>21</td><td>Cover, Memory-Module Kit</td><td><a class="fru" href="/fru?q=07G1222">07G1222</a></td></tr>
+<tr data-callout="22"><td>22</td><td>Communication Adapters:</td><td></td></tr>
 <tr><td></td><td>Serial Adapter</td><td><a class="fru" href="/fru?q=79F6840">79F6840</a></td></tr>
 <tr><td></td><td>Data/Fax Modem Adapter</td><td><a class="fru" href="/fru?q=53G7772">53G7772</a></td></tr>
 <tr class="sub-item"><td></td><td>U.S., Canada only</td><td></td></tr>
@@ -958,25 +1420,25 @@
 <tr><td></td><td>High-Speed Data/Fax Modem</td><td><a class="fru" href="/fru?q=42G2592">42G2592</a></td></tr>
 <tr class="sub-item"><td></td><td>U.S., Canada only</td><td></td></tr>
 <tr><td></td><td>Telephone Cable</td><td><a class="fru" href="/fru?q=94X1540">94X1540</a></td></tr>
-<tr><td>23</td><td>Door, Option Slot</td><td><a class="fru" href="/fru?q=07G1214">07G1214</a></td></tr>
-<tr><td>24</td><td>Voltage Converter</td><td><a class="fru" href="/fru?q=07G1219">07G1219</a></td></tr>
+<tr data-callout="23"><td>23</td><td>Door, Option Slot</td><td><a class="fru" href="/fru?q=07G1214">07G1214</a></td></tr>
+<tr data-callout="24"><td>24</td><td>Voltage Converter</td><td><a class="fru" href="/fru?q=07G1219">07G1219</a></td></tr>
 <tr><td></td><td>Holder, Voltage Converter</td><td><a class="fru" href="/fru?q=07G1221">07G1221</a></td></tr>
-<tr><td>25</td><td>2MB Memory Module Kit</td><td><a class="fru" href="/fru?q=07G1879">07G1879</a></td></tr>
+<tr data-callout="25"><td>25</td><td>2MB Memory Module Kit</td><td><a class="fru" href="/fru?q=07G1879">07G1879</a></td></tr>
 <tr><td></td><td>4MB Memory Module Kit</td><td><a class="fru" href="/fru?q=07G1880">07G1880</a></td></tr>
 <tr><td></td><td>8MB Memory Module Kit</td><td><a class="fru" href="/fru?q=07G1881">07G1881</a></td></tr>
-<tr><td>26</td><td>Card, Keyboard Control, N51 SX</td><td><a class="fru" href="/fru?q=07G1218">07G1218</a></td></tr>
-<tr><td>26</td><td>Card, Keyboard Control, N51 SLC</td><td><a class="fru" href="/fru?q=35G3239">35G3239</a></td></tr>
+<tr data-callout="26"><td>26</td><td>Card, Keyboard Control, N51 SX</td><td><a class="fru" href="/fru?q=07G1218">07G1218</a></td></tr>
+<tr data-callout="26"><td>26</td><td>Card, Keyboard Control, N51 SLC</td><td><a class="fru" href="/fru?q=35G3239">35G3239</a></td></tr>
 <tr><td></td><td>Supporter, Keyboard Control Card</td><td><a class="fru" href="/fru?q=07G1220">07G1220</a></td></tr>
-<tr><td>27</td><td>System Board, N51 SX</td><td><a class="fru" href="/fru?q=07G1876">07G1876</a></td></tr>
+<tr data-callout="27"><td>27</td><td>System Board, N51 SX</td><td><a class="fru" href="/fru?q=07G1876">07G1876</a></td></tr>
 <tr><td></td><td>System Board, N51 SX (Japan only)</td><td><a class="fru" href="/fru?q=07G1877">07G1877</a></td></tr>
-<tr><td>27</td><td>System Board, N51 SLC</td><td><a class="fru" href="/fru?q=06G9902">06G9902</a></td></tr>
+<tr data-callout="27"><td>27</td><td>System Board, N51 SLC</td><td><a class="fru" href="/fru?q=06G9902">06G9902</a></td></tr>
 <tr><td></td><td>System Board, N51 SLC (Japan only)</td><td><a class="fru" href="/fru?q=06G9903">06G9903</a></td></tr>
-<tr><td>28</td><td>Keyboard (see Keyboards)</td><td></td></tr>
-<tr><td>29</td><td>Speaker</td><td><a class="fru" href="/fru?q=07G1229">07G1229</a></td></tr>
-<tr><td>30</td><td>Holder, Speaker</td><td><a class="fru" href="/fru?q=07G1734">07G1734</a></td></tr>
+<tr data-callout="28"><td>28</td><td>Keyboard (see Keyboards)</td><td></td></tr>
+<tr data-callout="29"><td>29</td><td>Speaker</td><td><a class="fru" href="/fru?q=07G1229">07G1229</a></td></tr>
+<tr data-callout="30"><td>30</td><td>Holder, Speaker</td><td><a class="fru" href="/fru?q=07G1734">07G1734</a></td></tr>
 <tr><td></td><td>Holder, Cable Assembly</td><td><a class="fru" href="/fru?q=07G1761">07G1761</a></td></tr>
 <tr><td></td><td>Bracket and Guide, Option Slot</td><td><a class="fru" href="/fru?q=07G1215">07G1215</a></td></tr>
-<tr><td>31</td><td>Cover, Keyboard</td><td><a class="fru" href="/fru?q=07G1208">07G1208</a></td></tr>
+<tr data-callout="31"><td>31</td><td>Cover, Keyboard</td><td><a class="fru" href="/fru?q=07G1208">07G1208</a></td></tr>
 <tr><td></td><td>Miscellaneous Kit</td><td><a class="fru" href="/fru?q=07G1743">07G1743</a></td></tr>
 <tr><td></td><td>Leg Kit</td><td><a class="fru" href="/fru?q=07G1209">07G1209</a></td></tr>
 <tr class="sub-item"><td></td><td>2 Legs (one left, one right)</td><td></td></tr>
@@ -990,10 +1452,10 @@
 <tr class="sub-item"><td></td><td>10-2mm x 4; 10-4-40 x 5 stud;</td><td></td></tr>
 <tr class="sub-item"><td></td><td>10-4-40 x 4.8 stud</td><td></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>DASD</strong></th></tr>
-<tr><td>12</td><td>40MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=95F4707">95F4707</a></td></tr>
-<tr><td>12</td><td>80MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=95F4708">95F4708</a></td></tr>
+<tr data-callout="12"><td>12</td><td>40MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=95F4707">95F4707</a></td></tr>
+<tr data-callout="12"><td>12</td><td>80MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=95F4708">95F4708</a></td></tr>
 <tr class="sub-item"><td></td><td>Cable, Hard Disk Drive</td><td><a class="fru" href="/fru?q=07G1226">07G1226</a></td></tr>
-<tr><td>13</td><td>Diskette Drive Assembly</td><td><a class="fru" href="/fru?q=06G9865">06G9865</a></td></tr>
+<tr data-callout="13"><td>13</td><td>Diskette Drive Assembly</td><td><a class="fru" href="/fru?q=06G9865">06G9865</a></td></tr>
 <tr class="sub-item"><td></td><td>Cable, Diskette Drive</td><td><a class="fru" href="/fru?q=07G1228">07G1228</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Options and Adapters</strong></th></tr>
 <tr><td></td><td>5.25-inch Drive Adapter/A (360KB/1.2MB)</td><td><a class="fru" href="/fru?q=15F7996">15F7996</a></td></tr>
@@ -1084,6 +1546,8 @@
 <tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
 <tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </section>

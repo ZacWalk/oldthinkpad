@@ -11,7 +11,7 @@ number,machine,section,heading,description
 02K0485,2625,parts-listing-365c-cd-cs-csd-2625,"Parts Listing 365C, CD, CS, CSD (2625)",Hard Disk Drive – - 340MB Hard Disk Drive
 02K0486,2625,parts-listing-365c-cd-cs-csd-2625,"Parts Listing 365C, CD, CS, CSD (2625)",Hard Disk Drive – - 540MB Hard Disk Drive
 02K0486,2625,parts-listing-365e-ed-2625,"Parts Listing 365E, ED (2625)",Hard Disk Drive – - 540MB Hard Disk Drive
-02K0490,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"CD-ROM Drive, 4X"
+02K0490,9546,model-760el-or-760eld,Model 760EL or 760ELD,"CD-ROM Drive, 4X"
 02K0491,2635,models-380e-380ed-385e-385ed,Models 380E/380ED/385E/385ED,8-20x CD-ROM
 02K0514,9548,option-parts-list,Option Parts List,8.1 GB Hard Disk Drive
 02K0514,9548,parts-list,Parts List,Hard Disk Drive – -8.1 GB
@@ -954,7 +954,7 @@ number,machine,section,heading,description
 10L1934,2626,390e-system-unit-parts-listing,System Unit Parts Listing,19-1 – I/O DOOR
 10L1936,2626,390e-system-unit-parts-listing,System Unit Parts Listing,BASE COVER ASM FOR M/2626
 10L6074,2635,models-380e-380ed-385e-385ed,Models 380E/380ED/385E/385ED,Hard Disk Drive (3 GB)
-11J7660,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,System Board- SVGA
+11J7660,9546,model-760el-or-760eld,Model 760EL or 760ELD,System Board- SVGA
 11J8025,9546,765-keyboard-fru,Keyboard FRU,Speaker (left) – U.K. English
 11J8113,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)",Base Cover
 11J8114,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)",Base Cover – For Japan
@@ -999,8 +999,8 @@ number,machine,section,heading,description
 11J8221,9546,765-keyboard-fru,Keyboard FRU,Speaker (left) – Belgian
 11J8234,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),System Board
 11J8234,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,System Board (760E thick model)
-11J8234,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,System Board
-11J8234,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,System Board- DSTN
+11J8234,9546,model-760el-or-760eld,Model 760EL or 760ELD,System Board
+11J8234,9546,model-760el-or-760eld,Model 760EL or 760ELD,System Board- DSTN
 11J8299,2635,lcd-fru-tft-type-2-models-380e-380ed-385e-385ed,LCD FRU (TFT - Type 2) Models 380E/380ED/385E/385ED,Korean
 11J8300,2635,lcd-fru-tft-type-2-models-380e-380ed-385e-385ed,LCD FRU (TFT - Type 2) Models 380E/380ED/385E/385ED,Russian
 11J8301,2635,lcd-fru-tft-type-2-models-380e-380ed-385e-385ed,LCD FRU (TFT - Type 2) Models 380E/380ED/385E/385ED,Taiwanese
@@ -1062,8 +1062,8 @@ number,machine,section,heading,description
 11J9657,9546,765-13-3-xga-nec-11j9654,"13.3 XGA, NEC 11J9654",LCD Cable Assembly
 11J9672,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),"CPU Card (120 MHz, Pentium)"
 11J9672,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,"(120 MHz, Pentium) thick model"
-11J9673,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"(760EL/760ELD, 100 MHz, Pentium)"
-11J9674,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"CPU Card (760EL, 133 MHz, Pentium)"
+11J9673,9546,model-760el-or-760eld,Model 760EL or 760ELD,"(760EL/760ELD, 100 MHz, Pentium)"
+11J9674,9546,model-760el-or-760eld,Model 760EL or 760ELD,"CPU Card (760EL, 133 MHz, Pentium)"
 12J0115,2635,models-380e-380ed-385e-385ed,Models 380E/380ED/385E/385ED,8-20x CD-ROM
 12J0138,2635,lcd-fru-frstn-models-380e-380ed-385e-385ed,LCD FRU (FRSTN) Models 380E/380ED/385E/385ED,"LCD Panel (12.1"" FRSTN)"
 12J0139,2635,380xd-lcd-fru,LCD FRU,LCD Cable Assembly
@@ -1165,8 +1165,8 @@ number,machine,section,heading,description
 12J1571,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Internal DAA Assembly
 12J1572,9546,765-common-and-option-parts-list,Common and Option Parts List,Connector for EMEA
 12J1572,9546,common-or-option-parts-list,Common or Option Parts List,Connector for EMEA
-12J1574,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"(760EL/760ELD, 120 MHz, Pentium)"
-12J1574,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"CPU Card (760EL, 120 MHz, Pentium)"
+12J1574,9546,model-760el-or-760eld,Model 760EL or 760ELD,"(760EL/760ELD, 120 MHz, Pentium)"
+12J1574,9546,model-760el-or-760eld,Model 760EL or 760ELD,"CPU Card (760EL, 120 MHz, Pentium)"
 12J1600,2640,parts-listing-560-560e-2640,"Parts Listing 560, 560E (2640)",LCD Assembly (12.1 TFT 1)
 12J1602,2635,380xd-option-parts-list,Option Parts List,ThinkPad 560 Port Replicator
 12J1602,2640,560x-common-and-option-parts-list,Common and Option Parts List,ThinkPad 560 Port Replicator
@@ -1573,134 +1573,134 @@ number,machine,section,heading,description
 27L8126,9548,option-parts-list,Option Parts List,Screwdriver
 29G9269,9546,765-common-and-option-parts-list,Common and Option Parts List,Conversion Cable (Game Port)
 29G9269,9546,common-or-option-parts-list,Common or Option Parts List,Conversion Cable (Game Port)
-29H6687,9545,model-370c-2,Model 370C,Battery Pack (Nickel Metal Hydride)
-29H6688,9545,model-370c-2,Model 370C,Status Indicator Assembly
-29H6690,9545,model-370c-2,Model 370C,System Board
+29H6687,9545,model-370c,Model 370C,Battery Pack (Nickel Metal Hydride)
+29H6688,9545,model-370c,Model 370C,Status Indicator Assembly
+29H6690,9545,model-370c,Model 370C,System Board
 29H7032,9546,model-760cd,Model 760CD,Palm Rest – For Japan
 29H7032,9546,model-760ld,Model 760LD,Palm Rest – For Japan
-29H7543,9545,model-370c-2,Model 370C,LCD Assembly
-29H7544,9545,model-370c-2,Model 370C,Base Cover Assembly
-29H7545,9545,model-370c-2,Model 370C,Base Cover Assembly – For Japan
-29H7546,9545,model-370c-2,Model 370C,Blank Audio Bezel
-29H7547,9545,model-370c-2,Model 370C,Base Cover Assembly – For Benelux
-29H8762,9545,model-370c-2,Model 370C,Hinge Cover Bracket
+29H7543,9545,model-370c,Model 370C,LCD Assembly
+29H7544,9545,model-370c,Model 370C,Base Cover Assembly
+29H7545,9545,model-370c,Model 370C,Base Cover Assembly – For Japan
+29H7546,9545,model-370c,Model 370C,Blank Audio Bezel
+29H7547,9545,model-370c,Model 370C,Base Cover Assembly – For Benelux
+29H8762,9545,model-370c,Model 370C,Hinge Cover Bracket
 29H9063,9546,model-760cd,Model 760CD,U.S. English
 29H9063,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,U.S. English
-29H9063,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,U.S. English
+29H9063,9546,model-760el-or-760eld,Model 760EL or 760ELD,U.S. English
 29H9063,9546,model-760ld,Model 760LD,U.S. English
 29H9063,9546,model-760xd-2,Model 760XD,U.S. English
 29H9063,9546,model-760xl-2,Model 760XL,U.S. English
 29H9064,9546,model-760cd,Model 760CD,U.K. English
 29H9064,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,U.K. English
-29H9064,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,U.K. English
+29H9064,9546,model-760el-or-760eld,Model 760EL or 760ELD,U.K. English
 29H9064,9546,model-760ld,Model 760LD,U.K. English
 29H9064,9546,model-760xd-2,Model 760XD,U.K. English
 29H9064,9546,model-760xl-2,Model 760XL,U.K. English
 29H9065,9546,model-760cd,Model 760CD,German
 29H9065,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,German
-29H9065,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,German
+29H9065,9546,model-760el-or-760eld,Model 760EL or 760ELD,German
 29H9065,9546,model-760ld,Model 760LD,German
 29H9065,9546,model-760xd-2,Model 760XD,German
 29H9065,9546,model-760xl-2,Model 760XL,German
 29H9067,9546,model-760cd,Model 760CD,French
 29H9067,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,French
-29H9067,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,French
+29H9067,9546,model-760el-or-760eld,Model 760EL or 760ELD,French
 29H9067,9546,model-760ld,Model 760LD,French
 29H9067,9546,model-760xd-2,Model 760XD,French
 29H9067,9546,model-760xl-2,Model 760XL,French
 29H9069,9546,model-760cd,Model 760CD,Italian
 29H9069,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Italian
-29H9069,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Italian
+29H9069,9546,model-760el-or-760eld,Model 760EL or 760ELD,Italian
 29H9069,9546,model-760ld,Model 760LD,Italian
 29H9069,9546,model-760xd-2,Model 760XD,Italian
 29H9069,9546,model-760xl-2,Model 760XL,Italian
 29H9070,9546,model-760cd,Model 760CD,Swedish or Finnish
 29H9070,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Swedish or Finnish
-29H9070,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Swedish or Finnish
+29H9070,9546,model-760el-or-760eld,Model 760EL or 760ELD,Swedish or Finnish
 29H9070,9546,model-760ld,Model 760LD,Swedish or Finnish
 29H9070,9546,model-760xd-2,Model 760XD,Swedish or Finnish
 29H9070,9546,model-760xl-2,Model 760XL,Swedish or Finnish
 29H9071,9546,model-760cd,Model 760CD,Dutch
 29H9071,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Dutch
-29H9071,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Dutch
+29H9071,9546,model-760el-or-760eld,Model 760EL or 760ELD,Dutch
 29H9071,9546,model-760ld,Model 760LD,Dutch
 29H9071,9546,model-760xd-2,Model 760XD,Dutch
 29H9071,9546,model-760xl-2,Model 760XL,Dutch
 29H9072,9546,model-760cd,Model 760CD,Spanish
 29H9072,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Spanish
-29H9072,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Spanish
+29H9072,9546,model-760el-or-760eld,Model 760EL or 760ELD,Spanish
 29H9072,9546,model-760ld,Model 760LD,Spanish
 29H9072,9546,model-760xd-2,Model 760XD,Spanish
 29H9072,9546,model-760xl-2,Model 760XL,Spanish
 29H9073,9546,model-760cd,Model 760CD,Danish
 29H9073,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Danish
-29H9073,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Danish
+29H9073,9546,model-760el-or-760eld,Model 760EL or 760ELD,Danish
 29H9073,9546,model-760ld,Model 760LD,Danish
 29H9073,9546,model-760xd-2,Model 760XD,Danish
 29H9073,9546,model-760xl-2,Model 760XL,Danish
 29H9074,9546,model-760cd,Model 760CD,Belgian
 29H9074,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Belgian
-29H9074,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Belgian
+29H9074,9546,model-760el-or-760eld,Model 760EL or 760ELD,Belgian
 29H9074,9546,model-760ld,Model 760LD,Belgian
 29H9074,9546,model-760xd-2,Model 760XD,Belgian
 29H9074,9546,model-760xl-2,Model 760XL,Belgian
 29H9075,9546,model-760cd,Model 760CD,Norwegian
 29H9075,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Norwegian
-29H9075,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Norwegian
+29H9075,9546,model-760el-or-760eld,Model 760EL or 760ELD,Norwegian
 29H9075,9546,model-760ld,Model 760LD,Norwegian
 29H9075,9546,model-760xd-2,Model 760XD,Norwegian
 29H9075,9546,model-760xl-2,Model 760XL,Norwegian
 29H9076,9546,model-760cd,Model 760CD,Arabic
 29H9076,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Arabic
-29H9076,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Arabic
+29H9076,9546,model-760el-or-760eld,Model 760EL or 760ELD,Arabic
 29H9076,9546,model-760ld,Model 760LD,Arabic
 29H9076,9546,model-760xd-2,Model 760XD,Arabic
 29H9076,9546,model-760xl-2,Model 760XL,Arabic
 29H9077,9546,model-760cd,Model 760CD,Hebrew
 29H9077,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Hebrew
-29H9077,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Hebrew
+29H9077,9546,model-760el-or-760eld,Model 760EL or 760ELD,Hebrew
 29H9077,9546,model-760ld,Model 760LD,Hebrew
 29H9077,9546,model-760xd-2,Model 760XD,Hebrew
 29H9077,9546,model-760xl-2,Model 760XL,Hebrew
 29H9078,9546,model-760cd,Model 760CD,Portuguese
 29H9078,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Portuguese
-29H9078,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Portuguese
+29H9078,9546,model-760el-or-760eld,Model 760EL or 760ELD,Portuguese
 29H9078,9546,model-760ld,Model 760LD,Portuguese
 29H9078,9546,model-760xd-2,Model 760XD,Portuguese
 29H9078,9546,model-760xl-2,Model 760XL,Portuguese
 29H9079,9546,model-760cd,Model 760CD,Turkish
 29H9079,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Turkish
-29H9079,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Turkish
+29H9079,9546,model-760el-or-760eld,Model 760EL or 760ELD,Turkish
 29H9079,9546,model-760ld,Model 760LD,Turkish
 29H9079,9546,model-760xd-2,Model 760XD,Turkish
 29H9079,9546,model-760xl-2,Model 760XL,Turkish
 29H9080,9546,model-760cd,Model 760CD,Greek
 29H9080,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Greek
-29H9080,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Greek
+29H9080,9546,model-760el-or-760eld,Model 760EL or 760ELD,Greek
 29H9080,9546,model-760ld,Model 760LD,Greek
 29H9080,9546,model-760xd-2,Model 760XD,Greek
 29H9080,9546,model-760xl-2,Model 760XL,Greek
 29H9081,9546,model-760cd,Model 760CD,New World Spanish
 29H9081,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,New World Spanish
-29H9081,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,New World Spanish
+29H9081,9546,model-760el-or-760eld,Model 760EL or 760ELD,New World Spanish
 29H9081,9546,model-760ld,Model 760LD,New World Spanish
 29H9081,9546,model-760xd-2,Model 760XD,New World Spanish
 29H9081,9546,model-760xl-2,Model 760XL,New World Spanish
 29H9082,9546,model-760cd,Model 760CD,Canadian French
 29H9082,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Canadian French
-29H9082,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Canadian French
+29H9082,9546,model-760el-or-760eld,Model 760EL or 760ELD,Canadian French
 29H9082,9546,model-760ld,Model 760LD,Canadian French
 29H9082,9546,model-760xd-2,Model 760XD,Canadian French
 29H9082,9546,model-760xl-2,Model 760XL,Canadian French
 29H9083,9546,model-760cd,Model 760CD,Japanese
 29H9083,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Japanese
-29H9083,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Japanese
+29H9083,9546,model-760el-or-760eld,Model 760EL or 760ELD,Japanese
 29H9083,9546,model-760ld,Model 760LD,Japanese
 29H9083,9546,model-760xd-2,Model 760XD,Japanese
 29H9083,9546,model-760xl-2,Model 760XL,Japanese
 29H9084,9546,model-760cd,Model 760CD,Russian
 29H9084,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Russian
-29H9084,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Russian
+29H9084,9546,model-760el-or-760eld,Model 760EL or 760ELD,Russian
 29H9084,9546,model-760ld,Model 760LD,Russian
 29H9084,9546,model-760xd-2,Model 760XD,Russian
 29H9084,9546,model-760xl-2,Model 760XL,Russian
@@ -1711,7 +1711,7 @@ number,machine,section,heading,description
 29H9183,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Top Cover
 29H9184,9546,model-760cd,Model 760CD,Top Cover
 29H9184,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Top Cover
-29H9184,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Top Cover
+29H9184,9546,model-760el-or-760eld,Model 760EL or 760ELD,Top Cover
 29H9184,9546,model-760ld,Model 760LD,Top Cover
 29H9184,9546,model-760xd-2,Model 760XD,Top Cover
 29H9184,9546,model-760xl-2,Model 760XL,Top Cover
@@ -1720,7 +1720,7 @@ number,machine,section,heading,description
 29H9185,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Rear Connector Door
 29H9186,9546,model-760cd,Model 760CD,Rear Connector Door
 29H9186,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Rear Connector Door
-29H9186,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Rear Connector Door
+29H9186,9546,model-760el-or-760eld,Model 760EL or 760ELD,Rear Connector Door
 29H9186,9546,model-760ld,Model 760LD,Rear Connector Door
 29H9187,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)",Blank Cover for EMEA
 29H9187,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Blank Cover for EMEA
@@ -1728,7 +1728,7 @@ number,machine,section,heading,description
 29H9187,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Blank Cover for EMEA
 29H9188,9546,model-760cd,Model 760CD,Blank Cover for EMEA
 29H9188,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Blank Cover for EMEA
-29H9188,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Modem Cover
+29H9188,9546,model-760el-or-760eld,Model 760EL or 760ELD,Modem Cover
 29H9188,9546,model-760ld,Model 760LD,Blank Cover for EMEA
 29H9188,9546,model-760xl-2,Model 760XL,Blank Cover for EMEA
 29H9189,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)",AV Cover
@@ -1737,7 +1737,7 @@ number,machine,section,heading,description
 29H9189,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",AV Cover
 29H9190,9546,model-760cd,Model 760CD,AV Cover
 29H9190,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,AV Cover
-29H9190,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,AV Cover
+29H9190,9546,model-760el-or-760eld,Model 760EL or 760ELD,AV Cover
 29H9190,9546,model-760ld,Model 760LD,AV Cover
 29H9190,9546,model-760xd-2,Model 760XD,AV Cover
 29H9190,9546,model-760xl-2,Model 760XL,AV Cover
@@ -1747,7 +1747,7 @@ number,machine,section,heading,description
 29H9192,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)",Power Switch Button
 29H9192,9546,model-760cd,Model 760CD,Power Switch Button
 29H9192,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Power Switch Button
-29H9192,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Power Switch Button
+29H9192,9546,model-760el-or-760eld,Model 760EL or 760ELD,Power Switch Button
 29H9192,9546,model-760ld,Model 760LD,Power Switch Button
 29H9192,9546,model-760xd-2,Model 760XD,Power Switch Button
 29H9192,9546,model-760xl-2,Model 760XL,Power Switch Button
@@ -1755,7 +1755,7 @@ number,machine,section,heading,description
 29H9193,9546,model-760cd,Model 760CD,Option Cover
 29H9193,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Option Cover
 29H9193,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Option Cover
-29H9193,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Option Cover
+29H9193,9546,model-760el-or-760eld,Model 760EL or 760ELD,Option Cover
 29H9193,9546,model-760l,Model 760L,Option Cover
 29H9193,9546,model-760ld,Model 760LD,Option Cover
 29H9193,9546,model-760xd-2,Model 760XD,Option Cover
@@ -1765,7 +1765,7 @@ number,machine,section,heading,description
 29H9194,9546,model-760cd,Model 760CD,Lower Spacer
 29H9194,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Lower Spacer
 29H9194,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Lower Spacer
-29H9194,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Lower Spacer
+29H9194,9546,model-760el-or-760eld,Model 760EL or 760ELD,Lower Spacer
 29H9194,9546,model-760l,Model 760L,Lower Spacer
 29H9194,9546,model-760ld,Model 760LD,Lower Spacer
 29H9194,9546,model-760xd-2,Model 760XD,Lower Spacer
@@ -1791,12 +1791,12 @@ number,machine,section,heading,description
 29H9200,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Rear Shield Case
 29H9201,9546,model-760cd,Model 760CD,Rear Shield Case
 29H9201,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Rear Shield Case
-29H9201,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Rear Shield Case
+29H9201,9546,model-760el-or-760eld,Model 760EL or 760ELD,Rear Shield Case
 29H9201,9546,model-760ld,Model 760LD,Rear Shield Case
 29H9202,9546,model-760cd,Model 760CD,Lower Shield
 29H9202,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Lower Shield
 29H9202,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Lower Shield
-29H9202,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Lower Shield
+29H9202,9546,model-760el-or-760eld,Model 760EL or 760ELD,Lower Shield
 29H9202,9546,model-760l,Model 760L,Lower Shield
 29H9202,9546,model-760ld,Model 760LD,Lower Shield
 29H9202,9546,model-760xd-2,Model 760XD,Lower Shield
@@ -1804,11 +1804,11 @@ number,machine,section,heading,description
 29H9202,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Lower Shield
 29H9203,9546,model-760cd,Model 760CD,External Diskette Drive Connector
 29H9203,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,FDD Connector Cable
-29H9203,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,FDD Connector Cable
+29H9203,9546,model-760el-or-760eld,Model 760EL or 760ELD,FDD Connector Cable
 29H9203,9546,model-760ld,Model 760LD,External Diskette Drive Connector
 29H9203,9546,model-760xd-2,Model 760XD,FDD Connector Cable
 29H9203,9546,model-760xl-2,Model 760XL,External FDD Connector
-29H9204,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,DC/DC Card
+29H9204,9546,model-760el-or-760eld,Model 760EL or 760ELD,DC/DC Card
 29H9205,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)",Audio Card (765D)
 29H9205,9546,model-760cd,Model 760CD,DSP Card
 29H9205,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),DSP Card
@@ -1823,7 +1823,7 @@ number,machine,section,heading,description
 29H9209,9546,model-760cd,Model 760CD,Power Switch Actuator
 29H9209,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Power Switch Actuator
 29H9209,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Power Switch Actuator
-29H9209,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Power Switch Actuator
+29H9209,9546,model-760el-or-760eld,Model 760EL or 760ELD,Power Switch Actuator
 29H9209,9546,model-760l,Model 760L,Power Switch Actuator
 29H9209,9546,model-760ld,Model 760LD,Power Switch Actuator
 29H9209,9546,model-760xd-2,Model 760XD,Power Switch Actuator
@@ -1833,7 +1833,7 @@ number,machine,section,heading,description
 29H9210,9546,model-760cd,Model 760CD,Mic Connection Cable
 29H9210,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Mic Connection Cable
 29H9210,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Mic Connection Cable
-29H9210,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Mic Connection Cable
+29H9210,9546,model-760el-or-760eld,Model 760EL or 760ELD,Mic Connection Cable
 29H9210,9546,model-760l,Model 760L,Mic Connection Cable
 29H9210,9546,model-760ld,Model 760LD,Mic Connection Cable
 29H9210,9546,model-760xd-2,Model 760XD,Mic Connection Cable
@@ -1844,7 +1844,7 @@ number,machine,section,heading,description
 29H9211,9546,model-760cd,Model 760CD,Volume Connection Cable
 29H9211,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Volume Connection Cable
 29H9211,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Volume Connection Cable
-29H9211,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Volume Connection Cable
+29H9211,9546,model-760el-or-760eld,Model 760EL or 760ELD,Volume Connection Cable
 29H9211,9546,model-760l,Model 760L,Volume Connection Cable
 29H9211,9546,model-760ld,Model 760LD,Volume Connection Cable
 29H9211,9546,model-760xl-2,Model 760XL,Volume Connection Cable
@@ -1854,7 +1854,7 @@ number,machine,section,heading,description
 29H9212,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Upper Shield Case
 29H9213,9546,model-760cd,Model 760CD,Upper Shield Case
 29H9213,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Upper Shield Case
-29H9213,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Upper Shield Case
+29H9213,9546,model-760el-or-760eld,Model 760EL or 760ELD,Upper Shield Case
 29H9213,9546,model-760ld,Model 760LD,Upper Shield Case
 29H9213,9546,model-760xd-2,Model 760XD,Upper Shield Case
 29H9213,9546,model-760xl-2,Model 760XL,Upper Shield Case
@@ -1862,7 +1862,7 @@ number,machine,section,heading,description
 29H9214,9546,model-760cd,Model 760CD,Rear IR Assembly
 29H9214,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Rear IR Assembly
 29H9214,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Rear IR Assembly
-29H9214,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Rear IR Assembly
+29H9214,9546,model-760el-or-760eld,Model 760EL or 760ELD,Rear IR Assembly
 29H9214,9546,model-760l,Model 760L,Rear IR Assembly
 29H9214,9546,model-760ld,Model 760LD,Rear IR Assembly
 29H9214,9546,model-760xd-2,Model 760XD,Rear IR Assembly
@@ -1872,7 +1872,7 @@ number,machine,section,heading,description
 29H9215,9546,model-760cd,Model 760CD,Front IR Assembly
 29H9215,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Front IR Assembly
 29H9215,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Front IR Assembly
-29H9215,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Front IR Assembly
+29H9215,9546,model-760el-or-760eld,Model 760EL or 760ELD,Front IR Assembly
 29H9215,9546,model-760l,Model 760L,Front IR Assembly
 29H9215,9546,model-760ld,Model 760LD,Front IR Assembly
 29H9215,9546,model-760xd-2,Model 760XD,Front IR Assembly
@@ -1882,7 +1882,7 @@ number,machine,section,heading,description
 29H9218,9546,model-760cd,Model 760CD,Keyboard Base
 29H9218,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Keyboard Base
 29H9218,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Keyboard Base
-29H9218,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Keyboard Base
+29H9218,9546,model-760el-or-760eld,Model 760EL or 760ELD,Keyboard Base
 29H9218,9546,model-760l,Model 760L,Keyboard Base
 29H9218,9546,model-760ld,Model 760LD,Keyboard Base
 29H9218,9546,model-760xd-2,Model 760XD,Keyboard Base
@@ -1891,7 +1891,7 @@ number,machine,section,heading,description
 29H9219,9546,model-760cd,Model 760CD,Palm Rest
 29H9219,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Palm Rest
 29H9219,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Palm Rest
-29H9219,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Palm Rest
+29H9219,9546,model-760el-or-760eld,Model 760EL or 760ELD,Palm Rest
 29H9219,9546,model-760l,Model 760L,Palm Rest
 29H9219,9546,model-760ld,Model 760LD,Palm Rest
 29H9219,9546,model-760xd-2,Model 760XD,Palm Rest
@@ -1901,21 +1901,21 @@ number,machine,section,heading,description
 29H9220,9546,model-760cd,Model 760CD,LCD Indicator Assembly
 29H9220,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),LCD Indicator Assembly
 29H9220,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,LCD Indicator Assembly
-29H9220,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,LCD Indicator Assembly
+29H9220,9546,model-760el-or-760eld,Model 760EL or 760ELD,LCD Indicator Assembly
 29H9220,9546,model-760l,Model 760L,LCD Indicator Assembly
 29H9220,9546,model-760ld,Model 760LD,LCD Indicator Assembly
 29H9220,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",LCD Indicator Assembly
 29H9221,9546,model-760cd,Model 760CD,Keyboard Card
 29H9221,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Keyboard Card
 29H9221,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Keyboard Card
-29H9221,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Keyboard Card
+29H9221,9546,model-760el-or-760eld,Model 760EL or 760ELD,Keyboard Card
 29H9221,9546,model-760l,Model 760L,Keyboard Card
 29H9221,9546,model-760ld,Model 760LD,Keyboard Card
 29H9221,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Keyboard Card
 29H9222,9546,model-760cd,Model 760CD,Keyboard Cable
 29H9222,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Keyboard Cable
 29H9222,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Keyboard Cable
-29H9222,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Keyboard Cable
+29H9222,9546,model-760el-or-760eld,Model 760EL or 760ELD,Keyboard Cable
 29H9222,9546,model-760l,Model 760L,Keyboard Cable
 29H9222,9546,model-760ld,Model 760LD,Keyboard Cable
 29H9222,9546,model-760xd-2,Model 760XD,Keyboard Cable
@@ -1926,20 +1926,20 @@ number,machine,section,heading,description
 29H9225,9546,model-760cd,Model 760CD,Speaker (right)
 29H9225,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Speaker (right)
 29H9225,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Speaker (right)
-29H9225,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Speaker (right)
+29H9225,9546,model-760el-or-760eld,Model 760EL or 760ELD,Speaker (right)
 29H9225,9546,model-760l,Model 760L,Speaker (right)
 29H9225,9546,model-760ld,Model 760LD,Speaker (right)
 29H9225,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Speaker (right)
 29H9226,9546,model-760cd,Model 760CD,LCD Assembly (12.1 TFT)
 29H9226,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),LCD Assembly (12.1 TFT)
 29H9226,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,(12.1 SVGA TFT thick model)
-29H9226,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"(760EL/760ELD, 12.1 TFT thick type)"
+29H9226,9546,model-760el-or-760eld,Model 760EL or 760ELD,"(760EL/760ELD, 12.1 TFT thick type)"
 29H9226,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",LCD Assembly (12.1 TFT)
 29H9227,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",LCD Assembly (10.4 TFT)
 29H9228,9546,765-common-and-option-parts-list,Common and Option Parts List,1.2GB Hard Disk Drive Assembly
 29H9228,9546,model-760cd,Model 760CD,"Hard Disk Drive (1.2 GB, 17 mm)"
 29H9228,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Hard Disk Drive (1.2 GB)
-29H9228,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Hard Disk Drive (1.2 GB)
+29H9228,9546,model-760el-or-760eld,Model 760EL or 760ELD,Hard Disk Drive (1.2 GB)
 29H9229,9546,765-common-and-option-parts-list,Common and Option Parts List,720MB Hard Disk Drive Assembly
 29H9229,9546,model-760cd,Model 760CD,"Hard Disk Drive (720 MB, 12.7 mm)"
 29H9229,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)","Hard Disk Drive (720 MB, 12.7 mm)"
@@ -1947,7 +1947,7 @@ number,machine,section,heading,description
 29H9230,9546,model-760cd,Model 760CD,Diskette Drive (3-mode)
 29H9230,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Diskette Drive (3-mode)
 29H9230,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,FDD Drive (3 mode)
-29H9230,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Diskette Drive (3-mode)
+29H9230,9546,model-760el-or-760eld,Model 760EL or 760ELD,Diskette Drive (3-mode)
 29H9230,9546,model-760l,Model 760L,Diskette Drive (3-mode)
 29H9230,9546,model-760ld,Model 760LD,Diskette Drive (3-mode)
 29H9230,9546,model-760xd-2,Model 760XD,Diskette Drive (3-mode)
@@ -1955,12 +1955,12 @@ number,machine,section,heading,description
 29H9230,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Diskette Drive (3-mode)
 29H9231,9546,model-760cd,Model 760CD,CD-ROM Drive
 29H9231,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,CD-ROM Drive (4X)
-29H9231,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"CD-ROM Drive, 4X"
+29H9231,9546,model-760el-or-760eld,Model 760EL or 760ELD,"CD-ROM Drive, 4X"
 29H9232,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)",Battery Pack (Li-ion)
 29H9232,9546,model-760cd,Model 760CD,Battery Pack (Li-ion)
 29H9232,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Battery Pack (Li-ion)
 29H9232,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Battery Pack (Li-ion)
-29H9232,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Battery Pack (Li-ion)
+29H9232,9546,model-760el-or-760eld,Model 760EL or 760ELD,Battery Pack (Li-ion)
 29H9232,9546,model-760xd-2,Model 760XD,Battery Pack (Li-ion)
 29H9232,9546,model-760xl-2,Model 760XL,Battery Pack (Li-ion)
 29H9232,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Battery Pack (Li-ion)
@@ -1969,7 +1969,7 @@ number,machine,section,heading,description
 29H9233,9546,model-760l,Model 760L,Battery Pack (Ni-MH)
 29H9233,9546,model-760ld,Model 760LD,Battery Pack (Ni-MH)
 29H9234,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Misc. Parts
-29H9234,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Misc. Parts
+29H9234,9546,model-760el-or-760eld,Model 760EL or 760ELD,Misc. Parts
 29H9234,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Misc. Parts
 29H9235,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)","Misc. Parts, 765D"
 29H9235,9546,model-760cd,Model 760CD,Misc. Parts
@@ -1979,7 +1979,7 @@ number,machine,section,heading,description
 29H9236,9546,model-760cd,Model 760CD,HDD Removable Strap
 29H9236,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),HDD Removable Strap
 29H9236,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,HDD Removable Strap
-29H9236,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,HDD Removable Strap
+29H9236,9546,model-760el-or-760eld,Model 760EL or 760ELD,HDD Removable Strap
 29H9236,9546,model-760l,Model 760L,HDD Removable Strap
 29H9236,9546,model-760ld,Model 760LD,HDD Removable Strap
 29H9236,9546,model-760xd-2,Model 760XD,HDD Removable Strap
@@ -1990,7 +1990,7 @@ number,machine,section,heading,description
 29H9237,9546,model-760cd,Model 760CD,Diskette Drive Removable Strap
 29H9237,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Diskette Drive Removable Strap
 29H9237,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Diskette Drive Removable Strap
-29H9237,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Diskette Drive Removable Strap
+29H9237,9546,model-760el-or-760eld,Model 760EL or 760ELD,Diskette Drive Removable Strap
 29H9237,9546,model-760l,Model 760L,Diskette Drive Removable Strap
 29H9237,9546,model-760ld,Model 760LD,Diskette Drive Removable Strap
 29H9237,9546,model-760xd-2,Model 760XD,Diskette Drive Removable Strap
@@ -2000,7 +2000,7 @@ number,machine,section,heading,description
 29H9238,9546,model-760cd,Model 760CD,PC Card Door
 29H9238,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),PC Card Door
 29H9238,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,PC Card Door
-29H9238,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,PC Card Door
+29H9238,9546,model-760el-or-760eld,Model 760EL or 760ELD,PC Card Door
 29H9238,9546,model-760l,Model 760L,PC Card Door
 29H9238,9546,model-760ld,Model 760LD,PC Card Door
 29H9238,9546,model-760xd-2,Model 760XD,PC Card Door
@@ -2015,7 +2015,7 @@ number,machine,section,heading,description
 29H9288,9546,common-or-option-parts-list,Common or Option Parts List,DIMM 16MB
 29H9289,9546,model-760cd,Model 760CD,CD-ROM Blank Bezel
 29H9289,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,FDD Blank Bezel
-29H9289,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,FDD Blank Bezel
+29H9289,9546,model-760el-or-760eld,Model 760EL or 760ELD,FDD Blank Bezel
 29H9289,9546,model-760ld,Model 760LD,CD-ROM Blank Bezel
 29H9289,9546,model-760xd-2,Model 760XD,FDD Blank Bezel
 29H9289,9546,model-760xl-2,Model 760XL,FDD Blank Bezel
@@ -2026,7 +2026,7 @@ number,machine,section,heading,description
 29H9292,9546,model-760cd,Model 760CD,Czech
 29H9292,9546,model-760ld,Model 760LD,Czech
 29H9293,9546,model-760cd,Model 760CD,Slovak
-29H9293,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Slovak
+29H9293,9546,model-760el-or-760eld,Model 760EL or 760ELD,Slovak
 29H9293,9546,model-760ld,Model 760LD,Slovak
 29H9294,9546,765-common-and-option-parts-list,Common and Option Parts List,Security Parts Kit
 29H9294,9546,common-or-option-parts-list,Common or Option Parts List,Security Parts Kit
@@ -2044,14 +2044,14 @@ number,machine,section,heading,description
 29H9366,9546,common-or-option-parts-list,Common or Option Parts List,810MB Hard Disk Drive Assembly
 29H9366,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Hard Disk Drive (810 MB)
 29H9366,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Hard Disk Drive (810 MB)
-29H9366,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Hard Disk Drive (810 MB)
+29H9366,9546,model-760el-or-760eld,Model 760EL or 760ELD,Hard Disk Drive (810 MB)
 29H9366,9546,model-760l,Model 760L,"Hard Disk Drive (810 MB, 12.7 mm)"
 29H9366,9546,model-760ld,Model 760LD,"Hard Disk Drive (810 MB, 12.7 mm)"
 29H9367,9546,765-common-and-option-parts-list,Common and Option Parts List,1.08GB Hard Disk Drive Assembly
 29H9367,9546,common-or-option-parts-list,Common or Option Parts List,1.08GB Hard Disk Drive Assembly
 29H9367,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Hard Disk Drive (1.08 GB)
 29H9367,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Hard Disk Drive (1.08 GB)
-29H9367,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Hard Disk Drive (1.08 GB)
+29H9367,9546,model-760el-or-760eld,Model 760EL or 760ELD,Hard Disk Drive (1.08 GB)
 29H9367,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)","Hard Disk Drive (1.08 GB, 12.7 mm)"
 29H9369,9546,765-common-and-option-parts-list,Common and Option Parts List,Battery under Spacer
 29H9369,9546,765-common-and-option-parts-list,Common and Option Parts List,External Battery under Spacer
@@ -2063,94 +2063,94 @@ number,machine,section,heading,description
 29H9372,9546,model-760cd,Model 760CD,"Diskette Drive (4-mode, Japan)"
 29H9372,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),"Diskette Drive (4-mode, for Japan)"
 29H9372,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,FDD Drive for Japan (4 mode)
-29H9372,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Diskette Drive (4-mode)
+29H9372,9546,model-760el-or-760eld,Model 760EL or 760ELD,Diskette Drive (4-mode)
 29H9372,9546,model-760ld,Model 760LD,"Diskette Drive (4-mode, Japan)"
 29H9372,9546,model-760xd-2,Model 760XD,Diskette Drive (4-mode)
 29H9372,9546,model-760xl-2,Model 760XL,"Diskette Drive (4-mode, for Japan)"
 29H9395,9546,model-760cd,Model 760CD,U.S. English
 29H9395,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,U.S. English
-29H9395,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,U.S. English
+29H9395,9546,model-760el-or-760eld,Model 760EL or 760ELD,U.S. English
 29H9395,9546,model-760ld,Model 760LD,U.S. English
 29H9396,9546,model-760cd,Model 760CD,U.K. English
 29H9396,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,U.K. English
-29H9396,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,U.K. English
+29H9396,9546,model-760el-or-760eld,Model 760EL or 760ELD,U.K. English
 29H9396,9546,model-760ld,Model 760LD,U.K. English
 29H9397,9546,model-760cd,Model 760CD,German
 29H9397,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,German
-29H9397,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,German
+29H9397,9546,model-760el-or-760eld,Model 760EL or 760ELD,German
 29H9397,9546,model-760ld,Model 760LD,German
 29H9399,9546,model-760cd,Model 760CD,French
 29H9399,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,French
-29H9399,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,French
+29H9399,9546,model-760el-or-760eld,Model 760EL or 760ELD,French
 29H9399,9546,model-760ld,Model 760LD,French
 29H9401,9546,model-760cd,Model 760CD,Italian
 29H9401,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Italian
-29H9401,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Italian
+29H9401,9546,model-760el-or-760eld,Model 760EL or 760ELD,Italian
 29H9401,9546,model-760ld,Model 760LD,Italian
 29H9402,9546,model-760cd,Model 760CD,Swedish or Finnish
 29H9402,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Swedish or Finnish
-29H9402,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Swedish or Finnish
+29H9402,9546,model-760el-or-760eld,Model 760EL or 760ELD,Swedish or Finnish
 29H9402,9546,model-760ld,Model 760LD,Swedish or Finnish
 29H9403,9546,model-760cd,Model 760CD,Dutch
 29H9403,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Dutch
-29H9403,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Dutch
+29H9403,9546,model-760el-or-760eld,Model 760EL or 760ELD,Dutch
 29H9403,9546,model-760ld,Model 760LD,Dutch
 29H9404,9546,model-760cd,Model 760CD,Spanish
 29H9404,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Spanish
-29H9404,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Spanish
+29H9404,9546,model-760el-or-760eld,Model 760EL or 760ELD,Spanish
 29H9404,9546,model-760ld,Model 760LD,Spanish
 29H9405,9546,model-760cd,Model 760CD,Danish
 29H9405,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Danish
-29H9405,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Danish
+29H9405,9546,model-760el-or-760eld,Model 760EL or 760ELD,Danish
 29H9405,9546,model-760ld,Model 760LD,Danish
 29H9406,9546,model-760cd,Model 760CD,Belgian
 29H9406,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Belgian
-29H9406,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Belgian
+29H9406,9546,model-760el-or-760eld,Model 760EL or 760ELD,Belgian
 29H9406,9546,model-760ld,Model 760LD,Belgian
 29H9407,9546,model-760cd,Model 760CD,Norwegian
 29H9407,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Norwegian
-29H9407,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Norwegian
+29H9407,9546,model-760el-or-760eld,Model 760EL or 760ELD,Norwegian
 29H9407,9546,model-760ld,Model 760LD,Norwegian
 29H9408,9546,model-760cd,Model 760CD,Arabic
 29H9408,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Arabic
-29H9408,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Arabic
+29H9408,9546,model-760el-or-760eld,Model 760EL or 760ELD,Arabic
 29H9408,9546,model-760ld,Model 760LD,Arabic
 29H9409,9546,model-760cd,Model 760CD,Hebrew
 29H9409,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Hebrew
-29H9409,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Hebrew
+29H9409,9546,model-760el-or-760eld,Model 760EL or 760ELD,Hebrew
 29H9409,9546,model-760ld,Model 760LD,Hebrew
 29H9410,9546,model-760cd,Model 760CD,Portuguese
 29H9410,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Portuguese
-29H9410,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Portuguese
+29H9410,9546,model-760el-or-760eld,Model 760EL or 760ELD,Portuguese
 29H9410,9546,model-760ld,Model 760LD,Portuguese
 29H9411,9546,model-760cd,Model 760CD,Turkish
 29H9411,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Turkish
-29H9411,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Turkish
+29H9411,9546,model-760el-or-760eld,Model 760EL or 760ELD,Turkish
 29H9411,9546,model-760ld,Model 760LD,Turkish
 29H9412,9546,model-760cd,Model 760CD,Greek
 29H9412,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Greek
-29H9412,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Greek
+29H9412,9546,model-760el-or-760eld,Model 760EL or 760ELD,Greek
 29H9412,9546,model-760ld,Model 760LD,Greek
 29H9413,9546,model-760cd,Model 760CD,New World Spanish
 29H9413,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,New World Spanish
-29H9413,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,New World Spanish
+29H9413,9546,model-760el-or-760eld,Model 760EL or 760ELD,New World Spanish
 29H9413,9546,model-760ld,Model 760LD,New World Spanish
 29H9414,9546,model-760cd,Model 760CD,Canadian French
 29H9414,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Canadian French
-29H9414,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Canadian French
+29H9414,9546,model-760el-or-760eld,Model 760EL or 760ELD,Canadian French
 29H9414,9546,model-760ld,Model 760LD,Canadian French
 29H9415,9546,model-760cd,Model 760CD,Japanese
 29H9415,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Japanese
-29H9415,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Japanese
+29H9415,9546,model-760el-or-760eld,Model 760EL or 760ELD,Japanese
 29H9415,9546,model-760ld,Model 760LD,Japanese
 29H9416,9546,model-760cd,Model 760CD,Russian
 29H9416,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Russian
-29H9416,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Russian
+29H9416,9546,model-760el-or-760eld,Model 760EL or 760ELD,Russian
 29H9416,9546,model-760ld,Model 760LD,Russian
 29H9497,9546,model-760cd,Model 760CD,Standby Battery
 29H9497,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Standby Battery
 29H9497,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Standby Battery
-29H9497,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Standby Battery
+29H9497,9546,model-760el-or-760eld,Model 760EL or 760ELD,Standby Battery
 29H9497,9546,model-760l,Model 760L,Standby Battery
 29H9497,9546,model-760ld,Model 760LD,Standby Battery
 29H9497,9546,model-760xd-2,Model 760XD,Standby Battery
@@ -2159,7 +2159,7 @@ number,machine,section,heading,description
 29H9506,9546,model-760cd,Model 760CD,Backup Battery
 29H9506,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Backup Battery
 29H9506,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Backup Battery
-29H9506,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Backup Battery
+29H9506,9546,model-760el-or-760eld,Model 760EL or 760ELD,Backup Battery
 29H9506,9546,model-760l,Model 760L,Backup Battery
 29H9506,9546,model-760ld,Model 760LD,Backup Battery
 29H9506,9546,model-760xd-2,Model 760XD,Backup Battery
@@ -2322,8 +2322,8 @@ number,machine,section,heading,description
 39H6226,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Video Card
 39H6227,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,(760ED thick model)
 39H6228,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Video Card (760E thick model)
-39H6228,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Video Card
-39H6232,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"LCD Assembly (760EL, 11.3, DSTN)"
+39H6228,9546,model-760el-or-760eld,Model 760EL or 760ELD,Video Card
+39H6232,9546,model-760el-or-760eld,Model 760EL or 760ELD,"LCD Assembly (760EL, 11.3, DSTN)"
 39H6233,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Base Cover (760ED) – For Japan
 39H6234,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Base Cover – For Japan
 39H6248,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Base Cover (760ED)
@@ -2335,14 +2335,14 @@ number,machine,section,heading,description
 39H6978,9546,model-760cd,Model 760CD,Czech
 39H6978,9546,model-760ld,Model 760LD,Czech
 39H6979,9546,model-760cd,Model 760CD,Slovak
-39H6979,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Slovak
+39H6979,9546,model-760el-or-760eld,Model 760EL or 760ELD,Slovak
 39H6979,9546,model-760ld,Model 760LD,Slovak
 39H6983,9546,765-keyboard-fru,Keyboard FRU,Backup Battery
 39H6983,9546,765-keyboard-fru,Keyboard FRU,Speaker (left)
 39H6983,9546,model-760cd,Model 760CD,Speaker (left)
 39H6983,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Speaker (left)
 39H6983,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Speaker (left)
-39H6983,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Speaker (left)
+39H6983,9546,model-760el-or-760eld,Model 760EL or 760ELD,Speaker (left)
 39H6983,9546,model-760l,Model 760L,Speaker (left)
 39H6983,9546,model-760ld,Model 760LD,Speaker (left)
 39H6983,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Speaker (left)
@@ -2355,7 +2355,7 @@ number,machine,section,heading,description
 39H7006,9546,model-760cd,Model 760CD,Heat Sink (Pentium 120MHz)
 39H7006,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Heat Sink
 39H7006,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Heat Sink
-39H7006,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Heat Sink
+39H7006,9546,model-760el-or-760eld,Model 760EL or 760ELD,Heat Sink
 39H7006,9546,model-760l,Model 760L,Heat Sink (Pentium 120MHz)
 39H7006,9546,model-760ld,Model 760LD,Heat Sink (Pentium 120MHz)
 39H7006,9546,model-760xd-2,Model 760XD,Heat Sink
@@ -2371,7 +2371,7 @@ number,machine,section,heading,description
 39H7019,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",PC Card Slot
 39H7027,9546,model-760cd,Model 760CD,Modem Cover Lock
 39H7027,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Modem Cover Lock
-39H7027,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Modem Cover Lock
+39H7027,9546,model-760el-or-760eld,Model 760EL or 760ELD,Modem Cover Lock
 39H7027,9546,model-760ld,Model 760LD,Modem Cover Lock
 39H7027,9546,model-760xd-2,Model 760XD,Modem Cover Lock
 39H7027,9546,model-760xl-2,Model 760XL,Modem Cover Lock
@@ -2390,19 +2390,19 @@ number,machine,section,heading,description
 39H7031,9546,model-760cd,Model 760CD,EMI Sheet
 39H7031,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),EMI Sheet
 39H7031,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,EMI Sheet
-39H7031,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,EMI Sheet
+39H7031,9546,model-760el-or-760eld,Model 760EL or 760ELD,EMI Sheet
 39H7031,9546,model-760l,Model 760L,EMI Sheet
 39H7031,9546,model-760ld,Model 760LD,EMI Sheet
 39H7031,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",EMI Sheet
 39H7032,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Palm Rest – For Japan
 39H7032,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Palm Rest – For Japan
-39H7032,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Palm Rest – For Japan
+39H7032,9546,model-760el-or-760eld,Model 760EL or 760ELD,Palm Rest – For Japan
 39H7032,9546,model-760xd-2,Model 760XD,Palm Rest – For Japan
 39H7032,9546,model-760xl-2,Model 760XL,Palm Rest – For Japan
 39H7033,9546,model-760cd,Model 760CD,Speaker Holder (right)
 39H7033,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Speaker Holder (right)
 39H7033,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Speaker Holder (right)
-39H7033,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Speaker Holder (right)
+39H7033,9546,model-760el-or-760eld,Model 760EL or 760ELD,Speaker Holder (right)
 39H7033,9546,model-760l,Model 760L,Speaker Holder (right)
 39H7033,9546,model-760ld,Model 760LD,Speaker Holder (right)
 39H7033,9546,model-760xd-2,Model 760XD,Speaker Holder (right)
@@ -2411,7 +2411,7 @@ number,machine,section,heading,description
 39H7034,9546,model-760cd,Model 760CD,Speaker Holder (left)
 39H7034,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Speaker Holder (left)
 39H7034,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Speaker Holder (left)
-39H7034,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Speaker Holder (left)
+39H7034,9546,model-760el-or-760eld,Model 760EL or 760ELD,Speaker Holder (left)
 39H7034,9546,model-760l,Model 760L,Speaker Holder (left)
 39H7034,9546,model-760ld,Model 760LD,Speaker Holder (left)
 39H7034,9546,model-760xd-2,Model 760XD,Speaker Holder (left)
@@ -2421,7 +2421,7 @@ number,machine,section,heading,description
 39H7035,9546,model-760cd,Model 760CD,Keyboard FPC Bracket
 39H7035,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Keyboard FPC Bracket
 39H7035,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Keyboard FPC Bracket
-39H7035,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Keyboard FPC Bracket
+39H7035,9546,model-760el-or-760eld,Model 760EL or 760ELD,Keyboard FPC Bracket
 39H7035,9546,model-760l,Model 760L,Keyboard FPC Bracket
 39H7035,9546,model-760ld,Model 760LD,Keyboard FPC Bracket
 39H7035,9546,model-760xd-2,Model 760XD,Keyboard FPC Bracket
@@ -2433,7 +2433,7 @@ number,machine,section,heading,description
 39H7038,9546,model-760cd,Model 760CD,Keyboard Foot
 39H7038,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Keyboard Foot
 39H7038,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Keyboard Foot
-39H7038,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Keyboard Foot
+39H7038,9546,model-760el-or-760eld,Model 760EL or 760ELD,Keyboard Foot
 39H7038,9546,model-760l,Model 760L,Keyboard Foot
 39H7038,9546,model-760ld,Model 760LD,Keyboard Foot
 39H7038,9546,model-760xd-2,Model 760XD,Keyboard Foot
@@ -2449,7 +2449,7 @@ number,machine,section,heading,description
 39H7105,9546,model-760cd,Model 760CD,Keyboard Misc. Parts
 39H7105,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Keyboard Misc. Parts
 39H7105,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Keyboard Misc. Parts
-39H7105,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Keyboard Misc. Parts
+39H7105,9546,model-760el-or-760eld,Model 760EL or 760ELD,Keyboard Misc. Parts
 39H7105,9546,model-760xd-2,Model 760XD,Keyboard Misc. Parts
 39H7105,9546,model-760xl-2,Model 760XL,Keyboard Misc. Parts
 39H7105,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Keyboard Misc. Parts
@@ -2684,14 +2684,14 @@ number,machine,section,heading,description
 46H4160,2640,560x-common-and-option-parts-list,Common and Option Parts List,Screw Kit (LCD)
 46H4160,2640,560z-miscellaneous-and-option-parts-list,Miscellaneous and Option Parts List,Screw Kit (LCD)
 46H5318,9546,model-760ld,Model 760LD,Video Card
-46H5353,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,ESS Card
+46H5353,9546,model-760el-or-760eld,Model 760EL or 760ELD,ESS Card
 46H5353,9546,model-760l,Model 760L,ESS Card
 46H5353,9546,model-760ld,Model 760LD,ESS Card
 46H5355,9546,model-760l,Model 760L,LCD Assembly (10.4 TFT)
 46H5355,9546,model-760ld,Model 760LD,LCD Assembly (10.4 TFT)
 46H5358,9546,model-760l,Model 760L,Base Cover
 46H5359,9546,model-760ld,Model 760LD,Base Cover
-46H5360,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Modem Bracket Assembly
+46H5360,9546,model-760el-or-760eld,Model 760EL or 760ELD,Modem Bracket Assembly
 46H5360,9546,model-760l,Model 760L,Modem Bracket Assembly
 46H5360,9546,model-760ld,Model 760LD,Modem Bracket Assembly
 46H5366,9546,model-760l,Model 760L,Misc. Parts
@@ -2705,8 +2705,8 @@ number,machine,section,heading,description
 46H5497,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)",EMI Sheet
 46H5497,9546,model-760xd-2,Model 760XD,EMI Sheet
 46H5497,9546,model-760xl-2,Model 760XL,EMI Sheet
-46H5599,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Base Cover
-46H5600,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Base Cover – For Japan
+46H5599,9546,model-760el-or-760eld,Model 760EL or 760ELD,Base Cover
+46H5600,9546,model-760el-or-760eld,Model 760EL or 760ELD,Base Cover – For Japan
 46H5710,9546,lcd-unit-12-1-svga-p-n-29h9226-asm-p-n-29h9029-2,"LCD Unit, 12.1 SVGA (P/N 29H9226, ASM P/N 29H9029)",LCD Cover Group
 46H5711,9546,lcd-unit-12-1-svga-p-n-29h9226-asm-p-n-73h6599-2,"LCD Unit, 12.1 SVGA (P/N 29H9226, ASM P/N 73H6599)",LCD Cover Group
 46H5712,9546,lcd-unit-10-4-svga-p-n-29h9227-2,"LCD Unit, 10.4 SVGA (P/N 29H9227)",LCD Cover Group
@@ -2829,27 +2829,27 @@ number,machine,section,heading,description
 46H5889,9546,model-760xl-2,Model 760XL,LCD Indicator Assembly
 46H5989,9546,model-760cd,Model 760CD,Swiss
 46H5989,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Swiss
-46H5989,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Swiss
+46H5989,9546,model-760el-or-760eld,Model 760EL or 760ELD,Swiss
 46H5989,9546,model-760ld,Model 760LD,Swiss
 46H5989,9546,model-760xd-2,Model 760XD,Swiss
 46H5989,9546,model-760xl-2,Model 760XL,Swiss
 46H5990,9546,model-760cd,Model 760CD,Swiss
 46H5990,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Swiss
-46H5990,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Swiss
+46H5990,9546,model-760el-or-760eld,Model 760EL or 760ELD,Swiss
 46H5990,9546,model-760ld,Model 760LD,Swiss
 46H6028,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)",PCMCIA Eject Button
 46H6028,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Eject Button
 46H6028,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Eject Button
-46H6028,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Eject Button
+46H6028,9546,model-760el-or-760eld,Model 760EL or 760ELD,Eject Button
 46H6028,9546,model-760xd-2,Model 760XD,Eject Button
 46H6028,9546,model-760xl-2,Model 760XL,Eject Button
 46H6031,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),PC Card Slot
 46H6031,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,PC Card Slot
-46H6031,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,PC Card Slot
+46H6031,9546,model-760el-or-760eld,Model 760EL or 760ELD,PC Card Slot
 46H6034,9546,765-common-and-option-parts-list,Common and Option Parts List,Model Label
 46H6034,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)",Model Name Label
 46H6034,9546,common-or-option-parts-list,Common or Option Parts List,Model Label
-46H6034,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Name Label
+46H6034,9546,model-760el-or-760eld,Model 760EL or 760ELD,Name Label
 46H6043,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Base Cover (760E thick type)
 46H6044,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Base Cover (760E thick type) – For Japan
 4761072,2640,560z-parts-list-for-model-560z,Parts List for Model 560Z,Screw Kit – Screw M2-L4 -MC/Heat Sink(10)
@@ -3498,83 +3498,83 @@ number,machine,section,heading,description
 66F3583,3545,parts-listing,Parts Listing,Video Connector/Cable
 66G0031,2619,models-350x-360x,"Models 350x, 360x",Keyboard Lock
 66G0031,2620,models-350x-360x,"Models 350x, 360x",Keyboard Lock
-66G0031,9545,model-370c-2,Model 370C,Keyboard Lock
-66G0031,9545,model-750x-2,Model 750x,Keyboard Lock
+66G0031,9545,model-370c,Model 370C,Keyboard Lock
+66G0031,9545,model-750x,Model 750x,Keyboard Lock
 66G0031,9545,models-755c-and-755cs,Models 755C and 755Cs,Keyboard Lock
 66G0041,2619,models-350x-360x,"Models 350x, 360x",Leaf Spring Plate
 66G0041,2620,models-350x-360x,"Models 350x, 360x",Leaf Spring Plate
-66G0041,9545,model-370c-2,Model 370C,Leaf Spring Plate
-66G0041,9545,model-750x-2,Model 750x,Leaf Spring Plate
+66G0041,9545,model-370c,Model 370C,Leaf Spring Plate
+66G0041,9545,model-750x,Model 750x,Leaf Spring Plate
 66G0041,9545,models-755c-and-755cs,Models 755C and 755Cs,Leaf Spring Plate
 66G0094,2619,common-option-parts-list,Common/Option Parts List,IC DRAM CARD 16MB
 66G0094,2620,common-option-parts-list,Common/Option Parts List,IC DRAM CARD 16MB
 66G0094,9545,755cd-common-option-parts-list,Common/Option Parts List,IC DRAM CARD 16MB
 66G0094,9545,755ce-common-option-parts-list,Common/Option Parts List,IC DRAM CARD 16MB
 66G0094,9545,common-option-parts-list,Common/Option Parts List,IC DRAM CARD 16MB
-66G0150,9545,model-370c-2,Model 370C,U.S. English
-66G0150,9545,model-750x-2,Model 750x,U.S. English
+66G0150,9545,model-370c,Model 370C,U.S. English
+66G0150,9545,model-750x,Model 750x,U.S. English
 66G0150,9545,models-755c-and-755cs,Models 755C and 755Cs,U.S. English
-66G0151,9545,model-370c-2,Model 370C,U.K. English
-66G0151,9545,model-750x-2,Model 750x,U.K. English
+66G0151,9545,model-370c,Model 370C,U.K. English
+66G0151,9545,model-750x,Model 750x,U.K. English
 66G0151,9545,models-755c-and-755cs,Models 755C and 755Cs,U.K. English
-66G0152,9545,model-750x-2,Model 750x,German (Gray)
-66G0153,9545,model-370c-2,Model 370C,Swiss/German
-66G0153,9545,model-750x-2,Model 750x,Swiss/German
+66G0152,9545,model-750x,Model 750x,German (Gray)
+66G0153,9545,model-370c,Model 370C,Swiss/German
+66G0153,9545,model-750x,Model 750x,Swiss/German
 66G0153,9545,models-755c-and-755cs,Models 755C and 755Cs,Swiss/German
-66G0154,9545,model-370c-2,Model 370C,French
-66G0154,9545,model-750x-2,Model 750x,French
+66G0154,9545,model-370c,Model 370C,French
+66G0154,9545,model-750x,Model 750x,French
 66G0154,9545,models-755c-and-755cs,Models 755C and 755Cs,French
-66G0155,9545,model-370c-2,Model 370C,Swiss/French
-66G0155,9545,model-750x-2,Model 750x,Swiss/French
+66G0155,9545,model-370c,Model 370C,Swiss/French
+66G0155,9545,model-750x,Model 750x,Swiss/French
 66G0155,9545,models-755c-and-755cs,Models 755C and 755Cs,Swiss/French
-66G0156,9545,model-370c-2,Model 370C,Italian
-66G0156,9545,model-750x-2,Model 750x,Italian
+66G0156,9545,model-370c,Model 370C,Italian
+66G0156,9545,model-750x,Model 750x,Italian
 66G0156,9545,models-755c-and-755cs,Models 755C and 755Cs,Italian
-66G0157,9545,model-370c-2,Model 370C,Finnish
-66G0157,9545,model-370c-2,Model 370C,Swedish
-66G0157,9545,model-750x-2,Model 750x,Finnish
-66G0157,9545,model-750x-2,Model 750x,Swedish
+66G0157,9545,model-370c,Model 370C,Finnish
+66G0157,9545,model-370c,Model 370C,Swedish
+66G0157,9545,model-750x,Model 750x,Finnish
+66G0157,9545,model-750x,Model 750x,Swedish
 66G0157,9545,models-755c-and-755cs,Models 755C and 755Cs,Finnish
 66G0157,9545,models-755c-and-755cs,Models 755C and 755Cs,Swedish
-66G0158,9545,model-370c-2,Model 370C,Dutch
-66G0158,9545,model-750x-2,Model 750x,Dutch
+66G0158,9545,model-370c,Model 370C,Dutch
+66G0158,9545,model-750x,Model 750x,Dutch
 66G0158,9545,models-755c-and-755cs,Models 755C and 755Cs,Dutch
-66G0159,9545,model-370c-2,Model 370C,Spanish
-66G0159,9545,model-750x-2,Model 750x,Spanish
+66G0159,9545,model-370c,Model 370C,Spanish
+66G0159,9545,model-750x,Model 750x,Spanish
 66G0159,9545,models-755c-and-755cs,Models 755C and 755Cs,Spanish
-66G0160,9545,model-370c-2,Model 370C,Danish
-66G0160,9545,model-750x-2,Model 750x,Danish
+66G0160,9545,model-370c,Model 370C,Danish
+66G0160,9545,model-750x,Model 750x,Danish
 66G0160,9545,models-755c-and-755cs,Models 755C and 755Cs,Danish
-66G0161,9545,model-370c-2,Model 370C,Belgian
-66G0161,9545,model-750x-2,Model 750x,Belgian
+66G0161,9545,model-370c,Model 370C,Belgian
+66G0161,9545,model-750x,Model 750x,Belgian
 66G0161,9545,models-755c-and-755cs,Models 755C and 755Cs,Belgian
-66G0162,9545,model-370c-2,Model 370C,Norwegian
-66G0162,9545,model-750x-2,Model 750x,Norwegian
+66G0162,9545,model-370c,Model 370C,Norwegian
+66G0162,9545,model-750x,Model 750x,Norwegian
 66G0162,9545,models-755c-and-755cs,Models 755C and 755Cs,Norwegian
-66G0163,9545,model-370c-2,Model 370C,Arabic
-66G0163,9545,model-750x-2,Model 750x,Arabic
+66G0163,9545,model-370c,Model 370C,Arabic
+66G0163,9545,model-750x,Model 750x,Arabic
 66G0163,9545,models-755c-and-755cs,Models 755C and 755Cs,Arabic
-66G0164,9545,model-370c-2,Model 370C,Hebrew
-66G0164,9545,model-750x-2,Model 750x,Hebrew
+66G0164,9545,model-370c,Model 370C,Hebrew
+66G0164,9545,model-750x,Model 750x,Hebrew
 66G0164,9545,models-755c-and-755cs,Models 755C and 755Cs,Hebrew
-66G0165,9545,model-370c-2,Model 370C,Portuguese
-66G0165,9545,model-750x-2,Model 750x,Portuguese
+66G0165,9545,model-370c,Model 370C,Portuguese
+66G0165,9545,model-750x,Model 750x,Portuguese
 66G0165,9545,models-755c-and-755cs,Models 755C and 755Cs,Portuguese
-66G0166,9545,model-370c-2,Model 370C,Turkish
-66G0166,9545,model-750x-2,Model 750x,Turkish
+66G0166,9545,model-370c,Model 370C,Turkish
+66G0166,9545,model-750x,Model 750x,Turkish
 66G0166,9545,models-755c-and-755cs,Models 755C and 755Cs,Turkish
-66G0167,9545,model-370c-2,Model 370C,Greek
-66G0167,9545,model-750x-2,Model 750x,Greek
+66G0167,9545,model-370c,Model 370C,Greek
+66G0167,9545,model-750x,Model 750x,Greek
 66G0167,9545,models-755c-and-755cs,Models 755C and 755Cs,Greek
-66G0168,9545,model-370c-2,Model 370C,Latin American
-66G0168,9545,model-750x-2,Model 750x,Latin American
+66G0168,9545,model-370c,Model 370C,Latin American
+66G0168,9545,model-750x,Model 750x,Latin American
 66G0168,9545,models-755c-and-755cs,Models 755C and 755Cs,Latin American
-66G0169,9545,model-370c-2,Model 370C,Canadian French
-66G0169,9545,model-750x-2,Model 750x,Canadian French
+66G0169,9545,model-370c,Model 370C,Canadian French
+66G0169,9545,model-750x,Model 750x,Canadian French
 66G0169,9545,models-755c-and-755cs,Models 755C and 755Cs,Canadian French
-66G0170,9545,model-750x-2,Model 750x,Icelandic
-66G0171,9545,model-370c-2,Model 370C,Japanese
-66G0171,9545,model-750x-2,Model 750x,Japanese
+66G0170,9545,model-750x,Model 750x,Icelandic
+66G0171,9545,model-370c,Model 370C,Japanese
+66G0171,9545,model-750x,Model 750x,Japanese
 66G0171,9545,models-755c-and-755cs,Models 755C and 755Cs,Japanese
 66G2815,2619,common-option-parts-list,Common/Option Parts List,Quick Charger (3-pin)
 66G2815,2620,common-option-parts-list,Common/Option Parts List,Quick Charger (3-pin)
@@ -3582,11 +3582,11 @@ number,machine,section,heading,description
 66G2816,2619,common-option-parts-list,Common/Option Parts List,For Japan (2-pin)
 66G2816,2620,common-option-parts-list,Common/Option Parts List,For Japan (2-pin)
 66G2816,9545,common-option-parts-list,Common/Option Parts List,For Japan (2-pin)
-66G2820,9545,model-750x-2,Model 750x,Battery Pack (Nickel Metal Hydride)
+66G2820,9545,model-750x,Model 750x,Battery Pack (Nickel Metal Hydride)
 66G2820,9545,models-755c-and-755cs,Models 755C and 755Cs,Battery Pack (Nickel Metal Hydride)
-66G2821,9545,model-750x-2,Model 750x,Battery Pack (Nickel Metal Hydride) – For Switzerland
+66G2821,9545,model-750x,Model 750x,Battery Pack (Nickel Metal Hydride) – For Switzerland
 66G2821,9545,models-755c-and-755cs,Models 755C and 755Cs,Battery Pack (Nickel Metal Hydride) – For Switzerland
-66G2822,9545,model-750x-2,Model 750x,"Battery Pack (Nickel Metal Hydride) – For Netherlands, Belgium"
+66G2822,9545,model-750x,Model 750x,"Battery Pack (Nickel Metal Hydride) – For Netherlands, Belgium"
 66G2822,9545,models-755c-and-755cs,Models 755C and 755Cs,"Battery Pack (Nickel Metal Hydride) – For Belgium, Dutch"
 66G3200,9552,parts-listing-700,Parts Listing (700),"Hard Disk Drive, 80MB – Hard Disk Drive, 240MB"
 66G3200,9552,parts-listing-720-720c,"Parts Listing (720, 720C)",Hard Disk Drive – 240MB
@@ -3633,107 +3633,107 @@ number,machine,section,heading,description
 66G3581,3545,parts-listing,Parts Listing,AD/VC Adapter
 66G3584,3545,parts-listing,Parts Listing,Display Stand (black)
 66G3588,3545,parts-listing,Parts Listing,Audio Card
-66G3710,9545,model-750x-2,Model 750x,LCD Assembly (750)4
-66G3711,9545,model-750x-2,Model 750x,LCD Assembly (750)4 – For Germany (Gray)4
+66G3710,9545,model-750x,Model 750x,LCD Assembly (750)4
+66G3711,9545,model-750x,Model 750x,LCD Assembly (750)4 – For Germany (Gray)4
 66G3754,2619,models-350x-360x,"Models 350x, 360x",Speaker (Includes speaker holder)
 66G3754,2620,models-350x-360x,"Models 350x, 360x",Speaker (Includes speaker holder)
-66G3754,9545,model-370c-2,Model 370C,Speaker (Includes speaker holder)
-66G3754,9545,model-750x-2,Model 750x,Speaker (Includes speaker holder)
+66G3754,9545,model-370c,Model 370C,Speaker (Includes speaker holder)
+66G3754,9545,model-750x,Model 750x,Speaker (Includes speaker holder)
 66G3754,9545,models-755c-and-755cs,Models 755C and 755Cs,Speaker (Includes speaker holder)
 66G3755,2619,models-350x-360x,"Models 350x, 360x",Standby Battery
 66G3755,2620,models-350x-360x,"Models 350x, 360x",Standby Battery
-66G3755,9545,model-370c-2,Model 370C,Standby Battery
-66G3755,9545,model-750x-2,Model 750x,Standby Battery
+66G3755,9545,model-370c,Model 370C,Standby Battery
+66G3755,9545,model-750x,Model 750x,Standby Battery
 66G3755,9545,models-755c-and-755cs,Models 755C and 755Cs,Standby Battery
 66G3758,2619,models-350x-360x,"Models 350x, 360x",Standby Battery – For Switzerland
 66G3758,2620,models-350x-360x,"Models 350x, 360x",Standby Battery – For Switzerland
-66G3758,9545,model-370c-2,Model 370C,Standby Battery – For Switzerland
-66G3758,9545,model-750x-2,Model 750x,Standby Battery – For Switzerland
+66G3758,9545,model-370c,Model 370C,Standby Battery – For Switzerland
+66G3758,9545,model-750x,Model 750x,Standby Battery – For Switzerland
 66G3758,9545,models-755c-and-755cs,Models 755C and 755Cs,Standby Battery – For Switzerland
 66G3761,2619,models-350x-360x,"Models 350x, 360x","Standby Battery – For Belgium, Dutch"
 66G3761,2620,models-350x-360x,"Models 350x, 360x","Standby Battery – For Belgium, Dutch"
-66G3761,9545,model-370c-2,Model 370C,"Standby Battery – For Belgium, Dutch"
-66G3761,9545,model-750x-2,Model 750x,"Standby Battery – For Netherlands, Belgium"
+66G3761,9545,model-370c,Model 370C,"Standby Battery – For Belgium, Dutch"
+66G3761,9545,model-750x,Model 750x,"Standby Battery – For Netherlands, Belgium"
 66G3761,9545,models-755c-and-755cs,Models 755C and 755Cs,"Standby Battery – For Belgium, Dutch"
-66G3764,9545,model-750x-2,Model 750x,Backup Battery
-66G4590,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – For Japan"
-66G4591,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – Base Cover Assembly (750Cs)"
-66G4592,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – For Germany (Gray)"
-66G4593,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – For Netherlands, Belgium"
-66G5033,9545,model-750x-2,Model 750x,Status Indicator Assembly (750C)
-66G5034,9545,model-750x-2,Model 750x,Status Indicator Assembly (750)
-66G5035,9545,model-750x-2,Model 750x,Status Indicator Assembly (750P)
-66G5036,9545,model-750x-2,Model 750x,System Board Assembly
+66G3764,9545,model-750x,Model 750x,Backup Battery
+66G4590,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – For Japan"
+66G4591,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – Base Cover Assembly (750Cs)"
+66G4592,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – For Germany (Gray)"
+66G4593,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – For Netherlands, Belgium"
+66G5033,9545,model-750x,Model 750x,Status Indicator Assembly (750C)
+66G5034,9545,model-750x,Model 750x,Status Indicator Assembly (750)
+66G5035,9545,model-750x,Model 750x,Status Indicator Assembly (750P)
+66G5036,9545,model-750x,Model 750x,System Board Assembly
 66G5037,2619,common-option-parts-list,Common/Option Parts List,Audio Card
 66G5037,2619,models-350x-360x,"Models 350x, 360x",Audio Card (option)
 66G5037,2620,common-option-parts-list,Common/Option Parts List,Audio Card
 66G5037,2620,models-350x-360x,"Models 350x, 360x",Audio Card (option)
 66G5037,9545,common-option-parts-list,Common/Option Parts List,Audio Card
-66G5037,9545,model-370c-2,Model 370C,Audio Card
-66G5037,9545,model-750x-2,Model 750x,Audio Card
-66G5038,9545,model-750x-2,Model 750x,"DC/DC Card (750, 750C, 750Cs, 750P)"
+66G5037,9545,model-370c,Model 370C,Audio Card
+66G5037,9545,model-750x,Model 750x,Audio Card
+66G5038,9545,model-750x,Model 750x,"DC/DC Card (750, 750C, 750Cs, 750P)"
 66G5039,2619,common-option-parts-list,Common/Option Parts List,For Models 750x
 66G5039,2620,common-option-parts-list,Common/Option Parts List,For Models 750x
 66G5039,9545,common-option-parts-list,Common/Option Parts List,For Models 750x
-66G5041,9545,model-750x-2,Model 750x,Speaker Shield Assembly
-66G5043,9545,model-750x-2,Model 750x,"Lower Shield (750, 750C, 750Cs, 750P)"
-66G5044,9545,model-750x-2,Model 750x,"Interposer Card (750, 750C, 750Cs,"
-66G5045,9545,model-750x-2,Model 750x,Upper Cover (750)
+66G5041,9545,model-750x,Model 750x,Speaker Shield Assembly
+66G5043,9545,model-750x,Model 750x,"Lower Shield (750, 750C, 750Cs, 750P)"
+66G5044,9545,model-750x,Model 750x,"Interposer Card (750, 750C, 750Cs,"
+66G5045,9545,model-750x,Model 750x,Upper Cover (750)
 66G5046,2619,models-350x-360x,"Models 350x, 360x",Screw Cover
 66G5046,2620,models-350x-360x,"Models 350x, 360x",Screw Cover
 66G5046,2640,560x-parts-listing-560x-2640-60x-70x,"Parts Listing 560X (2640-60x, 70x)",Screw Cap
 66G5046,2640,560z-parts-list-for-model-560z,Parts List for Model 560Z,"Screw Cap, Front"
 66G5046,2640,parts-listing-560-560e-2640,"Parts Listing 560, 560E (2640)",Screw Cap
-66G5046,9545,model-370c-2,Model 370C,Screw Cover
-66G5046,9545,model-750x-2,Model 750x,Screw Cover
+66G5046,9545,model-370c,Model 370C,Screw Cover
+66G5046,9545,model-750x,Model 750x,Screw Cover
 66G5046,9545,models-755c-and-755cs,Models 755C and 755Cs,Screw Cover
-66G5047,9545,model-370c-2,Model 370C,Hinge Cover
-66G5047,9545,model-750x-2,Model 750x,"Hinge Cover (750C, 750Cs, 750Ce)"
+66G5047,9545,model-370c,Model 370C,Hinge Cover
+66G5047,9545,model-750x,Model 750x,"Hinge Cover (750C, 750Cs, 750Ce)"
 66G5047,9545,models-755c-and-755cs,Models 755C and 755Cs,Hinge Cover
-66G5048,9545,model-750x-2,Model 750x,Hinge Cover (750)
-66G5049,9545,model-750x-2,Model 750x,Hinge Cover (750P)
+66G5048,9545,model-750x,Model 750x,Hinge Cover (750)
+66G5049,9545,model-750x,Model 750x,Hinge Cover (750P)
 66G5050,9545,755ce-parts-listing,Parts Listing,Rear Connector Cover
-66G5050,9545,model-370c-2,Model 370C,Rear Connector Cover
-66G5050,9545,model-750x-2,Model 750x,Rear Connector Cover
+66G5050,9545,model-370c,Model 370C,Rear Connector Cover
+66G5050,9545,model-750x,Model 750x,Rear Connector Cover
 66G5050,9545,models-755c-and-755cs,Models 755C and 755Cs,Rear Connector Cover
-66G5051,9545,model-370c-2,Model 370C,"Bezel, Diskette Drive"
-66G5051,9545,model-750x-2,Model 750x,"Bezel, Diskette Drive"
+66G5051,9545,model-370c,Model 370C,"Bezel, Diskette Drive"
+66G5051,9545,model-750x,Model 750x,"Bezel, Diskette Drive"
 66G5051,9545,models-755c-and-755cs,Models 755C and 755Cs,"Bezel, Diskette Drive"
-66G5052,9545,model-370c-2,Model 370C,"Cover, Option Bay"
-66G5052,9545,model-750x-2,Model 750x,"Cover, Option Bay"
+66G5052,9545,model-370c,Model 370C,"Cover, Option Bay"
+66G5052,9545,model-750x,Model 750x,"Cover, Option Bay"
 66G5052,9545,models-755c-and-755cs,Models 755C and 755Cs,"Cover, Option Bay"
-66G5053,9545,model-370c-2,Model 370C,PCMCIA Cover
-66G5053,9545,model-750x-2,Model 750x,PCMCIA Cover
+66G5053,9545,model-370c,Model 370C,PCMCIA Cover
+66G5053,9545,model-750x,Model 750x,PCMCIA Cover
 66G5053,9545,models-755c-and-755cs,Models 755C and 755Cs,PCMCIA Cover
 66G5057,2619,models-350x-360x,"Models 350x, 360x","Hinge Bracket, Right, Left"
 66G5057,2620,models-350x-360x,"Models 350x, 360x","Hinge Bracket, Right, Left"
-66G5057,9545,model-370c-2,Model 370C,"Hinge Bracket, Right, Left"
-66G5057,9545,model-750x-2,Model 750x,"Hinge Bracket, Right, Left"
+66G5057,9545,model-370c,Model 370C,"Hinge Bracket, Right, Left"
+66G5057,9545,model-750x,Model 750x,"Hinge Bracket, Right, Left"
 66G5057,9545,models-755c-and-755cs,Models 755C and 755Cs,"Hinge Bracket, Right, Left"
-66G5058,9545,model-750x-2,Model 750x,"LCD Assembly (750C, 750Ce)4"
+66G5058,9545,model-750x,Model 750x,"LCD Assembly (750C, 750Ce)4"
 66G5058,9545,models-755c-and-755cs,Models 755C and 755Cs,LCD Assembly (755C)
-66G5059,9545,model-750x-2,Model 750x,LCD Assembly (750P)4
+66G5059,9545,model-750x,Model 750x,LCD Assembly (750P)4
 66G5060,2619,common-option-parts-list,Common/Option Parts List,Diskette Drive (4-mode)
 66G5060,2620,common-option-parts-list,Common/Option Parts List,Diskette Drive (4-mode)
 66G5060,3545,parts-listing,Parts Listing,Diskette Drive
 66G5060,9545,755cd-parts-listing,Parts Listing,Diskette Drive (4-mode)
 66G5060,9545,755ce-parts-listing,Parts Listing,Diskette Drive (4-mode)
 66G5060,9545,common-option-parts-list,Common/Option Parts List,Diskette Drive (4-mode)
-66G5060,9545,model-750x-2,Model 750x,Diskette Drive
+66G5060,9545,model-750x,Model 750x,Diskette Drive
 66G5060,9545,models-755c-and-755cs,Models 755C and 755Cs,Diskette Drive (4-mode)
-66G5063,9545,model-750x-2,Model 750x,"Battery Pack (Nickel Metal Hydride) – For Denmark, Sweden, Finland,"
+66G5063,9545,model-750x,Model 750x,"Battery Pack (Nickel Metal Hydride) – For Denmark, Sweden, Finland,"
 66G5063,9545,models-755c-and-755cs,Models 755C and 755Cs,"Battery Pack (Nickel Metal Hydride) – For Danish, Sweden, Finland, Norway"
 66G5066,2619,models-350x-360x,"Models 350x, 360x",170MB
 66G5066,2620,models-350x-360x,"Models 350x, 360x",170MB
 66G5066,3545,parts-listing,Parts Listing,ThinkPad Hard Disk Drive (170 MB)
-66G5066,9545,model-750x-2,Model 750x,"Hard Disk Drive (Includes strap, index 12) – 170MB"
+66G5066,9545,model-750x,Model 750x,"Hard Disk Drive (Includes strap, index 12) – 170MB"
 66G5066,9545,models-755c-and-755cs,Models 755C and 755Cs,170MB
 66G5068,2619,models-350x-360x,"Models 350x, 360x",340MB
 66G5068,2620,models-350x-360x,"Models 350x, 360x",340MB
 66G5068,3545,parts-listing,Parts Listing,ThinkPad Hard Disk Drive (340 MB)
 66G5068,9545,755ce-parts-listing,Parts Listing,340MB Hard Disk Drive
-66G5068,9545,model-370c-2,Model 370C,340MB
-66G5068,9545,model-750x-2,Model 750x,"Hard Disk Drive (Includes strap, index 12) – 340MB"
+66G5068,9545,model-370c,Model 370C,340MB
+66G5068,9545,model-750x,Model 750x,"Hard Disk Drive (Includes strap, index 12) – 340MB"
 66G5068,9545,models-755c-and-755cs,Models 755C and 755Cs,340MB
 66G5069,2619,common-option-parts-list,Common/Option Parts List,Diskette Drive Attachment Unit
 66G5069,2620,common-option-parts-list,Common/Option Parts List,Diskette Drive Attachment Unit
@@ -3745,57 +3745,57 @@ number,machine,section,heading,description
 66G5069,9546,765-common-and-option-parts-list,Common and Option Parts List,FDD External Box Kit
 66G5069,9546,common-or-option-parts-list,Common or Option Parts List,External Diskette Drive Box Kit
 66G5069,9546,common-or-option-parts-list,Common or Option Parts List,FDD External Box Kit
-66G5071,9545,model-750x-2,Model 750x,Status Indicator Assembly (750C) – For Germany (Gray)
-66G5072,9545,model-750x-2,Model 750x,Status Indicator Assembly (750) – For Germany (Gray)
-66G5073,9545,model-750x-2,Model 750x,Status Indicator Assembly (750P) – For Germany (Gray)
-66G5074,9545,model-750x-2,Model 750x,Upper Cover (750) – For Germany (Gray)
-66G5075,9545,model-750x-2,Model 750x,Screw Cover – For Germany (Gray)
-66G5076,9545,model-750x-2,Model 750x,"Hinge Cover (750C, 750Cs, 750Ce) – For Germany (Gray)"
-66G5077,9545,model-750x-2,Model 750x,Hinge Cover (750) – For Germany (Gray)
-66G5078,9545,model-750x-2,Model 750x,Hinge Cover (750P) – For Germany (Gray)
-66G5079,9545,model-750x-2,Model 750x,Rear Connector Cover – For Germany (Gray)
-66G5080,9545,model-750x-2,Model 750x,"Bezel, Diskette Drive – For Germany (Gray)"
-66G5081,9545,model-750x-2,Model 750x,"Cover, Option Bay – For Germany (Gray)"
-66G5082,9545,model-750x-2,Model 750x,PCMCIA Cover – For Germany (Gray)
-66G5083,9545,model-750x-2,Model 750x,"LCD Assembly (750C, 750Ce)4 – For Germany (Gray)4"
-66G5084,9545,model-750x-2,Model 750x,LCD Assembly (750P)4 – For Germany (Gray)4
+66G5071,9545,model-750x,Model 750x,Status Indicator Assembly (750C) – For Germany (Gray)
+66G5072,9545,model-750x,Model 750x,Status Indicator Assembly (750) – For Germany (Gray)
+66G5073,9545,model-750x,Model 750x,Status Indicator Assembly (750P) – For Germany (Gray)
+66G5074,9545,model-750x,Model 750x,Upper Cover (750) – For Germany (Gray)
+66G5075,9545,model-750x,Model 750x,Screw Cover – For Germany (Gray)
+66G5076,9545,model-750x,Model 750x,"Hinge Cover (750C, 750Cs, 750Ce) – For Germany (Gray)"
+66G5077,9545,model-750x,Model 750x,Hinge Cover (750) – For Germany (Gray)
+66G5078,9545,model-750x,Model 750x,Hinge Cover (750P) – For Germany (Gray)
+66G5079,9545,model-750x,Model 750x,Rear Connector Cover – For Germany (Gray)
+66G5080,9545,model-750x,Model 750x,"Bezel, Diskette Drive – For Germany (Gray)"
+66G5081,9545,model-750x,Model 750x,"Cover, Option Bay – For Germany (Gray)"
+66G5082,9545,model-750x,Model 750x,PCMCIA Cover – For Germany (Gray)
+66G5083,9545,model-750x,Model 750x,"LCD Assembly (750C, 750Ce)4 – For Germany (Gray)4"
+66G5084,9545,model-750x,Model 750x,LCD Assembly (750P)4 – For Germany (Gray)4
 66G5085,3545,parts-listing,Parts Listing,ThinkPad Hard Disk Drive (170 MB) – For Germany (mica gray)
-66G5085,9545,model-750x-2,Model 750x,"Hard Disk Drive (Includes strap, index 12) – For Germany (Gray)"
+66G5085,9545,model-750x,Model 750x,"Hard Disk Drive (Includes strap, index 12) – For Germany (Gray)"
 66G5087,3545,parts-listing,Parts Listing,ThinkPad Hard Disk Drive (340 MB) – For Germany (mica gray)
-66G5087,9545,model-750x-2,Model 750x,"Hard Disk Drive (Includes strap, index 12) – For Germany (Gray)"
-66G5094,9545,model-750x-2,Model 750x,"Upper Cover (750) – Upper Cover (750C, 750Cs, 750Ce)"
-66G5095,9545,model-750x-2,Model 750x,Upper Cover (750) – For Germany (Gray)
+66G5087,9545,model-750x,Model 750x,"Hard Disk Drive (Includes strap, index 12) – For Germany (Gray)"
+66G5094,9545,model-750x,Model 750x,"Upper Cover (750) – Upper Cover (750C, 750Cs, 750Ce)"
+66G5095,9545,model-750x,Model 750x,Upper Cover (750) – For Germany (Gray)
 66G5121,2619,models-350x-360x,"Models 350x, 360x","PCMCIA Slot Assembly (2-slots, 360x)"
 66G5121,2620,models-350x-360x,"Models 350x, 360x","PCMCIA Slot Assembly (2-slots, 360x)"
-66G5121,9545,model-370c-2,Model 370C,PCMCIA Slot Assembly
-66G5121,9545,model-750x-2,Model 750x,PCMCIA Slot Assembly
+66G5121,9545,model-370c,Model 370C,PCMCIA Slot Assembly
+66G5121,9545,model-750x,Model 750x,PCMCIA Slot Assembly
 66G5121,9545,models-755c-and-755cs,Models 755C and 755Cs,PCMCIA Slot Assembly
 66G5122,2619,models-350x-360x,"Models 350x, 360x",HDD Removal Strap
 66G5122,2620,models-350x-360x,"Models 350x, 360x",HDD Removal Strap
 66G5122,9545,755cd-parts-listing,Parts Listing,HDD Removal Strap
 66G5122,9545,755ce-parts-listing,Parts Listing,HDD Removal Strap
-66G5122,9545,model-370c-2,Model 370C,HDD Removal Strap
-66G5122,9545,model-750x-2,Model 750x,HDD Removal Strap
+66G5122,9545,model-370c,Model 370C,HDD Removal Strap
+66G5122,9545,model-750x,Model 750x,HDD Removal Strap
 66G5122,9545,models-755c-and-755cs,Models 755C and 755Cs,HDD Removal Strap
 66G5123,2619,models-350x-360x,"Models 350x, 360x",Diskette Drive Removal Strap
 66G5123,2620,models-350x-360x,"Models 350x, 360x",Diskette Drive Removal Strap
 66G5123,9545,755cd-parts-listing,Parts Listing,Diskette Drive Removal Strap
 66G5123,9545,755ce-parts-listing,Parts Listing,Diskette Drive Removal Strap
-66G5123,9545,model-370c-2,Model 370C,Diskette Drive Removal Strap
-66G5123,9545,model-750x-2,Model 750x,Diskette Drive Removal Strap
+66G5123,9545,model-370c,Model 370C,Diskette Drive Removal Strap
+66G5123,9545,model-750x,Model 750x,Diskette Drive Removal Strap
 66G5123,9545,models-755c-and-755cs,Models 755C and 755Cs,Diskette Drive Removal Strap
 66G5124,2619,common-option-parts-list,Common/Option Parts List,Screw Kit
 66G5124,2620,common-option-parts-list,Common/Option Parts List,Screw Kit
 66G5124,9545,common-option-parts-list,Common/Option Parts List,Screw Kit
-66G5125,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – Base Cover Assembly (750)"
-66G5126,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – Base Cover Assembly (750C)"
-66G5127,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – Base Cover Assembly (750P)"
-66G5128,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – For Germany (Gray)"
-66G5129,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – For Germany (Gray)"
-66G5130,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – For Germany (Gray)"
-66G5131,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – For Netherlands, Belgium"
-66G5132,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – For Netherlands, Belgium"
-66G5133,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – For Netherlands, Belgium"
+66G5125,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – Base Cover Assembly (750)"
+66G5126,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – Base Cover Assembly (750C)"
+66G5127,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – Base Cover Assembly (750P)"
+66G5128,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – For Germany (Gray)"
+66G5129,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – For Germany (Gray)"
+66G5130,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – For Germany (Gray)"
+66G5131,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – For Netherlands, Belgium"
+66G5132,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – For Netherlands, Belgium"
+66G5133,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – For Netherlands, Belgium"
 66G5180,2523,parts-listing,Parts Listing,Audio Wrap Cable
 66G5180,2603,parts-listing,Parts Listing,Audio Wrap Cable
 66G5180,2610,parts-listing,Parts Listing,Audio Wrap Cable
@@ -3832,28 +3832,28 @@ number,machine,section,heading,description
 66G6009,3550,parts-listing,Parts Listing,System Board (Model 002) – System Board-Sub
 66G6010,3550,parts-listing,Parts Listing,"System Board (Model 002) – Device Cable, Internal SCSI 50 pin"
 66G6011,3550,parts-listing,Parts Listing,System Board (Model 002) – System Board-Main
-66G6209,9545,model-750x-2,Model 750x,System Board Assembly (750Cs)4
-66G6210,9545,model-750x-2,Model 750x,LCD Assembly (750Cs)
-66G6211,9545,model-750x-2,Model 750x,LCD Assembly (750Cs) – For Germany (Gray)
-66G6211,9545,model-750x-2,Model 750x,System Board Assembly (750Cs)4 – For Germany
-66G6321,9545,model-750x-2,Model 750x,Status Indicator Assembly (750Cs)
-66G6324,9545,model-750x-2,Model 750x,Status Indicator Assembly (750Cs) – For Germany (Gray)
-66G6402,9545,model-370c-2,Model 370C,German (Black)
-66G6402,9545,model-750x-2,Model 750x,German (Black)
+66G6209,9545,model-750x,Model 750x,System Board Assembly (750Cs)4
+66G6210,9545,model-750x,Model 750x,LCD Assembly (750Cs)
+66G6211,9545,model-750x,Model 750x,LCD Assembly (750Cs) – For Germany (Gray)
+66G6211,9545,model-750x,Model 750x,System Board Assembly (750Cs)4 – For Germany
+66G6321,9545,model-750x,Model 750x,Status Indicator Assembly (750Cs)
+66G6324,9545,model-750x,Model 750x,Status Indicator Assembly (750Cs) – For Germany (Gray)
+66G6402,9545,model-370c,Model 370C,German (Black)
+66G6402,9545,model-750x,Model 750x,German (Black)
 66G6402,9545,models-755c-and-755cs,Models 755C and 755Cs,German (Black)
 66G6444,2610,parts-listing,Parts Listing,TrackPoint II Cap
 66G6444,2619,models-350x-360x,"Models 350x, 360x",TrackPoint II Cap
 66G6444,2620,models-350x-360x,"Models 350x, 360x",TrackPoint II Cap
-66G6444,9545,model-750x-2,Model 750x,TrackPoint II Cap
+66G6444,9545,model-750x,Model 750x,TrackPoint II Cap
 66G6444,9545,models-755c-and-755cs,Models 755C and 755Cs,TrackPoint II Cap
 66G6695,2619,models-350x-360x,"Models 350x, 360x","Stylus Pen (360P, 360PE)"
 66G6695,2620,models-350x-360x,"Models 350x, 360x","Stylus Pen (360P, 360PE)"
-66G6695,9545,model-750x-2,Model 750x,Stylus Pen (750P)5
-66G6696,9545,model-750x-2,Model 750x,Stylus Pen (750P)5 – For Germany (Gray)5
-66G6771,9545,model-750x-2,Model 750x,Upper Cover (750) – Upper Cover (750P)
-66G6772,9545,model-750x-2,Model 750x,Upper Cover (750) – For Germany (Gray)
-66G7865,9545,model-750x-2,Model 750x,"Name Label (750, 750C, 750Cs, 750P)"
-66G7866,9545,model-750x-2,Model 750x,"Name Label (750, 750C, 750Cs, 750P) – For Germany (Gray)"
+66G6695,9545,model-750x,Model 750x,Stylus Pen (750P)5
+66G6696,9545,model-750x,Model 750x,Stylus Pen (750P)5 – For Germany (Gray)5
+66G6771,9545,model-750x,Model 750x,Upper Cover (750) – Upper Cover (750P)
+66G6772,9545,model-750x,Model 750x,Upper Cover (750) – For Germany (Gray)
+66G7865,9545,model-750x,Model 750x,"Name Label (750, 750C, 750Cs, 750P)"
+66G7866,9545,model-750x,Model 750x,"Name Label (750, 750C, 750Cs, 750P) – For Germany (Gray)"
 66G7871,2610,parts-listing,Parts Listing,Microphone
 66G7871,2619,common-option-parts-list,Common/Option Parts List,Microphone
 66G7871,2620,common-option-parts-list,Common/Option Parts List,Microphone
@@ -3870,22 +3870,22 @@ number,machine,section,heading,description
 66G7871,9546,common-or-option-parts-list,Common or Option Parts List,Microphone
 66G7871,9546,model-760cd,Model 760CD,Microphone
 66G7871,9546,model-760ld,Model 760LD,Microphone
-66G9217,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – Base Cover Assembly (750Ce)"
-66G9218,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – For Germany (Gray)"
-66G9219,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – For Netherlands, Belgium"
-66G9220,9545,model-750x-2,Model 750x,"Base Cover Assemblies include coil spring, – For Japan"
-66G9222,9545,model-750x-2,Model 750x,Status Indicator Assembly (750Ce)
-66G9223,9545,model-750x-2,Model 750x,Status Indicator Assembly (750Ce) – For Germany (Gray)
-66G9224,9545,model-750x-2,Model 750x,System Board (750Ce)4
-66G9225,9545,model-750x-2,Model 750x,Processor Card (750Ce)
-66G9226,9545,model-750x-2,Model 750x,DC/DC Card (750Ce)
-66G9227,9545,model-750x-2,Model 750x,"Lower Shield (750, 750C, 750Cs, 750P) – Lower Shield (750Ce)"
+66G9217,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – Base Cover Assembly (750Ce)"
+66G9218,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – For Germany (Gray)"
+66G9219,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – For Netherlands, Belgium"
+66G9220,9545,model-750x,Model 750x,"Base Cover Assemblies include coil spring, – For Japan"
+66G9222,9545,model-750x,Model 750x,Status Indicator Assembly (750Ce)
+66G9223,9545,model-750x,Model 750x,Status Indicator Assembly (750Ce) – For Germany (Gray)
+66G9224,9545,model-750x,Model 750x,System Board (750Ce)4
+66G9225,9545,model-750x,Model 750x,Processor Card (750Ce)
+66G9226,9545,model-750x,Model 750x,DC/DC Card (750Ce)
+66G9227,9545,model-750x,Model 750x,"Lower Shield (750, 750C, 750Cs, 750P) – Lower Shield (750Ce)"
 66G9228,2619,models-350x-360x,"Models 350x, 360x",Name Labels
 66G9228,2620,models-350x-360x,"Models 350x, 360x",Name Labels
 66G9228,9545,755cd-parts-listing,Parts Listing,Name Label
 66G9228,9545,755ce-parts-listing,Parts Listing,Name Label
-66G9228,9545,model-370c-2,Model 370C,Name Label
-66G9228,9545,model-750x-2,Model 750x,"Name Label (750, 750C, 750Cs, 750P) – Name Label (750Ce)"
+66G9228,9545,model-370c,Model 370C,Name Label
+66G9228,9545,model-750x,Model 750x,"Name Label (750, 750C, 750Cs, 750P) – Name Label (750Ce)"
 66G9228,9545,models-755c-and-755cs,Models 755C and 755Cs,Name Label
 66G9228,9546,765-common-and-option-parts-list,Common and Option Parts List,Name Label
 66G9228,9546,common-or-option-parts-list,Common or Option Parts List,Name Label
@@ -3897,11 +3897,11 @@ number,machine,section,heading,description
 66G9228,9546,model-760xd-2,Model 760XD,Name Label
 66G9228,9546,model-760xl-2,Model 760XL,Name Label
 66G9228,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",Name Label
-66G9229,9545,model-750x-2,Model 750x,"Name Label (750, 750C, 750Cs, 750P) – For Germany (Gray)"
-66G9242,9545,model-370c-2,Model 370C,Interposer Card
-66G9242,9545,model-750x-2,Model 750x,Interposer Card (750Ce)
+66G9229,9545,model-750x,Model 750x,"Name Label (750, 750C, 750Cs, 750P) – For Germany (Gray)"
+66G9242,9545,model-370c,Model 370C,Interposer Card
+66G9242,9545,model-750x,Model 750x,Interposer Card (750Ce)
 66G9242,9545,models-755c-and-755cs,Models 755C and 755Cs,Interposer Card
-66G9267,9545,model-750x-2,Model 750x,"DC/DC Card (750Ce, 25/75 MHz)"
+66G9267,9545,model-750x,Model 750x,"DC/DC Card (750Ce, 25/75 MHz)"
 66G9940,3550,parts-listing,Parts Listing,Main Cover (Model 002)
 66G9941,3550,parts-listing,Parts Listing,System Board (Model 002)
 66X2096,9545,755cd-common-option-parts-list,Common/Option Parts List,Korea
@@ -3946,8 +3946,8 @@ number,machine,section,heading,description
 69H7958,2625,365x-model-365xd-cd-rom-drive,Model 365XD - CD-ROM Drive,Inverter Card
 69H7959,2625,365x-model-365xd-cd-rom-drive,Model 365XD - CD-ROM Drive,Inverter Card
 69H7961,2625,365x-model-365xd-cd-rom-drive,Model 365XD - CD-ROM Drive,Inverter Card
-69H8303,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,LCD Indicator Assembly Cover
-69H8304,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Volume Knob
+69H8303,9546,model-760el-or-760eld,Model 760EL or 760ELD,LCD Indicator Assembly Cover
+69H8304,9546,model-760el-or-760eld,Model 760EL or 760ELD,Volume Knob
 69H8403,9546,model-760cd,Model 760CD,LCD Indicator Assembly Cover
 69H8403,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),LCD Indicator Assembly Cover
 69H8403,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,LCD Indicator Assembly Cover
@@ -3966,7 +3966,7 @@ number,machine,section,heading,description
 69H8422,9546,model-760cd,Model 760CD,DIMM Cover
 69H8422,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),DIMM Cover
 69H8422,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,DIMM Cover
-69H8422,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,DIMM Cover
+69H8422,9546,model-760el-or-760eld,Model 760EL or 760ELD,DIMM Cover
 69H8422,9546,model-760l,Model 760L,DIMM Cover
 69H8422,9546,model-760ld,Model 760LD,DIMM Cover
 69H8422,9546,parts-listing-760-9546-9547,"Parts Listing 760 (9546, 9547)",DIMM Cover
@@ -4420,10 +4420,10 @@ number,machine,section,heading,description
 82H8177,2625,365x-model-365xd-cd-rom-drive,Model 365XD - CD-ROM Drive,Keyboard Latch (L/R)
 82H8489,9546,765-common-and-option-parts-list,Common and Option Parts List,2.1GB Hard Disk Drive Assembly
 82H8489,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Hard Disk Drive (2.1 GB)
-82H8489,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Hard Disk Drive (2.1 GB)
+82H8489,9546,model-760el-or-760eld,Model 760EL or 760ELD,Hard Disk Drive (2.1 GB)
 82H8489,9546,model-760xl-2,Model 760XL,Hard Disk Drive (2.1 GB)
 82H8496,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,(12.1 SVGA TFT slim model)
-82H8496,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"(760EL, 12.1 TFT slim type)"
+82H8496,9546,model-760el-or-760eld,Model 760EL or 760ELD,"(760EL, 12.1 TFT slim type)"
 82H8851,9546,model-760xd-2,Model 760XD,CD-ROM Drive (8x)
 82H8875,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)","CPU Card (166 MHz, Pentium-MMX)"
 82H8875,9546,model-760xd-2,Model 760XD,"CPU Card (166 MHz, Pentium)"
@@ -4433,7 +4433,7 @@ number,machine,section,heading,description
 82H8881,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,(760E XGA slim model)
 82H8884,9546,765-common-and-option-parts-list,Common and Option Parts List,1.4GB Hard Disk Drive Assembly
 82H8884,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Hard Disk Drive (1.4 GB)
-82H8884,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Hard Disk Drive (1.4 GB)
+82H8884,9546,model-760el-or-760eld,Model 760EL or 760ELD,Hard Disk Drive (1.4 GB)
 82H8891,9546,lcd-unit-12-1-svga-p-n-82h8496-2,"LCD Unit, 12.1 SVGA (P/N 82H8496)",LCD Cover Group
 82H8891,9546,lcd-unit-12-1-xga-p-n-46h5735,"LCD Unit, 12.1 XGA (P/N 46H5735)",LCD Cover Group
 82H8892,9546,lcd-unit-12-1-svga-p-n-82h8496-2,"LCD Unit, 12.1 SVGA (P/N 82H8496)",Hinge Group
@@ -4442,15 +4442,15 @@ number,machine,section,heading,description
 82H8893,9546,lcd-unit-12-1-xga-p-n-46h5735,"LCD Unit, 12.1 XGA (P/N 46H5735)",Interface Cable Group
 82H8894,9546,lcd-unit-12-1-svga-p-n-82h8496-2,"LCD Unit, 12.1 SVGA (P/N 82H8496)",Interface Cable Group
 82H8895,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Game Port Bracket
-82H8895,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Game Port Bracket
+82H8895,9546,model-760el-or-760eld,Model 760EL or 760ELD,Game Port Bracket
 82H8895,9546,model-760xl-2,Model 760XL,Game Port Bracket
 82H8897,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),"CPU Card (133 MHz, Pentium)"
 82H8897,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,"(133 MHz, Pentium)"
-82H8897,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"CPU Card (760EL, 133 MHz, Pentium)"
+82H8897,9546,model-760el-or-760eld,Model 760EL or 760ELD,"CPU Card (760EL, 133 MHz, Pentium)"
 82H8965,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,(760E/760ED XGA slim model)
 82H8965,9546,model-760xd-2,Model 760XD,Volume Connection Cable
 82H8966,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),Thermal Rubber Sheet
-82H8966,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Thermal Rubber Sheet
+82H8966,9546,model-760el-or-760eld,Model 760EL or 760ELD,Thermal Rubber Sheet
 82H8966,9546,model-760l,Model 760L,Thermal Rubber Sheet
 82H8966,9546,model-760xd-2,Model 760XD,Thermal Rubber Sheet
 82H8966,9546,model-760xl-2,Model 760XL,Thermal Rubber Sheet
@@ -4471,7 +4471,7 @@ number,machine,section,heading,description
 83H5431,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)",FDD Bezel (CD-ROM models)
 83H5431,9546,model-760cd,Model 760CD,Diskette Drive Bezel
 83H5431,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,FDD Bezel
-83H5431,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,FDD Bezel
+83H5431,9546,model-760el-or-760eld,Model 760EL or 760ELD,FDD Bezel
 83H6474,2635,lcd-fru-tft-type-2-models-380e-380ed-385e-385ed,LCD FRU (TFT - Type 2) Models 380E/380ED/385E/385ED,U.S. English
 83H6475,2635,lcd-fru-tft-type-2-models-380e-380ed-385e-385ed,LCD FRU (TFT - Type 2) Models 380E/380ED/385E/385ED,U.K. English
 83H6476,2635,lcd-fru-tft-type-2-models-380e-380ed-385e-385ed,LCD FRU (TFT - Type 2) Models 380E/380ED/385E/385ED,Japanese
@@ -4519,10 +4519,10 @@ number,machine,section,heading,description
 83H7117,2625,365x-model-365xd-cd-rom-drive,Model 365XD - CD-ROM Drive,System Board Card Assembly – with Audio
 83H7124,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),DIMM Adapter Card (Blank)
 83H7124,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,DIMM Adapter Card (Blank)
-83H7124,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,DIMM Adapter Card (Blank)
+83H7124,9546,model-760el-or-760eld,Model 760EL or 760ELD,DIMM Adapter Card (Blank)
 83H7126,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),DIMM Adapter Card (8 MB)
 83H7126,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,DIMM Adapter Card (8 MB)
-83H7126,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,DIMM Adapter Card (8 MB)
+83H7126,9546,model-760el-or-760eld,Model 760EL or 760ELD,DIMM Adapter Card (8 MB)
 83X7839,3545,parts-listing,Parts Listing,Token Ring Adapter with RIPL
 83X7839,8543,parts-listing,Parts Listing,Token-Ring Adapter (with RPL Module)
 83X9180,8573,parts-listing-p70,Parts Listing (P70),Token-Ring Adapter/A – RPL Module (for 25F7540)
@@ -4561,7 +4561,7 @@ number,machine,section,heading,description
 84G2256,2620,models-350x-360x,"Models 350x, 360x",Lower Shield (360x)
 84G2257,2619,models-350x-360x,"Models 350x, 360x","Upper Cover (355Cs, 360Cs, 360CSE)"
 84G2257,2620,models-350x-360x,"Models 350x, 360x","Upper Cover (355Cs, 360Cs, 360CSE)"
-84G2257,9545,model-370c-2,Model 370C,Upper Cover
+84G2257,9545,model-370c,Model 370C,Upper Cover
 84G2258,2619,models-350x-360x,"Models 350x, 360x","Hinge Cover (355Cs, 360Cs, 360CSE)"
 84G2258,2620,models-350x-360x,"Models 350x, 360x","Hinge Cover (355Cs, 360Cs, 360CSE)"
 84G2259,2619,models-350x-360x,"Models 350x, 360x",Rear Connector Cover (360x)
@@ -4574,7 +4574,7 @@ number,machine,section,heading,description
 84G2262,2620,models-350x-360x,"Models 350x, 360x",PCMCIA Cover
 84G2263,2619,models-350x-360x,"Models 350x, 360x",Backup Battery
 84G2263,2620,models-350x-360x,"Models 350x, 360x",Backup Battery
-84G2263,9545,model-370c-2,Model 370C,Backup Battery
+84G2263,9545,model-370c,Model 370C,Backup Battery
 84G2263,9545,models-755c-and-755cs,Models 755C and 755Cs,Backup Battery
 84G2264,2619,models-350x-360x,"Models 350x, 360x","LCD Assembly (355Cs, 360Cs, 360CSE)"
 84G2264,2620,models-350x-360x,"Models 350x, 360x","LCD Assembly (355Cs, 360Cs, 360CSE)"
@@ -4584,7 +4584,7 @@ number,machine,section,heading,description
 84G2269,2620,models-350x-360x,"Models 350x, 360x",Diskette Drive (3-mode)
 84G2269,9545,755cd-parts-listing,Parts Listing,Diskette Drive (3-mode)
 84G2269,9545,755ce-parts-listing,Parts Listing,Diskette Drive (3-mode)
-84G2269,9545,model-370c-2,Model 370C,Diskette Drive (3-mode)
+84G2269,9545,model-370c,Model 370C,Diskette Drive (3-mode)
 84G2269,9545,models-755c-and-755cs,Models 755C and 755Cs,Diskette Drive (4-mode) – Diskette Drive (3-mode)
 84G2271,2619,models-350x-360x,"Models 350x, 360x",125MB
 84G2271,2620,models-350x-360x,"Models 350x, 360x",125MB
@@ -4606,11 +4606,11 @@ number,machine,section,heading,description
 84G2291,2620,models-350x-360x,"Models 350x, 360x","Bracket, Internal Modem"
 84G2293,2619,models-350x-360x,"Models 350x, 360x",Base Plate
 84G2293,2620,models-350x-360x,"Models 350x, 360x",Base Plate
-84G2293,9545,model-370c-2,Model 370C,Base Plate
+84G2293,9545,model-370c,Model 370C,Base Plate
 84G2293,9545,models-755c-and-755cs,Models 755C and 755Cs,Base Plate
 84G2294,2619,models-350x-360x,"Models 350x, 360x",Attachment holder
 84G2294,2620,models-350x-360x,"Models 350x, 360x",Attachment holder
-84G2294,9545,model-370c-2,Model 370C,Attachment Holder
+84G2294,9545,model-370c,Model 370C,Attachment Holder
 84G2294,9545,models-755c-and-755cs,Models 755C and 755Cs,Attachment Holder
 84G2295,2619,models-350x-360x,"Models 350x, 360x","Bezel, Blank"
 84G2295,2620,models-350x-360x,"Models 350x, 360x","Bezel, Blank"
@@ -4698,15 +4698,15 @@ number,machine,section,heading,description
 84G4282,9545,models-755c-and-755cs,Models 755C and 755Cs,Base Cover Assembly – For Benelux
 84G4283,9545,models-755c-and-755cs,Models 755C and 755Cs,Base Cover Assembly – For Japan
 84G4287,9545,models-755c-and-755cs,Models 755C and 755Cs,System Board
-84G4288,9545,model-370c-2,Model 370C,Processor Card (25/75 MHz)
-84G4288,9545,model-750x-2,Model 750x,"Processor Card (750Ce, 25/75 MHz)"
+84G4288,9545,model-370c,Model 370C,Processor Card (25/75 MHz)
+84G4288,9545,model-750x,Model 750x,"Processor Card (750Ce, 25/75 MHz)"
 84G4288,9545,models-755c-and-755cs,Models 755C and 755Cs,Processor Card (25/75 MHz)
 84G4289,9545,models-755c-and-755cs,Models 755C and 755Cs,Audio Card
-84G4290,9545,model-370c-2,Model 370C,Speaker Shield Assembly
+84G4290,9545,model-370c,Model 370C,Speaker Shield Assembly
 84G4290,9545,models-755c-and-755cs,Models 755C and 755Cs,Speaker Shield Assembly
-84G4291,9545,model-370c-2,Model 370C,Lower Shield
+84G4291,9545,model-370c,Model 370C,Lower Shield
 84G4291,9545,models-755c-and-755cs,Models 755C and 755Cs,Lower Shield
-84G4292,9545,model-370c-2,Model 370C,Audio Bezel
+84G4292,9545,model-370c,Model 370C,Audio Bezel
 84G4292,9545,models-755c-and-755cs,Models 755C and 755Cs,"Bezel, Audio Card"
 84G4293,9545,models-755c-and-755cs,Models 755C and 755Cs,Status Indicator Assembly (755C)
 84G4316,9545,models-755c-and-755cs,Models 755C and 755Cs,LCD Assembly (755C) – For Japan
@@ -4716,7 +4716,7 @@ number,machine,section,heading,description
 84G4319,2620,models-350x-360x,"Models 350x, 360x",540MB
 84G4319,9545,755cd-parts-listing,Parts Listing,540MB Hard Disk Drive
 84G4319,9545,755ce-parts-listing,Parts Listing,540MB Hard Disk Drive
-84G4319,9545,model-370c-2,Model 370C,540MB
+84G4319,9545,model-370c,Model 370C,540MB
 84G4319,9545,models-755c-and-755cs,Models 755C and 755Cs,540MB
 84G4320,2619,common-option-parts-list,Common/Option Parts List,"AC Adapter (40 W, 3-pin, U.S. only)"
 84G4320,2620,common-option-parts-list,Common/Option Parts List,"AC Adapter (40 W, 3-pin, U.S. only)"
@@ -4745,11 +4745,11 @@ number,machine,section,heading,description
 84G4326,9545,755cd-parts-listing,Parts Listing,"Foot (right, left)"
 84G4326,9545,755ce-parts-listing,Parts Listing,"Foot (right, left)"
 84G4326,9545,common-option-parts-list,Common/Option Parts List,Foot (right or left)
-84G4329,9545,model-370c-2,Model 370C,DC/DC Card
+84G4329,9545,model-370c,Model 370C,DC/DC Card
 84G4329,9545,models-755c-and-755cs,Models 755C and 755Cs,DC/DC Card
 84G4337,9545,models-755c-and-755cs,Models 755C and 755Cs,LCD Assembly (755C)
 84G4355,9545,models-755c-and-755cs,Models 755C and 755Cs,Status Indicator Assembly (755Cs)
-84G4357,9545,model-370c-2,Model 370C,Insulator
+84G4357,9545,model-370c,Model 370C,Insulator
 84G4359,2619,common-option-parts-list,Common/Option Parts List,Car Battery Adapter
 84G4359,2620,common-option-parts-list,Common/Option Parts List,Car Battery Adapter
 84G4359,9545,755cd-common-option-parts-list,Common/Option Parts List,Small Car-Battery Adapter
@@ -4816,10 +4816,10 @@ number,machine,section,heading,description
 84G5860,2620,models-350x-360x,"Models 350x, 360x","Small Shield (355x, 360, 360C, 360Cs, 360P)"
 84G5861,2619,models-350x-360x,"Models 350x, 360x",Bracket Shield
 84G5861,2620,models-350x-360x,"Models 350x, 360x",Bracket Shield
-84G5861,9545,model-370c-2,Model 370C,Bracket Shield
+84G5861,9545,model-370c,Model 370C,Bracket Shield
 84G5862,2619,models-350x-360x,"Models 350x, 360x",Fax/Audio Spacer (360x)
 84G5862,2620,models-350x-360x,"Models 350x, 360x",Fax/Audio Spacer (360x)
-84G5862,9545,model-370c-2,Model 370C,Fax/Audio Spacer
+84G5862,9545,model-370c,Model 370C,Fax/Audio Spacer
 84G5896,2619,models-350x-360x,"Models 350x, 360x",U.S. English
 84G5896,2620,models-350x-360x,"Models 350x, 360x",U.S. English
 84G5897,2619,models-350x-360x,"Models 350x, 360x",U.K. English
@@ -5064,12 +5064,12 @@ number,machine,section,heading,description
 84G6536,2640,parts-listing-560-560e-2640,"Parts Listing 560, 560E (2640)",TrackPoint III
 84G6536,9545,755cd-parts-listing,Parts Listing,TrackPoint III Cap
 84G6536,9545,755ce-parts-listing,Parts Listing,TrackPoint III Cap
-84G6536,9545,model-370c-2,Model 370C,TrackPoint III Cap
+84G6536,9545,model-370c,Model 370C,TrackPoint III Cap
 84G6536,9546,765-parts-listing-765d-9546-765l-9547,"Parts Listing 765D (9546), 765L (9547)",TrackPoint Cap
 84G6536,9546,model-760cd,Model 760CD,TrackPoint III Cap
 84G6536,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),TrackPoint III Cap
 84G6536,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,TrackPoint III Cap
-84G6536,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,TrackPoint III Cap
+84G6536,9546,model-760el-or-760eld,Model 760EL or 760ELD,TrackPoint III Cap
 84G6536,9546,model-760l,Model 760L,TrackPoint III Cap
 84G6536,9546,model-760ld,Model 760LD,TrackPoint III Cap
 84G6536,9546,model-760xd-2,Model 760XD,TrackPoint III Cap
@@ -5179,12 +5179,12 @@ number,machine,section,heading,description
 85F0063,8573,parts-listing-p75,Parts Listing (P75),SCSI Adapter/A (with Cache)
 85G0948,2619,models-350x-360x,"Models 350x, 360x",EMI Spring Plate
 85G0948,2620,models-350x-360x,"Models 350x, 360x",EMI Spring Plate
-85G0948,9545,model-370c-2,Model 370C,EMI Spring Plate
+85G0948,9545,model-370c,Model 370C,EMI Spring Plate
 85G0961,2619,models-350x-360x,"Models 350x, 360x",810MB
 85G0961,2620,models-350x-360x,"Models 350x, 360x",810MB
 85G0961,9545,755cd-parts-listing,Parts Listing,810MB Hard Disk Drive
 85G0961,9545,755ce-parts-listing,Parts Listing,810MB Hard Disk Drive
-85G0961,9545,model-370c-2,Model 370C,810MB
+85G0961,9545,model-370c,Model 370C,810MB
 85G0961,9545,models-755c-and-755cs,Models 755C and 755Cs,810MB
 85G1026,9545,755ce-parts-listing,Parts Listing,Base Cover Assembly (755CSE)
 85G1036,9545,755ce-parts-listing,Parts Listing,"Bezel, Diskette Drive"
@@ -5340,7 +5340,7 @@ number,machine,section,heading,description
 85G6664,2620,models-350x-360x,"Models 350x, 360x",DC Plug
 85G6664,9545,755cd-parts-listing,Parts Listing,"DC Plug (4 pin, 2 pin)"
 85G6664,9545,755ce-parts-listing,Parts Listing,"DC Plug (4 pin, 2-pin)"
-85G6664,9545,model-370c-2,Model 370C,DC Plug
+85G6664,9545,model-370c,Model 370C,DC Plug
 85G6665,2610,parts-listing,Parts Listing,"Japan, 2-pin"
 85G6665,2619,common-option-parts-list,Common/Option Parts List,"Japan, 2-pin"
 85G6665,2620,common-option-parts-list,Common/Option Parts List,"Japan, 2-pin"
@@ -5365,22 +5365,22 @@ number,machine,section,heading,description
 85G6699,9546,model-760ld,Model 760LD,AC Adapter (35W) – For Japan
 85G6700,2625,365x-common-option-parts-list,Common/Option Parts List,35W Japan only
 85G6700,2625,parts-listing-365e-ed-2625,"Parts Listing 365E, ED (2625)",AC Adapter (35W Japan Only)
-85G6701,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"AC Adapter (35W, Slim U.S., Japan) – For EMEA/AP"
+85G6701,9546,model-760el-or-760eld,Model 760EL or 760ELD,"AC Adapter (35W, Slim U.S., Japan) – For EMEA/AP"
 85G6701,9546,model-760l,Model 760L,AC Adapter (35W)
 85G6701,9546,model-760ld,Model 760LD,AC Adapter (35W)
 85G6701,9546,model-760xd-2,Model 760XD,"AC Adapter (35W, Slim U.S., Japan) – For EMEA/AP"
 85G6705,9546,model-760e-cd-nonupgradable-type,Model 760E (CD Nonupgradable Type),AC Adapter (35W) – For U.S/Canada/LA/Japan
 85G6705,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Latin America/Japan)
-85G6705,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"AC Adapter (35W, Slim U.S., Japan)"
+85G6705,9546,model-760el-or-760eld,Model 760EL or 760ELD,"AC Adapter (35W, Slim U.S., Japan)"
 85G6705,9546,model-760xd-2,Model 760XD,"AC Adapter (35W, Slim U.S., Japan)"
 85G6705,9546,model-760xl-2,Model 760XL,AC Adapter (35W) – For U.S/Canada/LA/Japan
 85G6735,9546,model-760e-cd-upgradable-type-or-760ed,Model 760E (CD Upgradable Type) or 760ED,Latin America/Japan) – For EMEA/AP Slim 3-Prong
-85G6735,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,"AC Adapter (35W, Slim U.S., Japan) – For EMEA/AP Slim 3-Prong"
+85G6735,9546,model-760el-or-760eld,Model 760EL or 760ELD,"AC Adapter (35W, Slim U.S., Japan) – For EMEA/AP Slim 3-Prong"
 85G6735,9546,model-760xd-2,Model 760XD,"AC Adapter (35W, Slim U.S., Japan) – For EMEA/AP Slim 3-Prong"
 85G6735,9546,model-760xl-2,Model 760XL,AC Adapter (35W) – For EMEA/AP
 85G6736,2625,365x-common-option-parts-list,Common/Option Parts List,3 Prong
 85G6738,2625,365x-common-option-parts-list,Common/Option Parts List,2 Prong
-85G7443,9545,model-370c-2,Model 370C,Russian
+85G7443,9545,model-370c,Model 370C,Russian
 85G7466,9545,755cd-parts-listing,Parts Listing,DC Adapter Cable (755CV)
 85G7466,9545,755cd-parts-listing,Parts Listing,Extension DC Cable (755CDV)
 85G7466,9545,755ce-parts-listing,Parts Listing,DC Adapter Cable (755CV)
@@ -5425,7 +5425,7 @@ number,machine,section,heading,description
 85G8625,2620,common-option-parts-list,Common/Option Parts List,PC Card Locking Bar
 85G8625,2620,models-350x-360x,"Models 350x, 360x",PCMCIA Security Plate
 85G8625,9545,common-option-parts-list,Common/Option Parts List,PC Card Locking Bar
-85G8625,9545,model-370c-2,Model 370C,PCMCIA Security Plate
+85G8625,9545,model-370c,Model 370C,PCMCIA Security Plate
 85G9646,2619,models-350x-360x,"Models 350x, 360x",Status Indicator Assembly (360PE)
 85G9646,2620,models-350x-360x,"Models 350x, 360x",Status Indicator Assembly (360PE)
 85G9672,2619,models-350x-360x,"Models 350x, 360x",Interposer Card (360PE)
@@ -6000,4 +6000,4 @@ number,machine,section,heading,description
 97H3918,2640,common-and-option-parts-list,Common and Option Parts List,"Screw Kit (M2.5 x 7 mm, nylon coating)"
 97H3919,2640,560x-common-and-option-parts-list,Common and Option Parts List,"Screw Kit (M2.5 x 11.5 mm, nylon-coated)"
 97H3919,2640,common-and-option-parts-list,Common and Option Parts List,"Screw Kit (M2.5 x 12 mm, nylon coating)"
-97H5502,9546,model-760el-or-760eld-2,Model 760EL or 760ELD,Video Card
+97H5502,9546,model-760el-or-760eld,Model 760EL or 760ELD,Video Card

@@ -6,6 +6,7 @@
   <meta property="og:title" content="{{ self.title() }}">
   <meta property="og:description" content="{{ description }}">
 {% endblock %}
+{% block robots %}{% if query or mt or page > 1 %}<meta name="robots" content="noindex, follow">{% endif %}{% endblock %}
 {% block content %}
   <h1>Numeric error code lookup</h1>
   <p>Enter the code as displayed, including leading zeros. Results link to each machine’s own service instructions. An error identifies what to check, not necessarily a part to replace.</p>

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_site_menu.html" as site_menu %}
 {% block title %}About the Vintage ThinkPad Archive | OldThinkPad{% endblock %}
 {% block meta_description %}
   <meta name="description" content="Why OldThinkPad exists, where its service references come from, what to double-check before a repair, and how to report a correction.">
@@ -8,7 +9,7 @@
   <meta property="og:description" content="An independent, repair-minded archive for early IBM portables and ThinkPads: its sources, its limits and how to help.">
 {% endblock %}
 {% block head %}
-  <link rel="stylesheet" href="{{ url_for('static', filename='site-cards/v5.css') }}">
+  {{ site_menu.cards_css() }}
 {% endblock %}
 {% block content %}
   <nav class="breadcrumbs" aria-label="Breadcrumb">

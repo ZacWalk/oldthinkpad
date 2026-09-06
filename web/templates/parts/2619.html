@@ -7,7 +7,7 @@
   <meta property="og:title" content="ThinkPad 355 (MT 2619) Service Reference – OldThinkPad">
   <meta property="og:description" content="Service reference for the ThinkPad 355 (MT 2619): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.">
 {% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='4') }}">
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='13') }}">
 {% raw %}<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ThinkPad 355 (MT 2619) Service Reference", "description": "Service reference for the ThinkPad 355 (MT 2619): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.", "url": "https://oldthinkpad.com/parts/2619", "mainEntityOfPage": "https://oldthinkpad.com/parts/2619", "inLanguage": "en", "about": {"@type": "Thing", "name": "ThinkPad 355", "alternateName": "IBM machine type 2619"}, "author": {"@type": "Person", "@id": "https://zacwalk.com/#zac", "name": "Zac Walker", "url": "https://zacwalk.com/"}, "isPartOf": {"@type": "WebSite", "@id": "https://oldthinkpad.com/#website", "name": "OldThinkPad", "url": "https://oldthinkpad.com/"}, "image": "https://oldthinkpad.com/static/images/models/2619-720.webp", "isBasedOn": [{"@type": "DigitalDocument", "name": "Hardware Maintenance Manual Volume 2: ThinkPad Computers", "url": "https://oldthinkpad.com/static/pdf/tpvol2.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "All machines", "item": "https://oldthinkpad.com/"}, {"@type": "ListItem", "position": 2, "name": "ThinkPad 355"}]}]}</script>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}
@@ -59,7 +59,7 @@
 <nav class="mt-triage" id="start-here" aria-label="Where to start"><ul class="mt-triage-list"><li><span class="mt-triage-symptom">Not sure where to start</span><a href="#read-this-first">Read This First</a></li><li><span class="mt-triage-symptom">Won&#x27;t power on / battery problems</span><a href="#power-systems-checkout">Power Systems Checkout</a></li><li><span class="mt-triage-symptom">Error code on screen</span><a href="#numeric-error-codes">Numeric Error Codes</a></li><li><span class="mt-triage-symptom">Beeps on startup</span><a href="#beep-symptoms">Beep Symptoms</a></li><li><span class="mt-triage-symptom">Forgotten password</span><a href="#password-combinations">Password Combinations</a></li><li><span class="mt-triage-symptom">Where things are</span><a href="#locations">Locations</a></li><li><span class="mt-triage-symptom">Taking it apart</span><a href="#fru-removals-and-replacements">FRU Removals and Replacements</a></li><li><span class="mt-triage-symptom">Need a part number</span><a href="#parts-listing">Parts Listing</a></li></ul><div class="mt-find" data-mt="2619" hidden><label for="section-search">Find a section</label><div class="mt-find-box"><input id="section-search" type="search" autocomplete="off" spellcheck="false" placeholder="Part, symptom or error code" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="section-results"><ul class="mt-find-results" id="section-results" role="listbox" aria-label="Matching sections" hidden></ul></div><p class="sr-only" role="status" aria-live="polite"></p></div></nav>
 </header>
 <section class="doc-group" id="specifications" aria-labelledby="specifications-heading"><h2 class="doc-section-title" id="specifications-heading">Specifications</h2><div class="page-body">
-<div class="table-scroll"><table class="data-table spec-matrix"><caption>Specifications by variant</caption><thead><tr><th scope="col">Specification</th><th scope="col">ThinkPad 355</th><th scope="col">ThinkPad 355C</th></tr></thead><tbody><tr><th scope="row">Released</th><td>June 1994</td><td>July 1994</td></tr><tr><th scope="row">Processor</th><td colspan="2" class="spec-common">Intel 486SX, 33 MHz</td></tr><tr><th scope="row">Bus</th><td colspan="2" class="spec-common"><ul><li>AT bus</li><li>VESA local bus for video</li></ul></td></tr><tr><th scope="row">Memory</th><td colspan="2" class="spec-common">Standard 4 MB; maximum 20 MB; IC DRAM card</td></tr><tr><th scope="row">CMOS RAM</th><td colspan="2" class="spec-common">128 bytes</td></tr><tr><th scope="row">Storage</th><td>2.5&quot; IDE: 125 MB</td><td>2.5&quot; IDE: 125 or 250 MB</td></tr><tr><th scope="row">Display</th><td>9.5&quot; passive matrix greyscale, 640 × 480</td><td>8.4&quot; active matrix, 640 × 480</td></tr><tr><th scope="row">Graphics</th><td colspan="2" class="spec-common">Western Digital WD90C24, 1 MB video memory</td></tr><tr><th scope="row">Audio</th><td colspan="2" class="spec-common">PC speaker</td></tr><tr><th scope="row">Main battery</th><td colspan="2" class="spec-common">NiMH</td></tr><tr><th scope="row">CMOS battery</th><td colspan="2" class="spec-common"><ul><li>Proprietary lithium CMOS battery</li><li>3-cell NiCad reserve battery</li></ul></td></tr><tr><th scope="row">Power connector</th><td colspan="2" class="spec-common">Proprietary 4-pin</td></tr><tr><th scope="row">Media drives</th><td colspan="2" class="spec-common">3.5&quot; 1.44 MB floppy drive (removable)</td></tr><tr><th scope="row">PC Card slots</th><td colspan="2" class="spec-common">1 × PCMCIA</td></tr><tr><th scope="row">Networking</th><td colspan="2" class="spec-common">Modem</td></tr><tr><th scope="row">Ports</th><td colspan="2" class="spec-common"><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>PS/2</li><li>Docking connector</li></ul></td></tr><tr><th scope="row">BIOS</th><td colspan="2" class="spec-common">IBM BIOS with Easy-Setup</td></tr><tr><th scope="row">Pointing device</th><td colspan="2" class="spec-common">TrackPoint II</td></tr></tbody></table></div>
+<div class="table-scroll"><table class="data-table spec-matrix"><caption>Specifications by variant</caption><thead><tr><th scope="col">Specification</th><th scope="col">ThinkPad 355</th><th scope="col">ThinkPad 355C</th></tr></thead><tbody><tr><th scope="row">Released</th><td>June 1994</td><td>July 1994</td></tr><tr><th scope="row">Processor</th><td colspan="2" class="spec-common">Intel 486SX, 33 MHz</td></tr><tr><th scope="row">Bus</th><td colspan="2" class="spec-common"><ul><li>AT bus</li><li>VESA local bus for video</li></ul></td></tr><tr><th scope="row">Memory</th><td colspan="2" class="spec-common">Standard 4 MB; maximum 20 MB; IC DRAM card</td></tr><tr><th scope="row">CMOS RAM</th><td colspan="2" class="spec-common">128 bytes</td></tr><tr><th scope="row">Storage</th><td>2.5&quot; IDE: 125 MB</td><td>2.5&quot; IDE: 125 or 250 MB</td></tr><tr><th scope="row">Display</th><td>9.5&quot; passive matrix greyscale, 640 × 480</td><td>8.4&quot; active matrix, 640 × 480</td></tr><tr><th scope="row">Graphics</th><td colspan="2" class="spec-common">Western Digital WD90C24, 1 MB video memory</td></tr><tr><th scope="row">Audio</th><td colspan="2" class="spec-common">PC speaker</td></tr><tr><th scope="row">Audio / DSP card</th><td colspan="2" class="spec-common"><ul><li>Standard (360PE)</li><li>Option (other Model 360x)</li></ul></td></tr><tr><th scope="row">Main battery</th><td colspan="2" class="spec-common">NiMH</td></tr><tr><th scope="row">CMOS battery</th><td colspan="2" class="spec-common"><ul><li>Proprietary lithium CMOS battery</li><li>3-cell NiCad reserve battery</li></ul></td></tr><tr><th scope="row">Power connector</th><td colspan="2" class="spec-common">Proprietary 4-pin</td></tr><tr><th scope="row">Media drives</th><td colspan="2" class="spec-common">3.5&quot; 1.44 MB floppy drive (removable)</td></tr><tr><th scope="row">PC Card slots</th><td colspan="2" class="spec-common">1 × PCMCIA</td></tr><tr><th scope="row">Networking</th><td colspan="2" class="spec-common">Modem</td></tr><tr><th scope="row">Ports</th><td colspan="2" class="spec-common"><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>PS/2</li><li>Docking connector</li></ul></td></tr><tr><th scope="row">BIOS</th><td colspan="2" class="spec-common">IBM BIOS with Easy-Setup</td></tr><tr><th scope="row">Pointing device</th><td colspan="2" class="spec-common">TrackPoint II</td></tr></tbody></table></div>
 
 </div></section>
 <section class="mt-sources" id="documents" aria-labelledby="documents-heading"><h2 id="documents-heading">Source documents</h2><dl><div><dt>Service manuals</dt><dd><ul class="mt-chips"><li><a href="/static/pdf/tpvol2.pdf#page=205" target="_blank" rel="noopener" title="Hardware Maintenance Manual Volume 2: ThinkPad Computers">HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755 <span class="mt-chip-detail">pp. 205–324</span></a></li></ul></dd></div><div><dt>IBM PSREF sheets</dt><dd><ul class="mt-chips"><li><a href="/static/images/parts/twbook/p011.svg" target="_blank" rel="noopener" title="ThinkPad 355" data-sheet="psref-11">355</a></li></ul></dd></div></dl><div class="psref-pop" id="psref-11" popover aria-label="IBM PSREF sheet: ThinkPad 355"><figure><img src="/static/images/parts/twbook/p011.svg" width="612" height="792" loading="lazy" decoding="async" alt="IBM PSREF sheet: ThinkPad 355"><figcaption><span>ThinkPad 355, PSREF page 11</span><a href="/static/pdf/twbook.pdf#page=11" target="_blank" rel="noopener">Open in the PDF</a><button type="button" popovertarget="psref-11" popovertargetaction="hide">Close</button></figcaption></figure></div></section>
@@ -140,7 +140,7 @@
 <p>No overriding is provided. Obtaining permission from the password owner to unlock the password is a prerequisite for running diagnostic tests and performing maintenance service.</p>
 <p>See <a href="#password-combinations">“Password Combinations” on page 230</a> for more information about passwords.</p>
 <p><strong>How to Disable the Power-On Password:</strong></p>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>This information is not available in this HMM online format. See your IBM Servicer or IBM Authorized Dealer for this procedure.</p>
 </div>
@@ -232,9 +232,11 @@
 <li>New versions of system programs.</li>
 <li>New feature or options are added.</li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p212-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p212-1.svg" width="326" height="124" alt="Drawing: Memory Checkout" loading="lazy" decoding="async"></a></figure>
+<div class="hmm-box">
+<p class="hmm-box-title"><strong>When Updating Flash Memory</strong></p>
 <p>Do not power-off the computer, disconnect the Vac power, or remove the battery during the Flash update.</p>
-<p>On certain systems, updating Flash memory can reset all customer’s configuration settings to the default</p>
+<p>On certain systems, updating Flash memory can reset all customer’s configuration settings to the default values.</p>
+</div>
 <p>To update the Flash memory, perform the following steps:</p>
 <ol>
 <li>Connect the AC Adapter and install the battery pack.</li>
@@ -308,7 +310,7 @@
 <div class="page-body">
 <p>Do the following to run the audio tests.</p>
 <div class="callout callout-note">
-<p><strong>Note:</strong> Refer to <a href="#product-overview">“Product Overview” on page 232</a> to see whether the audio card is standard or not.</p>
+<p><strong>Note:</strong> Refer to <a href="#specifications">“Product Overview” on page 232</a> to see whether the audio card is standard or not.</p>
 </div>
 <ol>
 <li>Power-off the computer.</li>
@@ -387,8 +389,14 @@
 <p><strong>Note:</strong> There are two types of adapters. The procedure for checking both types is the same.</p>
 </div>
 <ol>
-<li><p>Unplug the AC Adapter cable from the computer and measure the output voltage at the plug of the AC Adapter cable. See the following figure.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p217-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p217-1.svg" width="93" height="100" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Unplug the AC Adapter cable from the computer and measure the output voltage at the plug of the AC Adapter cable. See the following figure.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-medium" data-diagram-title="Power Systems Checkout" data-diagram-w="62.05" data-diagram-h="66.53"><a class="img-full" href="/static/images/parts/tpvol2/p217-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p217-1.svg" width="93" height="100" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>1</td><td>+19.0 to +21.0</td></tr>
@@ -423,11 +431,17 @@
 </div>
 <ol>
 <li>Power-off the computer.</li>
-<li><p>Remove the battery pack and measure the voltage between battery terminals 1 (+) and 4 (−). See the following figure.</p>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Remove the battery pack and measure the voltage between battery terminals 1 (+) and 4 (−). See the following figure.</p>
 <div class="callout callout-note">
 <p><strong>Note:</strong> The following figure shows the battery for the Model 370C, 750x, 755C, and 755Cs. The battery for Models 355x and 360x, do not have the storage switch, but the battery terminals are the same.</p>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p219-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p219-1.svg" width="288" height="222" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="192.10" data-diagram-h="148.18"><a class="img-full" href="/static/images/parts/tpvol2/p219-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p219-1.svg" width="288" height="222" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Terminal</strong></th><th scope="col"><strong>Voltage (V dc) / Signal</strong></th></tr></thead><tbody>
 <tr><td><strong>1</strong></td><td>+8.0 to +16.0</td></tr>
@@ -459,11 +473,19 @@
 <p><strong>Note:</strong> If the adapter is already plugged in, reseat it.</p>
 </div></li>
 <li><p>Measure the output voltage of the Car-Battery Adapter cable. See the following figure.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p220-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p220-1.svg" width="93" height="100" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-medium" data-diagram-title="Power Systems Checkout" data-diagram-w="62.05" data-diagram-h="66.53"><a class="img-full" href="/static/images/parts/tpvol2/p220-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p220-1.svg" width="93" height="100" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>1</td><td>+19.0 to +21.0</td></tr>
 <tr><td>2</td><td>Ground</td></tr>
 </tbody></table></div>
+</div>
+</div>
 <ul>
 <li><p>If the voltage is correct and the power-on indicator on the Car-Battery Adapter is on all the time, the Car-Battery is working correctly. Replace the system board.</p>
 <p>If the problem is not resolved when the system board is replaced, go to <a href="#undetermined-problems">“Undetermined Problems” on page 227</a>.</p></li>
@@ -501,11 +523,19 @@
 <li>Remove the backup battery from the system board.</li>
 <li>Measure the voltage of the backup battery. See the following figure.</li>
 </ol>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p221-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p221-1.svg" width="240" height="286" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="160.26" data-diagram-h="190.39"><a class="img-full" href="/static/images/parts/tpvol2/p221-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p221-1.svg" width="240" height="286" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Wire</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>Red</td><td>+2.5 to +3.7</td></tr>
 <tr><td>Black</td><td>Ground</td></tr>
 </tbody></table></div>
+</div>
+</div>
 <ul>
 <li>If the voltage is correct, replace the system board.</li>
 <li>If the voltage is not correct, the backup battery has been discharged. Replace the backup battery.</li>
@@ -522,8 +552,14 @@
 <li>If the voltage is less than 3.5 V dc, go to the next step.</li>
 </ul></li>
 <li>Plug the AC Adapter into the computer and power-on the computer.</li>
-<li><p>Measure the output voltage at the connector on the system board.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p222-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p222-1.svg" width="210" height="305" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Measure the output voltage at the connector on the system board.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="139.83" data-diagram-h="203.58"><a class="img-full" href="/static/images/parts/tpvol2/p222-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p222-1.svg" width="210" height="305" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>+</td><td>+4.0</td></tr>
@@ -1216,7 +1252,7 @@
 <p>The system status indicators show the current computer status in different colors (green, yellow, and orange).</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Symbol</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Meaning</strong></th></tr></thead><tbody>
 <tr><td></td><td>Blinking green</td><td>Speaker sounds (Does not sound for Models 355, 355Cs, 360, 360Cs, and 370C.)</td></tr>
-<tr><td></td><td>Green</td><td>Battery fully charged</td></tr>
+<tr><td rowspan="5"></td><td>Green</td><td>Battery fully charged</td></tr>
 <tr><td>Yellow</td><td>Battery usable</td></tr>
 <tr><td>Orange</td><td>Battery low</td></tr>
 <tr><td>Blinking orange</td><td>Battery almost depleted</td></tr>
@@ -1228,7 +1264,7 @@
 <tr><td></td><td>Green</td><td>Keys in Num Lock mode</td></tr>
 <tr><td></td><td>Green</td><td>Keys in Caps Lock mode</td></tr>
 <tr><td></td><td>Green</td><td>Keys in Scroll Lock mode</td></tr>
-<tr><td></td><td>Green</td><td>Computer in suspend mode</td></tr>
+<tr><td rowspan="2"></td><td>Green</td><td>Computer in suspend mode</td></tr>
 <tr><td>Blinking green</td><td>Computer resuming normal mode</td></tr>
 <tr><td></td><td>Green</td><td>Computer powered on</td></tr>
 </tbody></table></div>
@@ -1381,84 +1417,6 @@
 
 </article>
 </section>
-<section class="doc-group" id="product-overview">
-<h3 class="doc-section-title">Product Overview <a class="anchor-link" href="#product-overview" aria-label="Permalink to Product Overview">#</a></h3>
-<p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=242" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 232</a></p>
-<div class="page-body">
-<p>The following table shows a brief overview of the system features.</p>
-</div>
-<article class="doc-section" id="models-355x-360x">
-<h4 class="doc-section-title">Models 355x, 360x <a class="anchor-link" href="#models-355x-360x" aria-label="Permalink to Models 355x, 360x">#</a></h4>
-<p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=242" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 232</a></p>
-<div class="page-body">
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Feature</strong></th><th scope="col"><strong>Description</strong></th></tr></thead><tbody>
-<tr><td>Processor</td><td><ul>
-<li><p><strong>355x, 360, 360C, 360Cs, 360P</strong></p>
-<ul class="dash-list">
-<li>SL Enhanced 486SX 33 MHz, solder mounted on the system board</li>
-</ul></li>
-<li><p><strong>360CE, 360CSE, 360PE</strong></p>
-<ul class="dash-list">
-<li>SL Enhanced 486DX2 50/25 MHz, on the system board</li>
-</ul></li>
-</ul></td></tr>
-<tr><td>Bus Architecture</td><td><ul>
-<li>AT Bus</li>
-<li>VESA local bus for video subsystem</li>
-</ul></td></tr>
-<tr><td>Memory (Standard)</td><td>4MB (on the system board)</td></tr>
-<tr><td>Memory (Option)</td><td>2, 4, 8, 16MB, Basic IC DRAM card (max. 16 MB)</td></tr>
-<tr><td>CMOS RAM</td><td>128 Bytes</td></tr>
-<tr><td>VGA Video</td><td><ul>
-<li><p><strong>355, 360</strong></p>
-<ul class="dash-list">
-<li>9.5-inch (diagonally), 64 gray level, STN LCD monochrome</li>
-</ul></li>
-<li><p><strong>355Cs, 360Cs, 360CSE, 360P, 360PE</strong></p>
-<ul class="dash-list">
-<li>9.5-inch (diagonally), 256/4096 color, DSTN LCD color</li>
-</ul></li>
-<li><p><strong>355C, 360C, 360CE</strong></p>
-<ul class="dash-list">
-<li>8.4-inch (diagonally), 256/256K color, TFT LCD color</li>
-</ul></li>
-</ul></td></tr>
-<tr><td>Diskette Drive (Removable)</td><td>0.720, 1.2, 1.44MB (3-mode), 3.5-inch</td></tr>
-<tr><td>Hard Disk Drive (Removable)</td><td><ul>
-<li><p><strong>355x</strong></p>
-<ul class="dash-list">
-<li>125MB, 2.5-inch</li>
-<li>250MB, 2.5-inch</li>
-</ul></li>
-<li><p><strong>360x</strong></p>
-<ul class="dash-list">
-<li>170MB, 2.5-inch</li>
-<li>340MB, 2.5-inch</li>
-</ul></li>
-</ul></td></tr>
-<tr><td>Audio Card</td><td><ul>
-<li>Standard (360PE)</li>
-<li>Option (other Model 360x)</li>
-</ul></td></tr>
-<tr><td>Internal Modem Card</td><td><ul>
-<li>Standard (355x)</li>
-<li>Option (360x)</li>
-</ul></td></tr>
-<tr><td>PCMCIA</td><td><ul>
-<li><p><strong>360x</strong></p>
-<ul class="dash-list">
-<li>One Type-III or Two Type-II</li>
-</ul></li>
-<li><p><strong>355x</strong></p>
-<ul class="dash-list">
-<li>One Type-III or Type II</li>
-</ul></li>
-</ul></td></tr>
-</tbody></table></div>
-</div>
-
-</article>
-</section>
 <section class="doc-group" id="fru-removals-and-replacements">
 <h3 class="doc-section-title">FRU Removals and Replacements <a class="anchor-link" href="#fru-removals-and-replacements" aria-label="Permalink to FRU Removals and Replacements">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=246" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 236</a></p>
@@ -1471,15 +1429,20 @@
 <li>The arrows in the “Removals and Replacements” section show the direction of movement to remove a FRU, or to turn a screw to release the FRU. The arrows are marked in numeric order, in square callouts, to show the correct sequence of removal.</li>
 <li>When other FRUs must be removed before removing the failing FRU, they are listed at the top of the page.</li>
 <li>To replace a FRU, reverse the removal procedure and follow any notes that pertain to replacement. See “Locations” for internal cable connections and arrangement information.</li>
-<li><p>When replacing a FRU, use the correct screw size as shown in the procedures.</p>
-<p><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol2.pdf#page=23" target="_blank" rel="noopener">page 13</a></strong></p></li>
+<li>When replacing a FRU, use the correct screw size as shown in the procedures.</li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p246-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p246-1.svg" width="326" height="320" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, and then disconnect any</p>
-<p><strong>Safety Notice 3: Translation on <a href="/static/pdf/tpvol2.pdf#page=19" target="_blank" rel="noopener">page 9</a></strong></p>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol2.pdf#page=23" target="_blank" rel="noopener">page 13</a></strong></p>
+<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, and then disconnect any interconnecting cables.</p>
+</div>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 3: Translation on <a href="/static/pdf/tpvol2.pdf#page=19" target="_blank" rel="noopener">page 9</a></strong></p>
 <p>The battery pack contains small amounts of nickel. Do not disassemble it, throw it into fire or water, or short-circuit it. Dispose of the battery pack as required by local ordinances or regulations.</p>
-<p><strong>Safety Notice 1: Translation on <a href="/static/pdf/tpvol2.pdf#page=17" target="_blank" rel="noopener">page 7</a></strong></p>
+</div>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 1: Translation on <a href="/static/pdf/tpvol2.pdf#page=17" target="_blank" rel="noopener">page 7</a></strong></p>
 <p>Before the computer is powered-on after FRU replacement, make sure all screws, springs, or other small parts, are in place and are not left loose inside the computer. Verify this by shaking the computer and listening for rattling sounds. Metallic parts or metal flakes can cause electrical shorts.</p>
+</div>
 </div>
 <article class="doc-section" id="removals-models-355x-360x">
 <h4 class="doc-section-title">Removals Models 355x, 360x <a class="anchor-link" href="#removals-models-355x-360x" aria-label="Permalink to Removals Models 355x, 360x">#</a></h4>
@@ -1489,8 +1452,14 @@
 <h5 class="doc-section-title">1010 Rear Connector Door <a class="anchor-link" href="#1010-rear-connector-door" aria-label="Permalink to 1010 Rear Connector Door">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=247" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 237</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <p>Remove the center latch <span class="callout-num">1</span> ; then remove the rear connector door by flexing it <span class="callout-num">2</span> .</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p247-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p247-1.svg" width="287" height="246" alt="Drawing: 1010 Rear Connector Door" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1010 Rear Connector Door" data-diagram-w="191.46" data-diagram-h="164.10"><a class="img-full" href="/static/images/parts/tpvol2/p247-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p247-1.svg" width="287" height="246" alt="Drawing: 1010 Rear Connector Door" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -1498,12 +1467,18 @@
 <h5 class="doc-section-title">1015 Foot <a class="anchor-link" href="#1015-foot" aria-label="Permalink to 1015 Foot">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=247" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 237</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <p>To replace the foot:</p>
 <ul>
 <li>Align the foot in the open position with one pivot in its hinge in the base cover</li>
 <li>Press the other pivot point into position with your thumb or finger</li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p247-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p247-2.svg" width="324" height="259" alt="Drawing: 1015 Foot" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1015 Foot" data-diagram-w="215.77" data-diagram-h="172.72"><a class="img-full" href="/static/images/parts/tpvol2/p247-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p247-2.svg" width="324" height="259" alt="Drawing: 1015 Foot" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -1511,7 +1486,8 @@
 <h5 class="doc-section-title">1020 Battery Pack <a class="anchor-link" href="#1020-battery-pack" aria-label="Permalink to 1020 Battery Pack">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=248" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 238</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p248-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p248-1.svg" width="275" height="193" alt="Drawing: 1020 Battery Pack" loading="lazy" decoding="async"></a></figure>
+<div class="figure-split">
+<div class="figure-split-text">
 <div class="callout callout-note">
 <p><strong>Notes:</strong></p>
 <ol>
@@ -1520,12 +1496,19 @@
 </ol>
 </div>
 </div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1020 Battery Pack" data-diagram-w="183.05" data-diagram-h="128.60"><a class="img-full" href="/static/images/parts/tpvol2/p248-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p248-1.svg" width="275" height="193" alt="Drawing: 1020 Battery Pack" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+</div>
 
 </article>
 <article class="doc-section" id="1030-diskette-drive">
 <h5 class="doc-section-title">1030 Diskette Drive <a class="anchor-link" href="#1030-diskette-drive" aria-label="Permalink to 1030 Diskette Drive">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=249" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 239</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
 <li>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></li>
 </ul>
@@ -1537,8 +1520,14 @@
 <li><strong>Make sure that a diskette is not installed in the drive.</strong> Removing the drive with a diskette installed causes bending or damaging the eject button.</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p249-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p249-1.svg" width="262" height="225" alt="Drawing: 1030 Diskette Drive" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p249-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p249-2.svg" width="265" height="179" alt="Drawing: 1030 Diskette Drive" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<div class="figure-row">
+<figure class="hmm-figure" data-diagram-title="1030 Diskette Drive" data-diagram-w="174.76" data-diagram-h="149.82"><a class="img-full" href="/static/images/parts/tpvol2/p249-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p249-1.svg" width="262" height="225" alt="Drawing: 1030 Diskette Drive" loading="lazy" decoding="async"></a></figure>
+<figure class="hmm-figure" data-diagram-title="1030 Diskette Drive" data-diagram-w="176.68" data-diagram-h="119.66"><a class="img-full" href="/static/images/parts/tpvol2/p249-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p249-2.svg" width="265" height="179" alt="Drawing: 1030 Diskette Drive" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+</div>
 <p>After replacing the diskette drive, latch the removal strap into the correct position.</p>
 </div>
 
@@ -1547,6 +1536,8 @@
 <h5 class="doc-section-title">1035 Hard Disk Drive <a class="anchor-link" href="#1035-hard-disk-drive" aria-label="Permalink to 1035 Hard Disk Drive">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=250" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 240</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
 <li>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></li>
 </ul>
@@ -1557,7 +1548,11 @@
 <li><strong>Do not drop or apply any shock to the hard disk drive.</strong> The hard disk drive is sensitive to physical shock. Incorrect handling can damage it or cause permanent loss of data. Before removing the hard disk drive, have the user make a backup copy of all information on the hard disk. Never remove the hard disk drive while the system is operating or is in suspend mode.</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p250-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p250-1.svg" width="249" height="429" alt="Drawing: 1035 Hard Disk Drive" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-tall" data-diagram-title="1035 Hard Disk Drive" data-diagram-w="166.10" data-diagram-h="286.12"><a class="img-full" href="/static/images/parts/tpvol2/p250-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p250-1.svg" width="249" height="429" alt="Drawing: 1035 Hard Disk Drive" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 <p>After replacing the hard disk drive, latch the removal strap into the correct position.</p>
 </div>
 
@@ -1569,42 +1564,54 @@
 <ul>
 <li>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></li>
 </ul>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p251-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p251-1.svg" width="297" height="459" alt="Drawing: 1040 Keyboard Unit, callouts 1 to 2" loading="lazy" decoding="async"></a></figure>
-<ol class="callout-legend">
-<li><span class="callout-num">1</span> When removing the screw covers, use a small screwdriver as shown.</li>
-<li><span class="callout-num">2</span> <strong>Warning:</strong> When using a screwdriver to remove cover or latches, be careful not to:</li>
-</ol>
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1040 Keyboard Unit" data-diagram-w="197.97" data-diagram-h="305.73"><a class="img-full" href="/static/images/parts/tpvol2/p251-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p251-1.svg" width="297" height="459" alt="Drawing: 1040 Keyboard Unit" loading="lazy" decoding="async"></a></figure>
 </div>
+</div>
+<div class="explorer-key figure-legend-key">
+<ol class="callout-legend">
+<li data-callout="1"><span class="callout-num">1</span> When removing the screw covers, use a small screwdriver as shown.</li>
+<li data-callout="2"><span class="callout-num">2</span> <strong>Warning:</strong> When using a screwdriver to remove cover or latches, be careful not to:</li>
+</ol>
 <ul>
 <li><strong>Scratch the surface of the computer.</strong></li>
 <li><strong>Break the latches.</strong></li>
 </ul>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p252-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p252-1.svg" width="289" height="441" alt="Drawing: 1040 Keyboard Unit, callouts 3 to 5" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">3</span> Open the keyboard.</li>
-<li><span class="callout-num">4</span> Remove the leaf-spring plate.</li>
-<li><span class="callout-num">5</span> When unlatching the upper cover latches to remove the upper cover, use a small screwdriver as shown.</li>
+<li data-callout="3"><span class="callout-num">3</span> Open the keyboard.</li>
+<li data-callout="4"><span class="callout-num">4</span> Remove the leaf-spring plate.</li>
+<li data-callout="5"><span class="callout-num">5</span> When unlatching the upper cover latches to remove the upper cover, use a small screwdriver as shown.</li>
 </ol>
 </div>
+</div>
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1040 Keyboard Unit" data-diagram-w="192.74" data-diagram-h="293.70"><a class="img-full" href="/static/images/parts/tpvol2/p252-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p252-1.svg" width="289" height="441" alt="Drawing: 1040 Keyboard Unit" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">6</span> Remove the upper cover.</li>
+<li data-callout="6"><span class="callout-num">6</span> Remove the upper cover.</li>
 </ol>
 <div class="callout callout-note">
 <p><strong>Note:</strong> To remove the upper cover, do not latch the keyboard. Lower the keyboard and remove the upper cover.</p>
 </div>
 <ol class="callout-legend">
-<li><span class="callout-num">7</span> Disconnect the cables to remove the keyboard unit as shown.</li>
+<li data-callout="7"><span class="callout-num">7</span> Disconnect the cables to remove the keyboard unit as shown.</li>
 </ol>
 <p><strong>Warning: Do not pull the keyboard cables.</strong> The keyboard cables can be damaged if the keyboard is disconnected without releasing the three latches <span class="callout-num">7</span> .</p>
 <ol class="callout-legend">
-<li><span class="callout-num">8</span> Remove the keyboard.</li>
+<li data-callout="8"><span class="callout-num">8</span> Remove the keyboard.</li>
 </ol>
 <p>Use the following table for reference when replacing parts.</p>
+</div>
+</div>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step Location (Quantity)</strong></th><th scope="col"><strong>Length</strong></th></tr></thead><tbody>
 <tr><td><ol class="callout-legend">
-<li><span class="callout-num">2</span> Upper cover (2)</li>
+<li data-callout="2"><span class="callout-num">2</span> Upper cover (2)</li>
 </ol></td><td>8 mm</td></tr>
 <tr><td colspan="2"><div class="callout callout-note">
 <p><strong>Note:</strong> Make sure you use the correct screw.</p>
@@ -1626,13 +1633,19 @@
 <h5 class="doc-section-title">1050 IC DRAM Card <a class="anchor-link" href="#1050-ic-dram-card" aria-label="Permalink to 1050 IC DRAM Card">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=254" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 244</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
 <li>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></li>
 <li>Diskette Drive <strong>(<a href="#1030-diskette-drive">1030</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p254-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p254-1.svg" width="262" height="272" alt="Drawing: 1050 IC DRAM Card" loading="lazy" decoding="async"></a></figure>
 <div class="callout callout-caution">
 <p><strong>Warning:</strong> The IC DRAM card is sensitive to physical shock. Incorrect handling of the card can damage it. The eject tape (P/N <a class="fru" href="/fru?q=53G9318">53G9318</a>) must be used to remove the card.</p>
+</div>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1050 IC DRAM Card" data-diagram-w="174.96" data-diagram-h="181.65"><a class="img-full" href="/static/images/parts/tpvol2/p254-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p254-1.svg" width="262" height="272" alt="Drawing: 1050 IC DRAM Card" loading="lazy" decoding="async"></a></figure>
+</div>
 </div>
 </div>
 
@@ -1641,12 +1654,18 @@
 <h5 class="doc-section-title">1055 Diskette Drive Bezel <a class="anchor-link" href="#1055-diskette-drive-bezel" aria-label="Permalink to 1055 Diskette Drive Bezel">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=254" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 244</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
 <li>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></li>
 <li>Diskette Drive<strong>(<a href="#1030-diskette-drive">1030</a>)</strong></li>
 </ul>
 <p>Insert a coin between the diskette drive bezel and the computer as shown <span class="callout-num">1</span> and push the bezel from the bottom of the computer <span class="callout-num">2</span> to remove it.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p254-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p254-2.svg" width="333" height="200" alt="Drawing: 1055 Diskette Drive Bezel" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1055 Diskette Drive Bezel" data-diagram-w="221.82" data-diagram-h="133.05"><a class="img-full" href="/static/images/parts/tpvol2/p254-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p254-2.svg" width="333" height="200" alt="Drawing: 1055 Diskette Drive Bezel" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -1654,23 +1673,41 @@
 <h5 class="doc-section-title">1060 Status Indicator <a class="anchor-link" href="#1060-status-indicator" aria-label="Permalink to 1060 Status Indicator">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=255" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 245</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
 <li>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></li>
 <li>Keyboard Unit <strong>(<a href="#1040-keyboard-unit">1040</a>)</strong></li>
 </ul>
 <p><strong>Warning: Do not pull the status indicator cable.</strong> The cable can be damaged if the indicator is disconnected (in step <span class="callout-num">2</span> ) without releasing the latch.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p255-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p255-1.svg" width="256" height="448" alt="Drawing: 1060 Status Indicator" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-tall" data-diagram-title="1060 Status Indicator" data-diagram-w="170.49" data-diagram-h="298.50"><a class="img-full" href="/static/images/parts/tpvol2/p255-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p255-1.svg" width="256" height="448" alt="Drawing: 1060 Status Indicator" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="figure-split">
+<div class="figure-split-text">
 <p>The status indicator has three latches on its rear side and one on its front side. For step <span class="callout-num">3</span> , do the following:</p>
 <ol>
 <li>Release the rear latches by pushing each one with your thumb, as shown in the figure. (The broken circles in the figure show the locations of the three latches.)</li>
 <li>Release the front latch.</li>
 <li>Lift the indicator.</li>
 </ol>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p256-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p256-1.svg" width="193" height="204" alt="Drawing: 1060 Status Indicator" loading="lazy" decoding="async"></a></figure>
 <div class="callout callout-note">
 <p><strong>Note:</strong> When replacing the indicator, insert the flexible cable straight into the connector until the head of the cable stops. Slide both ends of the latches at the same time to make sure that the cable is correctly inserted.</p>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p256-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p256-2.svg" width="126" height="78" alt="Drawing: 1060 Status Indicator" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1060 Status Indicator" data-diagram-w="128.63" data-diagram-h="136.24"><a class="img-full" href="/static/images/parts/tpvol2/p256-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p256-1.svg" width="193" height="204" alt="Drawing: 1060 Status Indicator" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-medium" data-diagram-title="1060 Status Indicator" data-diagram-w="83.94" data-diagram-h="51.71"><a class="img-full" href="/static/images/parts/tpvol2/p256-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p256-2.svg" width="126" height="78" alt="Drawing: 1060 Status Indicator" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p>Use the following table for reference when replacing parts.</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Location (Quantity)</strong></th><th scope="col"><strong>Length</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>Indicator bracket (2)</td><td>4 mm</td></tr>
@@ -1678,6 +1715,8 @@
 <p><strong>Note:</strong> Make sure you use the correct screw.</p>
 </div></td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -1690,27 +1729,30 @@
 <li>Keyboard Unit <strong>(<a href="#1040-keyboard-unit">1040</a>)</strong></li>
 <li>Status Indicator <strong>(<a href="#1060-status-indicator">1060</a>)</strong></li>
 </ul>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p257-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p257-1.svg" width="281" height="688" alt="Drawing: 1070 LCD Assembly, callouts 1 to 2" loading="lazy" decoding="async"></a></figure>
-<ol class="callout-legend">
-<li><span class="callout-num">1</span> When replacing the LCD ground-terminal screw, do not pull or push the LCD cables.</li>
-<li><span class="callout-num">2</span> When removing the LCD cables, pull the connector straight up. Incorrect handling can damage the connector.</li>
-</ol>
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="1070 LCD Assembly" data-diagram-w="187.49" data-diagram-h="458.46"><a class="img-full" href="/static/images/parts/tpvol2/p257-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p257-1.svg" width="281" height="688" alt="Drawing: 1070 LCD Assembly" loading="lazy" decoding="async"></a></figure>
 </div>
+</div>
+<div class="explorer-key figure-legend-key">
+<ol class="callout-legend">
+<li data-callout="1"><span class="callout-num">1</span> When replacing the LCD ground-terminal screw, do not pull or push the LCD cables.</li>
+<li data-callout="2"><span class="callout-num">2</span> When removing the LCD cables, pull the connector straight up. Incorrect handling can damage the connector.</li>
+</ol>
 <div class="callout callout-note">
 <p><strong>Note:</strong> For the color model, make sure the indicator does not hook the most right LCD connector when replacing the status indicator.</p>
 </div>
 <ol class="callout-legend">
-<li><span class="callout-num">3</span> Remove the screw.</li>
-<li><span class="callout-num">4</span> Remove the right hinge cover.</li>
-<li><span class="callout-num">5</span> When removing the left hinge cover, use a small screwdriver as shown to release the latch from the rear base cover. Pull the hinge cover slightly upward to keep it unlatched.</li>
-<li><span class="callout-num">6</span> From the front side, remove the latch with a small screwdriver as shown to remove the cover. <strong>Be</strong></li>
-</ol>
-<p><strong>careful not to scratch the surface of the computer when you use a screwdriver to remove the latches.</strong></p>
-<ol class="callout-legend">
-<li><span class="callout-num">7</span> Remove the four screws.</li>
+<li data-callout="3"><span class="callout-num">3</span> Remove the screw.</li>
+<li data-callout="4"><span class="callout-num">4</span> Remove the right hinge cover.</li>
+<li data-callout="5"><span class="callout-num">5</span> When removing the left hinge cover, use a small screwdriver as shown to release the latch from the rear base cover. Pull the hinge cover slightly upward to keep it unlatched.</li>
+<li data-callout="6"><span class="callout-num">6</span> From the front side, remove the latch with a small screwdriver as shown to remove the cover. <strong>Be</strong> <strong>careful not to scratch the surface of the computer</strong> <strong>when you use a screwdriver to remove the</strong> <strong>latches.</strong></li>
+<li data-callout="7"><span class="callout-num">7</span> Remove the four screws.</li>
 </ol>
 <p>Use the following table for reference when replacing parts.</p>
+</div>
+</div>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Location (Quantity)</strong></th><th scope="col"><strong>Length</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>LCD ground-terminal (1)</td><td>4 mm</td></tr>
 <tr><td><span class="callout-num">3</span></td><td>LCD hinge cover, right (1)</td><td>4 mm</td></tr>
@@ -1740,6 +1782,8 @@
 <h5 class="doc-section-title">1085 Bezel (360x) <a class="anchor-link" href="#1085-bezel-360x" aria-label="Permalink to 1085 Bezel (360x)">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=259" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 249</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
 <li>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></li>
 <li>Diskette Drive <strong>(<a href="#1030-diskette-drive">1030</a>)</strong></li>
@@ -1754,9 +1798,19 @@
 <li>When the audio card is installed in Model 360x, modem card means audio card in the following step.</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p259-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p259-1.svg" width="356" height="563" alt="Drawing: 1085 Bezel (360x)" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-tall" data-diagram-title="1085 Bezel (360x)" data-diagram-w="237.57" data-diagram-h="375.52"><a class="img-full" href="/static/images/parts/tpvol2/p259-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p259-1.svg" width="356" height="563" alt="Drawing: 1085 Bezel (360x)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="figure-split">
+<div class="figure-split-text">
 <p>For the modem card:</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p260-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p260-1.svg" width="256" height="340" alt="Drawing: 1085 Bezel (360x)" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1085 Bezel (360x)" data-diagram-w="170.49" data-diagram-h="226.38"><a class="img-full" href="/static/images/parts/tpvol2/p260-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p260-1.svg" width="256" height="340" alt="Drawing: 1085 Bezel (360x)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 <p>For the audio card:</p>
 <div class="callout callout-note">
 <p><strong>Notes:</strong></p>
@@ -1765,8 +1819,16 @@
 <li>Do not pull the speaker cable<span class="callout-num">8</span> before the audio card is removed<span class="callout-num">7</span> .</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p260-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p260-2.svg" width="256" height="265" alt="Drawing: 1085 Bezel (360x)" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p261-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p261-1.svg" width="266" height="451" alt="Drawing: 1085 Bezel (360x)" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short callout-explorer-multi" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="View 1">
+<figure class="hmm-figure" data-diagram-title="1085 Bezel (360x)" data-diagram-w="170.49" data-diagram-h="176.97"><a class="img-full" href="/static/images/parts/tpvol2/p260-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p260-2.svg" width="256" height="265" alt="Drawing: 1085 Bezel (360x)" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="View 2">
+<figure class="hmm-figure figure-tall" data-diagram-title="1085 Bezel (360x)" data-diagram-w="177.28" data-diagram-h="300.76"><a class="img-full" href="/static/images/parts/tpvol2/p261-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p261-1.svg" width="266" height="451" alt="Drawing: 1085 Bezel (360x)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p>Use the following table for reference when replacing parts.</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Location (Quantity)</strong></th><th scope="col"><strong>Length</strong></th></tr></thead><tbody>
 <tr><td><strong>.1a/</strong></td><td>Speaker shield (2)</td><td>4 mm</td></tr>
@@ -1776,10 +1838,18 @@
 <p><strong>Note:</strong> Make sure you use the correct screw.</p>
 </div></td></tr>
 </tbody></table></div>
+</div>
+</div>
+<div class="figure-split">
+<div class="figure-split-text">
 <div class="callout callout-note">
 <p><strong>Note:</strong> When you reinstall the upper shield, make sure the LCD ground-terminal is located correctly as shown in the circle.</p>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p262-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p262-1.svg" width="292" height="239" alt="Drawing: 1085 Bezel (360x)" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1085 Bezel (360x)" data-diagram-w="194.78" data-diagram-h="159.14"><a class="img-full" href="/static/images/parts/tpvol2/p262-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p262-1.svg" width="292" height="239" alt="Drawing: 1085 Bezel (360x)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -1806,20 +1876,25 @@
 <p><strong>Warning:</strong> Carefully remove any metal particles that might</p>
 </div>
 <p>have flaked off. Be careful not to damage it with a screwdrivers, screws, or other objects.</p>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p263-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p263-1.svg" width="262" height="352" alt="Drawing: 1095 Interposer Card, callouts 2 to 2" loading="lazy" decoding="async"></a></figure>
-<ol class="callout-legend">
-<li><span class="callout-num">2</span> When replacing the speaker shield, insert it under the projection at the left, rear corner of the computer base.</li>
-</ol>
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1095 Interposer Card" data-diagram-w="174.95" data-diagram-h="234.50"><a class="img-full" href="/static/images/parts/tpvol2/p263-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p263-1.svg" width="262" height="352" alt="Drawing: 1095 Interposer Card" loading="lazy" decoding="async"></a></figure>
 </div>
+</div>
+<div class="explorer-key figure-legend-key">
+<ol class="callout-legend">
+<li data-callout="2"><span class="callout-num">2</span> When replacing the speaker shield, insert it under the projection at the left, rear corner of the computer base.</li>
+</ol>
 <div class="callout callout-note">
 <p><strong>Note:</strong> The shaded part in the figure is attached to the speaker shield assembly with light adhesive. This is a separate FRU from the speaker shield assembly.</p>
 </div>
 <ol class="callout-legend">
-<li><span class="callout-num">3</span> When raising the speaker shield assembly, make sure that the shield assembly does not hook the three flexible cables of the keyboard. For Model 360, gently raise the speaker shield assembly to avoid damaging the speaker cable. (For Models 355 and 355Cs, skip step <span class="callout-num">3</span> ; the speaker</li>
+<li data-callout="3"><span class="callout-num">3</span> When raising the speaker shield assembly, make sure that the shield assembly does not hook the three flexible cables of the keyboard. For Model 360, gently raise the speaker shield assembly to avoid damaging the speaker cable. (For Models 355 and 355Cs, skip step <span class="callout-num">3</span> ; the speaker cable has already been removed.)</li>
 </ol>
-<p>cable has already been removed.)</p>
 <p>Use the following table for reference when replacing parts.</p>
+</div>
+</div>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Location (Quantity)</strong></th><th scope="col"><strong>Length</strong></th></tr></thead><tbody>
 <tr><td><strong>.1a/</strong></td><td>Speaker shield (1)</td><td>4 mm</td></tr>
 <tr><td><strong>.1b/</strong></td><td>Hard disk drive connector (2)</td><td>6 mm</td></tr>
@@ -1829,13 +1904,19 @@
 <p><strong>Note:</strong> Make sure you use the correct screw.</p>
 </div></td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p264-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p264-1.svg" width="220" height="170" alt="Drawing: 1095 Interposer Card" loading="lazy" decoding="async"></a></figure>
+<div class="figure-split">
+<div class="figure-split-text">
 <div class="callout callout-note">
 <p><strong>Notes:</strong></p>
 <ol>
 <li>Verify that the spacer <strong>.1d/</strong> is in the correct position.</li>
 <li><span class="callout-num">2</span> is a shield for radio frequency interference.</li>
 </ol>
+</div>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1095 Interposer Card" data-diagram-w="146.37" data-diagram-h="113.25"><a class="img-full" href="/static/images/parts/tpvol2/p264-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p264-1.svg" width="220" height="170" alt="Drawing: 1095 Interposer Card" loading="lazy" decoding="async"></a></figure>
+</div>
 </div>
 </div>
 
@@ -1855,7 +1936,13 @@
 <li>Modem Card <strong>(<a href="#1080-modem-card-355x">1080</a>)</strong></li>
 <li>Interposer Card <strong>(<a href="#1095-interposer-card">1095</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p265-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p265-1.svg" width="256" height="286" alt="Drawing: 1100 DC/DC Card" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1100 DC/DC Card" data-diagram-w="170.78" data-diagram-h="190.36"><a class="img-full" href="/static/images/parts/tpvol2/p265-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p265-1.svg" width="256" height="286" alt="Drawing: 1100 DC/DC Card" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="callout callout-note">
 <p><strong>Notes:</strong></p>
 <ol>
@@ -1866,12 +1953,14 @@
 <p>Use the following table for reference when replacing parts.</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step Location (Quantity)</strong></th><th scope="col"></th><th scope="col"><strong>Length</strong></th></tr></thead><tbody>
 <tr><td><ol class="callout-legend">
-<li><span class="callout-num">3</span> Power jack (1)</li>
+<li data-callout="3"><span class="callout-num">3</span> Power jack (1)</li>
 </ol></td><td></td><td>8 mm (flat head)</td></tr>
 <tr><td colspan="3"><div class="callout callout-note">
 <p><strong>Note:</strong> Make sure you use the correct screw.</p>
 </div></td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -1889,19 +1978,25 @@
 <li>Battery Pack <strong>(<a href="#1020-battery-pack">1020</a>)</strong></li>
 <li>Diskette Drive <strong>(<a href="#1030-diskette-drive">1030</a>)</strong></li>
 </ul>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p266-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p266-1.svg" width="161" height="240" alt="Drawing: 1115 Standby Battery, callouts 4 to 3" loading="lazy" decoding="async"></a></figure>
-<ol class="callout-legend">
-<li><span class="callout-num">4</span> Backup Battery</li>
-<li><span class="callout-num">3</span> Standby Battery</li>
-</ol>
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1115 Standby Battery" data-diagram-w="107.56" data-diagram-h="159.83"><a class="img-full" href="/static/images/parts/tpvol2/p266-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p266-1.svg" width="161" height="240" alt="Drawing: 1115 Standby Battery" loading="lazy" decoding="async"></a></figure>
 </div>
+</div>
+<div class="explorer-key figure-legend-key">
+<ol class="callout-legend">
+<li data-callout="4"><span class="callout-num">4</span> Backup Battery</li>
+<li data-callout="3"><span class="callout-num">3</span> Standby Battery</li>
+</ol>
 <div class="callout callout-note">
 <p><strong>Note:</strong> When replacing the batteries, make sure both are seated correctly. Check that the insulator cover</p>
 </div>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> is in the correct position by sliding it end to end.</li>
+<li data-callout="1"><span class="callout-num">1</span> is in the correct position by sliding it end to end.</li>
 </ol>
+</div>
+</div>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Location (Quantity)</strong></th><th scope="col"><strong>Length</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>cover (1)</td><td>4 mm</td></tr>
 <tr><td colspan="3"><div class="callout callout-note">
@@ -1933,13 +2028,19 @@
 <li>Backup Battery <strong>(<a href="#1110-backup-battery">1110</a>)</strong></li>
 <li>Standby Battery <strong>(<a href="#1115-standby-battery">1115</a>)</strong></li>
 </ul>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>The EEPROM on the system board contains the vital product data (VPD), that is, system unit serial number, system board serial number, and other computer unique data. When the system board is replaced, the system unit serial number must also be restored. Use the <strong>Set system identification</strong> utility on the maintenance diskette to restore the number.</p>
 <p><strong>Do not power-off the computer when restoring the VPD.</strong></p>
 <p>The serial number label is attached to the bottom cover.</p>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p267-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p267-1.svg" width="248" height="262" alt="Drawing: 1120 System Board Assembly" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1120 System Board Assembly" data-diagram-w="165.44" data-diagram-h="174.97"><a class="img-full" href="/static/images/parts/tpvol2/p267-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p267-1.svg" width="248" height="262" alt="Drawing: 1120 System Board Assembly" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="callout callout-note">
 <p><strong>Notes:</strong></p>
 <ol>
@@ -1956,6 +2057,8 @@
 <p><strong>Note:</strong> Make sure you use the correct screw.</p>
 </div></td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -1982,7 +2085,13 @@
 <p><strong>Warning:</strong> The system board can be damaged if the lower shield touches the system board components. Carefully follow the next instruction.</p>
 </div>
 <p>In step <span class="callout-num">4</span> , gradually raise the system board from the lower shield until all the components of the system board just clear the tabs of the lower shield. Be careful not to raise it too far. While keeping the clearance to a minimum, separate the system board from the lower shield by moving the system board straight forward as shown by step <span class="callout-num">2</span> .</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p269-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p269-1.svg" width="263" height="252" alt="Drawing: 1130 PCMCIA Slot Assembly" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1130 PCMCIA Slot Assembly" data-diagram-w="175.46" data-diagram-h="168.26"><a class="img-full" href="/static/images/parts/tpvol2/p269-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p269-1.svg" width="263" height="252" alt="Drawing: 1130 PCMCIA Slot Assembly" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="callout callout-note">
 <p><strong>Notes:</strong></p>
 <ol>
@@ -1999,6 +2108,8 @@
 </div></td></tr>
 </tbody></table></div>
 </div>
+</div>
+</div>
 
 </article>
 </article>
@@ -2011,29 +2122,35 @@
 <h4 class="doc-section-title">System - Front View (750, 750Cx, 755Cx, 370C, 360x, 355x) <a class="anchor-link" href="#system-front-view-750-750cx-755cx-370c-360x-355x" aria-label="Permalink to System - Front View (750, 750Cx, 755Cx, 370C, 360x, 355x)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=299" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 289</a></p>
 <div class="page-body">
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="System - Front View (750, 750Cx, 755Cx, 370C, 360x, 355x)" data-diagram-w="194.54" data-diagram-h="187.04"><a class="img-full" href="/static/images/parts/tpvol2/p299-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p299-1.svg" width="292" height="281" alt="Drawing: System - Front View (750, 750Cx, 755Cx, 370C, 360x, 355x)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> LCD</li>
-<li><span class="callout-num">2</span> Contrast Control</li>
+<li data-callout="1"><span class="callout-num">1</span> LCD</li>
+<li data-callout="2"><span class="callout-num">2</span> Contrast Control</li>
 </ol>
 <div class="callout callout-note">
 <p><strong>Note:</strong> The Model 360 does not have a contrast control. The Model 755C has one of two types of LCD: one with a contrast control and one without.</p>
 </div>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p299-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p299-1.svg" width="292" height="281" alt="Drawing: System - Front View (750, 750Cx, 755Cx, 370C, 360x, 355x), callouts 3 to 14" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">3</span> Brightness Control</li>
-<li><span class="callout-num">4</span> Status Indicator See <a href="#status-indicators">“Status Indicators” on page 228</a>.</li>
-<li><span class="callout-num">5</span> External Input Device Connector</li>
-<li><span class="callout-num">6</span> PCMCIA Slot</li>
-<li><span class="callout-num">7</span> PCMCIA Release Lever</li>
-<li><span class="callout-num">8</span> Keyboard</li>
-<li><span class="callout-num">9</span> LCD and Keyboard Latch</li>
-<li><span class="callout-num">10</span> TrackPoint II</li>
-<li><span class="callout-num">11</span> Click Button</li>
-<li><span class="callout-num">12</span> Diskette-Eject Button</li>
-<li><span class="callout-num">13</span> Diskette Drive</li>
-<li><span class="callout-num">14</span> Fn Key</li>
+<li data-callout="3"><span class="callout-num">3</span> Brightness Control</li>
+<li data-callout="4"><span class="callout-num">4</span> Status Indicator See <a href="#status-indicators">“Status Indicators” on page 228</a>.</li>
+<li data-callout="5"><span class="callout-num">5</span> External Input Device Connector</li>
+<li data-callout="6"><span class="callout-num">6</span> PCMCIA Slot</li>
+<li data-callout="7"><span class="callout-num">7</span> PCMCIA Release Lever</li>
+<li data-callout="8"><span class="callout-num">8</span> Keyboard</li>
+<li data-callout="9"><span class="callout-num">9</span> LCD and Keyboard Latch</li>
+<li data-callout="10"><span class="callout-num">10</span> TrackPoint II</li>
+<li data-callout="11"><span class="callout-num">11</span> Click Button</li>
+<li data-callout="12"><span class="callout-num">12</span> Diskette-Eject Button</li>
+<li data-callout="13"><span class="callout-num">13</span> Diskette Drive</li>
+<li data-callout="14"><span class="callout-num">14</span> Fn Key</li>
 </ol>
+</div>
 </div>
 </div>
 
@@ -2042,22 +2159,29 @@
 <h4 class="doc-section-title">System Rear View - All Models <a class="anchor-link" href="#system-rear-view-all-models" aria-label="Permalink to System Rear View - All Models">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=301" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 291</a></p>
 <div class="page-body">
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="System Rear View - All Models" data-diagram-w="194.54" data-diagram-h="163.30"><a class="img-full" href="/static/images/parts/tpvol2/p301-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p301-1.svg" width="292" height="245" alt="Drawing: System Rear View - All Models" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Diskette Drive Cover</li>
-<li><span class="callout-num">2</span> Power Switch</li>
-<li><span class="callout-num">3</span> Microphone/Line-In Jack</li>
-<li><span class="callout-num">4</span> Headphone Jack</li>
+<li data-callout="1"><span class="callout-num">1</span> Diskette Drive Cover</li>
+<li data-callout="2"><span class="callout-num">2</span> Power Switch</li>
+<li data-callout="3"><span class="callout-num">3</span> Microphone/Line-In Jack</li>
+<li data-callout="4"><span class="callout-num">4</span> Headphone Jack</li>
 </ol>
 <div class="callout callout-note">
 <p><strong>Note:</strong> Not all models have jacks<span class="callout-num">3</span> and <span class="callout-num">4</span> .</p>
 </div>
 <ol class="callout-legend">
-<li><span class="callout-num">5</span> Power Jack</li>
-<li><span class="callout-num">6</span> Serial Connector</li>
-<li><span class="callout-num">7</span> Parallel Connector</li>
-<li><span class="callout-num">8</span> External Display Connector</li>
-<li><span class="callout-num">9</span> Reset Pushbutton</li>
-<li><span class="callout-num">10</span> System Expansion Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Power Jack</li>
+<li data-callout="6"><span class="callout-num">6</span> Serial Connector</li>
+<li data-callout="7"><span class="callout-num">7</span> Parallel Connector</li>
+<li data-callout="8"><span class="callout-num">8</span> External Display Connector</li>
+<li data-callout="9"><span class="callout-num">9</span> Reset Pushbutton</li>
+<li data-callout="10"><span class="callout-num">10</span> System Expansion Connector</li>
 </ol>
 <div class="callout callout-note">
 <p><strong>Note:</strong> Model 355x does not have this connector.</p>
@@ -2077,12 +2201,11 @@
 <li>Power controls</li>
 <li>Power line</li>
 </ul>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p301-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p301-1.svg" width="292" height="245" alt="Drawing: System Rear View - All Models, callouts 11 to 12" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">11</span> Connector Door</li>
-<li><span class="callout-num">12</span> Rear Door</li>
+<li data-callout="11"><span class="callout-num">11</span> Connector Door</li>
+<li data-callout="12"><span class="callout-num">12</span> Rear Door</li>
 </ol>
+</div>
 </div>
 </div>
 
@@ -2091,31 +2214,37 @@
 <h4 class="doc-section-title">System Board (Top View) <a class="anchor-link" href="#system-board-top-view" aria-label="Permalink to System Board (Top View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=302" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 292</a></p>
 <div class="page-body">
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="System Board (Top View)" data-diagram-w="216.78" data-diagram-h="126.93"><a class="img-full" href="/static/images/parts/tpvol2/p302-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p302-1.svg" width="325" height="190" alt="Drawing: System Board (Top View)" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Power Switch</li>
-<li><span class="callout-num">2</span> Modem Card Connector (355x, 360x)</li>
-<li><span class="callout-num">3</span> Serial Connector</li>
-<li><span class="callout-num">4</span> Audio Card Connector</li>
-<li><span class="callout-num">5</span> Speaker Connector (370C only)</li>
-<li><span class="callout-num">6</span> Parallel Connector</li>
-<li><span class="callout-num">7</span> Interposer Card Connector</li>
-<li><span class="callout-num">8</span> External Display Connector</li>
-<li><span class="callout-num">9</span> Reset Pushbutton</li>
-<li><span class="callout-num">10</span> System Expansion Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> Power Switch</li>
+<li data-callout="2"><span class="callout-num">2</span> Modem Card Connector (355x, 360x)</li>
+<li data-callout="3"><span class="callout-num">3</span> Serial Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> Audio Card Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Speaker Connector (370C only)</li>
+<li data-callout="6"><span class="callout-num">6</span> Parallel Connector</li>
+<li data-callout="7"><span class="callout-num">7</span> Interposer Card Connector</li>
+<li data-callout="8"><span class="callout-num">8</span> External Display Connector</li>
+<li data-callout="9"><span class="callout-num">9</span> Reset Pushbutton</li>
+<li data-callout="10"><span class="callout-num">10</span> System Expansion Connector</li>
 </ol>
 <div class="callout callout-note">
 <p><strong>Note:</strong> Model 355x does not have this connector.</p>
 </div>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p302-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p302-1.svg" width="325" height="190" alt="Drawing: System Board (Top View), callouts 11 to 16" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">11</span> External Input Device Connector</li>
-<li><span class="callout-num">12</span> Hard Disk Drive Connector</li>
-<li><span class="callout-num">13</span> PCMCIA Slot</li>
-<li><span class="callout-num">14</span> DC/DC Card Connector</li>
-<li><span class="callout-num">15</span> IC DRAM Card Connector</li>
-<li><span class="callout-num">16</span> Diskette Drive Connector</li>
+<li data-callout="11"><span class="callout-num">11</span> External Input Device Connector</li>
+<li data-callout="12"><span class="callout-num">12</span> Hard Disk Drive Connector</li>
+<li data-callout="13"><span class="callout-num">13</span> PCMCIA Slot</li>
+<li data-callout="14"><span class="callout-num">14</span> DC/DC Card Connector</li>
+<li data-callout="15"><span class="callout-num">15</span> IC DRAM Card Connector</li>
+<li data-callout="16"><span class="callout-num">16</span> Diskette Drive Connector</li>
 </ol>
+</div>
 </div>
 </div>
 
@@ -2124,14 +2253,14 @@
 <h4 class="doc-section-title">System Board (Bottom View) <a class="anchor-link" href="#system-board-bottom-view" aria-label="Permalink to System Board (Bottom View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=303" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 293</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p303-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p303-1.svg" width="324" height="165" alt="Drawing: System Board (Bottom View), callouts 1 to 5" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="System Board (Bottom View)" data-diagram-w="215.92" data-diagram-h="110.22"><a class="img-full" href="/static/images/parts/tpvol2/p303-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p303-1.svg" width="324" height="165" alt="Drawing: System Board (Bottom View), callouts 1 to 5" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Power-On Password Connector</li>
-<li><span class="callout-num">2</span> Backup Battery Connector</li>
-<li><span class="callout-num">3</span> Standby Battery Connector</li>
-<li><span class="callout-num">4</span> IC DRAM Card Connector</li>
-<li><span class="callout-num">5</span> Processor Card Connector (750Ce, 755C, 755Cs)</li>
+<li data-callout="1"><span class="callout-num">1</span> Power-On Password Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> Backup Battery Connector</li>
+<li data-callout="3"><span class="callout-num">3</span> Standby Battery Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> IC DRAM Card Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Processor Card Connector (750Ce, 755C, 755Cs)</li>
 </ol>
 </div>
 </div>
@@ -2141,14 +2270,24 @@
 <h4 class="doc-section-title">DC/DC Card - Top View <a class="anchor-link" href="#dc-dc-card-top-view" aria-label="Permalink to DC/DC Card - Top View">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=304" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 294</a></p>
 <div class="page-body">
+<div class="figure-legend-group callout-explorer callout-explorer-multi figure-legend-multi" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="Models 355x, 360x">
+<p class="figure-slide-caption">Models 355x, 360x</p>
+<figure class="hmm-figure" data-diagram-title="DC/DC Card - Top View" data-diagram-w="215.58" data-diagram-h="125.56"><a class="img-full" href="/static/images/parts/tpvol2/p304-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p304-2.svg" width="323" height="188" alt="Drawing: DC/DC Card - Top View" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="Models 370C, 750x, 755x">
+<p class="figure-slide-caption">Models 370C, 750x, 755x</p>
+<figure class="hmm-figure" data-diagram-title="DC/DC Card - Top View" data-diagram-w="215.58" data-diagram-h="125.56"><a class="img-full" href="/static/images/parts/tpvol2/p304-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p304-3.svg" width="323" height="188" alt="Drawing: DC/DC Card - Top View" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> External Power Jack</li>
-<li><span class="callout-num">2</span> Battery Pack Terminal</li>
+<li data-callout="1"><span class="callout-num">1</span> External Power Jack</li>
+<li data-callout="2"><span class="callout-num">2</span> Battery Pack Terminal</li>
 </ol>
-<p><strong>Models 355x, 360x</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p304-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p304-2.svg" width="323" height="188" alt="Drawing: DC/DC Card - Top View" loading="lazy" decoding="async"></a></figure>
-<p><strong>Models 370C, 750x, 755x</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p304-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p304-3.svg" width="323" height="188" alt="Drawing: DC/DC Card - Top View" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -2156,18 +2295,18 @@
 <h4 class="doc-section-title">Interposer Card - All Models (Front View) <a class="anchor-link" href="#interposer-card-all-models-front-view" aria-label="Permalink to Interposer Card - All Models (Front View)">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=305" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 295</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p305-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p305-1.svg" width="322" height="85" alt="Drawing: Interposer Card - All Models (Front View), callouts 1 to 9" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure figure-wide" data-diagram-title="Interposer Card - All Models (Front View)" data-diagram-w="214.62" data-diagram-h="56.87"><a class="img-full" href="/static/images/parts/tpvol2/p305-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p305-1.svg" width="322" height="85" alt="Drawing: Interposer Card - All Models (Front View), callouts 1 to 9" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> LCD Connector, Color</li>
-<li><span class="callout-num">2</span> LCD Connector, Pen</li>
-<li><span class="callout-num">3</span> LCD Connector, Monochrome and Color</li>
-<li><span class="callout-num">4</span> LCD Power Connector, Color</li>
-<li><span class="callout-num">5</span> Status Indicator Connector</li>
-<li><span class="callout-num">6</span> Keyboard TrackPoint II Connector</li>
-<li><span class="callout-num">7</span> Keyboard Signal Connector</li>
-<li><span class="callout-num">8</span> Keyboard Signal Connector</li>
-<li><span class="callout-num">9</span> LCD Open Detect Switch</li>
+<li data-callout="1"><span class="callout-num">1</span> LCD Connector, Color</li>
+<li data-callout="2"><span class="callout-num">2</span> LCD Connector, Pen</li>
+<li data-callout="3"><span class="callout-num">3</span> LCD Connector, Monochrome and Color</li>
+<li data-callout="4"><span class="callout-num">4</span> LCD Power Connector, Color</li>
+<li data-callout="5"><span class="callout-num">5</span> Status Indicator Connector</li>
+<li data-callout="6"><span class="callout-num">6</span> Keyboard TrackPoint II Connector</li>
+<li data-callout="7"><span class="callout-num">7</span> Keyboard Signal Connector</li>
+<li data-callout="8"><span class="callout-num">8</span> Keyboard Signal Connector</li>
+<li data-callout="9"><span class="callout-num">9</span> LCD Open Detect Switch</li>
 </ol>
 </div>
 </div>
@@ -2182,20 +2321,26 @@
 <h4 class="doc-section-title">Models 350x, 360x <a class="anchor-link" href="#models-350x-360x" aria-label="Permalink to Models 350x, 360x">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=306" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 296</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p306-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p306-1.svg" width="282" height="734" alt="Drawing: Models 350x, 360x" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="Models 350x, 360x" data-diagram-w="188.10" data-diagram-h="489.51"><a class="img-full" href="/static/images/parts/tpvol2/p306-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p306-1.svg" width="282" height="734" alt="Drawing: Models 350x, 360x" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p><strong>System Unit (355x, 360x)</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>1</td><td>LCD Assembly (355, 360)</td><td><a class="fru" href="/fru?q=84G2265">84G2265</a></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Assembly (355, 360)</td><td><a class="fru" href="/fru?q=84G2265">84G2265</a></td></tr>
 <tr><td></td><td>LCD Assembly (355C, 360C, 360CE)</td><td><a class="fru" href="/fru?q=84G5719">84G5719</a></td></tr>
 <tr><td></td><td>LCD Assembly (355Cs, 360Cs, 360CSE)</td><td><a class="fru" href="/fru?q=84G2264">84G2264</a></td></tr>
 <tr><td></td><td>LCD Assembly (360P)</td><td><a class="fru" href="/fru?q=84G5721">84G5721</a></td></tr>
 <tr><td></td><td>LCD Assembly (360PE)</td><td><a class="fru" href="/fru?q=85G9678">85G9678</a></td></tr>
-<tr><td>2</td><td>Hinge Cover (355, 360)</td><td><a class="fru" href="/fru?q=84G2303">84G2303</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Hinge Cover (355, 360)</td><td><a class="fru" href="/fru?q=84G2303">84G2303</a></td></tr>
 <tr><td></td><td>Hinge Cover (355C, 360C, 360CE)</td><td><a class="fru" href="/fru?q=84G5703">84G5703</a></td></tr>
 <tr><td></td><td>Hinge Cover (355Cs, 360Cs, 360CSE)</td><td><a class="fru" href="/fru?q=84G2258">84G2258</a></td></tr>
 <tr><td></td><td>Hinge Cover (360P, 360PE)</td><td><a class="fru" href="/fru?q=84G5704">84G5704</a></td></tr>
-<tr><td>3</td><td>Hinge Bracket, Right, Left</td><td><a class="fru" href="/fru?q=66G5057">66G5057</a></td></tr>
-<tr><td>4</td><td>Status Indicator Assembly (355)</td><td><a class="fru" href="/fru?q=84G2299">84G2299</a></td></tr>
+<tr data-callout="3"><td>3</td><td>Hinge Bracket, Right, Left</td><td><a class="fru" href="/fru?q=66G5057">66G5057</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Status Indicator Assembly (355)</td><td><a class="fru" href="/fru?q=84G2299">84G2299</a></td></tr>
 <tr><td></td><td>Status Indicator Assembly (355C)</td><td><a class="fru" href="/fru?q=84G5722">84G5722</a></td></tr>
 <tr><td></td><td>Status Indicator Assembly (355Cs)</td><td><a class="fru" href="/fru?q=84G2298">84G2298</a></td></tr>
 <tr><td></td><td>Status Indicator Assembly (360)</td><td><a class="fru" href="/fru?q=84G2297">84G2297</a></td></tr>
@@ -2205,38 +2350,38 @@
 <tr><td></td><td>Status Indicator Assembly (360CSE)</td><td><a class="fru" href="/fru?q=85G2407">85G2407</a></td></tr>
 <tr><td></td><td>Status Indicator Assembly (360P)</td><td><a class="fru" href="/fru?q=84G5720">84G5720</a></td></tr>
 <tr><td></td><td>Status Indicator Assembly (360PE)</td><td><a class="fru" href="/fru?q=85G9646">85G9646</a></td></tr>
-<tr><td>5</td><td>Screw Cover</td><td><a class="fru" href="/fru?q=66G5046">66G5046</a></td></tr>
-<tr><td>6</td><td>Small Shield (355x, 360, 360C, 360Cs, 360P)</td><td><a class="fru" href="/fru?q=84G5860">84G5860</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Screw Cover</td><td><a class="fru" href="/fru?q=66G5046">66G5046</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Small Shield (355x, 360, 360C, 360Cs, 360P)</td><td><a class="fru" href="/fru?q=84G5860">84G5860</a></td></tr>
 <tr><td></td><td>Small Shield (360CE, 360CSE, 360PE)</td><td><a class="fru" href="/fru?q=84G5639">84G5639</a></td></tr>
-<tr><td>6a</td><td>Speaker Shield Assembly</td><td><a class="fru" href="/fru?q=84G2255">84G2255</a></td></tr>
-<tr><td>6b</td><td>Insulator</td><td><a class="fru" href="/fru?q=84G5705">84G5705</a></td></tr>
-<tr><td>7</td><td>Speaker (Includes speaker holder)</td><td><a class="fru" href="/fru?q=66G3754">66G3754</a></td></tr>
-<tr><td>8</td><td>Interposer Card (355x, 360, 360C, 360Cs, 360P) 85G0959</td><td></td></tr>
+<tr data-callout="6a"><td>6a</td><td>Speaker Shield Assembly</td><td><a class="fru" href="/fru?q=84G2255">84G2255</a></td></tr>
+<tr data-callout="6b"><td>6b</td><td>Insulator</td><td><a class="fru" href="/fru?q=84G5705">84G5705</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Speaker (Includes speaker holder)</td><td><a class="fru" href="/fru?q=66G3754">66G3754</a></td></tr>
+<tr data-callout="8"><td>8</td><td>Interposer Card (355x, 360, 360C, 360Cs, 360P) 85G0959</td><td></td></tr>
 <tr><td></td><td>Interposer Card (360PE)</td><td><a class="fru" href="/fru?q=85G9672">85G9672</a></td></tr>
 <tr><td></td><td>Interposer Card (360CE, 360CSE)</td><td><a class="fru" href="/fru?q=85G2403">85G2403</a></td></tr>
-<tr><td>9</td><td>DC/DC Card</td><td><a class="fru" href="/fru?q=84G2253">84G2253</a></td></tr>
-<tr><td>10</td><td>PCMCIA Slot Assembly (1-slots, 355x)</td><td><a class="fru" href="/fru?q=84G2273">84G2273</a></td></tr>
+<tr data-callout="9"><td>9</td><td>DC/DC Card</td><td><a class="fru" href="/fru?q=84G2253">84G2253</a></td></tr>
+<tr data-callout="10"><td>10</td><td>PCMCIA Slot Assembly (1-slots, 355x)</td><td><a class="fru" href="/fru?q=84G2273">84G2273</a></td></tr>
 <tr><td></td><td>PCMCIA Slot Assembly (2-slots, 360x)</td><td><a class="fru" href="/fru?q=66G5121">66G5121</a></td></tr>
-<tr><td>11</td><td>System Board (355x)</td><td><a class="fru" href="/fru?q=84G2300">84G2300</a></td></tr>
+<tr data-callout="11"><td>11</td><td>System Board (355x)</td><td><a class="fru" href="/fru?q=84G2300">84G2300</a></td></tr>
 <tr><td></td><td>System Board (360, 360C, 360Cs, 360P)</td><td><a class="fru" href="/fru?q=84G2252">84G2252</a></td></tr>
 <tr><td></td><td>System Board (360CE, 360CSE, 360PE)</td><td><a class="fru" href="/fru?q=85G2409">85G2409</a></td></tr>
-<tr><td>12</td><td>HDD Removal Strap</td><td><a class="fru" href="/fru?q=66G5122">66G5122</a></td></tr>
-<tr><td>13</td><td>Hard Disk Drive (Includes strap, index 12)</td><td></td></tr>
+<tr data-callout="12"><td>12</td><td>HDD Removal Strap</td><td><a class="fru" href="/fru?q=66G5122">66G5122</a></td></tr>
+<tr data-callout="13"><td>13</td><td>Hard Disk Drive (Includes strap, index 12)</td><td></td></tr>
 <tr><td></td><td>125MB</td><td><a class="fru" href="/fru?q=84G2271">84G2271</a></td></tr>
 <tr><td></td><td>170MB</td><td><a class="fru" href="/fru?q=66G5066">66G5066</a></td></tr>
 <tr><td></td><td>250MB</td><td><a class="fru" href="/fru?q=84G2272">84G2272</a></td></tr>
 <tr><td></td><td>340MB</td><td><a class="fru" href="/fru?q=66G5068">66G5068</a></td></tr>
 <tr><td></td><td>540MB</td><td><a class="fru" href="/fru?q=84G4319">84G4319</a></td></tr>
 <tr><td></td><td>810MB</td><td><a class="fru" href="/fru?q=85G0961">85G0961</a></td></tr>
-<tr><td>14</td><td>Lower Shield (355x)</td><td><a class="fru" href="/fru?q=84G2301">84G2301</a></td></tr>
+<tr data-callout="14"><td>14</td><td>Lower Shield (355x)</td><td><a class="fru" href="/fru?q=84G2301">84G2301</a></td></tr>
 <tr><td></td><td>Lower Shield (360x)</td><td><a class="fru" href="/fru?q=84G2256">84G2256</a></td></tr>
-<tr><td>15</td><td>Rear Connector Cover (355x)</td><td><a class="fru" href="/fru?q=84G2304">84G2304</a></td></tr>
+<tr data-callout="15"><td>15</td><td>Rear Connector Cover (355x)</td><td><a class="fru" href="/fru?q=84G2304">84G2304</a></td></tr>
 <tr><td></td><td>Rear Connector Cover (360x)</td><td><a class="fru" href="/fru?q=84G2259">84G2259</a></td></tr>
-<tr><td>16</td><td>PCMCIA Cover</td><td><a class="fru" href="/fru?q=84G2262">84G2262</a></td></tr>
+<tr data-callout="16"><td>16</td><td>PCMCIA Cover</td><td><a class="fru" href="/fru?q=84G2262">84G2262</a></td></tr>
 <tr class="sub-item"><td></td><td>(Includes bezels and security plate)</td><td></td></tr>
-<tr><td>17</td><td>PCMCIA Device</td><td></td></tr>
-<tr><td>17a</td><td>Name Labels</td><td><a class="fru" href="/fru?q=66G9228">66G9228</a></td></tr>
-<tr><td>18</td><td>Base Cover Assemblies include coil spring,</td><td></td></tr>
+<tr data-callout="17"><td>17</td><td>PCMCIA Device</td><td></td></tr>
+<tr data-callout="17a"><td>17a</td><td>Name Labels</td><td><a class="fru" href="/fru?q=66G9228">66G9228</a></td></tr>
+<tr data-callout="18"><td>18</td><td>Base Cover Assemblies include coil spring,</td><td></td></tr>
 <tr class="sub-item"><td></td><td>insulator, foot, power switch knob, holder,</td><td></td></tr>
 <tr class="sub-item"><td></td><td>latch buttons</td><td></td></tr>
 <tr><td></td><td>Base Cover Assembly (355)</td><td><a class="fru" href="/fru?q=84G2276">84G2276</a></td></tr>
@@ -2260,37 +2405,37 @@
 <tr><td></td><td>Base Cover Assembly (360PE)</td><td><a class="fru" href="/fru?q=85G9676">85G9676</a></td></tr>
 <tr class="sub-item"><td></td><td>For Benelux</td><td><a class="fru" href="/fru?q=85G9681">85G9681</a></td></tr>
 <tr class="sub-item"><td></td><td>For Japan</td><td><a class="fru" href="/fru?q=85G2406">85G2406</a></td></tr>
-<tr><td>19</td><td>Bezel, Diskette Drive</td><td><a class="fru" href="/fru?q=84G2260">84G2260</a></td></tr>
-<tr><td>20</td><td>Cover, Option Bay</td><td><a class="fru" href="/fru?q=84G2261">84G2261</a></td></tr>
-<tr><td>21</td><td>Bracket, Audio Card (option)</td><td><a class="fru" href="/fru?q=84G2306">84G2306</a></td></tr>
+<tr data-callout="19"><td>19</td><td>Bezel, Diskette Drive</td><td><a class="fru" href="/fru?q=84G2260">84G2260</a></td></tr>
+<tr data-callout="20"><td>20</td><td>Cover, Option Bay</td><td><a class="fru" href="/fru?q=84G2261">84G2261</a></td></tr>
+<tr data-callout="21"><td>21</td><td>Bracket, Audio Card (option)</td><td><a class="fru" href="/fru?q=84G2306">84G2306</a></td></tr>
 <tr><td></td><td>Bracket, Internal Modem</td><td><a class="fru" href="/fru?q=84G2291">84G2291</a></td></tr>
 <tr class="sub-item"><td></td><td>(Built-in for 355x, option for 360x)</td><td></td></tr>
-<tr><td>21a</td><td>Bezel, Audio Card (option)</td><td><a class="fru" href="/fru?q=84G2307">84G2307</a></td></tr>
+<tr data-callout="21a"><td>21a</td><td>Bezel, Audio Card (option)</td><td><a class="fru" href="/fru?q=84G2307">84G2307</a></td></tr>
 <tr><td></td><td>Bezel, Blank</td><td><a class="fru" href="/fru?q=84G2295">84G2295</a></td></tr>
 <tr><td></td><td>Bezel, Internal Modem</td><td><a class="fru" href="/fru?q=84G2296">84G2296</a></td></tr>
 <tr class="sub-item"><td></td><td>(Built-in for 355x, option for 360x)</td><td></td></tr>
-<tr><td>22</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=66G3755">66G3755</a></td></tr>
+<tr data-callout="22"><td>22</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=66G3755">66G3755</a></td></tr>
 <tr class="sub-item"><td></td><td>For Belgium, Dutch</td><td><a class="fru" href="/fru?q=66G3761">66G3761</a></td></tr>
 <tr class="sub-item"><td></td><td>For Switzerland</td><td><a class="fru" href="/fru?q=66G3758">66G3758</a></td></tr>
-<tr><td>23</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=84G2263">84G2263</a></td></tr>
-<tr><td>24</td><td>Attachment holder</td><td><a class="fru" href="/fru?q=84G2294">84G2294</a></td></tr>
-<tr><td>25</td><td>IC DRAM Card (See options)</td><td></td></tr>
-<tr><td>26</td><td>Battery Pack (Nickel Metal Hydride)</td><td><a class="fru" href="/fru?q=84G2144">84G2144</a></td></tr>
-<tr><td>27</td><td>Diskette Drive (3-mode)</td><td><a class="fru" href="/fru?q=84G2269">84G2269</a></td></tr>
+<tr data-callout="23"><td>23</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=84G2263">84G2263</a></td></tr>
+<tr data-callout="24"><td>24</td><td>Attachment holder</td><td><a class="fru" href="/fru?q=84G2294">84G2294</a></td></tr>
+<tr data-callout="25"><td>25</td><td>IC DRAM Card (See options)</td><td></td></tr>
+<tr data-callout="26"><td>26</td><td>Battery Pack (Nickel Metal Hydride)</td><td><a class="fru" href="/fru?q=84G2144">84G2144</a></td></tr>
+<tr data-callout="27"><td>27</td><td>Diskette Drive (3-mode)</td><td><a class="fru" href="/fru?q=84G2269">84G2269</a></td></tr>
 <tr class="sub-item"><td></td><td>(Includes strap, reference 28)</td><td></td></tr>
-<tr><td>28</td><td>Diskette Drive Removal Strap</td><td><a class="fru" href="/fru?q=66G5123">66G5123</a></td></tr>
-<tr><td>29</td><td>Base Plate</td><td><a class="fru" href="/fru?q=84G2293">84G2293</a></td></tr>
-<tr><td>30</td><td>Bracket Shield</td><td><a class="fru" href="/fru?q=84G5861">84G5861</a></td></tr>
-<tr><td>31</td><td>Internal Modem Card (See options)</td><td></td></tr>
+<tr data-callout="28"><td>28</td><td>Diskette Drive Removal Strap</td><td><a class="fru" href="/fru?q=66G5123">66G5123</a></td></tr>
+<tr data-callout="29"><td>29</td><td>Base Plate</td><td><a class="fru" href="/fru?q=84G2293">84G2293</a></td></tr>
+<tr data-callout="30"><td>30</td><td>Bracket Shield</td><td><a class="fru" href="/fru?q=84G5861">84G5861</a></td></tr>
+<tr data-callout="31"><td>31</td><td>Internal Modem Card (See options)</td><td></td></tr>
 <tr><td></td><td>Audio Card (option)</td><td><a class="fru" href="/fru?q=66G5037">66G5037</a></td></tr>
-<tr><td>32</td><td>Fax/Audio Spacer (360x)</td><td><a class="fru" href="/fru?q=84G5862">84G5862</a></td></tr>
-<tr><td>33</td><td>Keyboard Lock</td><td><a class="fru" href="/fru?q=66G0031">66G0031</a></td></tr>
-<tr><td>34</td><td>TrackPoint II Cap</td><td><a class="fru" href="/fru?q=66G6444">66G6444</a></td></tr>
-<tr><td>35</td><td>See Keyboard List</td><td></td></tr>
-<tr><td>36</td><td>Leaf Spring Plate</td><td><a class="fru" href="/fru?q=66G0041">66G0041</a></td></tr>
-<tr><td>37</td><td>Upper Cover (355Cs, 360Cs, 360CSE)</td><td><a class="fru" href="/fru?q=84G2257">84G2257</a></td></tr>
+<tr data-callout="32"><td>32</td><td>Fax/Audio Spacer (360x)</td><td><a class="fru" href="/fru?q=84G5862">84G5862</a></td></tr>
+<tr data-callout="33"><td>33</td><td>Keyboard Lock</td><td><a class="fru" href="/fru?q=66G0031">66G0031</a></td></tr>
+<tr data-callout="34"><td>34</td><td>TrackPoint II Cap</td><td><a class="fru" href="/fru?q=66G6444">66G6444</a></td></tr>
+<tr data-callout="35"><td>35</td><td>See Keyboard List</td><td></td></tr>
+<tr data-callout="36"><td>36</td><td>Leaf Spring Plate</td><td><a class="fru" href="/fru?q=66G0041">66G0041</a></td></tr>
+<tr data-callout="37"><td>37</td><td>Upper Cover (355Cs, 360Cs, 360CSE)</td><td><a class="fru" href="/fru?q=84G2257">84G2257</a></td></tr>
 <tr><td></td><td>Upper Cover (Other models)</td><td><a class="fru" href="/fru?q=84G2302">84G2302</a></td></tr>
-<tr><td>38</td><td>Stylus Pen (360P, 360PE)</td><td><a class="fru" href="/fru?q=66G6695">66G6695</a></td></tr>
+<tr data-callout="38"><td>38</td><td>Stylus Pen (360P, 360PE)</td><td><a class="fru" href="/fru?q=66G6695">66G6695</a></td></tr>
 <tr><td></td><td>EMI Spring Plate</td><td><a class="fru" href="/fru?q=85G0948">85G0948</a></td></tr>
 <tr><td></td><td>PCMCIA Security Plate</td><td><a class="fru" href="/fru?q=85G8625">85G8625</a></td></tr>
 <tr><td></td><td>AC Adapter (100 - 240 V ac, 40W, 3-pin)</td><td><a class="fru" href="/fru?q=49G2196">49G2196</a></td></tr>
@@ -2303,6 +2448,8 @@
 <tr><td></td><td>DC Plug</td><td><a class="fru" href="/fru?q=85G6664">85G6664</a></td></tr>
 <tr><td></td><td>Foot (right or left)</td><td><a class="fru" href="/fru?q=84G4326">84G4326</a></td></tr>
 </tbody></table></div>
+</div>
+</div>
 <p><strong>Keyboard</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
 <tr><td></td><td>Arabic</td><td><a class="fru" href="/fru?q=84G5909">84G5909</a></td></tr>
@@ -2336,6 +2483,13 @@
 <p class="mt-source"><a href="/static/pdf/tpvol2.pdf#page=320" target="_blank" rel="noopener">Source: HMM Volume 2: ThinkPad 355, 360, 370C, 750 and 755, page 310</a></p>
 <div class="page-body">
 <p><strong>Miscellaneous Parts</strong></p>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="Common/Option Parts List" data-diagram-w="192.73" data-diagram-h="239.05"><a class="img-full" href="/static/images/parts/tpvol2/p323-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p323-1.svg" width="289" height="359" alt="Drawing: Common/Option Parts List" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
 <tr><td></td><td>AC Adapter (35 W, 3-pin)</td><td><a class="fru" href="/fru?q=85G1952">85G1952</a></td></tr>
 <tr><td></td><td>For Japan (2-pin)</td><td><a class="fru" href="/fru?q=85G6669">85G6669</a></td></tr>
@@ -2444,25 +2598,26 @@
 <tr><td></td><td>all models of ThinkPad.)</td><td></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Power Cords</strong></th></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol2/p323-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol2/p323-1.svg" width="289" height="359" alt="Drawing: Common/Option Parts List" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 <div class="callout callout-caution">
 <p><strong>Warning:</strong> Use the power cord certified for your country.</p>
 </div>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th><th scope="col">FRU no.</th></tr></thead><tbody>
 <tr class="group-row"><th colspan="4" scope="colgroup"><strong>30/40W 35W</strong></th></tr>
-<tr><td>1</td><td>Colombia, U.S., Venezuela</td><td><a class="fru" href="/fru?q=13F9959">13F9959</a></td><td><a class="fru" href="/fru?q=25H2207">25H2207</a></td></tr>
+<tr data-callout="1"><td>1</td><td>Colombia, U.S., Venezuela</td><td><a class="fru" href="/fru?q=13F9959">13F9959</a></td><td><a class="fru" href="/fru?q=25H2207">25H2207</a></td></tr>
 <tr><td></td><td>Japan, 2-pin</td><td><a class="fru" href="/fru?q=6454377">6454377</a></td><td><a class="fru" href="/fru?q=85G6665">85G6665</a></td></tr>
 <tr><td></td><td>Japan, 3-pin</td><td><a class="fru" href="/fru?q=65F0031">65F0031</a></td><td></td></tr>
-<tr><td>2</td><td>Hong Kong, Singapore, U.K.</td><td><a class="fru" href="/fru?q=14F0033">14F0033</a></td><td><a class="fru" href="/fru?q=25H2215">25H2215</a></td></tr>
-<tr><td>3</td><td>France, Germany, Spain</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td><td><a class="fru" href="/fru?q=25H2209">25H2209</a></td></tr>
-<tr><td>4</td><td>Italy</td><td><a class="fru" href="/fru?q=14F0069">14F0069</a></td><td><a class="fru" href="/fru?q=25H2223">25H2223</a></td></tr>
-<tr><td>5</td><td>Australia, New Zealand</td><td><a class="fru" href="/fru?q=13F9940">13F9940</a></td><td><a class="fru" href="/fru?q=25H2205">25H2205</a></td></tr>
-<tr><td>6</td><td>Denmark</td><td><a class="fru" href="/fru?q=13F9997">13F9997</a></td><td><a class="fru" href="/fru?q=25H2211">25H2211</a></td></tr>
-<tr><td>7</td><td>Israel</td><td><a class="fru" href="/fru?q=14F0087">14F0087</a></td><td><a class="fru" href="/fru?q=25H2225">25H2225</a></td></tr>
-<tr><td>8</td><td>Bangladesh, Pakistan,</td><td><a class="fru" href="/fru?q=14F0015">14F0015</a></td><td><a class="fru" href="/fru?q=25H2213">25H2213</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Hong Kong, Singapore, U.K.</td><td><a class="fru" href="/fru?q=14F0033">14F0033</a></td><td><a class="fru" href="/fru?q=25H2215">25H2215</a></td></tr>
+<tr data-callout="3"><td>3</td><td>France, Germany, Spain</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td><td><a class="fru" href="/fru?q=25H2209">25H2209</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Italy</td><td><a class="fru" href="/fru?q=14F0069">14F0069</a></td><td><a class="fru" href="/fru?q=25H2223">25H2223</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Australia, New Zealand</td><td><a class="fru" href="/fru?q=13F9940">13F9940</a></td><td><a class="fru" href="/fru?q=25H2205">25H2205</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Denmark</td><td><a class="fru" href="/fru?q=13F9997">13F9997</a></td><td><a class="fru" href="/fru?q=25H2211">25H2211</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Israel</td><td><a class="fru" href="/fru?q=14F0087">14F0087</a></td><td><a class="fru" href="/fru?q=25H2225">25H2225</a></td></tr>
+<tr data-callout="8"><td>8</td><td>Bangladesh, Pakistan,</td><td><a class="fru" href="/fru?q=14F0015">14F0015</a></td><td><a class="fru" href="/fru?q=25H2213">25H2213</a></td></tr>
 <tr class="sub-item"><td></td><td>Sri Lanka, South Africa</td><td></td><td></td></tr>
-<tr><td>9</td><td>Switzerland</td><td><a class="fru" href="/fru?q=14F0051">14F0051</a></td><td><a class="fru" href="/fru?q=25H2221">25H2221</a></td></tr>
-<tr><td>10</td><td>Thailand</td><td><a class="fru" href="/fru?q=1838574">1838574</a></td><td><a class="fru" href="/fru?q=25H2219">25H2219</a></td></tr>
+<tr data-callout="9"><td>9</td><td>Switzerland</td><td><a class="fru" href="/fru?q=14F0051">14F0051</a></td><td><a class="fru" href="/fru?q=25H2221">25H2221</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Thailand</td><td><a class="fru" href="/fru?q=1838574">1838574</a></td><td><a class="fru" href="/fru?q=25H2219">25H2219</a></td></tr>
 <tr class="group-row"><th colspan="4" scope="colgroup"><strong>Notes:</strong></th></tr>
 <tr><td></td><td>• Models 370C, 755C, and 755Cs do not support the 30W AC</td><td></td><td></td></tr>
 <tr><td></td><td>adapter.</td><td></td><td></td></tr>

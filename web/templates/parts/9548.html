@@ -7,7 +7,7 @@
   <meta property="og:title" content="ThinkPad 770 (MT 9548 / 9549) Service Reference – OldThinkPad">
   <meta property="og:description" content="Service reference for the ThinkPad 770 (MT 9548 / 9549): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.">
 {% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='4') }}">
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='13') }}">
 {% raw %}<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ThinkPad 770 (MT 9548 / 9549) Service Reference", "description": "Service reference for the ThinkPad 770 (MT 9548 / 9549): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.", "url": "https://oldthinkpad.com/parts/9548", "mainEntityOfPage": "https://oldthinkpad.com/parts/9548", "inLanguage": "en", "about": {"@type": "Thing", "name": "ThinkPad 770", "alternateName": "IBM machine type 9548 / 9549"}, "author": {"@type": "Person", "@id": "https://zacwalk.com/#zac", "name": "Zac Walker", "url": "https://zacwalk.com/"}, "isPartOf": {"@type": "WebSite", "@id": "https://oldthinkpad.com/#website", "name": "OldThinkPad", "url": "https://oldthinkpad.com/"}, "image": "https://oldthinkpad.com/static/images/models/9548-720.webp", "isBasedOn": [{"@type": "DigitalDocument", "name": "ThinkPad 770 Series (9548, 9549) Hardware Maintenance Manual", "url": "https://oldthinkpad.com/static/pdf/ibm-service-manual-thinkpad770series.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "All machines", "item": "https://oldthinkpad.com/"}, {"@type": "ListItem", "position": 2, "name": "ThinkPad 770"}]}]}</script>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}
@@ -59,7 +59,7 @@
 <nav class="mt-triage" id="start-here" aria-label="Where to start"><ul class="mt-triage-list"><li><span class="mt-triage-symptom">Not sure where to start</span><a href="#checkout-guide">Checkout Guide</a></li><li><span class="mt-triage-symptom">Won&#x27;t power on / battery problems</span><a href="#power-systems-checkout">Power Systems Checkout</a></li><li><span class="mt-triage-symptom">Error code on screen</span><a href="#numeric-error-codes">Numeric Error Codes</a></li><li><span class="mt-triage-symptom">Beeps on startup</span><a href="#beep-symptoms">Beep Symptoms</a></li><li><span class="mt-triage-symptom">Forgotten password</span><a href="#passwords">Passwords</a></li><li><span class="mt-triage-symptom">Where things are</span><a href="#locations">Locations</a></li><li><span class="mt-triage-symptom">Taking it apart</span><a href="#fru-removals-and-replacements">FRU Removals and Replacements</a></li><li><span class="mt-triage-symptom">Need a part number</span><a href="#parts-list">Parts List</a></li></ul><div class="mt-find" data-mt="9548" hidden><label for="section-search">Find a section</label><div class="mt-find-box"><input id="section-search" type="search" autocomplete="off" spellcheck="false" placeholder="Part, symptom or error code" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="section-results"><ul class="mt-find-results" id="section-results" role="listbox" aria-label="Matching sections" hidden></ul></div><p class="sr-only" role="status" aria-live="polite"></p></div></nav>
 </header>
 <section class="doc-group" id="specifications" aria-labelledby="specifications-heading"><h2 class="doc-section-title" id="specifications-heading">Specifications</h2><div class="page-body">
-<div class="table-scroll"><table class="data-table spec-matrix"><caption>Specifications by variant</caption><thead><tr><th scope="col">Specification</th><th scope="col">ThinkPad 770</th><th scope="col">ThinkPad 770E</th><th scope="col">ThinkPad 770ED</th><th scope="col">ThinkPad 770X</th><th scope="col">ThinkPad 770Z</th></tr></thead><tbody><tr><th scope="row">Released</th><td>October 1997</td><td colspan="2" class="spec-common">April 1998</td><td>October 1998</td><td>February 1999</td></tr><tr><th scope="row">Processor</th><td>Intel Pentium MMX (Tillamook), 200 or 233 MHz</td><td colspan="2" class="spec-common">Intel Mobile Pentium II, 266 MHz</td><td>Intel Mobile Pentium II, 300 MHz</td><td>Intel Mobile Pentium II, 366 MHz</td></tr><tr><th scope="row">Chipset</th><td>Intel 430TX</td><td colspan="4" class="spec-common">Intel 440BX</td></tr><tr><th scope="row">Memory</th><td>Standard 32 MB; maximum 256 MB; EDO or SDRAM, 2 × 144-pin slots</td><td>Standard 32 MB; maximum 288 MB; SDRAM, 2 slots</td><td>Standard 64 MB; maximum 288 MB; SDRAM, 2 slots</td><td>Standard 64 or 128 MB; maximum 288 MB; SDRAM, 2 slots</td><td>Standard 128 MB; maximum 320 MB; SDRAM, 2 slots</td></tr><tr><th scope="row">Storage</th><td>2.5&quot; IDE: 3.2, 4.0 or 5.1 GB; drive adapter required</td><td>2.5&quot; IDE: 5.1 GB; drive adapter required</td><td colspan="2" class="spec-common">2.5&quot; IDE: 8.1 GB; drive adapter required</td><td>2.5&quot; IDE: 14.1 GB; drive adapter required</td></tr><tr><th scope="row">Display</th><td><ul><li>13.3&quot; active matrix, 1024 × 768</li><li>14.1&quot; active matrix, 1024 × 768</li></ul></td><td colspan="2" class="spec-common">14.1&quot; active matrix, 1024 × 768</td><td><ul><li>13.7&quot; active matrix, 1280 × 1024</li><li>14.1&quot; active matrix, 1024 × 768</li></ul></td><td><ul><li>14.1&quot; TFT, 1024 × 768</li><li>13.7&quot; TFT, 1280 × 1024</li></ul></td></tr><tr><th scope="row">Graphics</th><td>Trident Cyber9397, 2 MB video memory</td><td colspan="2" class="spec-common">Trident Cyber9397E, 4 MB video memory</td><td>Trident Cyber9397DVD, 4 MB (XGA) or 8 MB (SXGA) video memory</td><td>Trident Cyber9397DVD, 4 MB (XGA models) or 8 MB (SXGA models) video memory</td></tr><tr><th scope="row">Audio</th><td colspan="3" class="spec-common">Crystal CS4237B with stereo speakers and microphone</td><td>Crystal CS4239 with stereo speakers and microphone</td><td>Crystal CS4239</td></tr><tr><th scope="row">Main battery</th><td colspan="5" class="spec-common">Lithium-ion</td></tr><tr><th scope="row">CMOS battery</th><td colspan="5" class="spec-common"><ul><li>CR2430 lithium CMOS battery (socketed)</li><li>3-cell Varta NiMH reserve battery</li></ul></td></tr><tr><th scope="row">Power connector</th><td colspan="5" class="spec-common">Barrel jack</td></tr><tr><th scope="row">Media drives</th><td><ul><li>UltraBay II</li><li>DVD-ROM drive (optional; standard on 14.1&quot; models)</li></ul></td><td><ul><li>UltraBay II</li><li>DVD-ROM drive (optional)</li></ul></td><td><ul><li>UltraBay II</li><li>DVD-ROM drive (standard)</li></ul></td><td colspan="2" class="spec-common"><ul><li>UltraBay II</li><li>DVD-ROM drive (optional)</li></ul></td></tr><tr><th scope="row">PC Card slots</th><td colspan="5" class="spec-common"><ul><li>2 × CardBus</li><li>Zoomed Video support</li></ul></td></tr><tr><th scope="row">Networking</th><td colspan="3" class="spec-common">Modem (optional)</td><td colspan="2" class="spec-common">Modem</td></tr><tr><th scope="row">Ports</th><td colspan="5" class="spec-common"><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>PS/2</li><li>USB 1.x</li><li>Docking connector</li><li>External floppy connector</li><li>Line in</li><li>Line out</li><li>Infrared</li></ul></td></tr><tr><th scope="row">BIOS</th><td colspan="5" class="spec-common">IBM BIOS with Easy-Setup</td></tr><tr><th scope="row">Pointing device</th><td colspan="5" class="spec-common">TrackPoint</td></tr></tbody></table></div>
+<div class="table-scroll"><table class="data-table spec-matrix"><caption>Specifications by variant</caption><thead><tr><th scope="col">Specification</th><th scope="col">ThinkPad 770</th><th scope="col">ThinkPad 770E</th><th scope="col">ThinkPad 770ED</th><th scope="col">ThinkPad 770X</th><th scope="col">ThinkPad 770Z</th></tr></thead><tbody><tr><th scope="row">Released</th><td>October 1997</td><td colspan="2" class="spec-common">April 1998</td><td>October 1998</td><td>February 1999</td></tr><tr><th scope="row">Processor</th><td>Intel Pentium MMX (Tillamook), 200 or 233 MHz</td><td colspan="2" class="spec-common">Intel Mobile Pentium II, 266 MHz</td><td>Intel Mobile Pentium II, 300 MHz</td><td>Intel Mobile Pentium II, 366 MHz</td></tr><tr><th scope="row">Chipset</th><td>Intel 430TX</td><td colspan="4" class="spec-common">Intel 440BX</td></tr><tr><th scope="row">Bus</th><td>PCI bus</td><td colspan="4" class="spec-common">—</td></tr><tr><th scope="row">Memory</th><td>Standard 32 MB; maximum 256 MB; EDO or SDRAM, 2 × 144-pin slots</td><td>Standard 32 MB; maximum 288 MB; SDRAM, 2 slots</td><td>Standard 64 MB; maximum 288 MB; SDRAM, 2 slots</td><td>Standard 64 or 128 MB; maximum 288 MB; SDRAM, 2 slots</td><td>Standard 128 MB; maximum 320 MB; SDRAM, 2 slots</td></tr><tr><th scope="row">CMOS RAM</th><td>114 bytes + 4KB</td><td colspan="4" class="spec-common">—</td></tr><tr><th scope="row">Storage</th><td>2.5&quot; IDE: 3.2, 4.0 or 5.1 GB; drive adapter required</td><td>2.5&quot; IDE: 5.1 GB; drive adapter required</td><td colspan="2" class="spec-common">2.5&quot; IDE: 8.1 GB; drive adapter required</td><td>2.5&quot; IDE: 14.1 GB; drive adapter required</td></tr><tr><th scope="row">Display</th><td><ul><li>13.3&quot; active matrix, 1024 × 768</li><li>14.1&quot; active matrix, 1024 × 768</li></ul></td><td colspan="2" class="spec-common">14.1&quot; active matrix, 1024 × 768</td><td><ul><li>13.7&quot; active matrix, 1280 × 1024</li><li>14.1&quot; active matrix, 1024 × 768</li></ul></td><td><ul><li>14.1&quot; TFT, 1024 × 768</li><li>13.7&quot; TFT, 1280 × 1024</li></ul></td></tr><tr><th scope="row">Graphics</th><td>Trident Cyber9397, 2 MB video memory</td><td colspan="2" class="spec-common">Trident Cyber9397E, 4 MB video memory</td><td>Trident Cyber9397DVD, 4 MB (XGA) or 8 MB (SXGA) video memory</td><td>Trident Cyber9397DVD, 4 MB (XGA models) or 8 MB (SXGA models) video memory</td></tr><tr><th scope="row">Audio</th><td colspan="3" class="spec-common">Crystal CS4237B with stereo speakers and microphone</td><td>Crystal CS4239 with stereo speakers and microphone</td><td>Crystal CS4239</td></tr><tr><th scope="row">Main battery</th><td colspan="5" class="spec-common">Lithium-ion</td></tr><tr><th scope="row">CMOS battery</th><td colspan="5" class="spec-common"><ul><li>CR2430 lithium CMOS battery (socketed)</li><li>3-cell Varta NiMH reserve battery</li></ul></td></tr><tr><th scope="row">Power connector</th><td colspan="5" class="spec-common">Barrel jack</td></tr><tr><th scope="row">Media drives</th><td><ul><li>UltraBay II</li><li>DVD-ROM drive (optional; standard on 14.1&quot; models)</li></ul></td><td><ul><li>UltraBay II</li><li>DVD-ROM drive (optional)</li></ul></td><td><ul><li>UltraBay II</li><li>DVD-ROM drive (standard)</li></ul></td><td colspan="2" class="spec-common"><ul><li>UltraBay II</li><li>DVD-ROM drive (optional)</li></ul></td></tr><tr><th scope="row">PC Card slots</th><td colspan="5" class="spec-common"><ul><li>2 × CardBus</li><li>Zoomed Video support</li></ul></td></tr><tr><th scope="row">Networking</th><td colspan="3" class="spec-common">Modem (optional)</td><td colspan="2" class="spec-common">Modem</td></tr><tr><th scope="row">Infrared</th><td><ul><li>Two IR ports</li><li>IrDA 1.0</li><li>ASK</li><li>1.15 million bps</li></ul></td><td colspan="4" class="spec-common">—</td></tr><tr><th scope="row">Ports</th><td colspan="5" class="spec-common"><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>PS/2</li><li>USB 1.x</li><li>Docking connector</li><li>External floppy connector</li><li>Line in</li><li>Line out</li><li>Infrared</li></ul></td></tr><tr><th scope="row">BIOS</th><td colspan="5" class="spec-common">IBM BIOS with Easy-Setup</td></tr><tr><th scope="row">Pointing device</th><td colspan="5" class="spec-common">TrackPoint</td></tr></tbody></table></div>
 <details class="model-codes"><summary>IBM model codes &mdash; 111 models of machine type 9548 / 9549</summary><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Variant</th><th scope="col">Model codes</th></tr></thead><tbody><tr><th scope="row">ThinkPad 770</th><td>9548-300, 9548-30F, 9548-30J, 9548-30K, 9548-30P, 9548-30S, 9548-30U, 9548-310, 9548-31F, 9548-31J, 9548-31U, 9548-32U, 9548-400, 9548-40F, 9548-40J, 9548-40P, 9548-40S, 9548-40U, 9549-1A0, 9549-1AA, 9549-1AF, 9549-1AJ, 9549-1AK, 9549-1AP, 9549-1AS, 9549-1AU</td></tr><tr><th scope="row">ThinkPad 770E</th><td>9548-510, 9548-51A, 9548-51E, 9548-51F, 9548-51J, 9548-51P, 9548-51S, 9548-51U, 9548-520, 9548-52A, 9548-52F, 9548-52J, 9548-52P, 9548-52S, 9548-52U, 9548-530, 9548-53U</td></tr><tr><th scope="row">ThinkPad 770ED</th><td>9549-5A0, 9549-5AA, 9549-5AC, 9549-5AF, 9549-5AH, 9549-5AJ, 9549-5AP, 9549-5AS, 9549-5AT, 9549-5AU</td></tr><tr><th scope="row">ThinkPad 770X</th><td>9549-710, 9549-71A, 9549-71C, 9549-71F, 9549-71J, 9549-71K, 9549-71P, 9549-71S, 9549-71T, 9549-71U, 9549-72A, 9549-72F, 9549-72U, 9549-73U, 9549-7AA, 9549-7AF, 9549-7AG, 9549-7AJ, 9549-7AK, 9549-7AP, 9549-7AS, 9549-7AU, 9549-7B0, 9549-7BA, 9549-7BF, 9549-7BJ, 9549-7BU</td></tr><tr><th scope="row">ThinkPad 770Z</th><td>9549-810, 9549-81A, 9549-81C, 9549-81E, 9549-81F, 9549-81H, 9549-81K, 9549-81P, 9549-81S, 9549-81T, 9549-81U, 9549-820, 9549-82A, 9549-82E, 9549-82F, 9549-82U, 9549-83U, 9549-8A0, 9549-8AA, 9549-8AC, 9549-8AF, 9549-8AH, 9549-8AK, 9549-8AP, 9549-8AS, 9549-8AT, 9549-8AU, 9549-8B0, 9549-8BA, 9549-8BF, 9549-8BU</td></tr></tbody></table></div></details>
 </div></section>
 <section class="mt-sources" id="documents" aria-labelledby="documents-heading"><h2 id="documents-heading">Source documents</h2><dl><div><dt>Service manuals</dt><dd><ul class="mt-chips"><li><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=1" target="_blank" rel="noopener" title="ThinkPad 770 Series (9548, 9549) Hardware Maintenance Manual">ThinkPad 770 Series HMM <span class="mt-chip-detail">pp. 1–136</span></a></li><li><a href="/static/pdf/vol4hmm.pdf" target="_blank" rel="noopener">Hardware Maintenance Manual Volume 4: ThinkPad Computers</a></li></ul></dd></div><div><dt>Other documents</dt><dd><ul class="mt-chips"><li><a href="/static/pdf/ibm-service-manual-770x.pdf" target="_blank" rel="noopener">ThinkPad 770X User’s Reference</a></li><li><a href="/static/pdf/ibm-thinkpad770pentiummmx-de.pdf" target="_blank" rel="noopener">ThinkPad 770 advertisement (German)</a></li></ul></dd></div><div><dt>IBM PSREF sheets</dt><dd><ul class="mt-chips"><li><a href="/static/images/parts/twbook/p079.svg" target="_blank" rel="noopener" title="ThinkPad 770" data-sheet="psref-79">770</a></li><li><a href="/static/images/parts/twbook/p080.svg" target="_blank" rel="noopener" title="ThinkPad 770E and 770ED" data-sheet="psref-80">770E and 770ED</a></li><li><a href="/static/images/parts/twbook/p081.svg" target="_blank" rel="noopener" title="ThinkPad 770X" data-sheet="psref-81">770X</a></li><li><a href="/static/images/parts/twbook/p082.svg" target="_blank" rel="noopener" title="ThinkPad 770Z" data-sheet="psref-82">770Z</a></li></ul></dd></div></dl><div class="psref-pop" id="psref-79" popover aria-label="IBM PSREF sheet: ThinkPad 770"><figure><img src="/static/images/parts/twbook/p079.svg" width="612" height="792" loading="lazy" decoding="async" alt="IBM PSREF sheet: ThinkPad 770"><figcaption><span>ThinkPad 770, PSREF page 79</span><a href="/static/pdf/twbook.pdf#page=79" target="_blank" rel="noopener">Open in the PDF</a><button type="button" popovertarget="psref-79" popovertargetaction="hide">Close</button></figcaption></figure></div><div class="psref-pop" id="psref-80" popover aria-label="IBM PSREF sheet: ThinkPad 770E and 770ED"><figure><img src="/static/images/parts/twbook/p080.svg" width="612" height="792" loading="lazy" decoding="async" alt="IBM PSREF sheet: ThinkPad 770E and 770ED"><figcaption><span>ThinkPad 770E and 770ED, PSREF page 80</span><a href="/static/pdf/twbook.pdf#page=80" target="_blank" rel="noopener">Open in the PDF</a><button type="button" popovertarget="psref-80" popovertargetaction="hide">Close</button></figcaption></figure></div><div class="psref-pop" id="psref-81" popover aria-label="IBM PSREF sheet: ThinkPad 770X"><figure><img src="/static/images/parts/twbook/p081.svg" width="612" height="792" loading="lazy" decoding="async" alt="IBM PSREF sheet: ThinkPad 770X"><figcaption><span>ThinkPad 770X, PSREF page 81</span><a href="/static/pdf/twbook.pdf#page=81" target="_blank" rel="noopener">Open in the PDF</a><button type="button" popovertarget="psref-81" popovertargetaction="hide">Close</button></figcaption></figure></div><div class="psref-pop" id="psref-82" popover aria-label="IBM PSREF sheet: ThinkPad 770Z"><figure><img src="/static/images/parts/twbook/p082.svg" width="612" height="792" loading="lazy" decoding="async" alt="IBM PSREF sheet: ThinkPad 770Z"><figcaption><span>ThinkPad 770Z, PSREF page 82</span><a href="/static/pdf/twbook.pdf#page=82" target="_blank" rel="noopener">Open in the PDF</a><button type="button" popovertarget="psref-82" popovertargetaction="hide">Close</button></figcaption></figure></div></section>
@@ -81,7 +81,7 @@
 <h5 class="doc-section-title">Important Service Information <a class="anchor-link" href="#important-service-information" aria-label="Permalink to Important Service Information">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=7" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 1</a></p>
 <div class="page-body">
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>Diskette fixes are customer installable. The diskette fixes are located on the PC Company Bulletin Board Service (BBS). The direct phone line for modem connection is 919-557-0001 or tieline 255-0001.</p>
 <p>Advise customers to contact the PC Company HelpCenter at 800-772-2227 if they need assistance in obtaining or installing any diskette fixes.</p>
@@ -105,7 +105,7 @@
 <li>Some computers have both a processor board and a system board. If you are instructed to replace either the processor board or the system board, and the first board that you replaced does not correct the problem, reinstall the original board, then replace the other (processor or system) board.</li>
 <li>If an adapter or device consists of more than one FRU, an error code may be caused by any of the FRUs. Before replacing the adapter or device, remove the FRUs, one by one, to see if the symptoms change. Replace only the FRU that changed the symptoms.</li>
 </ul>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Attention</strong></p>
 <p>A customized setup configuration (other than default settings) may exist on the computer you are servicing. Running Automatic Configuration may alter those settings. Note the current configuration settings (using the View Configuration option) and verify that the settings are in place when service is complete.</p>
 </div>
@@ -129,7 +129,7 @@
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=8" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 2</a></p>
 <div class="page-body">
 <p>Always try to run a low-level format before replacing a hard disk drive.</p>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Attention</strong></p>
 <p>The drive startup sequence in the computer you are servicing might have been changed. Be extremely careful during write operations such as copying, saving, or formatting. Data or programs can be overwritten if you select an incorrect drive.</p>
 </div>
@@ -156,17 +156,22 @@
 <p>3.5-Inch - 1.44MB 1.44 on the eject button 3.5-Inch - 2.88MB 2.88 on the eject button</p>
 </div>
 <p>The following table provides compatibility information for 3.5-inch diskettes and 3.5-inch diskette drives.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p009-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p009-1.svg" width="326" height="183" alt="Drawing: Drive and Diskette Compatibility Matrix" loading="lazy" decoding="async"></a></figure>
-<p>The following table provides identification information for</p>
+<div class="hmm-box">
+<p class="hmm-box-title"><strong>Diskette 1.44MB Drive 2.88MB Drive</strong></p>
+<p><strong>Capacity</strong></p>
+</div>
+<p>1.0MB Read/Write Read/Write 2.0MB Read/Write Read/Write 4.0MB Not Compatible Read/Write</p>
+<p>The following table provides identification information for 5.25-inch diskette drives.</p>
+<p><strong>Diskette Drive Identifying Mark</strong></p>
+<p>5.25-Inch - 360KB (External) Asterisk on bezel 5.25-Inch - 1.2MB (Internal) 1.2 on the eject button</p>
 <p>The following table provides compatibility information for 5.25-inch diskettes and 5.25-inch diskette drives.</p>
 <div class="hmm-box">
 <p class="hmm-box-title"><strong>Diskette 360KB Drive 1.2MB Drive</strong></p>
 <p><strong>Capacity</strong></p>
-<p>360KB Read/Write Read/Write 1.2MB Not Compatible Read/Write</p>
-<div class="callout callout-note">
-<p><strong>Note:</strong></p>
-
 </div>
+<p>360KB Read/Write Read/Write 1.2MB Not Compatible Read/Write</p>
+<div class="hmm-box">
+<p class="hmm-box-title"><strong>Note</strong></p>
 <p>A 360KB diskette written to or formatted on a 1.2MB drive can be read reliably only on a 1.2MB drive.</p>
 </div>
 </div>
@@ -206,12 +211,24 @@
 </ul>
 <p>Loose screws can cause a reliability problem. The IBM ThinkPad computer addresses this problem with nylon-coated screws. Tighten screws as follows:</p>
 <ul>
-<li><p><strong>Plastic to plastic</strong></p>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p><strong>Plastic to plastic</strong></p>
 <p>Turn an additional <strong>90 degrees</strong> after the screw head touches the surface of the plastic part:</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p025-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p025-1.svg" width="172" height="164" alt="Drawing: Screw Notices" loading="lazy" decoding="async"></a></figure></li>
-<li><p><strong>Logic card to plastic</strong></p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Screw Notices" data-diagram-w="114.97" data-diagram-h="109.64"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p025-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p025-1.svg" width="172" height="164" alt="Drawing: Screw Notices" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p><strong>Logic card to plastic</strong></p>
 <p>Turn an additional <strong>180 degrees</strong> after the screw head touches the surface of the logic card:</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p026-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p026-1.svg" width="148" height="150" alt="Drawing: Screw Notices" loading="lazy" decoding="async"></a></figure></li>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-medium" data-diagram-title="Screw Notices" data-diagram-w="98.92" data-diagram-h="99.75"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p026-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p026-1.svg" width="148" height="150" alt="Drawing: Screw Notices" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 <li><strong>Torque driver</strong> If you have a torque driver, refer to the “Torque” column with each step.</li>
 <li>Make sure you use the correct screw, and tighten all screws firmly to the torque shown in the table if you have a torque screwdriver. <strong>Never use a screw that you removed. Use a new one. Make sure the screws are tightened firmly</strong></li>
 </ul>
@@ -478,11 +495,16 @@
 <li>The <strong>Suspend</strong> button is selected in the Fuel-Gauge program.</li>
 <li><p>The specified time has elapsed from the last operation with the keyboard, the TrackPoint, the hard disk drive, the parallel connector, or the diskette drive; or the AC Adapter is plugged in.</p>
 <p>In Windows 95, the timer is set by the <strong>Suspend Timer</strong> selection in the Power Properties window. In Windows 98, the timer is set by the <strong>System standby timer</strong> selection in the Power Management Properties window.</p></li>
-<li>The battery indicator blinks orange indicating that the battery power is low. If you add a check mark to the <strong>Hibernate when battery becomes low</strong> box in the Power Management Properties window, the computer enters hibernation mode under this condition.</li>
+<li><p>The battery indicator blinks orange indicating that the battery power is low. If you add a check mark to the <strong>Hibernate when battery becomes low</strong> box in the Power Management Properties window, the computer enters hibernation mode under this condition.</p>
+<div class="hmm-box">
+<p class="hmm-box-title"><strong>Note</strong></p>
+<p>Even if you don't set the low-battery alarm, the charge indicator will let you know that the battery is low, and then the ThinkPad will automatically enter the power-saving mode. This default low-battery behavior is independent of the operating system, so the computer might behave differently from your setting if you set the low-battery alarm. The computer chooses appropriately between your setting and the default setting.</p>
+</div></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p033-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p033-1.svg" width="326" height="257" alt="Drawing: Power Management Features" loading="lazy" decoding="async"></a></figure>
-<p>Even if you don't set the low-battery alarm, the charge indicator will let you know that the battery is low, and then the ThinkPad will automatically enter the power-saving mode. This default low-battery behavior is independent of the operating system, so the computer might behave differently from your setting if you set the low-battery alarm. The computer chooses appropriately between your setting and the</p>
-<p>The computer cannot enter suspend mode if it is</p>
+<div class="hmm-box">
+<p class="hmm-box-title"><strong>Note</strong></p>
+<p>The computer cannot enter suspend mode if it is attached to a docking station.</p>
+</div>
 <p>The following events cause the computer to resume operation from suspend mode:</p>
 <ul>
 <li>The <strong>Fn</strong> key is pressed.</li>
@@ -618,7 +640,7 @@
 <div class="page-body">
 <p>Do the following to isolate the problem to a controller, drive, or diskette. A blank, formatted, write-enabled, nondefective 2HD diskette is required.</p>
 <p>FDD-1 represents the diskette drive in the bay. FDD-2 represents an external diskette drive.</p>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Attention</strong></p>
 <p>Make sure that the diskette does not have more than one label attached to it. Multiple labels can cause damage to the drive or cause the drive to fail.</p>
 </div>
@@ -835,12 +857,20 @@
 <li>If the power-on indicator does not turn on, check the power cord of the AC Adapter for correct continuity and installation.</li>
 <li>If the operational charge does not work, go to Checking Operational Charging.</li>
 <li><p>Unplug the AC Adapter cable from the computer and measure the output voltage at the plug of the AC Adapter cable. See the following figure:</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p042-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p042-1.svg" width="88" height="110" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-medium" data-diagram-title="Power Systems Checkout" data-diagram-w="58.96" data-diagram-h="73.51"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p042-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p042-1.svg" width="88" height="110" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p><strong>(16 - 10 V)</strong></p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Pin</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>1</td><td>+15.5 to +17.0</td></tr>
 <tr><td>2</td><td>Ground</td></tr>
-</tbody></table></div></li>
+</tbody></table></div>
+</div>
+</div></li>
 <li>If the voltage is not correct, replace the AC Adapter.</li>
 <li><p>If the voltage is within the range, do the following:</p>
 <ul>
@@ -859,8 +889,14 @@
 <p>Do the following:</p>
 <ol>
 <li>Power off the computer.</li>
-<li><p>Remove the battery pack and measure the voltage between battery terminals 1 (+) and 4 (−). See the following figure:</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p043-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p043-1.svg" width="123" height="109" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Remove the battery pack and measure the voltage between battery terminals 1 (+) and 4 (−). See the following figure:</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-medium" data-diagram-title="Power Systems Checkout" data-diagram-w="81.85" data-diagram-h="72.35"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p043-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p043-1.svg" width="123" height="109" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Terminal</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td><strong>1</strong></td><td>+ 0 to + 12.6</td></tr>
@@ -881,18 +917,32 @@
 <li>Power off the computer and unplug the AC Adapter from the computer.</li>
 <li>Turn the computer upside down.</li>
 <li>Remove the backup battery (see “Removal and Replacement” section of each model).</li>
-<li><p>Measure the voltage of the backup battery. See the following figure.</p>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Measure the voltage of the backup battery. See the following figure.</p>
 <div class="hmm-box">
 <p class="hmm-box-title"><strong>Note</strong></p>
 <p>Be careful not to measure the wrong side of the backup battery.</p>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p044-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p044-1.svg" width="136" height="194" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-medium" data-diagram-title="Power Systems Checkout" data-diagram-w="90.85" data-diagram-h="129.50"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p044-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p044-1.svg" width="136" height="194" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p044-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p044-2.svg" width="166" height="101" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-medium" data-diagram-title="Power Systems Checkout" data-diagram-w="110.87" data-diagram-h="67.24"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p044-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p044-2.svg" width="166" height="101" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Wire</strong></th><th scope="col"><strong>Voltage (V dc)</strong></th></tr></thead><tbody>
 <tr><td>Red</td><td>+2.5 to +3.2</td></tr>
 <tr><td>Black</td><td>Ground</td></tr>
 </tbody></table></div>
+</div>
+</div>
 <ul>
 <li>If the voltage is correct, replace the system board.</li>
 <li>If the voltage is not correct, replace the backup battery.</li>
@@ -991,12 +1041,18 @@
 <p>At the advanced diagnostic window, do the following:</p>
 <ol>
 <li>Connect the USB parallel test cable to the parallel connector of the computer.</li>
-<li><p>Connect Connector 1 of the cable to the USB connector of the computer.</p>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Connect Connector 1 of the cable to the USB connector of the computer.</p>
 <div class="hmm-box">
 <p class="hmm-box-title"><strong>Note</strong></p>
 <p>The illustration shows a ThinkPad 770 computer, but the procedure is the same for the other model.</p>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p048-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p048-1.svg" width="300" height="337" alt="Drawing: Universal Serial Bus (USB) Test" loading="lazy" decoding="async"></a></figure></li>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Universal Serial Bus (USB) Test" data-diagram-w="200.21" data-diagram-h="224.48"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p048-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p048-1.svg" width="300" height="337" alt="Drawing: Universal Serial Bus (USB) Test" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 <li><p>Click on <strong>USB-1</strong> to run the test.</p>
 <p>Follow the instructions on the screen. <strong>OK</strong> appears if the test passed, but three lines of error codes appear if the test failed. The defective FRU must be the system board.</p>
 <p>If you want to test the USB port on the port replicator, connect the USB parallel test cable to a port replicator and click on <strong>USB-2</strong>.</p>
@@ -1054,15 +1110,19 @@
 <li>Large <strong>X</strong> on the left side of the device icon.</li>
 <li>Device ID (three digits).</li>
 <li>Error code (two digits).</li>
-<li><p>FRU code (four digits).</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p049-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p049-1.svg" width="28" height="29" alt="Drawing: Diagnostic Error Codes" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p049-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p049-2.svg" width="30" height="26" alt="Drawing: Diagnostic Error Codes" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p049-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p049-3.svg" width="102" height="59" alt="Drawing: Diagnostic Error Codes" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>FRU code (four digits).</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-medium" data-diagram-title="Diagnostic Error Codes" data-diagram-w="67.87" data-diagram-h="63.07"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p049-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p049-1.svg" width="102" height="95" alt="Drawing: Diagnostic Error Codes" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ul>
 <p>The device ID and error code indicate the detailed portion of the FRU that caused the error. If replacing a FRU does not correct the problem, see the device ID or error code from the previous failure. If they have changed, the cause might be that the new FRU is defective or that the FRU was incorrectly installed.</p>
 <p id="device-id"><strong>Device ID:</strong> If an error is detected by the diagnostic tests, a three-digit device ID is displayed, indicating the suspected device.</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Icon</strong></th><th scope="col"><strong>Device ID</strong></th><th scope="col"><strong>Suspected Device</strong></th></tr></thead><tbody>
-<tr><td><strong>SystemBoard</strong></td><td>001</td><td>System board</td></tr>
+<tr><td rowspan="4"><strong>SystemBoard</strong></td><td>001</td><td>System board</td></tr>
 <tr><td>003</td><td>Keyboard</td></tr>
 <tr><td>007</td><td>Math coprocessor</td></tr>
 <tr><td>086</td><td>Pointing device</td></tr>
@@ -1075,7 +1135,7 @@
 <tr><td><strong>HDD-2</strong></td><td>151</td><td>First (external) hard disk drive</td></tr>
 <tr><td><strong>HDD-3</strong></td><td>067</td><td>Second (external) hard disk drive</td></tr>
 <tr><td><strong>HDD-4</strong></td><td>152</td><td>Third (external) hard disk drive</td></tr>
-<tr><td><strong>Display</strong></td><td>050</td><td>Display</td></tr>
+<tr><td rowspan="4"><strong>Display</strong></td><td>050</td><td rowspan="4">Display</td></tr>
 <tr><td>052</td></tr>
 <tr><td>053</td></tr>
 <tr><td>054</td></tr>
@@ -1166,119 +1226,22 @@
 <h3 class="doc-section-title">ThinkPad 770, 770E, 770X and 770Z <a class="anchor-link" href="#thinkpad-770-770e-770x-and-770z" aria-label="Permalink to ThinkPad 770, 770E, 770X and 770Z">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=53" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 47</a></p>
 <div class="page-body">
-<p>This chapter includes the descriptions for the ThinkPad 770 series computer. Model-Unique Functions . . . . . . . . . . . . . . 49 Product Overview . . . . . . . . . . . . . . . 49 Status Indicators . . . . . . . . . . . . . . . . 51</p>
-<p>Symptom-to-FRU Index . . . . . . . . . . . . . . 52 Numeric Error Codes . . . . . . . . . . . . . . 52 Beep Symptoms . . . . . . . . . . . . . . . . 57 No Beep Symptoms . . . . . . . . . . . . . . 57 Audio-Related Symptoms . . . . . . . . . . . 58 CD-ROM-Related Symptoms . . . . . . . . . . 58 DVD-Related Symptoms . . . . . . . . . . . . 59 Function-Related Symptoms . . . . . . . . . . 62 Indicator-Related Symptoms . . . . . . . . . . 62 Infrared-Related Symptoms . . . . . . . . . . . 63 Keyboard- or TrackPoint-Related Symptoms . . . 63 LCD-Related Symptoms . . . . . . . . . . . . 63 Modem (DSP)-Related Symptoms . . . . . . . 64 PC Card-Related Symptoms . . . . . . . . . . 64 Peripheral-Device-Related Symptoms . . . . . . 65 Power-Related Symptoms . . . . . . . . . . . 65 Other Symptoms . . . . . . . . . . . . . . . . 66 Intermittent Problems . . . . . . . . . . . . . 66 Undetermined Problems . . . . . . . . . . . . 66</p>
-<p>FRU Removals and Replacements . . . . . . . . . 68 1010 Battery Pack . . . . . . . . . . . . . . 70 1020 UltraBay II Device or Second Battery Pack 71 1030 DVD and Enhanced Video Adapter . . . . 72 1040 Hard Disk Drive . . . . . . . . . . . . . 73 1050 Backup Battery and DIMM . . . . . . . . 75 1060 Keyboard Assembly . . . . . . . . . . . 76 1065 Keyboard and Indicator Panel . . . . . . 78 1070 Center Cover and Hinge Cap . . . . . . . 81 1080 Power Switch and Bay Eject Lever . . . . 82 1090 LCD Unit . . . . . . . . . . . . . . . . 86 1100 Standby Battery . . . . . . . . . . . . . 88 1110 Upper Shield . . . . . . . . . . . . . . 89 1120 Speaker . . . . . . . . . . . . . . . . . 91 1130 Video Card . . . . . . . . . . . . . . . 92 1140 Modem Card . . . . . . . . . . . . . . 93 1150 DC-DC Card . . . . . . . . . . . . . . 94 1160 Fan . . . . . . . . . . . . . . . . . . . 97 1170 CPU Card and Heat Sink . . . . . . . . 98 1180 PC Card Slot . . . . . . . . . . . . . 101 1190 System Board, Base Memory, or Cable for RFID . . . . . . . . . . . . . . . . . . . 102</p>
-<p>2010 LCD Front Cover . . . . . . . . . . . 106 2020 LCD Panel Assembly . . . . . . . . . 108 2030 Inverter Card . . . . . . . . . . . . . 111 2050 Hinge and LCD Cable . . . . . . . . . 112</p>
-<p>Locations . . . . . . . . . . . . . . . . . . . . 114</p>
-<p>Front View . . . . . . . . . . . . . . . . . 114 Rear View . . . . . . . . . . . . . . . . . . 115 Bottom View . . . . . . . . . . . . . . . . . 116 Password Jumper . . . . . . . . . . . . . . 116</p>
-<p>Parts List . . . . . . . . . . . . . . . . . . . . 117 LCD FRU . . . . . . . . . . . . . . . . . . 122 Keyboard Unit . . . . . . . . . . . . . . . . 124 Common Parts List . . . . . . . . . . . . . 127</p>
+<p>This chapter includes the descriptions for the ThinkPad 770 series computer.</p>
 </div>
 <article class="doc-section" id="model-unique-functions">
 <h4 class="doc-section-title">Model-Unique Functions <a class="anchor-link" href="#model-unique-functions" aria-label="Permalink to Model-Unique Functions">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=55" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 49</a></p>
 
-<article class="doc-section" id="product-overview">
-<h5 class="doc-section-title">Product Overview <a class="anchor-link" href="#product-overview" aria-label="Permalink to Product Overview">#</a></h5>
-<p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=55" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 49</a></p>
-<div class="page-body">
-<p>The following table shows an overview of the system features of the ThinkPad 770 series:</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Feature</strong></th><th scope="col"><strong>Description</strong></th></tr></thead><tbody>
-<tr><td>Processor</td><td><p><strong>For 770:</strong></p>
-<ul>
-<li>Intel Pentium® MMX™ 200 MHz, 512-KB L2 Cache</li>
-<li>Intel Pentium® MMX™ 233 MHz, 512-KB L2 Cache</li>
-</ul>
-<p><strong>For 770E or 770ED:</strong></p>
-<ul>
-<li>Intel Pentium® II 233 MHz, 512-KB L2 Cache</li>
-<li>Intel Pentium® II 266 MHz, 512-KB L2 Cache</li>
-</ul>
-<p><strong>For 770X:</strong></p>
-<ul>
-<li>Intel Pentium® II 300 MHz, 512-KB L2 Cache</li>
-</ul>
-<p><strong>For 770Z:</strong></p>
-<ul>
-<li>Intel Pentium® II 366 MHz, 556-KB L2 Cache</li>
-</ul></td></tr>
-<tr><td>Bus architecture</td><td>PCI bus</td></tr>
-<tr><td>Memory (standard)</td><td><p><strong>For 770 or 770E:</strong></p>
-<ul>
-<li>32 MB on the system board</li>
-</ul>
-<p><strong>For 770ED:</strong></p>
-<ul>
-<li>32 MB on the system board + 32MB on the SO-DIMM slot</li>
-</ul>
-<p><strong>For 770X:</strong></p>
-<ul>
-<li>64 MB in the base DIMM slot</li>
-<li>64 MB in the base DIMM slot + 64 MB on the option DIMM slot</li>
-</ul>
-<p><strong>For 770Z:</strong></p>
-<ul>
-<li>64 MB in the base DIMM slot + 64 MB on the option DIMM slot</li>
-</ul></td></tr>
-<tr><td>Memory (option)</td><td><p>16MB, 32MB, 64MB, or 128MB DIMM card</p>
-<div class="callout callout-note">
-<p><strong>Note:</strong> <strong>For 770, 770E, or 770ED:</strong> maximum of 288 MB is available</p>
-<p><strong>For 770X or 770Z:</strong> maximum of 320 MB is available</p>
-</div></td></tr>
-<tr><td>CMOS RAM</td><td>114 bytes + 4KB</td></tr>
-<tr><td>Video</td><td><p><strong>For 770, 770E, or 770ED:</strong></p>
-<ul>
-<li>13.3-inch, 64K colors, 1024×768 pixel XGA TFT color LCD</li>
-<li>14.1-inch, 64K colors, 1024×768 pixel XGA TFT color LCD</li>
-</ul>
-<p><strong>For 770X or 770Z:</strong></p>
-<ul>
-<li>13.7-inch, 64K colors, 1280×1024 pixel SXGA TFT color LCD</li>
-<li>14.1-inch, 16K colors, 1024×768 pixel XGA TFT color LCD</li>
-</ul></td></tr>
-<tr><td>Video RAM</td><td><p><strong>For 770, 770E, or 770ED:</strong></p>
-<ul>
-<li>4 MB</li>
-</ul>
-<p><strong>For 770X or 770Z:</strong></p>
-<ul>
-<li>4 MB or 8 MB</li>
-</ul></td></tr>
-<tr><td>Diskette drive (removable)</td><td>720 KB, 1.2 MB, 1.44 MB (3-mode), 3.5-inch</td></tr>
-<tr><td>Hard disk drive (removable)</td><td><ul>
-<li>3.2 GB, 2.5-inch</li>
-<li>4.0 GB, 2.5-inch</li>
-<li>5.1 GB, 2.5-inch</li>
-<li>8.1 GB, 2.5-inch</li>
-<li>14 GB, 2.5-inch</li>
-</ul></td></tr>
-<tr><td>Modem card</td><td><ul>
-<li>Fax/modem function</li>
-<li>Telephony function</li>
-<li>ThinkPad modem function</li>
-</ul></td></tr>
-<tr><td>Crystal audio</td><td>Stereo audio function</td></tr>
-<tr><td>Infrared transfer</td><td><ul>
-<li>Two IR ports</li>
-<li>IrDA 1.0</li>
-<li>ASK</li>
-<li>1.15 million bps</li>
-</ul></td></tr>
-<tr><td>PC Card, CardBus, MPEG card</td><td>One Type-III or two Type-II</td></tr>
-</tbody></table></div>
-</div>
-
-</article>
 <article class="doc-section" id="status-indicators">
 <h5 class="doc-section-title">Status Indicators <a class="anchor-link" href="#status-indicators" aria-label="Permalink to Status Indicators">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=57" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 51</a></p>
 <div class="page-body">
 <p>The system status indicators show the current computer status in different colors (green and orange):</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th colspan="2" scope="col"><strong>Symbol</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Meaning</strong></th></tr></thead><tbody>
-<tr><td colspan="2"></td><td>Green</td><td>The battery is fully charged</td></tr>
+<tr><td colspan="2" rowspan="3"></td><td>Green</td><td>The battery is fully charged</td></tr>
 <tr><td>Orange</td><td>The battery is charging</td></tr>
 <tr><td>Blinking orange</td><td>The battery needs charging</td></tr>
-<tr><td colspan="2"></td><td>Green</td><td>The computer is in suspend mode.</td></tr>
+<tr><td colspan="2" rowspan="2"></td><td>Green</td><td>The computer is in suspend mode.</td></tr>
 <tr><td>Blinking green</td><td>The computer is entering suspend mode or hibernation mode, or resuming normal operation.</td></tr>
 <tr><td colspan="2"></td><td>Green</td><td>Power on</td></tr>
 <tr><td colspan="4"><strong>Indicator Panel:</strong> The indicator panel shows the current computer status using these icons.</td></tr>
@@ -1752,7 +1715,7 @@
 <h5 class="doc-section-title">LCD-Related Symptoms <a class="anchor-link" href="#lcd-related-symptoms" aria-label="Permalink to LCD-Related Symptoms">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=69" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 63</a></p>
 <div class="page-body">
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>The TFT LCD for the notebook computer contains over 921,000 thin-film transistors (TFTs). A small number of missing, discolored, or lighted dots (on all the time) is characteristic of TFT LCD technology, but excessive pixel problems can cause viewing concerns. The LCD should be replaced if the number of missing, discolored, or lighted dots in any background is <strong>21 or more</strong>.</p>
 </div>
@@ -1969,21 +1932,19 @@
 <li>When replacing a FRU, use the correct screw as shown in the procedures.</li>
 </ul>
 <p>Reviews <a href="#fru-replacement-notices">“FRU Replacement Notices” on page 19</a> before replacing any FRU.</p>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Caution</strong></p>
 <p>Before removing any FRU, power off the computer, unplug all power cords from electrical outlets, remove the battery pack, and then disconnect any interconnecting cables.</p>
-<div class="callout callout-caution">
-<p><strong>Caution:</strong></p>
-
 </div>
+<div class="hmm-box hmm-box-caution">
+<p class="hmm-box-title"><strong>Caution</strong></p>
 <p>The battery pack contains small amounts of nickel. Do not disassemble it, throw it into fire or water, or short-circuit it. Dispose of the battery pack as required by local ordinances or regulations.</p>
-<div class="callout callout-caution">
-<p><strong>Attention:</strong></p>
-
 </div>
+<div class="hmm-box hmm-box-caution">
+<p class="hmm-box-title"><strong>Attention</strong></p>
 <p>Before the computer is powered on after FRU replacement, make sure all screws, springs, or other small parts are in place and are not left loose inside the computer. Verify this by shaking the computer and listening for rattling sounds. Metallic parts or metal flakes can cause electrical short circuits.</p>
 </div>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Attention</strong></p>
 <p>The system board is sensitive to, and can be damaged by, electrostatic discharge. Establish personal grounding by touching a ground point with one hand before touching these units.</p>
 <p>An electrostatic discharge (ESD) strap (P/N <a class="fru" href="/fru?q=6405959">6405959</a>) must be used to establish personal grounding.</p>
@@ -1993,9 +1954,15 @@
 <h5 class="doc-section-title">1010 Battery Pack <a class="anchor-link" href="#1010-battery-pack" aria-label="Permalink to 1010 Battery Pack">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=76" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 70</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p076-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p076-1.svg" width="326" height="219" alt="Drawing: 1010 Battery Pack" loading="lazy" decoding="async"></a></figure>
+<figure class="hmm-figure" data-diagram-title="1010 Battery Pack" data-diagram-w="217.60" data-diagram-h="145.79"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p076-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p076-1.svg" width="326" height="219" alt="Drawing: 1010 Battery Pack" loading="lazy" decoding="async"></a></figure>
+<div class="figure-split">
+<div class="figure-split-text">
 <p>If the customer has locked the eject lever with security screws, remove the screws first. To remove the security screw, use a 2.5-mm allen wrench.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p076-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p076-2.svg" width="296" height="167" alt="Drawing: 1010 Battery Pack" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1010 Battery Pack" data-diagram-w="197.52" data-diagram-h="111.09"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p076-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p076-2.svg" width="296" height="167" alt="Drawing: 1010 Battery Pack" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -2003,9 +1970,15 @@
 <h5 class="doc-section-title">1020 UltraBay II Device or Second Battery Pack <a class="anchor-link" href="#1020-ultrabay-ii-device-or-second-battery-pack" aria-label="Permalink to 1020 UltraBay II Device or Second Battery Pack">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=77" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 71</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p077-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p077-1.svg" width="326" height="219" alt="Drawing: 1020 UltraBay II Device or Second Battery Pack" loading="lazy" decoding="async"></a></figure>
+<figure class="hmm-figure" data-diagram-title="1020 UltraBay II Device or Second Battery Pack" data-diagram-w="217.60" data-diagram-h="145.79"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p077-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p077-1.svg" width="326" height="219" alt="Drawing: 1020 UltraBay II Device or Second Battery Pack" loading="lazy" decoding="async"></a></figure>
+<div class="figure-split">
+<div class="figure-split-text">
 <p>If the customer has locked the eject lever with security screws, remove the screws first. To remove the security screw, use a 2.5-mm allen wrench.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p077-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p077-2.svg" width="298" height="258" alt="Drawing: 1020 UltraBay II Device or Second Battery Pack" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1020 UltraBay II Device or Second Battery Pack" data-diagram-w="198.49" data-diagram-h="172.29"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p077-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p077-2.svg" width="298" height="258" alt="Drawing: 1020 UltraBay II Device or Second Battery Pack" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -2013,10 +1986,18 @@
 <h5 class="doc-section-title">1030 DVD and Enhanced Video Adapter <a class="anchor-link" href="#1030-dvd-and-enhanced-video-adapter" aria-label="Permalink to 1030 DVD and Enhanced Video Adapter">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=78" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 72</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p078-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p078-1.svg" width="297" height="213" alt="Drawing: 1030 DVD and Enhanced Video Adapter" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1030 DVD and Enhanced Video Adapter" data-diagram-w="197.85" data-diagram-h="142.05"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p078-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p078-1.svg" width="297" height="213" alt="Drawing: 1030 DVD and Enhanced Video Adapter" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 6 mm, nylon coating (2)</td><td>Black</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -2024,21 +2005,29 @@
 <h5 class="doc-section-title">1040 Hard Disk Drive <a class="anchor-link" href="#1040-hard-disk-drive" aria-label="Permalink to 1040 Hard Disk Drive">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=79" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 73</a></p>
 <div class="page-body">
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Attention</strong></p>
 <p><strong>Do not drop or apply any shock to the hard disk drive.</strong> The hard disk drive is sensitive to physical shock. Incorrect handling can cause damage and permanent loss of data on the hard disk.</p>
 <p>Before removing the hard disk drive, have the user make a backup copy of all the information on the hard disk.</p>
 <p>Never remove the hard disk drive while the system is operating or is in suspend mode.</p>
 </div>
 <p>Turn the computer upside down.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p079-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p079-1.svg" width="300" height="243" alt="Drawing: 1040 Hard Disk Drive" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1040 Hard Disk Drive" data-diagram-w="200.00" data-diagram-h="162.20"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p079-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p079-1.svg" width="300" height="243" alt="Drawing: 1040 Hard Disk Drive" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>Coin screw (1) —or— Security screw (1)</td><td>Black</td><td>—</td></tr>
 <tr><td colspan="4"><div class="callout callout-note">
 <p><strong>Note:</strong> To remove the security screw, use a 2.5-mm allen wrench.</p>
 </div></td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p080-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p080-1.svg" width="297" height="198" alt="Drawing: 1040 Hard Disk Drive" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<figure class="hmm-figure" data-diagram-title="1040 Hard Disk Drive" data-diagram-w="198.13" data-diagram-h="132.04"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p080-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p080-1.svg" width="297" height="198" alt="Drawing: 1040 Hard Disk Drive" loading="lazy" decoding="async"></a></figure>
 </div>
 
 </article>
@@ -2047,8 +2036,14 @@
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=81" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 75</a></p>
 <div class="page-body">
 <p><strong>Backup battery</strong> <span class="callout-num">1</span><span class="callout-num">2</span><span class="callout-num">3</span><span class="callout-num">4</span></p>
+<div class="figure-split">
+<div class="figure-split-text">
 <p><strong>DIMM</strong> <span class="callout-num">1</span><span class="callout-num">2</span><span class="callout-num">5</span><span class="callout-num">6</span><span class="callout-num">7</span></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p081-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p081-1.svg" width="247" height="388" alt="Drawing: 1050 Backup Battery and DIMM" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-tall" data-diagram-title="1050 Backup Battery and DIMM" data-diagram-w="164.59" data-diagram-h="258.62"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p081-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p081-1.svg" width="247" height="388" alt="Drawing: 1050 Backup Battery and DIMM" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -2060,22 +2055,38 @@
 <li>Battery Pack <strong>(<a href="#1010-battery-pack">1010</a>)</strong></li>
 <li>UltraBay II Device or Second Battery Pack <strong>(<a href="#1020-ultrabay-ii-device-or-second-battery-pack">1020</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p082-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p082-1.svg" width="289" height="271" alt="Drawing: 1060 Keyboard Assembly" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1060 Keyboard Assembly" data-diagram-w="192.81" data-diagram-h="181.00"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p082-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p082-1.svg" width="289" height="271" alt="Drawing: 1060 Keyboard Assembly" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p>Open the computer.</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 8 mm, nylon coating (2)</td><td>Black</td><td>4</td></tr>
 <tr><td><span class="callout-num">2</span></td><td>M2.5 x 6 mm, nylon coating (4)</td><td>Black</td><td>4</td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p083-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p083-1.svg" width="300" height="196" alt="Drawing: 1060 Keyboard Assembly" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1060 Keyboard Assembly" data-diagram-w="200.13" data-diagram-h="130.56"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p083-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p083-1.svg" width="300" height="196" alt="Drawing: 1060 Keyboard Assembly" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><ol class="callout-legend">
-<li><span class="callout-num">3</span> M2.5 x 8 mm, nylon coating (3)</li>
+<li data-callout="3"><span class="callout-num">3</span> M2.5 x 8 mm, nylon coating (3)</li>
 </ol></td><td>Black</td><td>4</td></tr>
 <tr><td><ol class="callout-legend">
-<li><span class="callout-num">4</span> M2.5 x 4 mm, nylon coating (1)</li>
+<li data-callout="4"><span class="callout-num">4</span> M2.5 x 4 mm, nylon coating (1)</li>
 </ol></td><td>Black</td><td>4</td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p083-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p083-2.svg" width="300" height="364" alt="Drawing: 1060 Keyboard Assembly" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<figure class="hmm-figure" data-diagram-title="1060 Keyboard Assembly" data-diagram-w="200.13" data-diagram-h="242.41"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p083-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p083-2.svg" width="300" height="364" alt="Drawing: 1060 Keyboard Assembly" loading="lazy" decoding="async"></a></figure>
 </div>
 
 </article>
@@ -2089,20 +2100,42 @@
 <li>Keyboard Assembly <strong>(<a href="#1060-keyboard-assembly">1060</a>)</strong></li>
 </ul>
 <h6 class="doc-minor" id="keyboard"><strong>Keyboard</strong></h6>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p084-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p084-1.svg" width="298" height="276" alt="Drawing: 1065 Keyboard and Indicator Panel" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1065 Keyboard and Indicator Panel" data-diagram-w="198.71" data-diagram-h="184.02"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p084-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p084-1.svg" width="298" height="276" alt="Drawing: 1065 Keyboard and Indicator Panel" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 4 mm, nylon coating (1)</td><td>Yellow</td><td>4</td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p085-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p085-1.svg" width="326" height="327" alt="Drawing: 1065 Keyboard and Indicator Panel" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
-<li>Be careful not to remove any key when removing the frame. If you do remove key, replace it as</li>
-<li>When replacing the frame, check whether the click buttons of TrackPoint III can be pressed correctly. (If the frame is not in place, the click</li>
+<li>Be careful not to remove any key when removing the frame. If you do remove key, replace it as shown:</li>
+<li>When replacing the frame, check whether the click buttons of TrackPoint III can be pressed correctly. (If the frame is not in place, the click buttons do not work.)</li>
 </ul>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1065 Keyboard and Indicator Panel" data-diagram-w="217.60" data-diagram-h="218.00"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p085-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p085-1.svg" width="326" height="327" alt="Drawing: 1065 Keyboard and Indicator Panel" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 <h6 class="doc-minor" id="indicator-panel"><strong>Indicator Panel</strong></h6>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p086-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p086-1.svg" width="298" height="214" alt="Drawing: 1065 Keyboard and Indicator Panel" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1065 Keyboard and Indicator Panel" data-diagram-w="198.71" data-diagram-h="142.69"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p086-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p086-1.svg" width="298" height="214" alt="Drawing: 1065 Keyboard and Indicator Panel" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">4</span></td><td>M2.5 x 4 mm, nylon coating, flathead (2)</td><td>Black</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -2110,12 +2143,18 @@
 <h5 class="doc-section-title">1070 Center Cover and Hinge Cap <a class="anchor-link" href="#1070-center-cover-and-hinge-cap" aria-label="Permalink to 1070 Center Cover and Hinge Cap">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=87" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 81</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
 <li>Battery Pack <strong>(<a href="#1010-battery-pack">1010</a>)</strong></li>
 <li>UltraBay II Device or Second Battery Pack <strong>(<a href="#1020-ultrabay-ii-device-or-second-battery-pack">1020</a>)</strong></li>
 <li>Keyboard Assembly <strong>(<a href="#1060-keyboard-assembly">1060</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p087-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p087-1.svg" width="300" height="697" alt="Drawing: 1070 Center Cover and Hinge Cap" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-tall" data-diagram-title="1070 Center Cover and Hinge Cap" data-diagram-w="199.89" data-diagram-h="464.50"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p087-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p087-1.svg" width="300" height="697" alt="Drawing: 1070 Center Cover and Hinge Cap" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -2128,25 +2167,52 @@
 <li>UltraBay II Device or Second Battery Pack <strong>(<a href="#1020-ultrabay-ii-device-or-second-battery-pack">1020</a>)</strong></li>
 <li>Keyboard Assembly <strong>(<a href="#1060-keyboard-assembly">1060</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p088-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p088-1.svg" width="303" height="446" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p089-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p089-1.svg" width="296" height="221" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><p><strong>Color Torque</strong></p>
-<p><strong>(kgcm)</strong></p></th></tr></thead><tbody>
+<div class="figure-parts callout-explorer figure-parts-short callout-explorer-multi" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="View 1">
+<figure class="hmm-figure" data-diagram-title="1080 Power Switch and Bay Eject Lever" data-diagram-w="202.19" data-diagram-h="297.64"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p088-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p088-1.svg" width="303" height="446" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="View 2">
+<figure class="hmm-figure" data-diagram-title="1080 Power Switch and Bay Eject Lever" data-diagram-w="197.41" data-diagram-h="147.31"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p089-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p089-1.svg" width="296" height="221" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
+<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">4</span></td><td>M2.5 x 4 mm, nylon coating (1)</td><td>Yellow 4</td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p089-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p089-2.svg" width="296" height="216" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<figure class="hmm-figure" data-diagram-title="1080 Power Switch and Bay Eject Lever" data-diagram-w="197.41" data-diagram-h="144.09"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p089-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p089-2.svg" width="296" height="216" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
+<div class="figure-split">
+<div class="figure-split-text">
 <ol>
-<li><p>Be sure to distinguish the right and left bay eject lever; then replace the correct lever.</p>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Be sure to distinguish the right and left bay eject lever; then replace the correct lever.</p>
 <p>If you have replaced the right lever, open and close it at least twice to ensure that it is seated in the correct position. The right lever must touch the censor switch correctly. Incorrect placement of the lever can damage the switch, thereby causing the bay LED not to work.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p089-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p089-3.svg" width="103" height="73" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p089-4.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p089-4.svg" width="102" height="68" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p089-5.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p089-5.svg" width="41" height="23" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p089-6.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p089-6.svg" width="56" height="27" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure></li>
-<li><p>Follow the procedure shown in the figure. After replacing the bay eject lever assembly, make sure that both levers pop out.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p090-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p090-1.svg" width="239" height="684" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure></li>
+</div>
+<div class="figure-split-art">
+<div class="figure-row">
+<figure class="hmm-figure figure-medium" data-diagram-title="1080 Power Switch and Bay Eject Lever" data-diagram-w="68.39" data-diagram-h="70.42"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p089-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p089-3.svg" width="103" height="106" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
+<figure class="hmm-figure figure-medium" data-diagram-title="1080 Power Switch and Bay Eject Lever" data-diagram-w="67.71" data-diagram-h="69.51"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p089-4.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p089-4.svg" width="102" height="104" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+</div></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Follow the procedure shown in the figure. After replacing the bay eject lever assembly, make sure that both levers pop out.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-tall" data-diagram-title="1080 Power Switch and Bay Eject Lever" data-diagram-w="159.14" data-diagram-h="455.80"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p090-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p090-1.svg" width="239" height="684" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 <li>Refer to the following figure for the speaker cable route:</li>
 </ol>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p091-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p091-1.svg" width="303" height="464" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1080 Power Switch and Bay Eject Lever" data-diagram-w="202.19" data-diagram-h="309.12"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p091-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p091-1.svg" width="303" height="464" alt="Drawing: 1080 Power Switch and Bay Eject Lever" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -2161,7 +2227,13 @@
 <li>Center Cover and Hinge Cap <strong>(<a href="#1070-center-cover-and-hinge-cap">1070</a>)</strong></li>
 </ul>
 <p>Pull the straps to disconnect the connectors. If the connectors do not disconnect, use a screwdriver.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p092-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p092-1.svg" width="294" height="336" alt="Drawing: 1090 LCD Unit" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1090 LCD Unit" data-diagram-w="195.98" data-diagram-h="223.86"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p092-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p092-1.svg" width="294" height="336" alt="Drawing: 1090 LCD Unit" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><tbody>
 <tr><td colspan="3"><div class="callout callout-note">
 <p><strong>Note:</strong></p>
@@ -2171,13 +2243,23 @@
 <tr><td colspan="3"></td></tr>
 <tr><td><strong>Step Size (Quantity)</strong></td><td><strong>Color</strong></td><td><strong>Torque (kgcm)</strong></td></tr>
 <tr><td><ol class="callout-legend">
-<li><span class="callout-num">3</span> M2.5 x 4 mm, nylon coating (1)</li>
+<li data-callout="3"><span class="callout-num">3</span> M2.5 x 4 mm, nylon coating (1)</li>
 </ol></td><td>Yellow</td><td>4</td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p093-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p093-1.svg" width="297" height="208" alt="Drawing: 1090 LCD Unit" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1090 LCD Unit" data-diagram-w="197.78" data-diagram-h="138.58"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p093-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p093-1.svg" width="297" height="208" alt="Drawing: 1090 LCD Unit" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">4</span></td><td>M2.5 x 6 mm, nylon coating (4)</td><td>Black</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -2185,12 +2267,18 @@
 <h5 class="doc-section-title">1100 Standby Battery <a class="anchor-link" href="#1100-standby-battery" aria-label="Permalink to 1100 Standby Battery">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=94" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 88</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
 <li>Battery Pack <strong>(<a href="#1010-battery-pack">1010</a>)</strong></li>
 <li>UltraBay II Device or Second Battery Pack <strong>(<a href="#1020-ultrabay-ii-device-or-second-battery-pack">1020</a>)</strong></li>
 <li>Keyboard Assembly <strong>(<a href="#1060-keyboard-assembly">1060</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p094-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p094-1.svg" width="301" height="236" alt="Drawing: 1100 Standby Battery" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1100 Standby Battery" data-diagram-w="200.77" data-diagram-h="157.35"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p094-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p094-1.svg" width="301" height="236" alt="Drawing: 1100 Standby Battery" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -2207,13 +2295,29 @@
 <li>LCD Unit <strong>(<a href="#1090-lcd-unit">1090</a>)</strong></li>
 <li>Standby Battery <strong>(<a href="#1100-standby-battery">1100</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p095-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p095-1.svg" width="250" height="166" alt="Drawing: 1110 Upper Shield" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1110 Upper Shield" data-diagram-w="166.45" data-diagram-h="110.52"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p095-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p095-1.svg" width="250" height="166" alt="Drawing: 1110 Upper Shield" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 6 mm, nylon coating (2)</td><td>Black</td><td>4</td></tr>
 <tr><td><span class="callout-num">2</span></td><td>M1.6 x 4 mm, flathead (2)</td><td>Black</td><td>2</td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p095-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p095-2.svg" width="291" height="166" alt="Drawing: 1110 Upper Shield" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p096-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p096-1.svg" width="296" height="428" alt="Drawing: 1110 Upper Shield" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="figure-parts callout-explorer figure-parts-short callout-explorer-multi" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="View 1">
+<figure class="hmm-figure" data-diagram-title="1110 Upper Shield" data-diagram-w="194.08" data-diagram-h="110.47"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p095-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p095-2.svg" width="291" height="166" alt="Drawing: 1110 Upper Shield" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="View 2">
+<figure class="hmm-figure" data-diagram-title="1110 Upper Shield" data-diagram-w="197.65" data-diagram-h="285.61"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p096-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p096-1.svg" width="296" height="428" alt="Drawing: 1110 Upper Shield" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><tbody>
 <tr><td colspan="4"><div class="callout callout-note">
 <p><strong>Note:</strong></p>
@@ -2226,12 +2330,16 @@
 <tr><td><span class="callout-num">6</span></td><td>M2.5 x 6 mm, nylon coating (1)</td><td>Black</td><td>4</td></tr>
 </tbody></table></div>
 </div>
+</div>
+</div>
 
 </article>
 <article class="doc-section" id="1120-speaker">
 <h5 class="doc-section-title">1120 Speaker <a class="anchor-link" href="#1120-speaker" aria-label="Permalink to 1120 Speaker">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=97" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 91</a></p>
 <div class="page-body">
+<div class="figure-split">
+<div class="figure-split-text">
 <ul>
 <li>Battery Pack <strong>(<a href="#1010-battery-pack">1010</a>)</strong></li>
 <li>UltraBay II Device or Second Battery Pack <strong>(<a href="#1020-ultrabay-ii-device-or-second-battery-pack">1020</a>)</strong></li>
@@ -2242,7 +2350,11 @@
 <li>Standby Battery <strong>(<a href="#1100-standby-battery">1100</a>)</strong></li>
 <li>Upper Shield <strong>(<a href="#1110-upper-shield">1110</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p097-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p097-1.svg" width="299" height="220" alt="Drawing: 1120 Speaker" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1120 Speaker" data-diagram-w="199.16" data-diagram-h="146.47"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p097-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p097-1.svg" width="299" height="220" alt="Drawing: 1120 Speaker" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -2261,10 +2373,18 @@
 <li>Upper Shield <strong>(<a href="#1110-upper-shield">1110</a>)</strong></li>
 </ul>
 <p>Pull the puller on the card:</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p098-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p098-1.svg" width="299" height="254" alt="Drawing: 1130 Video Card" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1130 Video Card" data-diagram-w="199.16" data-diagram-h="169.63"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p098-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p098-1.svg" width="299" height="254" alt="Drawing: 1130 Video Card" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 3 mm, nylon coating (3)</td><td>Black</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -2283,7 +2403,13 @@
 <li>Upper Shield <strong>(<a href="#1110-upper-shield">1110</a>)</strong></li>
 </ul>
 <p>Pull the puller on the card:</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p099-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p099-1.svg" width="299" height="234" alt="Drawing: 1140 Modem Card" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1140 Modem Card" data-diagram-w="199.16" data-diagram-h="155.95"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p099-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p099-1.svg" width="299" height="234" alt="Drawing: 1140 Modem Card" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><tbody>
 <tr><td colspan="3"><div class="callout callout-note">
 <p><strong>Note:</strong></p>
@@ -2291,10 +2417,11 @@
 </div>
 <p>Don't forget to replace the blank lid.</p></td></tr>
 <tr><td colspan="3"></td></tr>
-<tr><td><strong>Step</strong></td><td><strong>Size (Quantity)</strong></td><td><p><strong>Color Torque</strong></p>
-<p><strong>(kgcm)</strong></p></td></tr>
+<tr><td><strong>Step</strong></td><td><strong>Size (Quantity)</strong></td><td><strong>Color Torque (kgcm)</strong></td></tr>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 3 mm, nylon coating (1)</td><td>Black 4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -2312,20 +2439,41 @@
 <li>Standby Battery <strong>(<a href="#1100-standby-battery">1100</a>)</strong></li>
 <li>Upper Shield <strong>(<a href="#1110-upper-shield">1110</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p100-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p100-1.svg" width="264" height="179" alt="Drawing: 1150 DC-DC Card" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1150 DC-DC Card" data-diagram-w="176.32" data-diagram-h="119.30"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p100-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p100-1.svg" width="264" height="179" alt="Drawing: 1150 DC-DC Card" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">2</span></td><td>M2.5 x 6 mm, nylon coating (1)</td><td>Black</td><td>4</td></tr>
 <tr><td><span class="callout-num">3</span></td><td>Hex head (2)</td><td>Silver</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 <p>Pull the pullers on the card:</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p101-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p101-1.svg" width="299" height="394" alt="Drawing: 1150 DC-DC Card" loading="lazy" decoding="async"></a></figure>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><p><strong>Color Torque</strong></p>
-<p><strong>(kgcm)</strong></p></th></tr></thead><tbody>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1150 DC-DC Card" data-diagram-w="199.16" data-diagram-h="262.51"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p101-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p101-1.svg" width="299" height="394" alt="Drawing: 1150 DC-DC Card" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
+<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">4</span></td><td>M2.5 x 3 mm, nylon coating (2)</td><td>Black 4</td></tr>
 <tr><td><span class="callout-num">5</span></td><td>M2.5 x 4 mm, nylon coating (1)</td><td>Black 4</td></tr>
 </tbody></table></div>
+</div>
+</div>
+<div class="figure-split">
+<div class="figure-split-text">
 <p>Locate the microphone, spacer, and cable.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p102-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p102-1.svg" width="268" height="346" alt="Drawing: 1150 DC-DC Card" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1150 DC-DC Card" data-diagram-w="178.41" data-diagram-h="230.90"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p102-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p102-1.svg" width="268" height="346" alt="Drawing: 1150 DC-DC Card" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -2343,10 +2491,18 @@
 <li>Standby Battery <strong>(<a href="#1100-standby-battery">1100</a>)</strong></li>
 <li>Upper Shield <strong>(<a href="#1110-upper-shield">1110</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p103-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p103-1.svg" width="299" height="379" alt="Drawing: 1160 Fan" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1160 Fan" data-diagram-w="199.16" data-diagram-h="252.71"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p103-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p103-1.svg" width="299" height="379" alt="Drawing: 1160 Fan" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 8 mm, nylon coating (2)</td><td>Black</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -2383,11 +2539,21 @@
 </ul></td></tr>
 <tr><td></td><td></td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p105-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p105-1.svg" width="299" height="634" alt="Drawing: 1170 CPU Card and Heat Sink" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="1170 CPU Card and Heat Sink" data-diagram-w="199.16" data-diagram-h="422.54"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p105-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p105-1.svg" width="299" height="634" alt="Drawing: 1170 CPU Card and Heat Sink" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2 x 10 mm (3)</td><td>Yellow</td><td>2.5 kgcm</td></tr>
 <tr><td><span class="callout-num">3</span></td><td>M2 x 3.5 mm, nylon coating (2)</td><td>Black</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
+<div class="figure-split">
+<div class="figure-split-text">
 <div class="hmm-box">
 <p class="hmm-box-title"><strong>Notes</strong></p>
 <p>When replacing:</p>
@@ -2396,7 +2562,11 @@
 <li>Press the CPU card only at the indicated places in the figure. <strong>Press both sides at the same time. Do not press only one side or any other part of the card.</strong>.</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p106-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p106-1.svg" width="247" height="158" alt="Drawing: 1170 CPU Card and Heat Sink" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="1170 CPU Card and Heat Sink" data-diagram-w="164.94" data-diagram-h="105.26"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p106-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p106-1.svg" width="247" height="158" alt="Drawing: 1170 CPU Card and Heat Sink" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -2420,12 +2590,19 @@
 <p class="hmm-box-title"><strong>Note</strong></p>
 <p>When removing the PC Card slot, make sure that the PC Card eject buttons do not pop out.</p>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p107-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p107-1.svg" width="299" height="250" alt="Drawing: 1180 PC Card Slot" loading="lazy" decoding="async"></a></figure>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><p><strong>Color Torque</strong></p>
-<p><strong>(kgcm)</strong></p></th></tr></thead><tbody>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1180 PC Card Slot" data-diagram-w="199.16" data-diagram-h="166.60"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p107-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p107-1.svg" width="299" height="250" alt="Drawing: 1180 PC Card Slot" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
+<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2 x 14 mm, nylon coating (2)</td><td>Yellow 2.5 kgcm</td></tr>
 <tr><td><span class="callout-num">2</span></td><td>M2.5 x 4 mm, nylon coating (2)</td><td>Yellow 4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -2450,34 +2627,59 @@
 <li>CPU Card <strong>(<a href="#1170-cpu-card-and-heat-sink">1170</a>)</strong></li>
 <li>PC Card Slot <strong>(<a href="#1180-pc-card-slot">1180</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p108-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p108-1.svg" width="292" height="269" alt="Drawing: 1190 System Board, Base Memory, or Cable for RFID" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1190 System Board, Base Memory, or Cable for RFID" data-diagram-w="194.35" data-diagram-h="179.42"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p108-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p108-1.svg" width="292" height="269" alt="Drawing: 1190 System Board, Base Memory, or Cable for RFID" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 4 mm, nylon coating (4)</td><td>Yellow</td><td>4</td></tr>
 <tr><td><span class="callout-num">2</span></td><td>M2.5 x 6 mm, nylon coating (1)</td><td>Black</td><td>4</td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p109-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p109-1.svg" width="269" height="173" alt="Drawing: 1190 System Board, Base Memory, or Cable for RFID" loading="lazy" decoding="async"></a></figure>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><p><strong>Color Torque</strong></p>
-<p><strong>(kgcm)</strong></p></th></tr></thead><tbody>
+</div>
+</div>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="1190 System Board, Base Memory, or Cable for RFID" data-diagram-w="179.49" data-diagram-h="115.12"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p109-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p109-1.svg" width="269" height="173" alt="Drawing: 1190 System Board, Base Memory, or Cable for RFID" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
+<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">4</span></td><td>5.5, hex head (2)</td><td>Silver 4</td></tr>
 <tr><td><span class="callout-num">5</span></td><td>5.0, hex head (4)</td><td>Silver 4</td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p109-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p109-2.svg" width="221" height="130" alt="Drawing: 1190 System Board, Base Memory, or Cable for RFID" loading="lazy" decoding="async"></a></figure>
-<p><strong>ThinkPad 770X only</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p109-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p109-3.svg" width="240" height="148" alt="Drawing: 1190 System Board, Base Memory, or Cable for RFID" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="figure-parts callout-explorer figure-parts-short callout-explorer-multi" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="View 1">
+<figure class="hmm-figure" data-diagram-title="1190 System Board, Base Memory, or Cable for RFID" data-diagram-w="147.66" data-diagram-h="86.53"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p109-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p109-2.svg" width="221" height="130" alt="Drawing: 1190 System Board, Base Memory, or Cable for RFID" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="ThinkPad 770X only">
+<p class="figure-slide-caption">ThinkPad 770X only</p>
+<figure class="hmm-figure" data-diagram-title="1190 System Board, Base Memory, or Cable for RFID" data-diagram-w="160.12" data-diagram-h="98.85"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p109-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p109-3.svg" width="240" height="148" alt="Drawing: 1190 System Board, Base Memory, or Cable for RFID" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p><strong>Microphone cable route:</strong></p>
 <div class="table-scroll"><table class="data-table"><tbody>
-<tr><td colspan="4"><p><strong>ThinkPad 770Z only</strong></p>
+<tr><td colspan="4" rowspan="5"><p><strong>ThinkPad 770Z only</strong></p>
 <div class="callout callout-note">
 <p><strong>Note:</strong></p>
 
 </div>
 <p>If you replace the cable of the RFID, after replacing the upper shield, connect the cable as follow. Make sure that the cable is not caught by the upper shield.</p></td></tr>
-<tr><td colspan="2"></td></tr>
-<tr><td></td><td></td></tr>
+<tr><td colspan="2" rowspan="3"></td></tr>
+<tr><td></td><td rowspan="2"></td></tr>
 <tr><td></td></tr>
 <tr><td></td></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p111-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p111-1.svg" width="303" height="500" alt="Drawing: 1190 System Board, Base Memory, or Cable for RFID" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<figure class="hmm-figure figure-tall" data-diagram-title="1190 System Board, Base Memory, or Cable for RFID" data-diagram-w="201.98" data-diagram-h="333.60"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p111-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p111-1.svg" width="303" height="500" alt="Drawing: 1190 System Board, Base Memory, or Cable for RFID" loading="lazy" decoding="async"></a></figure>
 </div>
 
 </article>
@@ -2492,16 +2694,29 @@
 <li>Center Cover and Hinge Cap <strong>(<a href="#1070-center-cover-and-hinge-cap">1070</a>)</strong></li>
 <li>LCD Unit <strong>(<a href="#1090-lcd-unit">1090</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p112-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p112-1.svg" width="300" height="406" alt="Drawing: 2010 LCD Front Cover" loading="lazy" decoding="async"></a></figure>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><p><strong>Color Torque</strong></p>
-<p><strong>(kgcm)</strong></p></th></tr></thead><tbody>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="2010 LCD Front Cover" data-diagram-w="199.93" data-diagram-h="270.86"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p112-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p112-1.svg" width="300" height="406" alt="Drawing: 2010 LCD Front Cover" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
+<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">2</span></td><td>M2.5 x 6 mm, nylon coating (3)</td><td>Black 4</td></tr>
 </tbody></table></div>
+</div>
+</div>
+<div class="figure-split">
+<div class="figure-split-text">
 <div class="hmm-box">
 <p class="hmm-box-title"><strong>Note</strong></p>
 <p>When replacing the front bezel, align the LCD front-cover control knob and inverter-card switch to either the leftmost or the rightmost position, so that they engage easily, as shown. After replacing the LCD front cover, make sure that the control knob works correctly.</p>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p113-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p113-1.svg" width="292" height="545" alt="Drawing: 2010 LCD Front Cover" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure figure-tall" data-diagram-title="2010 LCD Front Cover" data-diagram-w="194.97" data-diagram-h="363.45"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p113-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p113-1.svg" width="292" height="545" alt="Drawing: 2010 LCD Front Cover" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -2518,22 +2733,46 @@
 <li>LCD Front Cover <strong>(<a href="#2010-lcd-front-cover">2010</a>)</strong></li>
 </ul>
 <h6 class="doc-minor" id="14-1-inch-lcd"><strong>14.1-Inch LCD</strong></h6>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p114-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p114-1.svg" width="285" height="304" alt="Drawing: 2020 LCD Panel Assembly" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="2020 LCD Panel Assembly" data-diagram-w="190.15" data-diagram-h="202.53"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p114-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p114-1.svg" width="285" height="304" alt="Drawing: 2020 LCD Panel Assembly" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">2</span></td><td>M2.5 x 6 mm, nylon coating (4)</td><td>Black</td><td>4</td></tr>
 <tr><td><span class="callout-num">3</span></td><td>M2.5 x 4 mm, nylon coating (1)</td><td>Yellow</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 <h6 class="doc-minor" id="13-7-inch-lcd"><strong>13.7-Inch LCD</strong></h6>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p115-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p115-1.svg" width="284" height="224" alt="Drawing: 2020 LCD Panel Assembly" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="2020 LCD Panel Assembly" data-diagram-w="189.35" data-diagram-h="149.39"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p115-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p115-1.svg" width="284" height="224" alt="Drawing: 2020 LCD Panel Assembly" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 4 mm, nylon coating (4)</td><td>Black</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 <h6 class="doc-minor" id="13-3-inch-lcd"><strong>13.3-Inch LCD</strong></h6>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p116-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p116-1.svg" width="278" height="325" alt="Drawing: 2020 LCD Panel Assembly" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="2020 LCD Panel Assembly" data-diagram-w="185.61" data-diagram-h="217.00"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p116-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p116-1.svg" width="278" height="325" alt="Drawing: 2020 LCD Panel Assembly" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 4 mm, nylon coating (3)</td><td>Black</td><td>4</td></tr>
 <tr><td><span class="callout-num">2</span></td><td>M2.5 x 6 mm, nylon coating (2)</td><td>Black</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -2549,10 +2788,18 @@
 <li>LCD Unit <strong>(<a href="#1090-lcd-unit">1090</a>)</strong></li>
 <li>LCD Front Cover <strong>(<a href="#2010-lcd-front-cover">2010</a>)</strong></li>
 </ul>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p117-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p117-1.svg" width="278" height="175" alt="Drawing: 2030 Inverter Card" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="2030 Inverter Card" data-diagram-w="185.61" data-diagram-h="116.56"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p117-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p117-1.svg" width="278" height="175" alt="Drawing: 2030 Inverter Card" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 4 mm, nylon coating (2)</td><td>Yellow</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -2570,7 +2817,13 @@
 <li>Inverter Card <strong>(<a href="#2030-inverter-card">2030</a>)</strong></li>
 </ul>
 <h6 class="doc-minor" id="14-1-inch-lcd-2"><strong>14.1-Inch LCD</strong></h6>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p118-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p118-1.svg" width="295" height="159" alt="Drawing: 2050 Hinge and LCD Cable" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="2050 Hinge and LCD Cable" data-diagram-w="196.98" data-diagram-h="106.04"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p118-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p118-1.svg" width="295" height="159" alt="Drawing: 2050 Hinge and LCD Cable" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p>Make sure connector <span class="callout-num">3</span> is not loose.</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 4 mm (2)</td><td>Yellow</td><td>4</td></tr>
@@ -2579,12 +2832,22 @@
 <tr><td><strong>Step</strong></td><td><strong>Size (Quantity)</strong></td><td><strong>Color</strong></td><td><strong>Torque (kgcm)</strong></td></tr>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 4 mm (4)</td><td>Yellow</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 <h6 class="doc-minor" id="13-3-inch-lcd-2"><strong>13.3-Inch LCD</strong></h6>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p119-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p119-1.svg" width="270" height="152" alt="Drawing: 2050 Hinge and LCD Cable" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer figure-parts-short" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="2050 Hinge and LCD Cable" data-diagram-w="179.92" data-diagram-h="101.08"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p119-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p119-1.svg" width="270" height="152" alt="Drawing: 2050 Hinge and LCD Cable" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p>Make sure connector <span class="callout-num">3</span> is not loose.</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Step</strong></th><th scope="col"><strong>Size (Quantity)</strong></th><th scope="col"><strong>Color</strong></th><th scope="col"><strong>Torque (kgcm)</strong></th></tr></thead><tbody>
 <tr><td><span class="callout-num">1</span></td><td>M2.5 x 4 mm (2)</td><td>Yellow</td><td>4</td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>
@@ -2597,31 +2860,31 @@
 <h5 class="doc-section-title">Front View <a class="anchor-link" href="#front-view" aria-label="Permalink to Front View">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=120" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 114</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p120-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p120-1.svg" width="292" height="298" alt="Drawing: Front View, callouts 1 to 22" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="Front View" data-diagram-w="194.97" data-diagram-h="198.42"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p120-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p120-1.svg" width="292" height="298" alt="Drawing: Front View, callouts 1 to 22" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> LCD</li>
-<li><span class="callout-num">2</span> Numeric Keypad</li>
-<li><span class="callout-num">3</span> Internal modem port</li>
-<li><span class="callout-num">4</span> Legs</li>
-<li><span class="callout-num">5</span> PC Card slots</li>
-<li><span class="callout-num">6</span> PC Card eject button</li>
-<li><span class="callout-num">7</span> UltraBay II</li>
-<li><span class="callout-num">8</span> Emergency eject hole</li>
-<li><span class="callout-num">9</span> Eject button</li>
-<li><span class="callout-num">10</span> Drive-in-use indicator</li>
-<li><span class="callout-num">11</span> Diskette eject button</li>
-<li><span class="callout-num">12</span> Diskette drive-in-use indicator</li>
-<li><span class="callout-num">13</span> Cover release latches</li>
-<li><span class="callout-num">14</span> Stereo speakers</li>
-<li><span class="callout-num">15</span> Release latches</li>
-<li><span class="callout-num">16</span> Bay eject lever</li>
-<li><span class="callout-num">17</span> Click buttons</li>
-<li><span class="callout-num">18</span> <strong>Fn</strong> key</li>
-<li><span class="callout-num">19</span> TrackPoint</li>
-<li><span class="callout-num">20</span> Built-in microphone</li>
-<li><span class="callout-num">21</span> Indicator panel</li>
-<li><span class="callout-num">22</span> Brightness control knob</li>
+<li data-callout="1"><span class="callout-num">1</span> LCD</li>
+<li data-callout="2"><span class="callout-num">2</span> Numeric Keypad</li>
+<li data-callout="3"><span class="callout-num">3</span> Internal modem port</li>
+<li data-callout="4"><span class="callout-num">4</span> Legs</li>
+<li data-callout="5"><span class="callout-num">5</span> PC Card slots</li>
+<li data-callout="6"><span class="callout-num">6</span> PC Card eject button</li>
+<li data-callout="7"><span class="callout-num">7</span> UltraBay II</li>
+<li data-callout="8"><span class="callout-num">8</span> Emergency eject hole</li>
+<li data-callout="9"><span class="callout-num">9</span> Eject button</li>
+<li data-callout="10"><span class="callout-num">10</span> Drive-in-use indicator</li>
+<li data-callout="11"><span class="callout-num">11</span> Diskette eject button</li>
+<li data-callout="12"><span class="callout-num">12</span> Diskette drive-in-use indicator</li>
+<li data-callout="13"><span class="callout-num">13</span> Cover release latches</li>
+<li data-callout="14"><span class="callout-num">14</span> Stereo speakers</li>
+<li data-callout="15"><span class="callout-num">15</span> Release latches</li>
+<li data-callout="16"><span class="callout-num">16</span> Bay eject lever</li>
+<li data-callout="17"><span class="callout-num">17</span> Click buttons</li>
+<li data-callout="18"><span class="callout-num">18</span> <strong>Fn</strong> key</li>
+<li data-callout="19"><span class="callout-num">19</span> TrackPoint</li>
+<li data-callout="20"><span class="callout-num">20</span> Built-in microphone</li>
+<li data-callout="21"><span class="callout-num">21</span> Indicator panel</li>
+<li data-callout="22"><span class="callout-num">22</span> Brightness control knob</li>
 </ol>
 </div>
 </div>
@@ -2631,39 +2894,47 @@
 <h5 class="doc-section-title">Rear View <a class="anchor-link" href="#rear-view" aria-label="Permalink to Rear View">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=121" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 115</a></p>
 <div class="page-body">
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="Rear View" data-diagram-w="191.22" data-diagram-h="152.49"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p121-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p121-1.svg" width="287" height="229" alt="Drawing: Rear View" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Video-in port</li>
-<li><span class="callout-num">2</span> Video-out port</li>
-<li><span class="callout-num">3</span> Dolby Digital audio port</li>
-<li><span class="callout-num">4</span> Battery pack</li>
-<li><span class="callout-num">5</span> Volume control</li>
-<li><span class="callout-num">6</span> Microphone/line-in jack</li>
-<li><span class="callout-num">7</span> Headphone jack</li>
-<li><span class="callout-num">8</span> Power switch</li>
-<li><span class="callout-num">9</span> Reset switch</li>
-<li><span class="callout-num">10</span> Security keyhole</li>
-<li><span class="callout-num">11</span> ac power jack</li>
-<li><span class="callout-num">12</span> External input device port</li>
-<li><span class="callout-num">13</span> Serial port</li>
-<li><span class="callout-num">14</span> Universal serial (USB) port</li>
-<li><span class="callout-num">15</span> Fan louvers</li>
-<li><span class="callout-num">16</span> System expansion port</li>
-<li><span class="callout-num">17</span> Rear infrared port</li>
-<li><span class="callout-num">18</span> External display port</li>
-<li><span class="callout-num">19</span> Parallel port</li>
-<li><span class="callout-num">20</span> External diskette drive</li>
-<li><span class="callout-num">21</span> Power-on indicator</li>
-<li><span class="callout-num">22</span> Suspend indicator</li>
-<li><span class="callout-num">23</span> Charge indicator</li>
+<li data-callout="1"><span class="callout-num">1</span> Video-in port</li>
+<li data-callout="2"><span class="callout-num">2</span> Video-out port</li>
+<li data-callout="3"><span class="callout-num">3</span> Dolby Digital audio port</li>
+<li data-callout="4"><span class="callout-num">4</span> Battery pack</li>
+<li data-callout="5"><span class="callout-num">5</span> Volume control</li>
+<li data-callout="6"><span class="callout-num">6</span> Microphone/line-in jack</li>
+<li data-callout="7"><span class="callout-num">7</span> Headphone jack</li>
+<li data-callout="8"><span class="callout-num">8</span> Power switch</li>
+<li data-callout="9"><span class="callout-num">9</span> Reset switch</li>
+<li data-callout="10"><span class="callout-num">10</span> Security keyhole</li>
+<li data-callout="11"><span class="callout-num">11</span> ac power jack</li>
+<li data-callout="12"><span class="callout-num">12</span> External input device port</li>
+<li data-callout="13"><span class="callout-num">13</span> Serial port</li>
+<li data-callout="14"><span class="callout-num">14</span> Universal serial (USB) port</li>
+<li data-callout="15"><span class="callout-num">15</span> Fan louvers</li>
+<li data-callout="16"><span class="callout-num">16</span> System expansion port</li>
+<li data-callout="17"><span class="callout-num">17</span> Rear infrared port</li>
+<li data-callout="18"><span class="callout-num">18</span> External display port</li>
+<li data-callout="19"><span class="callout-num">19</span> Parallel port</li>
+<li data-callout="20"><span class="callout-num">20</span> External diskette drive</li>
+<li data-callout="21"><span class="callout-num">21</span> Power-on indicator</li>
+<li data-callout="22"><span class="callout-num">22</span> Suspend indicator</li>
+<li data-callout="23"><span class="callout-num">23</span> Charge indicator</li>
 </ol>
 <div class="hmm-box">
 <p class="hmm-box-title"><strong>Note</strong></p>
 <p>If the DVD and Enhanced Video Adapter is installed,</p>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> <span class="callout-num">2</span><span class="callout-num">3</span> are available.</li>
+<li data-callout="1"><span class="callout-num">1</span> <span class="callout-num">2</span><span class="callout-num">3</span> are available.</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p121-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p121-1.svg" width="287" height="229" alt="Drawing: Rear View" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </article>
@@ -2671,16 +2942,16 @@
 <h5 class="doc-section-title">Bottom View <a class="anchor-link" href="#bottom-view" aria-label="Permalink to Bottom View">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=122" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 116</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p122-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p122-1.svg" width="271" height="237" alt="Drawing: Bottom View, callouts 1 to 7" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="Bottom View" data-diagram-w="180.78" data-diagram-h="157.96"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p122-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p122-1.svg" width="271" height="237" alt="Drawing: Bottom View, callouts 1 to 7" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Coin screw or security screw</li>
-<li><span class="callout-num">2</span> Hard disk drive</li>
-<li><span class="callout-num">3</span> Advanced multimedia adapter card</li>
-<li><span class="callout-num">4</span> Front infrared port</li>
-<li><span class="callout-num">5</span> Security screws</li>
-<li><span class="callout-num">6</span> Backup battery</li>
-<li><span class="callout-num">7</span> DIMM slots</li>
+<li data-callout="1"><span class="callout-num">1</span> Coin screw or security screw</li>
+<li data-callout="2"><span class="callout-num">2</span> Hard disk drive</li>
+<li data-callout="3"><span class="callout-num">3</span> Advanced multimedia adapter card</li>
+<li data-callout="4"><span class="callout-num">4</span> Front infrared port</li>
+<li data-callout="5"><span class="callout-num">5</span> Security screws</li>
+<li data-callout="6"><span class="callout-num">6</span> Backup battery</li>
+<li data-callout="7"><span class="callout-num">7</span> DIMM slots</li>
 </ol>
 </div>
 </div>
@@ -2690,7 +2961,7 @@
 <h5 class="doc-section-title">Password Jumper <a class="anchor-link" href="#password-jumper" aria-label="Permalink to Password Jumper">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=122" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 116</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p122-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p122-2.svg" width="253" height="264" alt="Drawing: Password Jumper" loading="lazy" decoding="async"></a></figure>
+<figure class="hmm-figure" data-diagram-title="Password Jumper" data-diagram-w="168.84" data-diagram-h="175.75"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p122-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p122-2.svg" width="253" height="264" alt="Drawing: Password Jumper" loading="lazy" decoding="async"></a></figure>
 </div>
 
 </article>
@@ -2699,50 +2970,56 @@
 <h4 class="doc-section-title">Parts List <a class="anchor-link" href="#parts-list" aria-label="Permalink to Parts List">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=123" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 117</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p123-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p123-1.svg" width="293" height="631" alt="Drawing: Parts List" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="Parts List" data-diagram-w="195.40" data-diagram-h="420.47"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p123-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p123-1.svg" width="293" height="631" alt="Drawing: Parts List" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>1</td><td>LCD Assembly (see <a href="#lcd-fru">“LCD FRU” on page 122</a>)</td><td></td></tr>
-<tr><td>2</td><td>Indicator Panel</td><td></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Assembly (see <a href="#lcd-fru">“LCD FRU” on page 122</a>)</td><td></td></tr>
+<tr data-callout="2"><td>2</td><td>Indicator Panel</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-For 770</td><td><a class="fru" href="/fru?q=12J0448">12J0448</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770E/770ED/770X</td><td><a class="fru" href="/fru?q=05K9364">05K9364</a></td></tr>
-<tr><td>3</td><td>Keyboard (see <a href="#keyboard-unit">“Keyboard Unit” on page 124</a>)</td><td></td></tr>
-<tr><td>4</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=12J0428">12J0428</a></td></tr>
-<tr><td>5</td><td>Upper Shield Case</td><td></td></tr>
+<tr data-callout="3"><td>3</td><td>Keyboard (see <a href="#keyboard-unit">“Keyboard Unit” on page 124</a>)</td><td></td></tr>
+<tr data-callout="4"><td>4</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=12J0428">12J0428</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Upper Shield Case</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-For 770</td><td><a class="fru" href="/fru?q=05K4468">05K4468</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770E/770ED</td><td><a class="fru" href="/fru?q=05K5373">05K5373</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X</td><td><a class="fru" href="/fru?q=05K5177">05K5177</a></td></tr>
-<tr><td>6</td><td>Fan</td><td></td></tr>
+<tr data-callout="6"><td>6</td><td>Fan</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-For 770</td><td><a class="fru" href="/fru?q=05K4469">05K4469</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770E/770ED</td><td><a class="fru" href="/fru?q=05K4941">05K4941</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X</td><td><a class="fru" href="/fru?q=05K5179">05K5179</a></td></tr>
-<tr><td>7</td><td>Video Card</td><td></td></tr>
+<tr data-callout="7"><td>7</td><td>Video Card</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-For 770</td><td><a class="fru" href="/fru?q=12J0410">12J0410</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770E/770ED</td><td><a class="fru" href="/fru?q=10L0889">10L0889</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X 14.1" model</td><td><a class="fru" href="/fru?q=10L0908">10L0908</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X 13.7"</td><td><a class="fru" href="/fru?q=10L0911">10L0911</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770Z 14.1" model</td><td><a class="fru" href="/fru?q=10L0908">10L0908</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770Z 13.7" model</td><td><a class="fru" href="/fru?q=10L0911">10L0911</a></td></tr>
-<tr><td>8</td><td>Modem Card</td><td><a class="fru" href="/fru?q=10L1572">10L1572</a></td></tr>
+<tr data-callout="8"><td>8</td><td>Modem Card</td><td><a class="fru" href="/fru?q=10L1572">10L1572</a></td></tr>
 <tr class="sub-item"><td></td><td>-For Austria</td><td><a class="fru" href="/fru?q=10L1572">10L1572</a></td></tr>
 <tr class="sub-item"><td></td><td>-For U.S/Japan</td><td><a class="fru" href="/fru?q=12J0412">12J0412</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770, Korea</td><td><a class="fru" href="/fru?q=10L0934">10L0934</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X</td><td><a class="fru" href="/fru?q=05K3179">05K3179</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X, Korea</td><td><a class="fru" href="/fru?q=10L0934">10L0934</a></td></tr>
-<tr><td>9</td><td>PC Card Slots Assembly</td><td><a class="fru" href="/fru?q=05K4475">05K4475</a></td></tr>
-<tr><td>10</td><td>System Board</td><td></td></tr>
+<tr data-callout="9"><td>9</td><td>PC Card Slots Assembly</td><td><a class="fru" href="/fru?q=05K4475">05K4475</a></td></tr>
+<tr data-callout="10"><td>10</td><td>System Board</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-For 770</td><td><a class="fru" href="/fru?q=10L1559">10L1559</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770E/770ED</td><td><a class="fru" href="/fru?q=10L1766">10L1766</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X</td><td><a class="fru" href="/fru?q=10L0906">10L0906</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770Z</td><td><a class="fru" href="/fru?q=10L1259">10L1259</a></td></tr>
-<tr><td>11</td><td>FDD Assembly</td><td><a class="fru" href="/fru?q=12J0425">12J0425</a></td></tr>
+<tr data-callout="11"><td>11</td><td>FDD Assembly</td><td><a class="fru" href="/fru?q=12J0425">12J0425</a></td></tr>
 <tr><td></td><td>CD-ROM Drive (x 24)</td><td><a class="fru" href="/fru?q=02K0515">02K0515</a></td></tr>
 <tr><td></td><td>CD-ROM Drive (x 20)</td><td><a class="fru" href="/fru?q=05K9012">05K9012</a></td></tr>
 <tr><td></td><td>DVD Drive Toshiba SD-C2002</td><td><a class="fru" href="/fru?q=27L3527">27L3527</a></td></tr>
 <tr><td></td><td>DVD Drive Matsushita SR8171-L</td><td><a class="fru" href="/fru?q=05K9066">05K9066</a></td></tr>
-<tr><td>12</td><td>DIMM Cover</td><td><a class="fru" href="/fru?q=12J0421">12J0421</a></td></tr>
+<tr data-callout="12"><td>12</td><td>DIMM Cover</td><td><a class="fru" href="/fru?q=12J0421">12J0421</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X</td><td><a class="fru" href="/fru?q=05K5555">05K5555</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770Z</td><td><a class="fru" href="/fru?q=05K6132">05K6132</a></td></tr>
-<tr><td>13</td><td>Base Cover</td><td></td></tr>
+<tr data-callout="13"><td>13</td><td>Base Cover</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-For 770 14.1" model</td><td><a class="fru" href="/fru?q=05K5308">05K5308</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770 14.1" model, Korea</td><td><a class="fru" href="/fru?q=05K7025">05K7025</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770 13.3" model</td><td><a class="fru" href="/fru?q=05K5309">05K5309</a></td></tr>
@@ -2760,18 +3037,18 @@
 <tr class="sub-item"><td></td><td>-For 770Z, PRC</td><td><a class="fru" href="/fru?q=05K6149">05K6149</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770Z, Australia</td><td><a class="fru" href="/fru?q=05K6150">05K6150</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770Z, Korea</td><td><a class="fru" href="/fru?q=05K6151">05K6151</a></td></tr>
-<tr><td>14</td><td>Stereo Speaker Assembly</td><td></td></tr>
+<tr data-callout="14"><td>14</td><td>Stereo Speaker Assembly</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-For 14.1" model</td><td><a class="fru" href="/fru?q=12J0415">12J0415</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 13.3" model</td><td><a class="fru" href="/fru?q=12J2001">12J2001</a></td></tr>
-<tr><td>15</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=12J0453">12J0453</a></td></tr>
-<tr><td>16</td><td>Eject Lever (See Mechanical Group)</td><td></td></tr>
-<tr><td>17</td><td>Microphone Assembly (with holder)</td><td><a class="fru" href="/fru?q=05K4476">05K4476</a></td></tr>
-<tr><td>18</td><td>Lower Shield Case</td><td><a class="fru" href="/fru?q=12J0407">12J0407</a></td></tr>
+<tr data-callout="15"><td>15</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=12J0453">12J0453</a></td></tr>
+<tr data-callout="16"><td>16</td><td>Eject Lever (See Mechanical Group)</td><td></td></tr>
+<tr data-callout="17"><td>17</td><td>Microphone Assembly (with holder)</td><td><a class="fru" href="/fru?q=05K4476">05K4476</a></td></tr>
+<tr data-callout="18"><td>18</td><td>Lower Shield Case</td><td><a class="fru" href="/fru?q=12J0407">12J0407</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X/770Z</td><td><a class="fru" href="/fru?q=05K5178">05K5178</a></td></tr>
-<tr><td>19</td><td>DVD and Enhanced Video Adapter</td><td><a class="fru" href="/fru?q=12J0411">12J0411</a></td></tr>
-<tr><td>20</td><td>Battery Pack (Lithium-Ion)</td><td><a class="fru" href="/fru?q=02K7019">02K7019</a></td></tr>
-<tr><td>21</td><td>LED Card</td><td><a class="fru" href="/fru?q=05K4460">05K4460</a></td></tr>
-<tr><td>22</td><td>CPU Card for 770</td><td></td></tr>
+<tr data-callout="19"><td>19</td><td>DVD and Enhanced Video Adapter</td><td><a class="fru" href="/fru?q=12J0411">12J0411</a></td></tr>
+<tr data-callout="20"><td>20</td><td>Battery Pack (Lithium-Ion)</td><td><a class="fru" href="/fru?q=02K7019">02K7019</a></td></tr>
+<tr data-callout="21"><td>21</td><td>LED Card</td><td><a class="fru" href="/fru?q=05K4460">05K4460</a></td></tr>
+<tr data-callout="22"><td>22</td><td>CPU Card for 770</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-Pentium MMX 200 MHz /L2 512</td><td><a class="fru" href="/fru?q=12J0409">12J0409</a></td></tr>
 <tr class="sub-item"><td></td><td>-Pentium MMX 233 MHz /L2 512</td><td><a class="fru" href="/fru?q=12J0408">12J0408</a></td></tr>
 <tr><td></td><td>CPU Card for 770E/770ED</td><td></td></tr>
@@ -2780,22 +3057,22 @@
 <tr class="sub-item"><td></td><td>-Pentium II 300 MHz /L2 512</td><td><a class="fru" href="/fru?q=10L0907">10L0907</a></td></tr>
 <tr><td></td><td>CPU Card for 770Z</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-Pentium II 366 MHz /L2 512</td><td><a class="fru" href="/fru?q=10L1260">10L1260</a></td></tr>
-<tr><td>23</td><td>Heat Sink</td><td></td></tr>
+<tr data-callout="23"><td>23</td><td>Heat Sink</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-For 770</td><td><a class="fru" href="/fru?q=05K7039">05K7039</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770E/770ED</td><td><a class="fru" href="/fru?q=05K7041">05K7041</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X</td><td><a class="fru" href="/fru?q=05K5176">05K5176</a></td></tr>
-<tr><td>24</td><td>DC-DC Card</td><td></td></tr>
+<tr data-callout="24"><td>24</td><td>DC-DC Card</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-For 770</td><td><a class="fru" href="/fru?q=12J0413">12J0413</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770E/770ED</td><td><a class="fru" href="/fru?q=10L0890">10L0890</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X</td><td><a class="fru" href="/fru?q=10L1022">10L1022</a></td></tr>
-<tr><td>25</td><td>Eject Holder Asm.(See Mech. Group)</td><td></td></tr>
-<tr><td>26</td><td>Hard Disk Drive</td><td></td></tr>
+<tr data-callout="25"><td>25</td><td>Eject Holder Asm.(See Mech. Group)</td><td></td></tr>
+<tr data-callout="26"><td>26</td><td>Hard Disk Drive</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-3.2 GB</td><td><a class="fru" href="/fru?q=12J0427">12J0427</a></td></tr>
 <tr class="sub-item"><td></td><td>-4.0 GB</td><td><a class="fru" href="/fru?q=12J0426">12J0426</a></td></tr>
 <tr class="sub-item"><td></td><td>-5.1 GB</td><td><a class="fru" href="/fru?q=12J0449">12J0449</a></td></tr>
 <tr class="sub-item"><td></td><td>-8.1 GB</td><td><a class="fru" href="/fru?q=02K0514">02K0514</a></td></tr>
 <tr class="sub-item"><td></td><td>-14.1 GB</td><td><a class="fru" href="/fru?q=02K0525">02K0525</a></td></tr>
-<tr><td>27</td><td>Keyboard Bezel</td><td></td></tr>
+<tr data-callout="27"><td>27</td><td>Keyboard Bezel</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-For 770 14.1" model</td><td><a class="fru" href="/fru?q=05K7051">05K7051</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770 14.1" model, Korea</td><td><a class="fru" href="/fru?q=05K7053">05K7053</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770 13.3" model</td><td><a class="fru" href="/fru?q=05K7056">05K7056</a></td></tr>
@@ -2805,8 +3082,8 @@
 <tr class="sub-item"><td></td><td>-For 770X Korea</td><td><a class="fru" href="/fru?q=05K5924">05K5924</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770Z</td><td><a class="fru" href="/fru?q=05K6152">05K6152</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770Z Korea</td><td><a class="fru" href="/fru?q=05K6153">05K6153</a></td></tr>
-<tr><td>28</td><td>Center Cover</td><td><a class="fru" href="/fru?q=12J0422">12J0422</a></td></tr>
-<tr><td>29</td><td>Hinge Cap (Left and Right)</td><td><a class="fru" href="/fru?q=12J0423">12J0423</a></td></tr>
+<tr data-callout="28"><td>28</td><td>Center Cover</td><td><a class="fru" href="/fru?q=12J0422">12J0422</a></td></tr>
+<tr data-callout="29"><td>29</td><td>Hinge Cap (Left and Right)</td><td><a class="fru" href="/fru?q=12J0423">12J0423</a></td></tr>
 <tr><td></td><td>Spacer for Mic.</td><td><a class="fru" href="/fru?q=05K6043">05K6043</a></td></tr>
 <tr><td></td><td>AC Adapter (56 W)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>2-pin</td><td><a class="fru" href="/fru?q=02K6497">02K6497</a></td></tr>
@@ -2855,51 +3132,59 @@
 <tr><td></td><td>-For 13.7" model</td><td><a class="fru" href="/fru?q=12J0403">12J0403</a></td></tr>
 </tbody></table></div>
 </div>
+</div>
+</div>
 <article class="doc-section" id="lcd">
 <h5 class="doc-section-title">LCD <a class="anchor-link" href="#lcd" aria-label="Permalink to LCD">#</a></h5>
 <p class="mt-source"><a href="/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=128" target="_blank" rel="noopener">Source: ThinkPad 770 Series HMM, page 122</a></p>
 <div class="page-body">
 <h6 class="doc-minor" id="lcd-fru"><strong>LCD FRU</strong></h6>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p128-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p128-1.svg" width="262" height="300" alt="Drawing: LCD" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="LCD" data-diagram-w="174.88" data-diagram-h="199.86"><a class="img-full" href="/static/images/parts/ibm-service-manual-thinkpad770series/p128-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/ibm-service-manual-thinkpad770series/p128-1.svg" width="262" height="300" alt="Drawing: LCD" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="hmm-box">
 <p class="hmm-box-title"><strong>Note</strong></p>
 <p>When replacing the LCD panel or inverter, replace an A part with an A part, or replace a B part with a B part.</p>
 </div>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>1</td><td>LCD Front Cover</td><td></td></tr>
+<tr data-callout="1"><td>1</td><td>LCD Front Cover</td><td></td></tr>
 <tr><td></td><td>-For 14.1" models</td><td><a class="fru" href="/fru?q=12J0446">12J0446</a></td></tr>
 <tr><td></td><td>-For 13.3" models</td><td><a class="fru" href="/fru?q=12J0447">12J0447</a></td></tr>
 <tr><td></td><td>-For 13.7" models</td><td><a class="fru" href="/fru?q=05K5842">05K5842</a></td></tr>
-<tr><td>2</td><td>LCD Panel</td><td></td></tr>
+<tr data-callout="2"><td>2</td><td>LCD Panel</td><td></td></tr>
 <tr><td></td><td>-For 770 14.1" models</td><td><a class="fru" href="/fru?q=12J0438">12J0438</a></td></tr>
 <tr><td></td><td>-For 770E/770ED 14.1" models</td><td><a class="fru" href="/fru?q=05K9359">05K9359</a></td></tr>
 <tr><td></td><td>-For 13.3" models-A part</td><td><a class="fru" href="/fru?q=12J0439">12J0439</a></td></tr>
 <tr><td></td><td>-For 13.3" models-B part</td><td><a class="fru" href="/fru?q=05K9305">05K9305</a></td></tr>
 <tr><td></td><td>-For 770X/770Z 14.1" models</td><td><a class="fru" href="/fru?q=05K9391">05K9391</a></td></tr>
 <tr><td></td><td>-For 770X/770Z 13.7" models</td><td><a class="fru" href="/fru?q=05K9350">05K9350</a></td></tr>
-<tr><td>3</td><td>Hinge (Left and Right)</td><td></td></tr>
+<tr data-callout="3"><td>3</td><td>Hinge (Left and Right)</td><td></td></tr>
 <tr><td></td><td>-For 14.1" models</td><td><a class="fru" href="/fru?q=12J0436">12J0436</a></td></tr>
 <tr><td></td><td>-For 13.3" models</td><td><a class="fru" href="/fru?q=12J0437">12J0437</a></td></tr>
 <tr><td></td><td>-For 13.7" models</td><td><a class="fru" href="/fru?q=05K5183">05K5183</a></td></tr>
-<tr><td>4</td><td>LCD Rear Cover</td><td></td></tr>
+<tr data-callout="4"><td>4</td><td>LCD Rear Cover</td><td></td></tr>
 <tr><td></td><td>-For 14.1" models</td><td><a class="fru" href="/fru?q=12J0434">12J0434</a></td></tr>
 <tr><td></td><td>-For 14.1" (Korea)</td><td><a class="fru" href="/fru?q=05K4573">05K4573</a></td></tr>
 <tr><td></td><td>-For 13.3" models</td><td><a class="fru" href="/fru?q=12J0435">12J0435</a></td></tr>
 <tr><td></td><td>-For 13.3" (Korea)</td><td><a class="fru" href="/fru?q=05K4574">05K4574</a></td></tr>
 <tr><td></td><td>-For 770X/770Z (13.7"/14.1") models</td><td><a class="fru" href="/fru?q=05K5182">05K5182</a></td></tr>
 <tr><td></td><td>-For 770X/770Z (Korea)</td><td><a class="fru" href="/fru?q=05K4573">05K4573</a></td></tr>
-<tr><td>5</td><td>LCD Cable</td><td></td></tr>
+<tr data-callout="5"><td>5</td><td>LCD Cable</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-For 770/770E/770ED models</td><td><a class="fru" href="/fru?q=12J0440">12J0440</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X/770Z 14.1" models</td><td><a class="fru" href="/fru?q=05K2810">05K2810</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770X 13.7" models</td><td><a class="fru" href="/fru?q=05K2651">05K2651</a></td></tr>
 <tr class="sub-item"><td></td><td>-For 770Z 13.7" models</td><td><a class="fru" href="/fru?q=05K2853">05K2853</a></td></tr>
-<tr><td>6</td><td>Inverter</td><td></td></tr>
+<tr data-callout="6"><td>6</td><td>Inverter</td><td></td></tr>
 <tr><td></td><td>-For 14.1" models</td><td><a class="fru" href="/fru?q=10L1161">10L1161</a></td></tr>
 <tr><td></td><td>-For 13.3" model-A part</td><td><a class="fru" href="/fru?q=12J0445">12J0445</a></td></tr>
 <tr><td></td><td>-For 13.3" model-B part</td><td><a class="fru" href="/fru?q=05K3114">05K3114</a></td></tr>
 <tr><td></td><td>-For 770X</td><td><a class="fru" href="/fru?q=10L1161">10L1161</a></td></tr>
 <tr><td></td><td>-For 770Z</td><td><a class="fru" href="/fru?q=10L1255">10L1255</a></td></tr>
-<tr><td>7</td><td>Inverter Cable</td><td></td></tr>
+<tr data-callout="7"><td>7</td><td>Inverter Cable</td><td></td></tr>
 <tr><td></td><td>-For 13.7"/14.1" models</td><td><a class="fru" href="/fru?q=12J0441">12J0441</a></td></tr>
 <tr><td></td><td>-For 770X 13.7" models</td><td><a class="fru" href="/fru?q=05K2830">05K2830</a></td></tr>
 <tr><td></td><td>LCD Miscellaneous Parts</td><td><a class="fru" href="/fru?q=12J0442">12J0442</a></td></tr>
@@ -2911,6 +3196,8 @@
 <tr class="sub-item"><td></td><td>-Latch (Right and Left)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>-Screw Cap</td><td></td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </article>

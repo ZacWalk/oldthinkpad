@@ -153,13 +153,15 @@ def page(machine, family: str, model: dict | None, rows: list[dict], sources: So
          library: list[dict], art: Art) -> str:
     mt = machine.mt
     types = machine.types or (mt,)
-    ctx = Context(parts, art)
-    anchors = [part.part.prefix.rstrip("-") or "service-manual" for part in parts]
-    anchors = [ctx.unique(a) for a in anchors]
-    matrix = specs.matrix(rows)
+    enriched = specs.enrich(rows, parts)
+    matrix = specs.matrix(enriched)
     if not matrix:
         matrix = specs.matrix(*specs.overview(parts, machine.name))
     codes = specs.model_codes(rows, types)
+    specs.prune_overviews(parts)
+    ctx = Context(parts, art)
+    anchors = [part.part.prefix.rstrip("-") or "service-manual" for part in parts]
+    anchors = [ctx.unique(a) for a in anchors]
     spec_section = ""
     if matrix or codes:
         spec_section = ('<section class="doc-group" id="specifications" aria-labelledby="specifications-heading">'
@@ -183,7 +185,7 @@ def page(machine, family: str, model: dict | None, rows: list[dict], sources: So
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
 {{% endblock %}}
-{{% block head %}}<link rel="stylesheet" href="{{{{ url_for('static', filename='css/service.css', v='4') }}}}">
+{{% block head %}}<link rel="stylesheet" href="{{{{ url_for('static', filename='css/service.css', v='13') }}}}">
 {{% raw %}}{structured_data(machine, parts, library, model)}{{% endraw %}}{{% endblock %}}
 {{% block content %}}
 {{% raw %}}

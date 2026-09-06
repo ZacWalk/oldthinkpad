@@ -3,11 +3,17 @@
 .gitignore
 __pycache__/
 .pytest_cache/
+.coverage
+htmlcov/
 *.pyc
 *.pyo
+*.pyd
+*.tmp
+.partsgen-stage-*/
 .venv/
 venv/
 .env
+.env.*
 .vscode/
 .idea/
 tools/

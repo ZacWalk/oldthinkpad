@@ -7,8 +7,8 @@
     {"id":"365csd","label":"ThinkPad 365CSD","panel":[10.4,"dstn"]},
     {"id":"365e","label":"ThinkPad 365E","panel":[10.4,"dstn"],"exterior":{"drives":[["diskette","front",0.27]]}},
     {"id":"365ed","label":"ThinkPad 365ED","panel":[10.4,"dstn"]},
-    {"id":"365x","label":"ThinkPad 365X (10.4-inch TFT)","closed":48,"exterior":{"section":"365x-product-overview-365x-365xd","drives":[["diskette","front",0.27]]}},
-    {"id":"365xd","label":"ThinkPad 365XD (11.3-inch colour)","panel":[11.3,"tft"],"closed":48,"exterior":{"section":"365x-product-overview-365x-365xd"}}
+    {"id":"365x","label":"ThinkPad 365X (10.4-inch TFT)","closed":48,"exterior":{"section":"specifications","drives":[["diskette","front",0.27]]}},
+    {"id":"365xd","label":"ThinkPad 365XD (11.3-inch colour)","panel":[11.3,"tft"],"closed":48,"exterior":{"section":"specifications"}}
   ],
   "confidence":{"chassis":"published-envelope","featurePlacement":"service-drawings"},
   "chassis":{"width":297,"depth":211,"height":34,"cornerRadius":5},

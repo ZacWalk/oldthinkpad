@@ -184,4 +184,47 @@ def build_part(part: Part) -> ManualPart:
             current.last_page = max(current.last_page, origins[i])
     for section in (s for root in roots for s in root.walk()):
         section.last_page = max(section.last_page, section.page)
+    _reunite_split_figures(roots)
     return ManualPart(part, doc, first, last, roots)
+
+
+def _reunite_split_figures(sections: list[Section]) -> None:
+    """Rejoin exploded diagrams separated from their parts table or removal key
+    only by a child PDF bookmark (e.g. Parts Listing -> System Unit, or
+    FRU Removals -> Exploded View)."""
+    for section in sections:
+        _reunite_split_figures(section.children)
+        if not section.children:
+            continue
+        first_child = section.children[0]
+        # Parent has only Figure(s) (+ optional Note/Para) while first child starts
+        # with a PartsTable (after optional Box/Note/Para) and has no figure.
+        if (section.blocks
+                and any(isinstance(b, B.Figure) for b in section.blocks)
+                and all(isinstance(b, (B.Figure, B.Note, B.Para)) for b in section.blocks)
+                and first_child.blocks
+                and not any(isinstance(b, B.Figure) for b in first_child.blocks)):
+            has_lead_parts = False
+            for blk in first_child.blocks[:4]:
+                if isinstance(blk, B.PartsTable):
+                    has_lead_parts = True
+                    break
+                if not isinstance(blk, (B.Box, B.Note, B.Para)):
+                    break
+            if has_lead_parts:
+                first_child.blocks = section.blocks + first_child.blocks
+                section.blocks = []
+                continue
+        # Parent ends with a Legend (no Figure) and its sole child holds only Figure(s).
+        if (len(section.children) == 1
+                and section.blocks
+                and isinstance(section.blocks[-1], B.Legend)
+                and not any(isinstance(b, B.Figure) for b in section.blocks)
+                and first_child.blocks
+                and all(isinstance(b, B.Figure) for b in first_child.blocks)
+                and not first_child.children):
+            cap = B.Heading([B.Run(first_child.title, True)], 10.0, first_child.page, 0.0)
+            section.blocks.append(cap)
+            section.blocks.extend(first_child.blocks)
+            section.last_page = max(section.last_page, first_child.last_page)
+            section.children = []

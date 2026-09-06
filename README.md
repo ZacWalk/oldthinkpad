@@ -11,10 +11,12 @@ Find a machine by model or machine type, look up a [FRU](https://oldthinkpad.com
 From this directory on Windows:
 
 ```powershell
-.\dd.ps1 run
+.\dd.ps1 run            # create .venv on first run, serve http://localhost:8083
+.\dd.ps1 test           # run regression tests (web/tests/)
+.\dd.ps1 format --check # check Python formatting with Black (web/ and tools/)
 ```
 
-This creates a site-local virtual environment on first run and serves the Flask app at <http://localhost:8083>. To deploy to the `oldthinkpad` App Engine project, use `.\dd.ps1 deploy`.
+To deploy to the `oldthinkpad` App Engine project, use `.\dd.ps1 deploy`.
 
 ## Maintain the references
 

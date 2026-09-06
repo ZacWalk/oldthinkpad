@@ -68,6 +68,7 @@ class Para:
     baseline: float
     size: float
     anchor: str = ""  # set for a run-in title such as "Checking the AC Adapter:"
+    hang_x: float | None = None  # second-column x for hanging-indent definitions ("SIMUL   Allows...")
 
     def extend(self, row: Row, page: int, vocabulary: frozenset | set = frozenset()) -> None:
         more = runs_of(row.spans)
@@ -160,6 +161,7 @@ class Cell:
     blocks: list
     colspan: int = 1
     header: bool = False
+    rowspan: int = 1
 
 
 @dataclass
@@ -261,10 +263,13 @@ class Builder:
         self.doc = doc
         self.vocabulary = vocabulary or (doc.vocabulary if doc is not None else frozenset())
         self._entry_row: Row | None = None
+        self._entry_label_x: float = 0.0
+        self._entry_page: int = 0
         self.origins: list[int] = []  # page of each top-level block
         self._page = 0
         self._shift = 0.0
         self.parts_context = False  # the last heading names a parts list
+        self._in_toc = False  # inside a printed chapter table of contents
 
     @property
     def blocks(self) -> list:
@@ -328,11 +333,14 @@ class Builder:
         top = self.stack[-1]
         if isinstance(top, Note) and para in top.blocks and abs(row.x0 - top.label_x) <= 3:
             return True  # a note whose second line returns under its label
+        if para.hang_x is not None and abs(row.x0 - para.hang_x) <= 3:
+            return True  # hanging-indent continuation ("SIMUL   Allows..." / "display on...")
         return abs(row.x0 - para.x) <= 3 or (para.x - 3 <= row.x0 <= para.x + 12 and len(para.runs) == 1
                                               and self.stack[-1].indent - TOL <= row.x0)
 
     def _row(self, row: Row, page: int) -> None:
         if self.headings and is_heading(row):
+            self._in_toc = False
             self.stack = [self.root]
             self._close()
             last = self.root.blocks[-1] if self.root.blocks else None
@@ -344,12 +352,19 @@ class Builder:
                 return
             self.root.blocks.append(Heading(runs_of(row.spans), row.size, page, row.y0))
             return
+        if re.search(r"(?:\.\s*){3,}\d+\s*$", row.text):
+            self._in_toc = True
+            self._close()
+            return
+        if self._in_toc:
+            return
         kind, marker, content = _split_marker(row)
         if kind == "text":
-            if self.entry is not None and self._entry_continues(row):
+            if self.entry is not None and self._entry_continues(row, page):
                 self.entry.runs.append(Run(" "))
                 self.entry.runs.extend(runs_of(row.spans))
                 self._entry_row = row
+                self._entry_page = page
                 return
             if self._continues(row, page):
                 self.para.extend(row, page, self.vocabulary)
@@ -392,25 +407,32 @@ class Builder:
                 top.blocks.append(legend)
             self.entry = LegendEntry(marker, runs_of(content))
             self._entry_row = row
+            self._entry_label_x = content[0].x0 if content else x + 15.0
+            self._entry_page = page
             legend.entries.append(self.entry)
             self.para = None
         else:
             self._para(top, row.spans, row, page)
 
-    def _entry_continues(self, row: Row) -> bool:
+    def _entry_continues(self, row: Row, page: int) -> bool:
         last = self._entry_row
         if last is None:
             return False
-        dy = row.baseline - last.baseline
-        label_x = last.spans[1].x0 if len(last.spans) > 1 else last.x0
-        return 0 < dy <= 1.5 * row.size and row.x0 >= label_x - 3
+        if page == self._entry_page:
+            dy = row.baseline - last.baseline
+            return 0 < dy <= 1.6 * max(row.size, last.size) and row.x0 >= self._entry_label_x - 3
+        if page == self._entry_page + 1:
+            return row.x0 >= self._entry_label_x - 3
+        return False
 
     def _para(self, owner: Container, spans: list[Span], row: Row, page: int) -> None:
-        para = Para(runs_of(spans), page, spans[0].x0 if spans else row.x0, row.baseline, row.size)
+        hang_x = spans[1].x0 if len(spans) >= 2 and spans[1].x0 - spans[0].x1 >= 12 else None
+        para = Para(runs_of(spans), page, spans[0].x0 if spans else row.x0, row.baseline, row.size, hang_x=hang_x)
         owner.blocks.append(para)
         self.para = para
 
     def _region(self, region: Region, page: int) -> None:
+        self._in_toc = False
         self._close()
         self._pop_to(region.x0 - self._shift + 8)
         while len(self.stack) > 1 and isinstance(self.stack[-1], Note):
@@ -462,7 +484,7 @@ def _index_row(row: Row) -> bool:
 
 
 def _index_header(row: Row) -> bool:
-    return row.bold and row.text.split()[0] == "Index"
+    return row.bold and (row.text.split()[0] == "Index" or row.text.startswith("Ref. No."))
 
 
 def _looks_like_parts(rows: list[tuple[Row, int]]) -> bool:
@@ -547,22 +569,52 @@ def build_table(region: Region, page: int, body: float, vocabulary: frozenset | 
     table = region.table
     cells = [c for c in table.cells if c]
     xs = sorted({round(c[0], 1) for c in cells} | {round(c[2], 1) for c in cells})
-    columns = max(1, len(xs) - 1)
+    # Cluster near-identical x boundaries (within 1.5 pt) to avoid phantom slivers.
+    col_xs: list[float] = []
+    for x in xs:
+        if not col_xs or x - col_xs[-1] > 1.5:
+            col_xs.append(x)
+    columns = max(1, len(col_xs) - 1)
+    row_y0s = [round(r.bbox[1], 1) for r in table.rows]
     out_rows: list[list[Cell]] = []
     used: set[int] = set()
-    for row in table.rows:
+    # Track grid slots occupied by earlier cells' rowspan so continuation None cells stay aligned.
+    covered: set[tuple[int, int]] = set()
+    for r_idx, row in enumerate(table.rows):
         out = []
-        for c in row.cells:
+        col_cursor = 0
+        for raw_idx, c in enumerate(row.cells):
             if c is None:
+                # PyMuPDF sets None for both covered rowspan/colspan slots and genuinely empty cells.
+                if (r_idx, raw_idx) not in covered and raw_idx >= col_cursor:
+                    out.append(Cell([], 1))
+                    col_cursor = raw_idx + 1
                 continue
             rect = fitz.Rect(c)
-            span_cols = max(1, sum(1 for x in xs if rect.x0 + 1 < x < rect.x1 - 1) + 1)
+            # Determine starting column index and horizontal span from clustered column lines.
+            start_col = min(range(columns), key=lambda k: abs(col_xs[k] - rect.x0))
+            while col_cursor < start_col:
+                if (r_idx, col_cursor) not in covered:
+                    out.append(Cell([], 1))
+                col_cursor += 1
+            span_cols = max(1, sum(1 for x in col_xs if rect.x0 + 1.5 < x < rect.x1 - 1.5) + 1)
+            span_rows = 1
+            for future_r in range(r_idx + 1, len(row_y0s)):
+                if row_y0s[future_r] < rect.y1 - 2.0:
+                    span_rows += 1
+                else:
+                    break
+            for dr in range(span_rows):
+                for dc in range(span_cols):
+                    if dr > 0 or dc > 0:
+                        covered.add((r_idx + dr, start_col + dc))
             spans = [s for s in region.spans if id(s) not in used and centre_in(s, rect, 0.5)]
             used.update(id(s) for s in spans)
             sub = Builder(body, indent=rect.x0, headings=False, vocabulary=vocabulary, parts=False)
             for r in group_rows(spans):
                 sub.feed(r, page)
-            out.append(Cell(sub.blocks, span_cols))
+            out.append(Cell(sub.blocks, span_cols, rowspan=span_rows))
+            col_cursor = start_col + span_cols
         if out:
             out_rows.append(out)
     header = 0

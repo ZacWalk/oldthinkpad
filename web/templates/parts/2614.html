@@ -7,7 +7,7 @@
   <meta property="og:title" content="IBM PS/note N45 SL (MT 2614) Service Reference – OldThinkPad">
   <meta property="og:description" content="Service reference for the IBM PS/note N45 SL (MT 2614): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.">
 {% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='4') }}">
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='13') }}">
 {% raw %}<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "IBM PS/note N45 SL (MT 2614) Service Reference", "description": "Service reference for the IBM PS/note N45 SL (MT 2614): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.", "url": "https://oldthinkpad.com/parts/2614", "mainEntityOfPage": "https://oldthinkpad.com/parts/2614", "inLanguage": "en", "about": {"@type": "Thing", "name": "IBM PS/note N45 SL", "alternateName": "IBM machine type 2614"}, "author": {"@type": "Person", "@id": "https://zacwalk.com/#zac", "name": "Zac Walker", "url": "https://zacwalk.com/"}, "isPartOf": {"@type": "WebSite", "@id": "https://oldthinkpad.com/#website", "name": "OldThinkPad", "url": "https://oldthinkpad.com/"}, "image": "https://oldthinkpad.com/static/images/models/2614-720.webp", "isBasedOn": [{"@type": "DigitalDocument", "name": "Hardware Maintenance Manual Volume 1: Laptop, Notebook, Portable and ThinkPad Computers", "url": "https://oldthinkpad.com/static/pdf/tpvol1.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "All machines", "item": "https://oldthinkpad.com/"}, {"@type": "ListItem", "position": 2, "name": "IBM PS/note N45 SL"}]}]}</script>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}
@@ -74,11 +74,375 @@
 <div class="callout callout-note">
 <p><strong>Note:</strong> The hardware configuration in the Setup program is the responsibility of the customer. However, some settings can cause symptoms of a hardware failure to appear during operation or diagnostic checkout. Setup affects power management, parallel and serial ports, disk drive operation, operating speed, boot source, and memory configuration. Refer to the Guide to Operations for information about Setup.</p>
 </div>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219.6 422.19" width="219.6" height="422.19" role="img" aria-label="Flowchart: General Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.3 3.3l22.2 0M3.6 3.5l0 14.8M25.3 3.5l0 14.8M3.3 18l22.2 0M6 41.3l0 7.7M28.2 41.3l0 7.7M25.5 48.8l22.3 0M6 49l0 14.8M25.8 49l0 14.8M47.5 49l0 14.8M25.5 63.5l22.3 0M6 63.8l0 10M6 73.8l0 7.7M3.3 81.3l22.2 0M3.6 81.5l0 14.7M25.3 81.5l0 14.7M3.3 96l22.2 0M6 208.6l0 7.7M28.2 208.6l0 7.7M25.5 216.1l22.3 0M6 216.3l0 14.7M25.8 216.3l0 14.7M47.5 216.3l0 14.7M25.5 230.8l22.3 0M6 231l0 66.2M6 297.2l0 7.8M3.3 304.7l22.2 0M3.6 305l0 14.7M25.3 305l0 14.7M3.3 319.4l22.2 0M6 352.8l0 7.7M28.2 352.8l0 7.7M25.5 360.2l22.3 0M6 360.5l0 14.7M25.8 360.5l0 14.7M47.5 360.5l0 14.7M25.5 375l22.3 0M6 375.2l0 10.1M6 385.3l0 7.7M3.3 392.7l22.2 0M3.6 393l0 14.7M25.3 393l0 14.7M3.3 407.4l22.2 0"/><text x="7.75" y="13.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">001</text><text x="3.3" y="28.29" font-size="8" font-weight="bold" textLength="205.33" lengthAdjust="spacingAndGlyphs">HAS A REST/RESUME PROBLEM BEEN REPORTED?</text><text x="3.3" y="38.32" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="59.07" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">002</text><text x="25.53" y="73.8" font-size="8" textLength="102.27" lengthAdjust="spacingAndGlyphs">Go to Step 010 on page 49.</text><text x="7.75" y="91.54" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">003</text><text x="7.75" y="109.28" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="21.3" y="109.28" font-size="8" textLength="86.25" lengthAdjust="spacingAndGlyphs">Power-on the computer.</text><text x="7.75" y="119.31" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="21.3" y="119.31" font-size="8" textLength="146.26" lengthAdjust="spacingAndGlyphs">Make sure the power button is set up for</text><text x="21.3" y="129.35" font-size="8" textLength="140.93" lengthAdjust="spacingAndGlyphs">REST/RESUME in Setup configuration.</text><text x="7.75" y="139.38" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="21.3" y="139.38" font-size="8" textLength="172.06" lengthAdjust="spacingAndGlyphs">Press the power button to put the computer into</text><text x="21.3" y="149.41" font-size="8" textLength="23.56" lengthAdjust="spacingAndGlyphs">REST.</text><text x="3.3" y="162.45" font-size="8" font-weight="bold" textLength="26.66" lengthAdjust="spacingAndGlyphs">Note:</text><text x="30.4" y="162.45" font-size="8" textLength="180.93" lengthAdjust="spacingAndGlyphs">LCD display and backlight off, all LEDs off (except</text><text x="30.4" y="172.48" font-size="8" textLength="184.06" lengthAdjust="spacingAndGlyphs">charge indicator when AC is connected and battery</text><text x="30.4" y="182.51" font-size="8" textLength="62.23" lengthAdjust="spacingAndGlyphs">pack is installed).</text><text x="3.3" y="195.55" font-size="8" font-weight="bold" textLength="109.77" lengthAdjust="spacingAndGlyphs">DID THE COMPUTER REST?</text><text x="3.3" y="205.59" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="226.33" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">004</text><text x="25.53" y="241.06" font-size="8" textLength="60.02" lengthAdjust="spacingAndGlyphs">Do the following:</text><text x="30.43" y="254.1" font-size="8">•</text><text x="43.53" y="254.1" font-size="8" textLength="96.47" lengthAdjust="spacingAndGlyphs">Replace the system board.</text><text x="30.43" y="264.14" font-size="8">•</text><text x="43.53" y="264.14" font-size="8" textLength="165.83" lengthAdjust="spacingAndGlyphs">If that does not solve the problem, replace the</text><text x="43.53" y="274.17" font-size="8" textLength="50.67" lengthAdjust="spacingAndGlyphs">DC/DC board.</text><text x="30.43" y="284.2" font-size="8">•</text><text x="43.53" y="284.2" font-size="8" textLength="168.05" lengthAdjust="spacingAndGlyphs">If the problem remains, replace the top cabinet</text><text x="43.53" y="294.23" font-size="8" textLength="36.01" lengthAdjust="spacingAndGlyphs">assembly.</text><text x="7.75" y="314.99" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">005</text><text x="3.3" y="329.72" font-size="8" textLength="212.5" lengthAdjust="spacingAndGlyphs">Press the power button to bring the computer out of REST.</text><text x="3.3" y="339.75" font-size="8" font-weight="bold" textLength="156.87" lengthAdjust="spacingAndGlyphs">DID THE COMPUTER FAIL TO RESUME?</text><text x="3.3" y="349.78" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="370.52" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">006</text><text x="25.53" y="385.26" font-size="8" textLength="102.27" lengthAdjust="spacingAndGlyphs">Go to Step 010 on page 49.</text><text x="7.75" y="403" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="3.3" y="417.73" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="26.42" y="417.73" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">007</text><text x="42.03" y="417.73" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 535.26" width="220.7" height="535.26" role="img" aria-label="Flowchart: General Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 53.7l0 7.7M28.7 53.7l0 7.7M26.1 61.2l22.2 0M6.5 61.4l0 14.8M26.3 61.4l0 14.8M48.1 61.4l0 14.8M26.1 75.9l22.2 0M6.5 76.2l0 10M6.5 86.2l0 7.7M3.9 93.7l22.2 0M4.1 93.9l0 14.7M25.8 93.9l0 14.7M3.9 108.4l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 179.9l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 188.2l22.2 0M4.1 188.5l0 14.7M25.8 188.5l0 14.7M3.9 202.9l22.2 0M6.5 282.4l0 7.8M28.7 282.4l0 7.8M26.1 289.9l22.2 0M6.5 290.2l0 14.7M26.3 290.2l0 14.7M48.1 290.2l0 14.7M26.1 304.6l22.2 0M6.5 304.9l0 10M6.5 314.9l0 7.7M3.9 322.4l22.2 0M4.1 322.6l0 14.8M25.8 322.6l0 14.8M3.9 337.1l22.2 0M6.5 360.4l0 7.7M28.7 360.4l0 7.7M26.1 367.9l22.2 0M6.5 368.1l0 14.8M26.3 368.1l0 14.8M48.1 368.1l0 14.8M26.1 382.6l22.2 0M6.5 382.9l0 23M6.5 405.9l0 7.7M28.7 405.9l0 7.7M51 405.9l0 7.7M48.3 413.4l22.3 0M6.5 413.6l0 14.8M28.7 413.6l0 14.8M48.6 413.6l0 14.8M70.3 413.6l0 14.8M48.3 428.1l22.3 0M6.5 428.4l0 20M28.7 428.4l0 20M6.5 448.4l0 7.7M28.7 448.4l0 7.7M26.1 455.9l22.2 0M6.5 456.1l0 14.8M26.3 456.1l0 14.8M48.1 456.1l0 14.8M26.1 470.6l22.2 0M6.5 470.9l0 62.1"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M26.1 532.1l190.8 0"/><text x="3.85" y="10.6" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="20.75" y="10.6" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="3.85" y="20.63" font-size="8" textLength="206.51" lengthAdjust="spacingAndGlyphs">Check backup battery connections and voltage (+5 V dc).</text><text x="3.85" y="30.66" font-size="8" font-weight="bold" textLength="173.3" lengthAdjust="spacingAndGlyphs">ARE THE BACKUP BATTERY AND BATTERY</text><text x="3.85" y="40.7" font-size="8" font-weight="bold" textLength="78.66" lengthAdjust="spacingAndGlyphs">CONNECTIONS OK?</text><text x="3.85" y="50.73" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="71.47" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">008</text><text x="26.08" y="86.2" font-size="8" textLength="146.27" lengthAdjust="spacingAndGlyphs">Replace the battery and verify operation.</text><text x="8.3" y="103.94" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">009</text><text x="3.85" y="118.68" font-size="8" textLength="60.02" lengthAdjust="spacingAndGlyphs">Do the following:</text><text x="8.75" y="131.72" font-size="8">•</text><text x="21.85" y="131.72" font-size="8" textLength="96.47" lengthAdjust="spacingAndGlyphs">Replace the system board.</text><text x="8.75" y="141.75" font-size="8">•</text><text x="21.85" y="141.75" font-size="8" textLength="193.82" lengthAdjust="spacingAndGlyphs">If that does not solve the problem, replace the DC/DC</text><text x="21.85" y="151.78" font-size="8" textLength="22.68" lengthAdjust="spacingAndGlyphs">board.</text><text x="8.75" y="161.81" font-size="8">•</text><text x="21.85" y="161.81" font-size="8" textLength="168.05" lengthAdjust="spacingAndGlyphs">If the problem remains, replace the top cabinet</text><text x="21.85" y="171.84" font-size="8" textLength="36.01" lengthAdjust="spacingAndGlyphs">assembly.</text><text x="8.3" y="198.5" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">010</text><text x="8.3" y="216.24" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="21.85" y="216.24" font-size="8" textLength="185.4" lengthAdjust="spacingAndGlyphs">Connect the AC adapter to the computer and to the</text><text x="21.85" y="226.27" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">AC supply.</text><text x="8.3" y="236.3" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="21.85" y="236.3" font-size="8" textLength="184.04" lengthAdjust="spacingAndGlyphs">Make sure there is no diskette in the diskette drive.</text><text x="8.3" y="246.34" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="21.85" y="246.34" font-size="8" textLength="168.04" lengthAdjust="spacingAndGlyphs">Disconnect any peripherals from the computer.</text><text x="8.3" y="256.37" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">4.</text><text x="21.85" y="256.37" font-size="8" textLength="86.25" lengthAdjust="spacingAndGlyphs">Power-on the computer.</text><text x="3.85" y="269.41" font-size="8" font-weight="bold" textLength="97.33" lengthAdjust="spacingAndGlyphs">IS THE POWER LED LIT?</text><text x="3.85" y="279.44" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="300.18" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">011</text><text x="26.08" y="314.92" font-size="8" textLength="102.27" lengthAdjust="spacingAndGlyphs">Go to Step 029 on page 51.</text><text x="8.3" y="332.66" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">012</text><text x="3.85" y="347.39" font-size="8" font-weight="bold" textLength="114.66" lengthAdjust="spacingAndGlyphs">IS THE POWER LED AMBER?</text><text x="3.85" y="357.42" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="378.16" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">013</text><text x="26.08" y="392.9" font-size="8" font-weight="bold" textLength="113.78" lengthAdjust="spacingAndGlyphs">IS THE POWER LED GREEN?</text><text x="26.08" y="402.93" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="52.76" y="423.67" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">014</text><text x="48.31" y="438.4" font-size="8" textLength="168.5" lengthAdjust="spacingAndGlyphs">Replace the top cabinet. If that does not solve</text><text x="48.31" y="448.43" font-size="8" textLength="140.93" lengthAdjust="spacingAndGlyphs">the problem, replace the system board.</text><text x="30.53" y="466.18" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">015</text><text x="26.08" y="480.91" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Replace FRUs in the following order:</text><text x="30.98" y="493.95" font-size="8">•</text><text x="44.08" y="493.95" font-size="8" textLength="41.79" lengthAdjust="spacingAndGlyphs">AC Adapter</text><text x="30.98" y="503.98" font-size="8">•</text><text x="44.08" y="503.98" font-size="8" textLength="49.34" lengthAdjust="spacingAndGlyphs">DC/DC Board</text><text x="30.98" y="514.01" font-size="8">•</text><text x="44.08" y="514.01" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">System Board</text><text x="30.98" y="524.04" font-size="8">•</text><text x="44.08" y="524.04" font-size="8" textLength="44.02" lengthAdjust="spacingAndGlyphs">Top Cabinet</text></g></svg></div>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216.15 525" width="216.15" height="525" role="img" aria-label="Flowchart: General Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6 24.3l0 7.7M3.3 31.8l22.2 0M3.6 32l0 14.7M25.3 32l0 14.7M3.3 46.5l22.2 0M6 69.8l0 7.7M28.2 69.8l0 7.7M25.5 77.3l22.3 0M6 77.5l0 14.8M25.8 77.5l0 14.8M47.5 77.5l0 14.8M25.5 92l22.3 0M6 92.3l0 56.1M6 148.4l0 7.7M3.3 155.9l22.2 0M3.6 156.1l0 14.8M25.3 156.1l0 14.8M3.3 170.6l22.2 0M6 193.9l0 7.7M28.2 193.9l0 7.7M25.5 201.4l22.3 0M6 201.6l0 14.8M25.8 201.6l0 14.8M47.5 201.6l0 14.8M25.5 216.1l22.3 0M6 216.4l0 23M6 239.4l0 7.8M28.2 239.4l0 7.8M50.4 239.4l0 7.8M47.8 246.9l22.2 0M6 247.2l0 14.7M28.2 247.2l0 14.7M48 247.2l0 14.7M69.8 247.2l0 14.7M47.8 261.6l22.2 0M6 261.9l0 30.1M28.2 261.9l0 30.1M6 292l0 7.7M28.2 292l0 7.7M25.5 299.4l22.3 0M6 299.7l0 14.7M25.8 299.7l0 14.7M47.5 299.7l0 14.7M25.5 314.2l22.3 0M6 314.4l0 33.1M6 347.5l0 7.7M28.2 347.5l0 7.7M50.4 347.5l0 7.7M47.8 355l22.2 0M6 355.2l0 14.8M28.2 355.2l0 14.8M48 355.2l0 14.8M69.8 355.2l0 14.8M47.8 369.7l22.2 0M6 370l0 40.1M28.2 370l0 40.1M6 410.1l0 7.7M28.2 410.1l0 7.7M25.5 417.5l22.3 0M6 417.8l0 14.7M25.8 417.8l0 14.7M47.5 417.8l0 14.7M25.5 432.3l22.3 0M6 432.5l0 23.1M6 455.6l0 7.7M28.2 455.6l0 7.7M50.4 455.6l0 7.7M47.8 463.1l22.2 0M6 463.3l0 14.7M28.2 463.3l0 14.7M48 463.3l0 14.7M69.8 463.3l0 14.7M47.8 477.8l22.2 0M6 478l0 10.1M28.2 478l0 10.1M6 488.1l0 7.7M28.2 488.1l0 7.7M25.5 495.5l22.3 0M6 495.8l0 14.7M25.8 495.8l0 14.7M47.5 495.8l0 14.7M25.5 510.3l22.3 0M6 510.5l0 10"/><text x="7.54" y="9.53" font-size="7" textLength="46.69" lengthAdjust="spacingAndGlyphs">(CONTINUED)</text><text x="7.75" y="42.04" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">016</text><text x="3.3" y="56.78" font-size="8" font-weight="bold" textLength="101.77" lengthAdjust="spacingAndGlyphs">IS THE CHARGE LED LIT?</text><text x="3.3" y="66.81" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="87.55" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">017</text><text x="25.53" y="102.28" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Replace FRUs in the following order:</text><text x="30.43" y="115.32" font-size="8">•</text><text x="43.53" y="115.32" font-size="8" textLength="41.79" lengthAdjust="spacingAndGlyphs">AC Adapter</text><text x="30.43" y="125.36" font-size="8">•</text><text x="43.53" y="125.36" font-size="8" textLength="45.79" lengthAdjust="spacingAndGlyphs">Battery Pack</text><text x="30.43" y="135.39" font-size="8">•</text><text x="43.53" y="135.39" font-size="8" textLength="116.47" lengthAdjust="spacingAndGlyphs">Battery Contact Cable Assembly</text><text x="30.43" y="145.42" font-size="8">•</text><text x="43.53" y="145.42" font-size="8" textLength="44.02" lengthAdjust="spacingAndGlyphs">Top Cabinet</text><text x="7.75" y="166.17" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">018</text><text x="3.3" y="180.9" font-size="8" font-weight="bold" textLength="106.66" lengthAdjust="spacingAndGlyphs">IS THE CHARGE LED RED?</text><text x="3.3" y="190.94" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="211.68" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">019</text><text x="25.53" y="226.41" font-size="8" font-weight="bold" textLength="142.21" lengthAdjust="spacingAndGlyphs">DOES THE LCD DISPLAY TURN ON?</text><text x="25.53" y="236.44" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="52.21" y="257.18" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">020</text><text x="47.76" y="271.92" font-size="8" textLength="165.38" lengthAdjust="spacingAndGlyphs">Adjust the brightness and contrast controls. If</text><text x="47.76" y="281.95" font-size="8" textLength="153.82" lengthAdjust="spacingAndGlyphs">this does not correct the problem, return to</text><text x="47.76" y="291.98" font-size="8" textLength="34.69" lengthAdjust="spacingAndGlyphs">Step 001.</text><text x="29.98" y="309.72" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">021</text><text x="25.53" y="324.45" font-size="8" font-weight="bold" textLength="186.2" lengthAdjust="spacingAndGlyphs">DOES THE COMPUTER BOOT FROM THE HARD</text><text x="25.53" y="334.49" font-size="8" font-weight="bold" textLength="29.34" lengthAdjust="spacingAndGlyphs">DRIVE?</text><text x="25.53" y="344.52" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="52.21" y="365.26" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">022</text><text x="47.76" y="379.99" font-size="8" textLength="136.47" lengthAdjust="spacingAndGlyphs">If you receive a POST error, go to the</text><text x="47.76" y="390.03" font-size="8" textLength="165.36" lengthAdjust="spacingAndGlyphs">Symptom-to-FRU index. If you do not receive</text><text x="47.76" y="400.06" font-size="8" textLength="162.25" lengthAdjust="spacingAndGlyphs">a POST error, go to “Undetermined Problem”</text><text x="47.76" y="410.09" font-size="8" textLength="44.47" lengthAdjust="spacingAndGlyphs">on page 62.</text><text x="29.98" y="427.83" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">023</text><text x="25.53" y="442.56" font-size="8" font-weight="bold" textLength="95.54" lengthAdjust="spacingAndGlyphs">IS THE BACKLIGHT ON?</text><text x="25.53" y="452.6" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="52.21" y="473.34" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">024</text><text x="47.76" y="488.07" font-size="8" textLength="102.27" lengthAdjust="spacingAndGlyphs">Go to Step 029 on page 51.</text><text x="29.98" y="505.81" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">025</text><text x="25.53" y="520.54" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="48.65" y="520.54" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">025</text><text x="64.26" y="520.54" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 534.27" width="220.7" height="534.27" role="img" aria-label="Flowchart: General Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 2.3l0 31.9M6.5 34.2l0 7.7M28.7 34.2l0 7.7M51 34.2l0 7.7M48.3 41.6l22.3 0M6.5 41.9l0 14.7M28.7 41.9l0 14.7M48.6 41.9l0 14.7M70.3 41.9l0 14.7M48.3 56.4l22.3 0M6.5 56.6l0 10M28.7 56.6l0 10M6.5 66.6l0 7.7M28.7 66.6l0 7.7M26.1 74.1l22.2 0M6.5 74.3l0 14.8M26.3 74.3l0 14.8M48.1 74.3l0 14.8M26.1 88.8l22.2 0M6.5 89.1l0 46"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M26.1 134.3l190.8 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 135.1l0 7.7M3.9 142.6l22.2 0M4.1 142.8l0 14.7M25.8 142.8l0 14.7M3.9 157.3l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 182.7l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 191l22.2 0M4.1 191.2l0 14.8M25.8 191.2l0 14.8M3.9 205.7l22.2 0M6.5 275.2l0 7.7M28.7 275.2l0 7.7M26.1 282.6l22.2 0M6.5 282.9l0 14.7M26.3 282.9l0 14.7M48.1 282.9l0 14.7M26.1 297.4l22.2 0M6.5 297.6l0 20.1M6.5 317.7l0 7.7M3.9 325.1l22.2 0M4.1 325.4l0 14.7M25.8 325.4l0 14.7M3.9 339.9l22.2 0M6.5 383.2l0 7.8M28.7 383.2l0 7.8M26.1 390.7l22.2 0M6.5 391l0 14.7M26.3 391l0 14.7M48.1 391l0 14.7M26.1 405.4l22.2 0M6.5 405.7l0 46.1M6.5 451.8l0 7.7M3.9 459.3l22.2 0M4.1 459.5l0 14.8M25.8 459.5l0 14.8M3.9 474l22.2 0M6.5 497.3l0 7.7M28.7 497.3l0 7.7M26.1 504.8l22.2 0M6.5 505l0 14.8M26.3 505l0 14.8M48.1 505l0 14.8M26.1 519.5l22.2 0M6.5 519.8l0 10"/><text x="26.08" y="11.1" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">025</text><text x="42.98" y="11.1" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="26.08" y="21.13" font-size="8" font-weight="bold" textLength="115.55" lengthAdjust="spacingAndGlyphs">IS THE DISPLAY READABLE?</text><text x="26.08" y="31.16" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="52.76" y="51.91" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">026</text><text x="48.31" y="66.64" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 029.</text><text x="30.53" y="84.38" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">027</text><text x="26.08" y="99.11" font-size="8" textLength="136.47" lengthAdjust="spacingAndGlyphs">If you receive a POST error, go to the</text><text x="26.08" y="109.14" font-size="8" textLength="172.47" lengthAdjust="spacingAndGlyphs">Symptom-to-FRU index. If you do not receive a</text><text x="26.08" y="119.18" font-size="8" textLength="166.7" lengthAdjust="spacingAndGlyphs">POST error, go to “Undetermined Problem” on</text><text x="26.08" y="129.21" font-size="8" textLength="32.91" lengthAdjust="spacingAndGlyphs">page 62.</text><text x="8.3" y="152.85" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">028</text><text x="3.85" y="167.58" font-size="8" textLength="204.06" lengthAdjust="spacingAndGlyphs">Replace the battery contact cable assembly. If this does</text><text x="3.85" y="177.61" font-size="8" textLength="177.38" lengthAdjust="spacingAndGlyphs">not correct the problem, replace the battery pack.</text><text x="8.3" y="201.26" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">029</text><text x="8.3" y="219" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="21.85" y="219" font-size="8" textLength="148.47" lengthAdjust="spacingAndGlyphs">Disconnect the computer from AC power.</text><text x="8.3" y="229.03" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="21.85" y="229.03" font-size="8" textLength="92.47" lengthAdjust="spacingAndGlyphs">Remove the battery pack.</text><text x="8.3" y="239.06" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="21.85" y="239.06" font-size="8" textLength="160.5" lengthAdjust="spacingAndGlyphs">Open the computer and look for damaged or</text><text x="21.85" y="249.09" font-size="8" textLength="73.82" lengthAdjust="spacingAndGlyphs">unconnected cables.</text><text x="3.85" y="262.13" font-size="8" font-weight="bold" textLength="90.66" lengthAdjust="spacingAndGlyphs">ARE THE CABLES OK?</text><text x="3.85" y="272.17" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="292.91" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">030</text><text x="26.08" y="307.64" font-size="8" textLength="172.06" lengthAdjust="spacingAndGlyphs">Reconnect or replace the cables, then close the</text><text x="26.08" y="317.67" font-size="8" textLength="99.58" lengthAdjust="spacingAndGlyphs">computer. Verify operation.</text><text x="8.3" y="335.42" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">031</text><text x="3.85" y="350.15" font-size="8" textLength="209.83" lengthAdjust="spacingAndGlyphs">– Close the computer and install a freshly charged battery</text><text x="12.3" y="360.18" font-size="8" textLength="110.7" lengthAdjust="spacingAndGlyphs">pack. Power-on the computer.</text><text x="3.85" y="370.21" font-size="8" font-weight="bold" textLength="87.1" lengthAdjust="spacingAndGlyphs">DO ANY LEDS LIGHT?</text><text x="3.85" y="380.24" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="400.99" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">032</text><text x="26.08" y="415.72" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Replace FRUs in the following order:</text><text x="30.98" y="428.76" font-size="8">•</text><text x="44.08" y="428.76" font-size="8" textLength="44.02" lengthAdjust="spacingAndGlyphs">Top Cabinet</text><text x="30.98" y="438.79" font-size="8">•</text><text x="44.08" y="438.79" font-size="8" textLength="49.34" lengthAdjust="spacingAndGlyphs">DC/DC Board</text><text x="30.98" y="448.82" font-size="8">•</text><text x="44.08" y="448.82" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">System Board</text><text x="8.3" y="469.58" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">033</text><text x="3.85" y="484.31" font-size="8" font-weight="bold" textLength="141.76" lengthAdjust="spacingAndGlyphs">DOES THE LCD BACKLIGHT LIGHT?</text><text x="3.85" y="494.34" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="515.08" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">034</text><text x="26.08" y="529.81" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="49.2" y="529.81" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">034</text><text x="64.81" y="529.81" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 327.75" width="220.7" height="327.75" role="img" aria-label="Flowchart: General Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 24.3l0 55M6.5 79.3l0 7.7M3.9 86.7l22.2 0M4.1 87l0 14.7M25.8 87l0 14.7M3.9 101.4l22.2 0M6.5 124.8l0 7.7M28.7 124.8l0 7.7M26.1 132.2l22.2 0M6.5 132.5l0 14.7M26.3 132.5l0 14.7M48.1 132.5l0 14.7M26.1 146.9l22.2 0M6.5 147.2l0 36.1M6.5 183.3l0 7.7M3.9 190.8l22.2 0M4.1 191l0 14.8M25.8 191l0 14.8M3.9 205.5l22.2 0M6.5 228.8l0 7.7M28.7 228.8l0 7.7M26.1 236.3l22.2 0M6.5 236.5l0 14.8M26.3 236.5l0 14.8M48.1 236.5l0 14.8M26.1 251l22.2 0M6.5 251.3l0 36.1M6.5 287.4l0 7.7M3.9 294.8l22.2 0M4.1 295.1l0 14.7M25.8 295.1l0 14.7M3.9 309.6l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 324.9l213 0"/><text x="8.09" y="9.53" font-size="7" textLength="46.69" lengthAdjust="spacingAndGlyphs">(CONTINUED)</text><text x="26.08" y="33.1" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">034</text><text x="42.98" y="33.1" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="26.08" y="43.13" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Replace FRUs in the following order:</text><text x="30.98" y="56.17" font-size="8">•</text><text x="44.08" y="56.17" font-size="8" textLength="49.34" lengthAdjust="spacingAndGlyphs">DC/DC Board</text><text x="30.98" y="66.21" font-size="8">•</text><text x="44.08" y="66.21" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">System Board</text><text x="30.98" y="76.24" font-size="8">•</text><text x="44.08" y="76.24" font-size="8" textLength="68.01" lengthAdjust="spacingAndGlyphs">LCD Display Panel</text><text x="8.3" y="96.99" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">035</text><text x="3.85" y="111.72" font-size="8" font-weight="bold" textLength="197.32" lengthAdjust="spacingAndGlyphs">DOES THE COMPUTER ATTEMPT TO AUTOBOOT?</text><text x="3.85" y="121.76" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="142.5" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">036</text><text x="26.08" y="157.23" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Replace FRUs in the following order:</text><text x="30.98" y="170.27" font-size="8">•</text><text x="44.08" y="170.27" font-size="8" textLength="59.13" lengthAdjust="spacingAndGlyphs">Suspected Drive</text><text x="30.98" y="180.3" font-size="8">•</text><text x="44.08" y="180.3" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">System Board</text><text x="8.3" y="201.06" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">037</text><text x="3.85" y="215.79" font-size="8" font-weight="bold" textLength="191.12" lengthAdjust="spacingAndGlyphs">IS THE OPERATING SYSTEM PROMPT LEGIBLE?</text><text x="3.85" y="225.82" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="246.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">038</text><text x="26.08" y="261.29" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Replace FRUs in the following order:</text><text x="30.98" y="274.33" font-size="8">•</text><text x="44.08" y="274.33" font-size="8" textLength="81.35" lengthAdjust="spacingAndGlyphs">Top Cabinet Assembly</text><text x="30.98" y="284.37" font-size="8">•</text><text x="44.08" y="284.37" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">System Board</text><text x="8.3" y="305.12" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">039</text><text x="3.85" y="319.85" font-size="8" textLength="96.47" lengthAdjust="spacingAndGlyphs">Replace the system board.</text></g></svg></div>
+<div class="diag-flow" id="flow-general-checkout" data-diag-flow data-start="001" data-title="General Checkout">
+<div class="diag-toolbar" hidden>
+<div class="diag-modes" role="tablist" aria-label="Diagnostic view">
+<button type="button" role="tab" aria-selected="true" data-diag-mode="guided">Guided troubleshooter</button>
+<button type="button" role="tab" aria-selected="false" data-diag-mode="all">All 39 steps</button>
+<button type="button" role="tab" aria-selected="false" data-diag-mode="diagram">Original diagram</button>
+</div>
+</div>
+<div class="diag-wizard" hidden aria-live="polite"></div>
+<ol class="diag-steps">
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-001" data-step="001" data-depth="0" data-yes="003" data-no="002">
+<div class="diag-step-head"><span class="diag-step-num">Step 001</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">HAS A REST/RESUME PROBLEM BEEN REPORTED?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-003" data-choose="yes" data-target="003">Yes <span class="diag-branch-target">Step 003</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-002" data-choose="no" data-target="002">No <span class="diag-branch-target">Step 002</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-general-checkout-step-002" data-step="002" data-depth="1" data-goto="010" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 002</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-general-checkout-step-010" data-goto-step="010">Step 010</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-003" data-step="003" data-depth="0" data-yes="005" data-no="004">
+<div class="diag-step-head"><span class="diag-step-num">Step 003</span></div>
+<div class="diag-step-body">
+<ol>
+<li>ower-on the computer.</li>
+<li>ake sure the power button is set up for REST/RESUME in Setup configuration.</li>
+<li>ress the power button to put the computer into REST.</li>
+</ol>
+<div class="callout callout-note"><p><strong>Note:</strong> LCD display and backlight off, all LEDs off (except charge indicator when AC is connected and battery pack is installed).</p></div>
+</div>
+<p class="diag-question">DID THE COMPUTER REST?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-005" data-choose="yes" data-target="005">Yes <span class="diag-branch-target">Step 005</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-004" data-choose="no" data-target="004">No <span class="diag-branch-target">Step 004</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-004" data-step="004" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 004</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Do the following:</p>
+<ul>
+<li>eplace the system board.</li>
+<li>f that does not solve the problem, replace the DC/DC board.</li>
+<li>f the problem remains, replace the top cabinet assembly.</li>
+</ul>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-005" data-step="005" data-depth="0" data-yes="007" data-no="006">
+<div class="diag-step-head"><span class="diag-step-num">Step 005</span></div>
+<div class="diag-step-body">
+<p>Press the power button to bring the computer out of REST.</p>
+</div>
+<p class="diag-question">DID THE COMPUTER FAIL TO RESUME?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-007" data-choose="yes" data-target="007">Yes <span class="diag-branch-target">Step 007</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-006" data-choose="no" data-target="006">No <span class="diag-branch-target">Step 006</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-general-checkout-step-006" data-step="006" data-depth="1" data-goto="010" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 006</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-general-checkout-step-010" data-goto-step="010">Step 010</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-007" data-step="007" data-depth="0" data-yes="009" data-no="008">
+<div class="diag-step-head"><span class="diag-step-num">Step 007</span></div>
+<div class="diag-step-body">
+<p>Check backup battery connections and voltage (+5 V dc).</p>
+</div>
+<p class="diag-question">ARE THE BACKUP BATTERY AND BATTERY CONNECTIONS OK?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-009" data-choose="yes" data-target="009">Yes <span class="diag-branch-target">Step 009</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-008" data-choose="no" data-target="008">No <span class="diag-branch-target">Step 008</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-008" data-step="008" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 008</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the battery and verify operation.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-general-checkout-step-009" data-step="009" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 009</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Do the following:</p>
+<ul>
+<li>eplace the system board.</li>
+<li>f that does not solve the problem, replace the DC/DC board.</li>
+<li>f the problem remains, replace the top cabinet assembly.</li>
+</ul>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-010" data-step="010" data-depth="0" data-yes="012" data-no="011">
+<div class="diag-step-head"><span class="diag-step-num">Step 010</span></div>
+<div class="diag-step-body">
+<ol>
+<li>onnect the AC adapter to the computer and to the AC supply.</li>
+<li>ake sure there is no diskette in the diskette drive.</li>
+<li>isconnect any peripherals from the computer.</li>
+<li>ower-on the computer.</li>
+</ol>
+</div>
+<p class="diag-question">IS THE POWER LED LIT?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-012" data-choose="yes" data-target="012">Yes <span class="diag-branch-target">Step 012</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-011" data-choose="no" data-target="011">No <span class="diag-branch-target">Step 011</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-general-checkout-step-011" data-step="011" data-depth="1" data-goto="029" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 011</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-general-checkout-step-029" data-goto-step="029">Step 029</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-012" data-step="012" data-depth="0" data-yes="016" data-no="013">
+<div class="diag-step-head"><span class="diag-step-num">Step 012</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">IS THE POWER LED AMBER?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-016" data-choose="yes" data-target="016">Yes <span class="diag-branch-target">Step 016</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-013" data-choose="no" data-target="013">No <span class="diag-branch-target">Step 013</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-general-checkout-step-013" data-step="013" data-depth="1" data-yes="015" data-no="014">
+<div class="diag-step-head"><span class="diag-step-num">Step 013</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">IS THE POWER LED GREEN?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-015" data-choose="yes" data-target="015">Yes <span class="diag-branch-target">Step 015</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-014" data-choose="no" data-target="014">No <span class="diag-branch-target">Step 014</span></a></div>
+</li>
+<li class="diag-step diag-depth-2 diag-step-outcome" id="flow-general-checkout-step-014" data-step="014" data-depth="2">
+<div class="diag-step-head"><span class="diag-step-num">Step 014</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the top cabinet. If that does not solve the problem, replace the system board.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-015" data-step="015" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 015</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace FRUs in the following order:</p>
+<ul>
+<li>C Adapter</li>
+<li>C/DC Board</li>
+<li>ystem Board</li>
+<li>op Cabinet</li>
+</ul>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-016" data-step="016" data-depth="0" data-yes="018" data-no="017">
+<div class="diag-step-head"><span class="diag-step-num">Step 016</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">IS THE CHARGE LED LIT?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-018" data-choose="yes" data-target="018">Yes <span class="diag-branch-target">Step 018</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-017" data-choose="no" data-target="017">No <span class="diag-branch-target">Step 017</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-017" data-step="017" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 017</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace FRUs in the following order:</p>
+<ul>
+<li>C Adapter</li>
+<li>attery Pack</li>
+<li>attery Contact Cable Assembly</li>
+<li>op Cabinet</li>
+</ul>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-018" data-step="018" data-depth="0" data-yes="028" data-no="019">
+<div class="diag-step-head"><span class="diag-step-num">Step 018</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">IS THE CHARGE LED RED?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-028" data-choose="yes" data-target="028">Yes <span class="diag-branch-target">Step 028</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-019" data-choose="no" data-target="019">No <span class="diag-branch-target">Step 019</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-general-checkout-step-019" data-step="019" data-depth="1" data-yes="021" data-no="020">
+<div class="diag-step-head"><span class="diag-step-num">Step 019</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">DOES THE LCD DISPLAY TURN ON?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-021" data-choose="yes" data-target="021">Yes <span class="diag-branch-target">Step 021</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-020" data-choose="no" data-target="020">No <span class="diag-branch-target">Step 020</span></a></div>
+</li>
+<li class="diag-step diag-depth-2 diag-step-outcome" id="flow-general-checkout-step-020" data-step="020" data-depth="2" data-goto="001">
+<div class="diag-step-head"><span class="diag-step-num">Step 020</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Adjust the brightness and contrast controls. If this does not correct the problem, return to <a class="diag-step-link" href="#flow-general-checkout-step-001" data-goto-step="001">Step 001</a>.</p>
+</div>
+<div class="diag-branches"><a class="diag-branch diag-branch-goto" href="#flow-general-checkout-step-001" data-choose="goto" data-target="001">Continue to Step 001</a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-general-checkout-step-021" data-step="021" data-depth="1" data-yes="023" data-no="022">
+<div class="diag-step-head"><span class="diag-step-num">Step 021</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">DOES THE COMPUTER BOOT FROM THE HARD DRIVE?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-023" data-choose="yes" data-target="023">Yes <span class="diag-branch-target">Step 023</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-022" data-choose="no" data-target="022">No <span class="diag-branch-target">Step 022</span></a></div>
+</li>
+<li class="diag-step diag-depth-2 diag-step-outcome" id="flow-general-checkout-step-022" data-step="022" data-depth="2">
+<div class="diag-step-head"><span class="diag-step-num">Step 022</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>If you receive a POST error, go to the Symptom-to-FRU index. If you do not receive a POST error, go to <a href="#undetermined-problem">“Undetermined Problem” on page 62</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-1" id="flow-general-checkout-step-023" data-step="023" data-depth="1" data-yes="025" data-no="024">
+<div class="diag-step-head"><span class="diag-step-num">Step 023</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">IS THE BACKLIGHT ON?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-025" data-choose="yes" data-target="025">Yes <span class="diag-branch-target">Step 025</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-024" data-choose="no" data-target="024">No <span class="diag-branch-target">Step 024</span></a></div>
+</li>
+<li class="diag-step diag-depth-2" id="flow-general-checkout-step-024" data-step="024" data-depth="2" data-goto="029" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 024</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-general-checkout-step-029" data-goto-step="029">Step 029</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-1" id="flow-general-checkout-step-025" data-step="025" data-depth="1" data-yes="027" data-no="026">
+<div class="diag-step-head"><span class="diag-step-num">Step 025</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">IS THE DISPLAY READABLE?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-027" data-choose="yes" data-target="027">Yes <span class="diag-branch-target">Step 027</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-026" data-choose="no" data-target="026">No <span class="diag-branch-target">Step 026</span></a></div>
+</li>
+<li class="diag-step diag-depth-2" id="flow-general-checkout-step-026" data-step="026" data-depth="2" data-goto="029" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 026</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-general-checkout-step-029" data-goto-step="029">Step 029</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-027" data-step="027" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 027</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>If you receive a POST error, go to the Symptom-to-FRU index. If you do not receive a POST error, go to <a href="#undetermined-problem">“Undetermined Problem” on page 62</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-general-checkout-step-028" data-step="028" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 028</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the battery contact cable assembly. If this does not correct the problem, replace the battery pack.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-029" data-step="029" data-depth="0" data-yes="031" data-no="030">
+<div class="diag-step-head"><span class="diag-step-num">Step 029</span></div>
+<div class="diag-step-body">
+<ol>
+<li>isconnect the computer from AC power.</li>
+<li>emove the battery pack.</li>
+<li>pen the computer and look for damaged or unconnected cables.</li>
+</ol>
+</div>
+<p class="diag-question">ARE THE CABLES OK?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-031" data-choose="yes" data-target="031">Yes <span class="diag-branch-target">Step 031</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-030" data-choose="no" data-target="030">No <span class="diag-branch-target">Step 030</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-030" data-step="030" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 030</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Reconnect or replace the cables, then close the computer. Verify operation.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-031" data-step="031" data-depth="0" data-yes="033" data-no="032">
+<div class="diag-step-head"><span class="diag-step-num">Step 031</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Close the computer and install a freshly charged battery pack. Power-on the computer.</li>
+</ul>
+</div>
+<p class="diag-question">DO ANY LEDS LIGHT?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-033" data-choose="yes" data-target="033">Yes <span class="diag-branch-target">Step 033</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-032" data-choose="no" data-target="032">No <span class="diag-branch-target">Step 032</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-032" data-step="032" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 032</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace FRUs in the following order:</p>
+<ul>
+<li>op Cabinet</li>
+<li>C/DC Board</li>
+<li>ystem Board</li>
+</ul>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-033" data-step="033" data-depth="0" data-yes="035" data-no="034">
+<div class="diag-step-head"><span class="diag-step-num">Step 033</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">DOES THE LCD BACKLIGHT LIGHT?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-035" data-choose="yes" data-target="035">Yes <span class="diag-branch-target">Step 035</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-034" data-choose="no" data-target="034">No <span class="diag-branch-target">Step 034</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-034" data-step="034" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 034</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace FRUs in the following order:</p>
+<ul>
+<li>C/DC Board</li>
+<li>ystem Board</li>
+<li>CD Display Panel</li>
+</ul>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-035" data-step="035" data-depth="0" data-yes="037" data-no="036">
+<div class="diag-step-head"><span class="diag-step-num">Step 035</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">DOES THE COMPUTER ATTEMPT TO AUTOBOOT?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-037" data-choose="yes" data-target="037">Yes <span class="diag-branch-target">Step 037</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-036" data-choose="no" data-target="036">No <span class="diag-branch-target">Step 036</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-036" data-step="036" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 036</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace FRUs in the following order:</p>
+<ul>
+<li>uspected Drive</li>
+<li>ystem Board</li>
+</ul>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-general-checkout-step-037" data-step="037" data-depth="0" data-yes="039" data-no="038">
+<div class="diag-step-head"><span class="diag-step-num">Step 037</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">IS THE OPERATING SYSTEM PROMPT LEGIBLE?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-general-checkout-step-039" data-choose="yes" data-target="039">Yes <span class="diag-branch-target">Step 039</span></a><a class="diag-branch diag-branch-no" href="#flow-general-checkout-step-038" data-choose="no" data-target="038">No <span class="diag-branch-target">Step 038</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-general-checkout-step-038" data-step="038" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 038</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace FRUs in the following order:</p>
+<ul>
+<li>op Cabinet Assembly</li>
+<li>ystem Board</li>
+</ul>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-general-checkout-step-039" data-step="039" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 039</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the system board.</p>
+</div>
+
+</li>
+</ol>
+<details class="diag-original">
+<summary>Original IBM flowchart diagram (5 pages)</summary>
+<div class="diag-original-body">
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219.6 422.19" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: General Checkout (page 1)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.3 3.3l22.2 0M3.6 3.5l0 14.8M25.3 3.5l0 14.8M3.3 18l22.2 0M6 41.3l0 7.7M28.2 41.3l0 7.7M25.5 48.8l22.3 0M6 49l0 14.8M25.8 49l0 14.8M47.5 49l0 14.8M25.5 63.5l22.3 0M6 63.8l0 10M6 73.8l0 7.7M3.3 81.3l22.2 0M3.6 81.5l0 14.7M25.3 81.5l0 14.7M3.3 96l22.2 0M6 208.6l0 7.7M28.2 208.6l0 7.7M25.5 216.1l22.3 0M6 216.3l0 14.7M25.8 216.3l0 14.7M47.5 216.3l0 14.7M25.5 230.8l22.3 0M6 231l0 66.2M6 297.2l0 7.8M3.3 304.7l22.2 0M3.6 305l0 14.7M25.3 305l0 14.7M3.3 319.4l22.2 0M6 352.8l0 7.7M28.2 352.8l0 7.7M25.5 360.2l22.3 0M6 360.5l0 14.7M25.8 360.5l0 14.7M47.5 360.5l0 14.7M25.5 375l22.3 0M6 375.2l0 10.1M6 385.3l0 7.7M3.3 392.7l22.2 0M3.6 393l0 14.7M25.3 393l0 14.7M3.3 407.4l22.2 0"/><text x="7.75" y="13.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">001</text><text x="3.3" y="28.29" font-size="8" font-weight="bold" textLength="205.33" lengthAdjust="spacingAndGlyphs">HAS A REST/RESUME PROBLEM BEEN REPORTED?</text><text x="3.3" y="38.32" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="59.07" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">002</text><text x="25.53" y="73.8" font-size="8" textLength="102.27" lengthAdjust="spacingAndGlyphs">Go to Step 010 on page 49.</text><text x="7.75" y="91.54" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">003</text><text x="7.75" y="109.28" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="21.3" y="109.28" font-size="8" textLength="86.25" lengthAdjust="spacingAndGlyphs">Power-on the computer.</text><text x="7.75" y="119.31" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="21.3" y="119.31" font-size="8" textLength="146.26" lengthAdjust="spacingAndGlyphs">Make sure the power button is set up for</text><text x="21.3" y="129.35" font-size="8" textLength="140.93" lengthAdjust="spacingAndGlyphs">REST/RESUME in Setup configuration.</text><text x="7.75" y="139.38" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="21.3" y="139.38" font-size="8" textLength="172.06" lengthAdjust="spacingAndGlyphs">Press the power button to put the computer into</text><text x="21.3" y="149.41" font-size="8" textLength="23.56" lengthAdjust="spacingAndGlyphs">REST.</text><text x="3.3" y="162.45" font-size="8" font-weight="bold" textLength="26.66" lengthAdjust="spacingAndGlyphs">Note:</text><text x="30.4" y="162.45" font-size="8" textLength="180.93" lengthAdjust="spacingAndGlyphs">LCD display and backlight off, all LEDs off (except</text><text x="30.4" y="172.48" font-size="8" textLength="184.06" lengthAdjust="spacingAndGlyphs">charge indicator when AC is connected and battery</text><text x="30.4" y="182.51" font-size="8" textLength="62.23" lengthAdjust="spacingAndGlyphs">pack is installed).</text><text x="3.3" y="195.55" font-size="8" font-weight="bold" textLength="109.77" lengthAdjust="spacingAndGlyphs">DID THE COMPUTER REST?</text><text x="3.3" y="205.59" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="226.33" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">004</text><text x="25.53" y="241.06" font-size="8" textLength="60.02" lengthAdjust="spacingAndGlyphs">Do the following:</text><text x="30.43" y="254.1" font-size="8">•</text><text x="43.53" y="254.1" font-size="8" textLength="96.47" lengthAdjust="spacingAndGlyphs">Replace the system board.</text><text x="30.43" y="264.14" font-size="8">•</text><text x="43.53" y="264.14" font-size="8" textLength="165.83" lengthAdjust="spacingAndGlyphs">If that does not solve the problem, replace the</text><text x="43.53" y="274.17" font-size="8" textLength="50.67" lengthAdjust="spacingAndGlyphs">DC/DC board.</text><text x="30.43" y="284.2" font-size="8">•</text><text x="43.53" y="284.2" font-size="8" textLength="168.05" lengthAdjust="spacingAndGlyphs">If the problem remains, replace the top cabinet</text><text x="43.53" y="294.23" font-size="8" textLength="36.01" lengthAdjust="spacingAndGlyphs">assembly.</text><text x="7.75" y="314.99" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">005</text><text x="3.3" y="329.72" font-size="8" textLength="212.5" lengthAdjust="spacingAndGlyphs">Press the power button to bring the computer out of REST.</text><text x="3.3" y="339.75" font-size="8" font-weight="bold" textLength="156.87" lengthAdjust="spacingAndGlyphs">DID THE COMPUTER FAIL TO RESUME?</text><text x="3.3" y="349.78" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="370.52" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">006</text><text x="25.53" y="385.26" font-size="8" textLength="102.27" lengthAdjust="spacingAndGlyphs">Go to Step 010 on page 49.</text><text x="7.75" y="403" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="3.3" y="417.73" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="26.42" y="417.73" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">007</text><text x="42.03" y="417.73" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 535.26" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: General Checkout (page 2)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 53.7l0 7.7M28.7 53.7l0 7.7M26.1 61.2l22.2 0M6.5 61.4l0 14.8M26.3 61.4l0 14.8M48.1 61.4l0 14.8M26.1 75.9l22.2 0M6.5 76.2l0 10M6.5 86.2l0 7.7M3.9 93.7l22.2 0M4.1 93.9l0 14.7M25.8 93.9l0 14.7M3.9 108.4l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 179.9l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 188.2l22.2 0M4.1 188.5l0 14.7M25.8 188.5l0 14.7M3.9 202.9l22.2 0M6.5 282.4l0 7.8M28.7 282.4l0 7.8M26.1 289.9l22.2 0M6.5 290.2l0 14.7M26.3 290.2l0 14.7M48.1 290.2l0 14.7M26.1 304.6l22.2 0M6.5 304.9l0 10M6.5 314.9l0 7.7M3.9 322.4l22.2 0M4.1 322.6l0 14.8M25.8 322.6l0 14.8M3.9 337.1l22.2 0M6.5 360.4l0 7.7M28.7 360.4l0 7.7M26.1 367.9l22.2 0M6.5 368.1l0 14.8M26.3 368.1l0 14.8M48.1 368.1l0 14.8M26.1 382.6l22.2 0M6.5 382.9l0 23M6.5 405.9l0 7.7M28.7 405.9l0 7.7M51 405.9l0 7.7M48.3 413.4l22.3 0M6.5 413.6l0 14.8M28.7 413.6l0 14.8M48.6 413.6l0 14.8M70.3 413.6l0 14.8M48.3 428.1l22.3 0M6.5 428.4l0 20M28.7 428.4l0 20M6.5 448.4l0 7.7M28.7 448.4l0 7.7M26.1 455.9l22.2 0M6.5 456.1l0 14.8M26.3 456.1l0 14.8M48.1 456.1l0 14.8M26.1 470.6l22.2 0M6.5 470.9l0 62.1"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M26.1 532.1l190.8 0"/><text x="3.85" y="10.6" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="20.75" y="10.6" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="3.85" y="20.63" font-size="8" textLength="206.51" lengthAdjust="spacingAndGlyphs">Check backup battery connections and voltage (+5 V dc).</text><text x="3.85" y="30.66" font-size="8" font-weight="bold" textLength="173.3" lengthAdjust="spacingAndGlyphs">ARE THE BACKUP BATTERY AND BATTERY</text><text x="3.85" y="40.7" font-size="8" font-weight="bold" textLength="78.66" lengthAdjust="spacingAndGlyphs">CONNECTIONS OK?</text><text x="3.85" y="50.73" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="71.47" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">008</text><text x="26.08" y="86.2" font-size="8" textLength="146.27" lengthAdjust="spacingAndGlyphs">Replace the battery and verify operation.</text><text x="8.3" y="103.94" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">009</text><text x="3.85" y="118.68" font-size="8" textLength="60.02" lengthAdjust="spacingAndGlyphs">Do the following:</text><text x="8.75" y="131.72" font-size="8">•</text><text x="21.85" y="131.72" font-size="8" textLength="96.47" lengthAdjust="spacingAndGlyphs">Replace the system board.</text><text x="8.75" y="141.75" font-size="8">•</text><text x="21.85" y="141.75" font-size="8" textLength="193.82" lengthAdjust="spacingAndGlyphs">If that does not solve the problem, replace the DC/DC</text><text x="21.85" y="151.78" font-size="8" textLength="22.68" lengthAdjust="spacingAndGlyphs">board.</text><text x="8.75" y="161.81" font-size="8">•</text><text x="21.85" y="161.81" font-size="8" textLength="168.05" lengthAdjust="spacingAndGlyphs">If the problem remains, replace the top cabinet</text><text x="21.85" y="171.84" font-size="8" textLength="36.01" lengthAdjust="spacingAndGlyphs">assembly.</text><text x="8.3" y="198.5" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">010</text><text x="8.3" y="216.24" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="21.85" y="216.24" font-size="8" textLength="185.4" lengthAdjust="spacingAndGlyphs">Connect the AC adapter to the computer and to the</text><text x="21.85" y="226.27" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">AC supply.</text><text x="8.3" y="236.3" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="21.85" y="236.3" font-size="8" textLength="184.04" lengthAdjust="spacingAndGlyphs">Make sure there is no diskette in the diskette drive.</text><text x="8.3" y="246.34" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="21.85" y="246.34" font-size="8" textLength="168.04" lengthAdjust="spacingAndGlyphs">Disconnect any peripherals from the computer.</text><text x="8.3" y="256.37" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">4.</text><text x="21.85" y="256.37" font-size="8" textLength="86.25" lengthAdjust="spacingAndGlyphs">Power-on the computer.</text><text x="3.85" y="269.41" font-size="8" font-weight="bold" textLength="97.33" lengthAdjust="spacingAndGlyphs">IS THE POWER LED LIT?</text><text x="3.85" y="279.44" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="300.18" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">011</text><text x="26.08" y="314.92" font-size="8" textLength="102.27" lengthAdjust="spacingAndGlyphs">Go to Step 029 on page 51.</text><text x="8.3" y="332.66" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">012</text><text x="3.85" y="347.39" font-size="8" font-weight="bold" textLength="114.66" lengthAdjust="spacingAndGlyphs">IS THE POWER LED AMBER?</text><text x="3.85" y="357.42" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="378.16" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">013</text><text x="26.08" y="392.9" font-size="8" font-weight="bold" textLength="113.78" lengthAdjust="spacingAndGlyphs">IS THE POWER LED GREEN?</text><text x="26.08" y="402.93" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="52.76" y="423.67" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">014</text><text x="48.31" y="438.4" font-size="8" textLength="168.5" lengthAdjust="spacingAndGlyphs">Replace the top cabinet. If that does not solve</text><text x="48.31" y="448.43" font-size="8" textLength="140.93" lengthAdjust="spacingAndGlyphs">the problem, replace the system board.</text><text x="30.53" y="466.18" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">015</text><text x="26.08" y="480.91" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Replace FRUs in the following order:</text><text x="30.98" y="493.95" font-size="8">•</text><text x="44.08" y="493.95" font-size="8" textLength="41.79" lengthAdjust="spacingAndGlyphs">AC Adapter</text><text x="30.98" y="503.98" font-size="8">•</text><text x="44.08" y="503.98" font-size="8" textLength="49.34" lengthAdjust="spacingAndGlyphs">DC/DC Board</text><text x="30.98" y="514.01" font-size="8">•</text><text x="44.08" y="514.01" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">System Board</text><text x="30.98" y="524.04" font-size="8">•</text><text x="44.08" y="524.04" font-size="8" textLength="44.02" lengthAdjust="spacingAndGlyphs">Top Cabinet</text></g></svg></div>
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216.15 525" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: General Checkout (page 3)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6 24.3l0 7.7M3.3 31.8l22.2 0M3.6 32l0 14.7M25.3 32l0 14.7M3.3 46.5l22.2 0M6 69.8l0 7.7M28.2 69.8l0 7.7M25.5 77.3l22.3 0M6 77.5l0 14.8M25.8 77.5l0 14.8M47.5 77.5l0 14.8M25.5 92l22.3 0M6 92.3l0 56.1M6 148.4l0 7.7M3.3 155.9l22.2 0M3.6 156.1l0 14.8M25.3 156.1l0 14.8M3.3 170.6l22.2 0M6 193.9l0 7.7M28.2 193.9l0 7.7M25.5 201.4l22.3 0M6 201.6l0 14.8M25.8 201.6l0 14.8M47.5 201.6l0 14.8M25.5 216.1l22.3 0M6 216.4l0 23M6 239.4l0 7.8M28.2 239.4l0 7.8M50.4 239.4l0 7.8M47.8 246.9l22.2 0M6 247.2l0 14.7M28.2 247.2l0 14.7M48 247.2l0 14.7M69.8 247.2l0 14.7M47.8 261.6l22.2 0M6 261.9l0 30.1M28.2 261.9l0 30.1M6 292l0 7.7M28.2 292l0 7.7M25.5 299.4l22.3 0M6 299.7l0 14.7M25.8 299.7l0 14.7M47.5 299.7l0 14.7M25.5 314.2l22.3 0M6 314.4l0 33.1M6 347.5l0 7.7M28.2 347.5l0 7.7M50.4 347.5l0 7.7M47.8 355l22.2 0M6 355.2l0 14.8M28.2 355.2l0 14.8M48 355.2l0 14.8M69.8 355.2l0 14.8M47.8 369.7l22.2 0M6 370l0 40.1M28.2 370l0 40.1M6 410.1l0 7.7M28.2 410.1l0 7.7M25.5 417.5l22.3 0M6 417.8l0 14.7M25.8 417.8l0 14.7M47.5 417.8l0 14.7M25.5 432.3l22.3 0M6 432.5l0 23.1M6 455.6l0 7.7M28.2 455.6l0 7.7M50.4 455.6l0 7.7M47.8 463.1l22.2 0M6 463.3l0 14.7M28.2 463.3l0 14.7M48 463.3l0 14.7M69.8 463.3l0 14.7M47.8 477.8l22.2 0M6 478l0 10.1M28.2 478l0 10.1M6 488.1l0 7.7M28.2 488.1l0 7.7M25.5 495.5l22.3 0M6 495.8l0 14.7M25.8 495.8l0 14.7M47.5 495.8l0 14.7M25.5 510.3l22.3 0M6 510.5l0 10"/><text x="7.54" y="9.53" font-size="7" textLength="46.69" lengthAdjust="spacingAndGlyphs">(CONTINUED)</text><text x="7.75" y="42.04" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">016</text><text x="3.3" y="56.78" font-size="8" font-weight="bold" textLength="101.77" lengthAdjust="spacingAndGlyphs">IS THE CHARGE LED LIT?</text><text x="3.3" y="66.81" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="87.55" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">017</text><text x="25.53" y="102.28" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Replace FRUs in the following order:</text><text x="30.43" y="115.32" font-size="8">•</text><text x="43.53" y="115.32" font-size="8" textLength="41.79" lengthAdjust="spacingAndGlyphs">AC Adapter</text><text x="30.43" y="125.36" font-size="8">•</text><text x="43.53" y="125.36" font-size="8" textLength="45.79" lengthAdjust="spacingAndGlyphs">Battery Pack</text><text x="30.43" y="135.39" font-size="8">•</text><text x="43.53" y="135.39" font-size="8" textLength="116.47" lengthAdjust="spacingAndGlyphs">Battery Contact Cable Assembly</text><text x="30.43" y="145.42" font-size="8">•</text><text x="43.53" y="145.42" font-size="8" textLength="44.02" lengthAdjust="spacingAndGlyphs">Top Cabinet</text><text x="7.75" y="166.17" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">018</text><text x="3.3" y="180.9" font-size="8" font-weight="bold" textLength="106.66" lengthAdjust="spacingAndGlyphs">IS THE CHARGE LED RED?</text><text x="3.3" y="190.94" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="29.98" y="211.68" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">019</text><text x="25.53" y="226.41" font-size="8" font-weight="bold" textLength="142.21" lengthAdjust="spacingAndGlyphs">DOES THE LCD DISPLAY TURN ON?</text><text x="25.53" y="236.44" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="52.21" y="257.18" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">020</text><text x="47.76" y="271.92" font-size="8" textLength="165.38" lengthAdjust="spacingAndGlyphs">Adjust the brightness and contrast controls. If</text><text x="47.76" y="281.95" font-size="8" textLength="153.82" lengthAdjust="spacingAndGlyphs">this does not correct the problem, return to</text><text x="47.76" y="291.98" font-size="8" textLength="34.69" lengthAdjust="spacingAndGlyphs">Step 001.</text><text x="29.98" y="309.72" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">021</text><text x="25.53" y="324.45" font-size="8" font-weight="bold" textLength="186.2" lengthAdjust="spacingAndGlyphs">DOES THE COMPUTER BOOT FROM THE HARD</text><text x="25.53" y="334.49" font-size="8" font-weight="bold" textLength="29.34" lengthAdjust="spacingAndGlyphs">DRIVE?</text><text x="25.53" y="344.52" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="52.21" y="365.26" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">022</text><text x="47.76" y="379.99" font-size="8" textLength="136.47" lengthAdjust="spacingAndGlyphs">If you receive a POST error, go to the</text><text x="47.76" y="390.03" font-size="8" textLength="165.36" lengthAdjust="spacingAndGlyphs">Symptom-to-FRU index. If you do not receive</text><text x="47.76" y="400.06" font-size="8" textLength="162.25" lengthAdjust="spacingAndGlyphs">a POST error, go to “Undetermined Problem”</text><text x="47.76" y="410.09" font-size="8" textLength="44.47" lengthAdjust="spacingAndGlyphs">on page 62.</text><text x="29.98" y="427.83" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">023</text><text x="25.53" y="442.56" font-size="8" font-weight="bold" textLength="95.54" lengthAdjust="spacingAndGlyphs">IS THE BACKLIGHT ON?</text><text x="25.53" y="452.6" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="52.21" y="473.34" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">024</text><text x="47.76" y="488.07" font-size="8" textLength="102.27" lengthAdjust="spacingAndGlyphs">Go to Step 029 on page 51.</text><text x="29.98" y="505.81" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">025</text><text x="25.53" y="520.54" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="48.65" y="520.54" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">025</text><text x="64.26" y="520.54" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 534.27" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: General Checkout (page 4)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 2.3l0 31.9M6.5 34.2l0 7.7M28.7 34.2l0 7.7M51 34.2l0 7.7M48.3 41.6l22.3 0M6.5 41.9l0 14.7M28.7 41.9l0 14.7M48.6 41.9l0 14.7M70.3 41.9l0 14.7M48.3 56.4l22.3 0M6.5 56.6l0 10M28.7 56.6l0 10M6.5 66.6l0 7.7M28.7 66.6l0 7.7M26.1 74.1l22.2 0M6.5 74.3l0 14.8M26.3 74.3l0 14.8M48.1 74.3l0 14.8M26.1 88.8l22.2 0M6.5 89.1l0 46"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M26.1 134.3l190.8 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 135.1l0 7.7M3.9 142.6l22.2 0M4.1 142.8l0 14.7M25.8 142.8l0 14.7M3.9 157.3l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 182.7l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 191l22.2 0M4.1 191.2l0 14.8M25.8 191.2l0 14.8M3.9 205.7l22.2 0M6.5 275.2l0 7.7M28.7 275.2l0 7.7M26.1 282.6l22.2 0M6.5 282.9l0 14.7M26.3 282.9l0 14.7M48.1 282.9l0 14.7M26.1 297.4l22.2 0M6.5 297.6l0 20.1M6.5 317.7l0 7.7M3.9 325.1l22.2 0M4.1 325.4l0 14.7M25.8 325.4l0 14.7M3.9 339.9l22.2 0M6.5 383.2l0 7.8M28.7 383.2l0 7.8M26.1 390.7l22.2 0M6.5 391l0 14.7M26.3 391l0 14.7M48.1 391l0 14.7M26.1 405.4l22.2 0M6.5 405.7l0 46.1M6.5 451.8l0 7.7M3.9 459.3l22.2 0M4.1 459.5l0 14.8M25.8 459.5l0 14.8M3.9 474l22.2 0M6.5 497.3l0 7.7M28.7 497.3l0 7.7M26.1 504.8l22.2 0M6.5 505l0 14.8M26.3 505l0 14.8M48.1 505l0 14.8M26.1 519.5l22.2 0M6.5 519.8l0 10"/><text x="26.08" y="11.1" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">025</text><text x="42.98" y="11.1" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="26.08" y="21.13" font-size="8" font-weight="bold" textLength="115.55" lengthAdjust="spacingAndGlyphs">IS THE DISPLAY READABLE?</text><text x="26.08" y="31.16" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="52.76" y="51.91" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">026</text><text x="48.31" y="66.64" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 029.</text><text x="30.53" y="84.38" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">027</text><text x="26.08" y="99.11" font-size="8" textLength="136.47" lengthAdjust="spacingAndGlyphs">If you receive a POST error, go to the</text><text x="26.08" y="109.14" font-size="8" textLength="172.47" lengthAdjust="spacingAndGlyphs">Symptom-to-FRU index. If you do not receive a</text><text x="26.08" y="119.18" font-size="8" textLength="166.7" lengthAdjust="spacingAndGlyphs">POST error, go to “Undetermined Problem” on</text><text x="26.08" y="129.21" font-size="8" textLength="32.91" lengthAdjust="spacingAndGlyphs">page 62.</text><text x="8.3" y="152.85" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">028</text><text x="3.85" y="167.58" font-size="8" textLength="204.06" lengthAdjust="spacingAndGlyphs">Replace the battery contact cable assembly. If this does</text><text x="3.85" y="177.61" font-size="8" textLength="177.38" lengthAdjust="spacingAndGlyphs">not correct the problem, replace the battery pack.</text><text x="8.3" y="201.26" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">029</text><text x="8.3" y="219" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">1.</text><text x="21.85" y="219" font-size="8" textLength="148.47" lengthAdjust="spacingAndGlyphs">Disconnect the computer from AC power.</text><text x="8.3" y="229.03" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">2.</text><text x="21.85" y="229.03" font-size="8" textLength="92.47" lengthAdjust="spacingAndGlyphs">Remove the battery pack.</text><text x="8.3" y="239.06" font-size="8" textLength="6.67" lengthAdjust="spacingAndGlyphs">3.</text><text x="21.85" y="239.06" font-size="8" textLength="160.5" lengthAdjust="spacingAndGlyphs">Open the computer and look for damaged or</text><text x="21.85" y="249.09" font-size="8" textLength="73.82" lengthAdjust="spacingAndGlyphs">unconnected cables.</text><text x="3.85" y="262.13" font-size="8" font-weight="bold" textLength="90.66" lengthAdjust="spacingAndGlyphs">ARE THE CABLES OK?</text><text x="3.85" y="272.17" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="292.91" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">030</text><text x="26.08" y="307.64" font-size="8" textLength="172.06" lengthAdjust="spacingAndGlyphs">Reconnect or replace the cables, then close the</text><text x="26.08" y="317.67" font-size="8" textLength="99.58" lengthAdjust="spacingAndGlyphs">computer. Verify operation.</text><text x="8.3" y="335.42" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">031</text><text x="3.85" y="350.15" font-size="8" textLength="209.83" lengthAdjust="spacingAndGlyphs">– Close the computer and install a freshly charged battery</text><text x="12.3" y="360.18" font-size="8" textLength="110.7" lengthAdjust="spacingAndGlyphs">pack. Power-on the computer.</text><text x="3.85" y="370.21" font-size="8" font-weight="bold" textLength="87.1" lengthAdjust="spacingAndGlyphs">DO ANY LEDS LIGHT?</text><text x="3.85" y="380.24" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="400.99" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">032</text><text x="26.08" y="415.72" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Replace FRUs in the following order:</text><text x="30.98" y="428.76" font-size="8">•</text><text x="44.08" y="428.76" font-size="8" textLength="44.02" lengthAdjust="spacingAndGlyphs">Top Cabinet</text><text x="30.98" y="438.79" font-size="8">•</text><text x="44.08" y="438.79" font-size="8" textLength="49.34" lengthAdjust="spacingAndGlyphs">DC/DC Board</text><text x="30.98" y="448.82" font-size="8">•</text><text x="44.08" y="448.82" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">System Board</text><text x="8.3" y="469.58" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">033</text><text x="3.85" y="484.31" font-size="8" font-weight="bold" textLength="141.76" lengthAdjust="spacingAndGlyphs">DOES THE LCD BACKLIGHT LIGHT?</text><text x="3.85" y="494.34" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="515.08" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">034</text><text x="26.08" y="529.81" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="49.2" y="529.81" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">034</text><text x="64.81" y="529.81" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 327.75" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: General Checkout (page 5)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 24.3l0 55M6.5 79.3l0 7.7M3.9 86.7l22.2 0M4.1 87l0 14.7M25.8 87l0 14.7M3.9 101.4l22.2 0M6.5 124.8l0 7.7M28.7 124.8l0 7.7M26.1 132.2l22.2 0M6.5 132.5l0 14.7M26.3 132.5l0 14.7M48.1 132.5l0 14.7M26.1 146.9l22.2 0M6.5 147.2l0 36.1M6.5 183.3l0 7.7M3.9 190.8l22.2 0M4.1 191l0 14.8M25.8 191l0 14.8M3.9 205.5l22.2 0M6.5 228.8l0 7.7M28.7 228.8l0 7.7M26.1 236.3l22.2 0M6.5 236.5l0 14.8M26.3 236.5l0 14.8M48.1 236.5l0 14.8M26.1 251l22.2 0M6.5 251.3l0 36.1M6.5 287.4l0 7.7M3.9 294.8l22.2 0M4.1 295.1l0 14.7M25.8 295.1l0 14.7M3.9 309.6l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 324.9l213 0"/><text x="8.09" y="9.53" font-size="7" textLength="46.69" lengthAdjust="spacingAndGlyphs">(CONTINUED)</text><text x="26.08" y="33.1" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">034</text><text x="42.98" y="33.1" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="26.08" y="43.13" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Replace FRUs in the following order:</text><text x="30.98" y="56.17" font-size="8">•</text><text x="44.08" y="56.17" font-size="8" textLength="49.34" lengthAdjust="spacingAndGlyphs">DC/DC Board</text><text x="30.98" y="66.21" font-size="8">•</text><text x="44.08" y="66.21" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">System Board</text><text x="30.98" y="76.24" font-size="8">•</text><text x="44.08" y="76.24" font-size="8" textLength="68.01" lengthAdjust="spacingAndGlyphs">LCD Display Panel</text><text x="8.3" y="96.99" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">035</text><text x="3.85" y="111.72" font-size="8" font-weight="bold" textLength="197.32" lengthAdjust="spacingAndGlyphs">DOES THE COMPUTER ATTEMPT TO AUTOBOOT?</text><text x="3.85" y="121.76" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="142.5" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">036</text><text x="26.08" y="157.23" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Replace FRUs in the following order:</text><text x="30.98" y="170.27" font-size="8">•</text><text x="44.08" y="170.27" font-size="8" textLength="59.13" lengthAdjust="spacingAndGlyphs">Suspected Drive</text><text x="30.98" y="180.3" font-size="8">•</text><text x="44.08" y="180.3" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">System Board</text><text x="8.3" y="201.06" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">037</text><text x="3.85" y="215.79" font-size="8" font-weight="bold" textLength="191.12" lengthAdjust="spacingAndGlyphs">IS THE OPERATING SYSTEM PROMPT LEGIBLE?</text><text x="3.85" y="225.82" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="246.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">038</text><text x="26.08" y="261.29" font-size="8" textLength="132.46" lengthAdjust="spacingAndGlyphs">Replace FRUs in the following order:</text><text x="30.98" y="274.33" font-size="8">•</text><text x="44.08" y="274.33" font-size="8" textLength="81.35" lengthAdjust="spacingAndGlyphs">Top Cabinet Assembly</text><text x="30.98" y="284.37" font-size="8">•</text><text x="44.08" y="284.37" font-size="8" textLength="50.68" lengthAdjust="spacingAndGlyphs">System Board</text><text x="8.3" y="305.12" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">039</text><text x="3.85" y="319.85" font-size="8" textLength="96.47" lengthAdjust="spacingAndGlyphs">Replace the system board.</text></g></svg></div>
+</div>
+</details>
+</div>
 </div>
 
 </section>
@@ -419,7 +783,7 @@
 <h4 class="doc-section-title">Power-on Password <a class="anchor-link" href="#power-on-password" aria-label="Permalink to Power-on Password">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=75" target="_blank" rel="noopener">Source: HMM Volume 1: Model N45SL, page 63</a></p>
 <div class="page-body">
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>This information is not available in this HMM online format. See your IBM Servicer or IBM Authorized Dealer for this procedure.</p>
 </div>
@@ -437,10 +801,8 @@
 <tr><td></td><td>Keyboard is in Num Lock mode</td></tr>
 <tr><td></td><td>Imbedded keypad is locked on</td></tr>
 <tr><td></td><td>Keyboard is in Scroll Lock mode</td></tr>
-<tr><td></td><td><p><strong>Amber</strong> Computer is operating</p>
-<p>from AC power</p>
-<p><strong>Green</strong> Computer is operating</p>
-<p>from battery power</p>
+<tr><td></td><td><p><strong>Amber</strong> Computer is operating from AC power</p>
+<p><strong>Green</strong> Computer is operating from battery power</p>
 <p><strong>Red (flashing)</strong> Battery pack is almost</p>
 <p>discharged</p>
 <p><strong>Red (steady)</strong> Battery pack is</p>
@@ -449,8 +811,7 @@
 <p>and being trickle charged</p>
 <p><strong>Amber</strong> Battery pack is being fast</p>
 <p>charged</p>
-<p><strong>Red</strong> Problem in the battery circuit <strong>Off</strong> Computer is operating from</p>
-<p>AC with no battery pack installed</p></td></tr>
+<p><strong>Red</strong> Problem in the battery circuit <strong>Off</strong> Computer is operating from AC with no battery pack installed</p></td></tr>
 </tbody></table></div>
 </div>
 
@@ -514,8 +875,10 @@
 <h4 class="doc-section-title">Updating Flash Memory <a class="anchor-link" href="#updating-flash-memory" aria-label="Permalink to Updating Flash Memory">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=77" target="_blank" rel="noopener">Source: HMM Volume 1: Model N45SL, page 65</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p077-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p077-1.svg" width="326" height="65" alt="Drawing: Updating Flash Memory" loading="lazy" decoding="async"></a></figure>
-<p>Perform this NEWBIOS function only while operating</p>
+<div class="hmm-box">
+<p class="hmm-box-title"><strong>Note on Updating Flash Memory</strong></p>
+<p>Perform this NEWBIOS function only while operating on AC power.</p>
+</div>
 <p id="reprogramming-flash-bios"><strong>Reprogramming Flash BIOS:</strong> To reprogram the Flash ROM, do the following.</p>
 <ol>
 <li>Access the Monitor program with the <strong>Ctrl+Alt+Ins</strong> key combination.</li>
@@ -531,66 +894,60 @@
 
 </article>
 </section>
-<section class="doc-group" id="product-overview">
-<h3 class="doc-section-title">Product Overview <a class="anchor-link" href="#product-overview" aria-label="Permalink to Product Overview">#</a></h3>
-<p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=78" target="_blank" rel="noopener">Source: HMM Volume 1: Model N45SL, page 66</a></p>
-<div class="page-body">
-<p>The following table provides a brief overview of the computer features.</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Feature</strong></th><th scope="col"><strong>Description</strong></th></tr></thead><tbody>
-<tr><td>Processor (MHz)</td><td>386SL 25-Mhz</td></tr>
-<tr><td>Bus Architecture</td><td>AT Bus</td></tr>
-<tr><td>Memory (Standard)</td><td>2MB</td></tr>
-<tr><td>Memory (Maximum)</td><td>8MB</td></tr>
-<tr><td>Video</td><td>VGA</td></tr>
-<tr><td>Diskette Drive</td><td>3.5-inch</td></tr>
-<tr><td>Hard Drive</td><td>120MB</td></tr>
-</tbody></table></div>
-</div>
-
-</section>
 <section class="doc-group" id="fru-removals-and-replacements">
 <h3 class="doc-section-title">FRU Removals and Replacements <a class="anchor-link" href="#fru-removals-and-replacements" aria-label="Permalink to FRU Removals and Replacements">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=79" target="_blank" rel="noopener">Source: HMM Volume 1: Model N45SL, page 67</a></p>
 <div class="page-body">
 <p>Follow the numerical sequence in the FRU removal sequence list and the exploded view to remove or disconnect parts in the correct order. The letters in parentheses in the list indicate screw types. See the <a href="/static/pdf/tpvol1.pdf#page=31" target="_blank" rel="noopener">“Screw Size Chart” on page 19</a> to match the letters to the correct screw type and size before replacing each screw.</p>
-<p><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol1.pdf#page=25" target="_blank" rel="noopener">page 13</a></strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p079-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p079-1.svg" width="326" height="228" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, then disconnect any interconnecting</p>
-<p><strong>Safety Notice 1: Translation on <a href="/static/pdf/tpvol1.pdf#page=19" target="_blank" rel="noopener">page 7</a></strong></p>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol1.pdf#page=25" target="_blank" rel="noopener">page 13</a></strong></p>
+<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, then disconnect any interconnecting cables.</p>
+</div>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 1: Translation on <a href="/static/pdf/tpvol1.pdf#page=19" target="_blank" rel="noopener">page 7</a></strong></p>
 <p>Before the computer is powered-on after FRU replacement, make sure all screws, springs, or other small parts are in place and are not left loose inside the computer. Verify this by shaking the computer and listening for rattling sounds. Metallic parts or metal flakes can cause electrical shorts.</p>
+</div>
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="Model N45 Exploded View">
+<p class="figure-slide-caption">Model N45 Exploded View</p>
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="211.51" data-diagram-h="488.52"><a class="img-full" href="/static/images/parts/tpvol1/p081-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p081-1.svg" width="317" height="733" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> <strong>Battery Pack</strong></li>
-<li><span class="callout-num">2</span> <strong>Three Screws (1-G, 2-J)</strong> (Two on bottom of cabinet near front, one inside battery compartment) <strong>Loosen Keyboard</strong></li>
-<li><span class="callout-num">3</span> <strong>Two Ribbon Cables and Remove Keyboard</strong></li>
-<li><span class="callout-num">4</span> <strong>Hinge Covers</strong> (Apply pressure to hinge cover sides and pull up.)</li>
-<li><span class="callout-num">5</span> <strong>Memory Module Cover</strong> (Gently pry from rear.)</li>
-<li><span class="callout-num">6</span> <strong>Three Screws (1-J, 2-WW)</strong> (One screw at each hinge and one at back edge under memory module cover.)</li>
-<li><span class="callout-num">7</span> <strong>Three LCD Assembly Cables</strong> (These cables attach to underside of LCD assembly. Observe cable routing and place cables in same position when replacing top cover.)</li>
-<li><span class="callout-num">8</span> <strong>Three Screws and LCD Assembly</strong> (Top cover is part of LCD assembly. Only part of LCD is shown. Long silver screws are located at front edge of LCD assembly.)</li>
-<li><span class="callout-num">9</span> <strong>Two Screws (J)</strong> (At front edge of diskette drive)</li>
-<li><span class="callout-num">10</span> <strong>Diskette Drive Ribbon Cable</strong></li>
-<li><span class="callout-num">11</span> <strong>Diskette Drive</strong></li>
-<li><span class="callout-num">12</span> <strong>Three Screws (J)</strong> (Move shielding aside. Do not crease shielding.)</li>
-<li><span class="callout-num">13</span> <strong>Memory Module Expansion Card</strong></li>
-<li><span class="callout-num">14</span> <strong>Hard Disk Drive Ribbon Cable</strong></li>
-<li><span class="callout-num">15</span> <strong>Hard Disk Drive</strong> (One screw on cabinet bottom holds hard disk drive in place. Have customer backup hard disk drive before removing drive. Run Prep after installing new hard disk drive.)</li>
-<li><span class="callout-num">16</span> <strong>Two Screws (J)</strong> (At each end of memory module support bracket)</li>
-<li><span class="callout-num">17</span> <strong>Memory Module Support Bracket</strong></li>
-<li><span class="callout-num">18</span> <strong>Backup Battery, Battery Compartment Cables</strong> (Look for <span class="callout-num">18</span> twice in illustration.)</li>
-<li><span class="callout-num">19</span> <strong>Two Screws (J)</strong> (At each end of DC to DC PCB Assembly)</li>
-<li><span class="callout-num">20</span> <strong>DC to DC PCB Assembly</strong> (Lift front to unplug assembly from system board. Be careful not to damage or lose shielding.)</li>
-<li><span class="callout-num">21</span> <strong>Modem Ribbon Cable</strong></li>
-<li><span class="callout-num">22</span> <strong>Three Modem Housing Screws (J)</strong> (Front right screw holds a black grounding cable down.)</li>
-<li><span class="callout-num">23</span> <strong>Modem Housing Assembly</strong></li>
-<li><span class="callout-num">24</span> <strong>Mouse Cable</strong></li>
-<li><span class="callout-num">25</span> <strong>One System Board Screw (J)</strong></li>
-<li><span class="callout-num">26</span> <strong>Three System Board Threaded Hex Spacers</strong></li>
-<li><span class="callout-num">27</span> <strong>Cable</strong></li>
-<li><span class="callout-num">28</span> <strong>System Board</strong> (Transfer math coprocessor (if installed) to new system board.)</li>
-<li><span class="callout-num">29</span> <strong>Backup Battery</strong></li>
+<li data-callout="1"><span class="callout-num">1</span> <strong>Battery Pack</strong></li>
+<li data-callout="2"><span class="callout-num">2</span> <strong>Three Screws (1-G, 2-J)</strong> (Two on bottom of cabinet near front, one inside battery compartment) <strong>Loosen Keyboard</strong></li>
+<li data-callout="3"><span class="callout-num">3</span> <strong>Two Ribbon Cables and Remove Keyboard</strong></li>
+<li data-callout="4"><span class="callout-num">4</span> <strong>Hinge Covers</strong> (Apply pressure to hinge cover sides and pull up.)</li>
+<li data-callout="5"><span class="callout-num">5</span> <strong>Memory Module Cover</strong> (Gently pry from rear.)</li>
+<li data-callout="6"><span class="callout-num">6</span> <strong>Three Screws (1-J, 2-WW)</strong> (One screw at each hinge and one at back edge under memory module cover.)</li>
+<li data-callout="7"><span class="callout-num">7</span> <strong>Three LCD Assembly Cables</strong> (These cables attach to underside of LCD assembly. Observe cable routing and place cables in same position when replacing top cover.)</li>
+<li data-callout="8"><span class="callout-num">8</span> <strong>Three Screws and LCD Assembly</strong> (Top cover is part of LCD assembly. Only part of LCD is shown. Long silver screws are located at front edge of LCD assembly.)</li>
+<li data-callout="9"><span class="callout-num">9</span> <strong>Two Screws (J)</strong> (At front edge of diskette drive)</li>
+<li data-callout="10"><span class="callout-num">10</span> <strong>Diskette Drive Ribbon Cable</strong></li>
+<li data-callout="11"><span class="callout-num">11</span> <strong>Diskette Drive</strong></li>
+<li data-callout="12"><span class="callout-num">12</span> <strong>Three Screws (J)</strong> (Move shielding aside. Do not crease shielding.)</li>
+<li data-callout="13"><span class="callout-num">13</span> <strong>Memory Module Expansion Card</strong></li>
+<li data-callout="14"><span class="callout-num">14</span> <strong>Hard Disk Drive Ribbon Cable</strong></li>
+<li data-callout="15"><span class="callout-num">15</span> <strong>Hard Disk Drive</strong> (One screw on cabinet bottom holds hard disk drive in place. Have customer backup hard disk drive before removing drive. Run Prep after installing new hard disk drive.)</li>
+<li data-callout="16"><span class="callout-num">16</span> <strong>Two Screws (J)</strong> (At each end of memory module support bracket)</li>
+<li data-callout="17"><span class="callout-num">17</span> <strong>Memory Module Support Bracket</strong></li>
+<li data-callout="18"><span class="callout-num">18</span> <strong>Backup Battery, Battery Compartment Cables</strong> (Look for <span class="callout-num">18</span> twice in illustration.)</li>
+<li data-callout="19"><span class="callout-num">19</span> <strong>Two Screws (J)</strong> (At each end of DC to DC PCB Assembly)</li>
+<li data-callout="20"><span class="callout-num">20</span> <strong>DC to DC PCB Assembly</strong> (Lift front to unplug assembly from system board. Be careful not to damage or lose shielding.)</li>
+<li data-callout="21"><span class="callout-num">21</span> <strong>Modem Ribbon Cable</strong></li>
+<li data-callout="22"><span class="callout-num">22</span> <strong>Three Modem Housing Screws (J)</strong> (Front right screw holds a black grounding cable down.)</li>
+<li data-callout="23"><span class="callout-num">23</span> <strong>Modem Housing Assembly</strong></li>
+<li data-callout="24"><span class="callout-num">24</span> <strong>Mouse Cable</strong></li>
+<li data-callout="25"><span class="callout-num">25</span> <strong>One System Board Screw (J)</strong></li>
+<li data-callout="26"><span class="callout-num">26</span> <strong>Three System Board Threaded Hex Spacers</strong></li>
+<li data-callout="27"><span class="callout-num">27</span> <strong>Cable</strong></li>
+<li data-callout="28"><span class="callout-num">28</span> <strong>System Board</strong> (Transfer math coprocessor (if installed) to new system board.)</li>
+<li data-callout="29"><span class="callout-num">29</span> <strong>Backup Battery</strong></li>
 </ol>
-<p><strong>Model N45 Exploded View</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p081-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p081-1.svg" width="317" height="733" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </section>
@@ -599,37 +956,37 @@
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=82" target="_blank" rel="noopener">Source: HMM Volume 1: Model N45SL, page 70</a></p>
 <div class="page-body">
 <h4 class="doc-minor" id="system-board"><strong>System Board</strong></h4>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p082-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p082-1.svg" width="218" height="132" alt="Drawing: Locations, callouts 1 to 11" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="Locations" data-diagram-w="145.54" data-diagram-h="88.11"><a class="img-full" href="/static/images/parts/tpvol1/p082-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p082-1.svg" width="218" height="132" alt="Drawing: Locations, callouts 1 to 11" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> External Display Connector</li>
-<li><span class="callout-num">2</span> Parallel Connector</li>
-<li><span class="callout-num">3</span> Serial Connector</li>
-<li><span class="callout-num">4</span> Memory Adapter Card Connector</li>
-<li><span class="callout-num">5</span> Auxiliary Device Connector</li>
-<li><span class="callout-num">6</span> Hard Disk Drive Connector</li>
-<li><span class="callout-num">7</span> Diskette Drive Connector</li>
-<li><span class="callout-num">8</span> Status Light Panel Connector</li>
-<li><span class="callout-num">9</span> Keyboard Connectors</li>
-<li><span class="callout-num">10</span> LCD Connector</li>
-<li><span class="callout-num">11</span> Modem Connector Jack</li>
+<li data-callout="1"><span class="callout-num">1</span> External Display Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> Parallel Connector</li>
+<li data-callout="3"><span class="callout-num">3</span> Serial Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> Memory Adapter Card Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Auxiliary Device Connector</li>
+<li data-callout="6"><span class="callout-num">6</span> Hard Disk Drive Connector</li>
+<li data-callout="7"><span class="callout-num">7</span> Diskette Drive Connector</li>
+<li data-callout="8"><span class="callout-num">8</span> Status Light Panel Connector</li>
+<li data-callout="9"><span class="callout-num">9</span> Keyboard Connectors</li>
+<li data-callout="10"><span class="callout-num">10</span> LCD Connector</li>
+<li data-callout="11"><span class="callout-num">11</span> Modem Connector Jack</li>
 </ol>
 </div>
 <h4 class="doc-minor" id="dc-to-dc-board-top"><strong>DC to DC Board (Top)</strong></h4>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p082-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p082-2.svg" width="242" height="95" alt="Drawing: Locations, callouts 12 to 15" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure figure-wide" data-diagram-title="Locations" data-diagram-w="161.21" data-diagram-h="63.22"><a class="img-full" href="/static/images/parts/tpvol1/p082-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p082-2.svg" width="242" height="95" alt="Drawing: Locations, callouts 12 to 15" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">12</span> AC Adapter Connector</li>
-<li><span class="callout-num">13</span> Backup Battery Connector</li>
-<li><span class="callout-num">14</span> Battery Pack Connector</li>
-<li><span class="callout-num">15</span> Battery Status Indicator Connector</li>
+<li data-callout="12"><span class="callout-num">12</span> AC Adapter Connector</li>
+<li data-callout="13"><span class="callout-num">13</span> Backup Battery Connector</li>
+<li data-callout="14"><span class="callout-num">14</span> Battery Pack Connector</li>
+<li data-callout="15"><span class="callout-num">15</span> Battery Status Indicator Connector</li>
 </ol>
 </div>
 <h4 class="doc-minor" id="dc-to-dc-board-bottom"><strong>DC to DC Board (Bottom)</strong></h4>
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p082-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p082-3.svg" width="166" height="96" alt="Drawing: Locations, callouts 16 to 16" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure figure-medium" data-diagram-title="Locations" data-diagram-w="110.71" data-diagram-h="63.83"><a class="img-full" href="/static/images/parts/tpvol1/p082-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p082-3.svg" width="166" height="96" alt="Drawing: Locations, callouts 16 to 16" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">16</span> System Board Connector</li>
+<li data-callout="16"><span class="callout-num">16</span> System Board Connector</li>
 </ol>
 </div>
 </div>
@@ -639,45 +996,51 @@
 <h3 class="doc-section-title">Parts Listing <a class="anchor-link" href="#parts-listing" aria-label="Permalink to Parts Listing">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=83" target="_blank" rel="noopener">Source: HMM Volume 1: Model N45SL, page 71</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p083-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p083-1.svg" width="318" height="718" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="Parts Listing" data-diagram-w="212.32" data-diagram-h="478.65"><a class="img-full" href="/static/images/parts/tpvol1/p083-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p083-1.svg" width="318" height="718" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p><strong>System Unit</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>1</td><td>Top Cabinet Assembly</td><td><a class="fru" href="/fru?q=92F8858">92F8858</a></td></tr>
+<tr data-callout="1"><td>1</td><td>Top Cabinet Assembly</td><td><a class="fru" href="/fru?q=92F8858">92F8858</a></td></tr>
 <tr><td></td><td>French</td><td><a class="fru" href="/fru?q=92F8839">92F8839</a></td></tr>
 <tr><td></td><td>German</td><td><a class="fru" href="/fru?q=92F8837">92F8837</a></td></tr>
 <tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=92F8845">92F8845</a></td></tr>
 <tr><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=92F8838">92F8838</a></td></tr>
 <tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=92F8836">92F8836</a></td></tr>
 <tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=92F8835">92F8835</a></td></tr>
-<tr><td>3</td><td>Power Cord, US</td><td><a class="fru" href="/fru?q=6952301">6952301</a></td></tr>
-<tr><td>3</td><td>Power Cord, UK</td><td><a class="fru" href="/fru?q=14F0033">14F0033</a></td></tr>
-<tr><td>3</td><td>Power Cord, Switzerland</td><td><a class="fru" href="/fru?q=14F0051">14F0051</a></td></tr>
-<tr><td>3</td><td>Power Cord, Europe</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td></tr>
-<tr><td>7</td><td>System Board</td><td><a class="fru" href="/fru?q=92F8827">92F8827</a></td></tr>
-<tr><td>8</td><td>PS/2 Mouse Board</td><td><a class="fru" href="/fru?q=92F8833">92F8833</a></td></tr>
-<tr><td>9</td><td>Bottom Cover Assembly</td><td><a class="fru" href="/fru?q=92F8819">92F8819</a></td></tr>
-<tr><td>10</td><td>Parts Package, Cover</td><td><a class="fru" href="/fru?q=92F8825">92F8825</a></td></tr>
+<tr data-callout="3"><td>3</td><td>Power Cord, US</td><td><a class="fru" href="/fru?q=6952301">6952301</a></td></tr>
+<tr data-callout="3"><td>3</td><td>Power Cord, UK</td><td><a class="fru" href="/fru?q=14F0033">14F0033</a></td></tr>
+<tr data-callout="3"><td>3</td><td>Power Cord, Switzerland</td><td><a class="fru" href="/fru?q=14F0051">14F0051</a></td></tr>
+<tr data-callout="3"><td>3</td><td>Power Cord, Europe</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td></tr>
+<tr data-callout="7"><td>7</td><td>System Board</td><td><a class="fru" href="/fru?q=92F8827">92F8827</a></td></tr>
+<tr data-callout="8"><td>8</td><td>PS/2 Mouse Board</td><td><a class="fru" href="/fru?q=92F8833">92F8833</a></td></tr>
+<tr data-callout="9"><td>9</td><td>Bottom Cover Assembly</td><td><a class="fru" href="/fru?q=92F8819">92F8819</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Parts Package, Cover</td><td><a class="fru" href="/fru?q=92F8825">92F8825</a></td></tr>
 <tr class="sub-item"><td></td><td>(Left/right LCD hinge covers, memory</td><td></td></tr>
 <tr class="sub-item"><td></td><td>expansion cover, memory cover, modem door</td><td></td></tr>
 <tr class="sub-item"><td></td><td>door, coprocessor door, rear I/O cover,</td><td></td></tr>
 <tr class="sub-item"><td></td><td>modem cover plug, modem door, coprocessor</td><td></td></tr>
 <tr class="sub-item"><td></td><td>door, black lid switch knob)</td><td></td></tr>
 <tr><td></td><td>Battery Pack</td><td><a class="fru" href="/fru?q=92F8840">92F8840</a></td></tr>
-<tr><td>13</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=92F8834">92F8834</a></td></tr>
+<tr data-callout="13"><td>13</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=92F8834">92F8834</a></td></tr>
 <tr><td></td><td>Battery Contact Assembly</td><td><a class="fru" href="/fru?q=92F8841">92F8841</a></td></tr>
-<tr><td>14</td><td>DC to DC PCB Assembly</td><td><a class="fru" href="/fru?q=92F8820">92F8820</a></td></tr>
+<tr data-callout="14"><td>14</td><td>DC to DC PCB Assembly</td><td><a class="fru" href="/fru?q=92F8820">92F8820</a></td></tr>
 <tr><td></td><td>Speaker</td><td><a class="fru" href="/fru?q=33G9475">33G9475</a></td></tr>
 <tr><td></td><td>Parts Package, Screws</td><td><a class="fru" href="/fru?q=92F8824">92F8824</a></td></tr>
 <tr><td></td><td>(3-2.5x4; 3-2.5x12; 2-2.6x6 (tap); 3-2.6x6;</td><td></td></tr>
 <tr><td></td><td>5-2x6 (tap); 3-2.5x4; 11-2.5x6)</td><td></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>DASD</strong></th></tr>
-<tr><td>5</td><td>Diskette Drive</td><td><a class="fru" href="/fru?q=92F8821">92F8821</a></td></tr>
-<tr><td>6</td><td>80MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=92F8822">92F8822</a></td></tr>
-<tr><td>6</td><td>120MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=33G6366">33G6366</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Diskette Drive</td><td><a class="fru" href="/fru?q=92F8821">92F8821</a></td></tr>
+<tr data-callout="6"><td>6</td><td>80MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=92F8822">92F8822</a></td></tr>
+<tr data-callout="6"><td>6</td><td>120MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=33G6366">33G6366</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Options and Adapters</strong></th></tr>
-<tr><td>4</td><td>AC Adapter</td><td><a class="fru" href="/fru?q=92F8832">92F8832</a></td></tr>
+<tr data-callout="4"><td>4</td><td>AC Adapter</td><td><a class="fru" href="/fru?q=92F8832">92F8832</a></td></tr>
 <tr><td></td><td>Modem, 2400 BPS, US</td><td><a class="fru" href="/fru?q=92F8846">92F8846</a></td></tr>
-<tr><td>12</td><td>Modem Housing Assembly</td><td><a class="fru" href="/fru?q=92F8826">92F8826</a></td></tr>
+<tr data-callout="12"><td>12</td><td>Modem Housing Assembly</td><td><a class="fru" href="/fru?q=92F8826">92F8826</a></td></tr>
 <tr><td></td><td>Fax/Modem, US</td><td><a class="fru" href="/fru?q=92F8896">92F8896</a></td></tr>
 <tr><td></td><td>Fax/Modem, Worldwide</td><td><a class="fru" href="/fru?q=92F6293">92F6293</a></td></tr>
 <tr><td></td><td>Fax/Modem DAA Adapter, US</td><td><a class="fru" href="/fru?q=92F8847">92F8847</a></td></tr>
@@ -690,9 +1053,11 @@
 <tr><td></td><td>Fax/Modem DAA Adapter, Spanish</td><td><a class="fru" href="/fru?q=92F8854">92F8854</a></td></tr>
 <tr><td></td><td>Fax/Modem DAA Adapter, Swedish</td><td><a class="fru" href="/fru?q=92F8855">92F8855</a></td></tr>
 <tr><td></td><td>Fax/Modem DAA Adapter, Swiss</td><td><a class="fru" href="/fru?q=92F8856">92F8856</a></td></tr>
-<tr><td>16</td><td>Expansion Memory Module</td><td><a class="fru" href="/fru?q=92F8823">92F8823</a></td></tr>
-<tr><td>15</td><td>Memory Module Support (part of P/N <a class="fru" href="/fru?q=92F8823">92F8823</a>)</td><td></td></tr>
+<tr data-callout="16"><td>16</td><td>Expansion Memory Module</td><td><a class="fru" href="/fru?q=92F8823">92F8823</a></td></tr>
+<tr data-callout="15"><td>15</td><td>Memory Module Support (part of P/N <a class="fru" href="/fru?q=92F8823">92F8823</a>)</td><td></td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </section>

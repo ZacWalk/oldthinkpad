@@ -8,6 +8,7 @@
   <meta property="og:title" content="{{ self.title() }}">
   <meta property="og:description" content="{{ description }}">
 {% endblock %}
+{% block robots %}{% if query or page > 1 %}<meta name="robots" content="noindex, follow">{% endif %}{% endblock %}
 {% block content %}
   <h1>FRU part number lookup</h1>
   <p>Looking at a startup message instead? Use the <a href="{{ url_for('error_code_lookup') }}">numeric error code lookup</a>.</p>

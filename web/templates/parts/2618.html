@@ -7,7 +7,7 @@
   <meta property="og:title" content="ThinkPad 350 and PS/note 425 (MT 2618) Service Reference – OldThinkPad">
   <meta property="og:description" content="Service reference for the ThinkPad 350 and PS/note 425 (MT 2618): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.">
 {% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='4') }}">
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='13') }}">
 {% raw %}<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ThinkPad 350 and PS/note 425 (MT 2618) Service Reference", "description": "Service reference for the ThinkPad 350 and PS/note 425 (MT 2618): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.", "url": "https://oldthinkpad.com/parts/2618", "mainEntityOfPage": "https://oldthinkpad.com/parts/2618", "inLanguage": "en", "about": {"@type": "Thing", "name": "ThinkPad 350 and PS/note 425", "alternateName": "IBM machine type 2618"}, "author": {"@type": "Person", "@id": "https://zacwalk.com/#zac", "name": "Zac Walker", "url": "https://zacwalk.com/"}, "isPartOf": {"@type": "WebSite", "@id": "https://oldthinkpad.com/#website", "name": "OldThinkPad", "url": "https://oldthinkpad.com/"}, "image": "https://oldthinkpad.com/static/images/models/2618-720.webp", "isBasedOn": [{"@type": "DigitalDocument", "name": "Hardware Maintenance Manual Volume 1: Laptop, Notebook, Portable and ThinkPad Computers", "url": "https://oldthinkpad.com/static/pdf/tpvol1.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "All machines", "item": "https://oldthinkpad.com/"}, {"@type": "ListItem", "position": 2, "name": "ThinkPad 350 and PS/note 425"}]}]}</script>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}
@@ -59,7 +59,7 @@
 <nav class="mt-triage" id="start-here" aria-label="Where to start"><ul class="mt-triage-list"><li><span class="mt-triage-symptom">Not sure where to start</span><a href="#general-checkout">General Checkout</a></li><li><span class="mt-triage-symptom">Won&#x27;t power on / battery problems</span><a href="#power-systems-checkout">Power Systems Checkout</a></li><li><span class="mt-triage-symptom">Error code on screen</span><a href="#numeric-error-codes">Numeric Error Codes</a></li><li><span class="mt-triage-symptom">Beeps on startup</span><a href="#beep-symptoms">Beep Symptoms</a></li><li><span class="mt-triage-symptom">Forgotten password</span><a href="#power-on-password">Power-On Password</a></li><li><span class="mt-triage-symptom">Where things are</span><a href="#locations">Locations</a></li><li><span class="mt-triage-symptom">Taking it apart</span><a href="#fru-removals-and-replacements">FRU Removals and Replacements</a></li><li><span class="mt-triage-symptom">Need a part number</span><a href="#parts-listing">Parts Listing</a></li></ul><div class="mt-find" data-mt="2618" hidden><label for="section-search">Find a section</label><div class="mt-find-box"><input id="section-search" type="search" autocomplete="off" spellcheck="false" placeholder="Part, symptom or error code" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="section-results"><ul class="mt-find-results" id="section-results" role="listbox" aria-label="Matching sections" hidden></ul></div><p class="sr-only" role="status" aria-live="polite"></p></div></nav>
 </header>
 <section class="doc-group" id="specifications" aria-labelledby="specifications-heading"><h2 class="doc-section-title" id="specifications-heading">Specifications</h2><div class="page-body">
-<div class="table-scroll"><table class="data-table spec-matrix"><caption>Specifications by variant</caption><thead><tr><th scope="col">Specification</th><th scope="col">ThinkPad 350</th><th scope="col">ThinkPad 350C</th></tr></thead><tbody><tr><th scope="row">Released</th><td colspan="2" class="spec-common">June 1993</td></tr><tr><th scope="row">Processor</th><td colspan="2" class="spec-common">Intel 486SL, 25 MHz (soldered QFP package)</td></tr><tr><th scope="row">Memory</th><td colspan="2" class="spec-common">Standard 4 MB soldered; maximum 20 MB; 1 × 72-pin SIMM slot</td></tr><tr><th scope="row">Storage</th><td colspan="2" class="spec-common">2.5&quot; IDE: 125 or 250 MB; drive connects through an internal cable</td></tr><tr><th scope="row">Display</th><td>9.5&quot; passive matrix greyscale, 640 × 480</td><td>9.2&quot; passive matrix colour, 640 × 480</td></tr><tr><th scope="row">Graphics</th><td colspan="2" class="spec-common">Chips &amp; Technologies 65530</td></tr><tr><th scope="row">Audio</th><td colspan="2" class="spec-common">PC speaker</td></tr><tr><th scope="row">Main battery</th><td colspan="2" class="spec-common">NiMH</td></tr><tr><th scope="row">CMOS battery</th><td colspan="2" class="spec-common">Proprietary lithium (CMOS), NiCad (reserve)</td></tr><tr><th scope="row">Power connector</th><td colspan="2" class="spec-common">Barrel jack</td></tr><tr><th scope="row">Media drives</th><td colspan="2" class="spec-common">3.5&quot; 1.44 MB floppy drive (TEAC)</td></tr><tr><th scope="row">PC Card slots</th><td colspan="2" class="spec-common"><ul><li>1 × PCMCIA (Type II)</li><li>Intel SE82365SL controller</li></ul></td></tr><tr><th scope="row">Networking</th><td colspan="2" class="spec-common">Modem</td></tr><tr><th scope="row">Ports</th><td colspan="2" class="spec-common"><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>PS/2</li></ul></td></tr><tr><th scope="row">BIOS</th><td colspan="2" class="spec-common">IBM BIOS</td></tr><tr><th scope="row">Pointing device</th><td colspan="2" class="spec-common">TrackPoint II</td></tr></tbody></table></div>
+<div class="table-scroll"><table class="data-table spec-matrix"><caption>Specifications by variant</caption><thead><tr><th scope="col">Specification</th><th scope="col">ThinkPad 350</th><th scope="col">ThinkPad 350C</th></tr></thead><tbody><tr><th scope="row">Released</th><td colspan="2" class="spec-common">June 1993</td></tr><tr><th scope="row">Processor</th><td colspan="2" class="spec-common">Intel 486SL, 25 MHz (soldered QFP package)</td></tr><tr><th scope="row">Bus</th><td>AT Bus</td><td>—</td></tr><tr><th scope="row">Memory</th><td colspan="2" class="spec-common">Standard 4 MB soldered; maximum 20 MB; 1 × 72-pin SIMM slot</td></tr><tr><th scope="row">CMOS RAM</th><td>256KB</td><td>—</td></tr><tr><th scope="row">Storage</th><td colspan="2" class="spec-common">2.5&quot; IDE: 125 or 250 MB; drive connects through an internal cable</td></tr><tr><th scope="row">Display</th><td>9.5&quot; passive matrix greyscale, 640 × 480</td><td>9.2&quot; passive matrix colour, 640 × 480</td></tr><tr><th scope="row">Graphics</th><td colspan="2" class="spec-common">Chips &amp; Technologies 65530</td></tr><tr><th scope="row">Audio</th><td colspan="2" class="spec-common">PC speaker</td></tr><tr><th scope="row">Main battery</th><td colspan="2" class="spec-common">NiMH</td></tr><tr><th scope="row">CMOS battery</th><td colspan="2" class="spec-common">Proprietary lithium (CMOS), NiCad (reserve)</td></tr><tr><th scope="row">Power connector</th><td colspan="2" class="spec-common">Barrel jack</td></tr><tr><th scope="row">Media drives</th><td colspan="2" class="spec-common">3.5&quot; 1.44 MB floppy drive (TEAC)</td></tr><tr><th scope="row">PC Card slots</th><td colspan="2" class="spec-common"><ul><li>1 × PCMCIA (Type II)</li><li>Intel SE82365SL controller</li></ul></td></tr><tr><th scope="row">Networking</th><td colspan="2" class="spec-common">Modem</td></tr><tr><th scope="row">Ports</th><td colspan="2" class="spec-common"><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>PS/2</li></ul></td></tr><tr><th scope="row">Keyboard</th><td>TrackPoint II</td><td>—</td></tr><tr><th scope="row">BIOS</th><td colspan="2" class="spec-common">IBM BIOS</td></tr><tr><th scope="row">Pointing device</th><td colspan="2" class="spec-common">TrackPoint II</td></tr></tbody></table></div>
 <details class="model-codes"><summary>IBM model codes &mdash; 4 models of machine type 2618</summary><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Variant</th><th scope="col">Model codes</th></tr></thead><tbody><tr><th scope="row">ThinkPad 350</th><td>2618-J0A, 2618-L0A, 2618-N0A, 2618-P0A</td></tr><tr><th scope="row">ThinkPad 350C</th><td>2618-J0A, 2618-L0A, 2618-N0A, 2618-P0A</td></tr></tbody></table></div></details>
 </div></section>
 <section class="mt-sources" id="documents" aria-labelledby="documents-heading"><h2 id="documents-heading">Source documents</h2><dl><div><dt>Service manuals</dt><dd><ul class="mt-chips"><li><a href="/static/pdf/tpvol1.pdf#page=217" target="_blank" rel="noopener" title="Hardware Maintenance Manual Volume 1: Laptop, Notebook, Portable and ThinkPad Computers">HMM Volume 1: ThinkPad 350 and PS/note 425 <span class="mt-chip-detail">pp. 217–242</span></a></li></ul></dd></div><div><dt>IBM PSREF sheets</dt><dd><ul class="mt-chips"><li><a href="/static/images/parts/twbook/p010.svg" target="_blank" rel="noopener" title="ThinkPad 350, 350C, 500, 510Cs" data-sheet="psref-10">350, 350C, 500, 510Cs</a></li></ul></dd></div></dl><div class="psref-pop" id="psref-10" popover aria-label="IBM PSREF sheet: ThinkPad 350, 350C, 500, 510Cs"><figure><img src="/static/images/parts/twbook/p010.svg" width="612" height="792" loading="lazy" decoding="async" alt="IBM PSREF sheet: ThinkPad 350, 350C, 500, 510Cs"><figcaption><span>ThinkPad 350, 350C, 500, 510Cs, PSREF page 10</span><a href="/static/pdf/twbook.pdf#page=10" target="_blank" rel="noopener">Open in the PDF</a><button type="button" popovertarget="psref-10" popovertargetaction="hide">Close</button></figcaption></figure></div></section>
@@ -101,8 +101,139 @@
 <h4 class="doc-section-title">Memory Checkout <a class="anchor-link" href="#memory-checkout" aria-label="Permalink to Memory Checkout">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=219" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 350 and PS/note 425, page 207</a></p>
 <div class="page-body">
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 517.74" width="220.7" height="517.74" role="img" aria-label="Flowchart: Memory Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 3.3l22.2 0M4.1 3.5l0 14.8M25.8 3.5l0 14.8M3.9 18l22.2 0M6.5 114.6l0 7.7M28.7 114.6l0 7.7M26.1 122l22.2 0M6.5 122.3l0 14.7M26.3 122.3l0 14.7M48.1 122.3l0 14.7M26.1 136.8l22.2 0M6.5 137l0 10M6.5 147l0 7.7M3.9 154.5l22.2 0M4.1 154.7l0 14.8M25.8 154.7l0 14.8M3.9 169.2l22.2 0M6.5 192.5l0 7.7M28.7 192.5l0 7.7M26.1 200l22.2 0M6.5 200.2l0 14.8M26.3 200.2l0 14.8M48.1 200.2l0 14.8M26.1 214.7l22.2 0M6.5 215l0 20M6.5 235l0 7.8M3.9 242.5l22.2 0M4.1 242.8l0 14.7M25.8 242.8l0 14.7M3.9 257.2l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 302.7l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 311l22.2 0M4.1 311.2l0 14.8M25.8 311.2l0 14.8M3.9 325.7l22.2 0M6.5 392.2l0 7.7M28.7 392.2l0 7.7M26.1 399.6l22.2 0M6.5 399.9l0 14.7M26.3 399.9l0 14.7M48.1 399.9l0 14.7M26.1 414.3l22.2 0M6.5 414.6l0 20.1M6.5 434.7l0 7.7M3.9 442.1l22.2 0M4.1 442.4l0 14.7M25.8 442.4l0 14.7M3.9 456.9l22.2 0"/><text x="8.3" y="13.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">001</text><text x="3.85" y="28.29" font-size="8" textLength="48.01" lengthAdjust="spacingAndGlyphs">– Power-off (</text><text x="51.86" y="28.29" font-size="8" font-weight="bold">O</text><text x="58.08" y="28.29" font-size="8" textLength="131.59" lengthAdjust="spacingAndGlyphs">) the computer and wait 10 seconds.</text><text x="3.85" y="38.32" font-size="8" textLength="110.25" lengthAdjust="spacingAndGlyphs">– Reseat the memory module.</text><text x="3.85" y="48.36" font-size="8" textLength="184.06" lengthAdjust="spacingAndGlyphs">– Insert the Advanced Diagnostics diskette into the</text><text x="12.3" y="58.39" font-size="8" textLength="49.79" lengthAdjust="spacingAndGlyphs">diskette drive.</text><text x="3.85" y="68.42" font-size="8" textLength="48.01" lengthAdjust="spacingAndGlyphs">– Power-on (</text><text x="51.86" y="68.42" font-size="8" font-weight="bold">|</text><text x="54.1" y="68.42" font-size="8" textLength="54.68" lengthAdjust="spacingAndGlyphs">) the computer.</text><text x="3.85" y="78.45" font-size="8" textLength="164.04" lengthAdjust="spacingAndGlyphs">– Make a note of any error code you receive.</text><text x="3.85" y="91.49" font-size="8" font-weight="bold" textLength="203.6" lengthAdjust="spacingAndGlyphs">DID YOU RECEIVE A 20X XXXXXXXX XXXXXXXX OR</text><text x="3.85" y="101.52" font-size="8" font-weight="bold" textLength="175.56" lengthAdjust="spacingAndGlyphs">02XX POST ERROR OR FAILURE SYMPTOM?</text><text x="3.85" y="111.56" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="132.3" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">002</text><text x="26.08" y="147.03" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 006.</text><text x="8.3" y="164.77" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">003</text><text x="3.85" y="179.51" font-size="8" font-weight="bold" textLength="144.43" lengthAdjust="spacingAndGlyphs">IS A MEMORY MODULE INSTALLED?</text><text x="3.85" y="189.54" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="210.28" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">004</text><text x="26.08" y="225.01" font-size="8" textLength="124.47" lengthAdjust="spacingAndGlyphs">Replace the system board. Press</text><text x="151" y="225.01" font-size="8" font-weight="bold" textLength="9.78" lengthAdjust="spacingAndGlyphs">Fn</text><text x="164.42" y="225.01" font-size="8" textLength="14.59" lengthAdjust="spacingAndGlyphs">and</text><text x="179.45" y="225.01" font-size="8" font-weight="bold" textLength="9.34" lengthAdjust="spacingAndGlyphs">F1</text><text x="192.02" y="225.01" font-size="8" textLength="19.43" lengthAdjust="spacingAndGlyphs">to set</text><text x="26.07" y="235.04" font-size="8" textLength="160.04" lengthAdjust="spacingAndGlyphs">the time and date to remove any 16X errors.</text><text x="8.3" y="252.79" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">005</text><text x="3.85" y="267.52" font-size="8" textLength="116.46" lengthAdjust="spacingAndGlyphs">Replace the memory module kit.</text><text x="3.85" y="277.55" font-size="8" textLength="195.14" lengthAdjust="spacingAndGlyphs">If the error remains, replace the system board. Press</text><text x="199.45" y="277.55" font-size="8" font-weight="bold" textLength="9.78" lengthAdjust="spacingAndGlyphs">Fn</text><text x="3.85" y="287.58" font-size="8" textLength="15.57" lengthAdjust="spacingAndGlyphs">and</text><text x="19.86" y="287.58" font-size="8" font-weight="bold" textLength="9.34" lengthAdjust="spacingAndGlyphs">F1</text><text x="32.93" y="287.58" font-size="8" textLength="160.76" lengthAdjust="spacingAndGlyphs">to set the time and date and remove the 16X</text><text x="3.85" y="297.61" font-size="8" textLength="23.11" lengthAdjust="spacingAndGlyphs">errors.</text><text x="8.3" y="321.26" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">006</text><text x="3.85" y="335.99" font-size="8" textLength="57.78" lengthAdjust="spacingAndGlyphs">(From step 002)</text><text x="3.85" y="346.02" font-size="8" textLength="144.04" lengthAdjust="spacingAndGlyphs">– If you need to bypass an error, press</text><text x="148.35" y="346.02" font-size="8" font-weight="bold" textLength="14.23" lengthAdjust="spacingAndGlyphs">Esc</text><text x="165.58" y="346.02" font-size="8" textLength="9" lengthAdjust="spacingAndGlyphs">or</text><text x="175.02" y="346.02" font-size="8" font-weight="bold" textLength="9.34" lengthAdjust="spacingAndGlyphs">F1</text><text x="184.35" y="346.02" font-size="8">.</text><text x="3.85" y="356.05" font-size="8" textLength="190.74" lengthAdjust="spacingAndGlyphs">– If you cannot continue, you might have a keyboard</text><text x="12.3" y="366.08" font-size="8" textLength="196.05" lengthAdjust="spacingAndGlyphs">problem; go to “Symptom-to-FRU Index” on page 211.</text><text x="3.85" y="379.12" font-size="8" font-weight="bold" textLength="205.76" lengthAdjust="spacingAndGlyphs">DID THE ADVANCED DIAGNOSTICS MENU APPEAR?</text><text x="3.85" y="389.16" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="409.9" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="26.08" y="424.63" font-size="8" textLength="168.49" lengthAdjust="spacingAndGlyphs">You might have a diskette drive problem; go to</text><text x="26.08" y="434.66" font-size="8" textLength="141.37" lengthAdjust="spacingAndGlyphs">“Symptom-to-FRU Index” on page 211.</text><text x="8.3" y="452.41" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">008</text><text x="3.85" y="467.14" font-size="8" textLength="31.12" lengthAdjust="spacingAndGlyphs">– Press</text><text x="35.41" y="467.14" font-size="8" font-weight="bold" textLength="93.33" lengthAdjust="spacingAndGlyphs">0 (SYSTEM CHECKOUT)</text><text x="128.74" y="467.14" font-size="8" textLength="44.9" lengthAdjust="spacingAndGlyphs">, then press</text><text x="174.09" y="467.14" font-size="8" font-weight="bold" textLength="20.45" lengthAdjust="spacingAndGlyphs">Enter</text><text x="194.54" y="467.14" font-size="8">.</text><text x="3.85" y="477.17" font-size="8" textLength="117.36" lengthAdjust="spacingAndGlyphs">– Follow the screen instructions.</text><text x="12.3" y="490.21" font-size="8" font-weight="bold" textLength="26.66" lengthAdjust="spacingAndGlyphs">Note:</text><text x="39.4" y="490.21" font-size="8" textLength="32.02" lengthAdjust="spacingAndGlyphs">Ignore a</text><text x="71.86" y="490.21" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">199</text><text x="88.31" y="490.21" font-size="8" textLength="18.67" lengthAdjust="spacingAndGlyphs">error.</text><text x="3.84" y="503.25" font-size="8" textLength="31.12" lengthAdjust="spacingAndGlyphs">– Press</text><text x="35.4" y="503.25" font-size="8" font-weight="bold" textLength="99.99" lengthAdjust="spacingAndGlyphs">0 (RUN TESTS ONE TIME)</text><text x="135.4" y="503.25" font-size="8" textLength="44.9" lengthAdjust="spacingAndGlyphs">, then press</text><text x="180.75" y="503.25" font-size="8" font-weight="bold" textLength="20.45" lengthAdjust="spacingAndGlyphs">Enter</text><text x="201.2" y="503.25" font-size="8">.</text><text x="3.84" y="513.28" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="26.96" y="513.28" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">008</text><text x="42.57" y="513.28" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
-<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 328.63" width="220.7" height="328.63" role="img" aria-label="Flowchart: Memory Checkout"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 79.2l0 7.8M28.7 79.2l0 7.8M26.1 86.7l22.2 0M6.5 87l0 14.7M26.3 87l0 14.7M48.1 87l0 14.7M26.1 101.4l22.2 0M6.5 101.7l0 10M6.5 111.7l0 7.7M3.9 119.2l22.2 0M4.1 119.4l0 14.8M25.8 119.4l0 14.8M3.9 133.9l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 149.2l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 157.5l22.2 0M4.1 157.8l0 14.7M25.8 157.8l0 14.7M3.9 172.3l22.2 0M6.5 215.7l0 7.7M28.7 215.7l0 7.7M26.1 223.1l22.2 0M6.5 223.4l0 14.7M26.3 223.4l0 14.7M48.1 223.4l0 14.7M26.1 237.9l22.2 0M6.5 238.1l0 20.1M6.5 258.2l0 7.7M3.9 265.6l22.2 0M4.1 265.9l0 14.7M25.8 265.9l0 14.7M3.9 280.4l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 325.8l213 0"/><text x="8.09" y="9.53" font-size="7" textLength="46.69" lengthAdjust="spacingAndGlyphs">(CONTINUED)</text><text x="3.85" y="33.1" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">008</text><text x="20.75" y="33.1" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="3.85" y="43.13" font-size="8" textLength="31.12" lengthAdjust="spacingAndGlyphs">– Press</text><text x="35.41" y="43.13" font-size="8" font-weight="bold" textLength="48.44" lengthAdjust="spacingAndGlyphs">2 (MEMORY)</text><text x="83.85" y="43.13" font-size="8" textLength="44.9" lengthAdjust="spacingAndGlyphs">, then press</text><text x="129.2" y="43.13" font-size="8" font-weight="bold" textLength="20.45" lengthAdjust="spacingAndGlyphs">Enter</text><text x="149.65" y="43.13" font-size="8">.</text><text x="3.85" y="56.17" font-size="8" font-weight="bold" textLength="181.33" lengthAdjust="spacingAndGlyphs">DID YOU RECEIVE A 2XX ERROR OR FAILURE</text><text x="3.85" y="66.21" font-size="8" font-weight="bold" textLength="45.34" lengthAdjust="spacingAndGlyphs">SYMPTOM?</text><text x="3.85" y="76.24" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="96.98" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">009</text><text x="26.08" y="111.71" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 011.</text><text x="8.3" y="129.46" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">010</text><text x="3.85" y="144.19" font-size="8" textLength="106.72" lengthAdjust="spacingAndGlyphs">Go to Step 003 on page 207.</text><text x="8.3" y="167.83" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">011</text><text x="3.85" y="182.56" font-size="8" textLength="57.78" lengthAdjust="spacingAndGlyphs">(From step 009)</text><text x="3.85" y="192.6" font-size="8" font-weight="bold" textLength="210.2" lengthAdjust="spacingAndGlyphs">DID THE SYSTEM CHECKOUT MENU APPEAR AT THE</text><text x="3.85" y="202.63" font-size="8" font-weight="bold" textLength="77.33" lengthAdjust="spacingAndGlyphs">END OF THE TEST?</text><text x="3.85" y="212.66" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="233.4" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">012</text><text x="26.08" y="248.13" font-size="8" textLength="169.38" lengthAdjust="spacingAndGlyphs">You might have a power source problem; go to</text><text x="26.08" y="258.16" font-size="8" textLength="149.38" lengthAdjust="spacingAndGlyphs">“Power Systems Checkout” on page 209.</text><text x="8.3" y="275.91" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">013</text><text x="3.85" y="290.64" font-size="8" textLength="208.96" lengthAdjust="spacingAndGlyphs">The Advanced Diagnostics tests finished without detecting</text><text x="3.85" y="300.67" font-size="8" textLength="204.05" lengthAdjust="spacingAndGlyphs">a failure. If you suspect an intermittent problem, start an</text><text x="3.85" y="310.7" font-size="8" textLength="205.37" lengthAdjust="spacingAndGlyphs">error log. If you need instructions, refer to “Error Log” on</text><text x="3.85" y="320.74" font-size="8" textLength="37.36" lengthAdjust="spacingAndGlyphs">page 217.</text></g></svg></div>
+<div class="diag-flow" id="flow-memory-checkout" data-diag-flow data-start="001" data-title="Memory Checkout">
+<div class="diag-toolbar" hidden>
+<div class="diag-modes" role="tablist" aria-label="Diagnostic view">
+<button type="button" role="tab" aria-selected="true" data-diag-mode="guided">Guided troubleshooter</button>
+<button type="button" role="tab" aria-selected="false" data-diag-mode="all">All 13 steps</button>
+<button type="button" role="tab" aria-selected="false" data-diag-mode="diagram">Original diagram</button>
+</div>
+</div>
+<div class="diag-wizard" hidden aria-live="polite"></div>
+<ol class="diag-steps">
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-001" data-step="001" data-depth="0" data-yes="003" data-no="002">
+<div class="diag-step-head"><span class="diag-step-num">Step 001</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Power-off (<strong>O</strong>) the computer and wait 10 seconds.</li>
+<li>Reseat the memory module.</li>
+<li>Insert the Advanced Diagnostics diskette into the diskette drive.</li>
+<li>Power-on (<strong>|</strong>) the computer.</li>
+<li>Make a note of any error code you receive.</li>
+</ul>
+</div>
+<p class="diag-question">DID YOU RECEIVE A 20X XXXXXXXX XXXXXXXX OR 02XX POST ERROR OR FAILURE SYMPTOM?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-memory-checkout-step-003" data-choose="yes" data-target="003">Yes <span class="diag-branch-target">Step 003</span></a><a class="diag-branch diag-branch-no" href="#flow-memory-checkout-step-002" data-choose="no" data-target="002">No <span class="diag-branch-target">Step 002</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-memory-checkout-step-002" data-step="002" data-depth="1" data-goto="006" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 002</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-memory-checkout-step-006" data-goto-step="006">Step 006</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-003" data-step="003" data-depth="0" data-yes="005" data-no="004">
+<div class="diag-step-head"><span class="diag-step-num">Step 003</span></div>
+<div class="diag-step-body">
+
+</div>
+<p class="diag-question">IS A MEMORY MODULE INSTALLED?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-memory-checkout-step-005" data-choose="yes" data-target="005">Yes <span class="diag-branch-target">Step 005</span></a><a class="diag-branch diag-branch-no" href="#flow-memory-checkout-step-004" data-choose="no" data-target="004">No <span class="diag-branch-target">Step 004</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-memory-checkout-step-004" data-step="004" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 004</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the system board. Press <strong>Fn</strong> and <strong>F1</strong> to set the time and date to remove any 16X errors.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-memory-checkout-step-005" data-step="005" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 005</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>Replace the memory module kit. If the error remains, replace the system board. Press <strong>Fn</strong> and <strong>F1</strong> to set the time and date and remove the 16X errors.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-006" data-step="006" data-depth="0" data-yes="008" data-no="007">
+<div class="diag-step-head"><span class="diag-step-num">Step 006</span></div>
+<div class="diag-step-body">
+<p>(From step 002)</p>
+<ul>
+<li>If you need to bypass an error, press <strong>Esc</strong> or <strong>F1</strong>.</li>
+<li>If you cannot continue, you might have a keyboard problem; go to <a href="#symptom-to-fru-index">“Symptom-to-FRU Index” on page 211</a>.</li>
+</ul>
+</div>
+<p class="diag-question">DID THE ADVANCED DIAGNOSTICS MENU APPEAR?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-memory-checkout-step-008" data-choose="yes" data-target="008">Yes <span class="diag-branch-target">Step 008</span></a><a class="diag-branch diag-branch-no" href="#flow-memory-checkout-step-007" data-choose="no" data-target="007">No <span class="diag-branch-target">Step 007</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-memory-checkout-step-007" data-step="007" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 007</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>You might have a diskette drive problem; go to <a href="#symptom-to-fru-index">“Symptom-to-FRU Index” on page 211</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-008" data-step="008" data-depth="0" data-yes="010" data-no="009">
+<div class="diag-step-head"><span class="diag-step-num">Step 008</span></div>
+<div class="diag-step-body">
+<ul>
+<li>Press <strong>0 (SYSTEM CHECKOUT)</strong>, then press <strong>Enter</strong>.</li>
+<li>Follow the screen instructions.</li>
+</ul>
+<div class="callout callout-note"><p><strong>Note:</strong> Ignore a <strong>199</strong> error.</p></div>
+<ul>
+<li>Press <strong>0 (RUN TESTS ONE TIME)</strong>, then press <strong>Enter</strong>.</li>
+<li>Press <strong>2 (MEMORY)</strong>, then press <strong>Enter</strong>.</li>
+</ul>
+</div>
+<p class="diag-question">DID YOU RECEIVE A 2XX ERROR OR FAILURE SYMPTOM?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-memory-checkout-step-010" data-choose="yes" data-target="010">Yes <span class="diag-branch-target">Step 010</span></a><a class="diag-branch diag-branch-no" href="#flow-memory-checkout-step-009" data-choose="no" data-target="009">No <span class="diag-branch-target">Step 009</span></a></div>
+</li>
+<li class="diag-step diag-depth-1" id="flow-memory-checkout-step-009" data-step="009" data-depth="1" data-goto="011" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 009</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-memory-checkout-step-011" data-goto-step="011">Step 011</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-010" data-step="010" data-depth="0" data-goto="003" data-redirect="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 010</span></div>
+<div class="diag-step-body">
+<p>Go to <a class="diag-step-link" href="#flow-memory-checkout-step-003" data-goto-step="003">Step 003</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0" id="flow-memory-checkout-step-011" data-step="011" data-depth="0" data-yes="013" data-no="012">
+<div class="diag-step-head"><span class="diag-step-num">Step 011</span></div>
+<div class="diag-step-body">
+<p>(From step 009)</p>
+</div>
+<p class="diag-question">DID THE SYSTEM CHECKOUT MENU APPEAR AT THE END OF THE TEST?</p>
+<div class="diag-branches"><a class="diag-branch diag-branch-yes" href="#flow-memory-checkout-step-013" data-choose="yes" data-target="013">Yes <span class="diag-branch-target">Step 013</span></a><a class="diag-branch diag-branch-no" href="#flow-memory-checkout-step-012" data-choose="no" data-target="012">No <span class="diag-branch-target">Step 012</span></a></div>
+</li>
+<li class="diag-step diag-depth-1 diag-step-outcome" id="flow-memory-checkout-step-012" data-step="012" data-depth="1">
+<div class="diag-step-head"><span class="diag-step-num">Step 012</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>You might have a power source problem; go to <a href="#power-systems-checkout">“Power Systems Checkout” on page 209</a>.</p>
+</div>
+
+</li>
+<li class="diag-step diag-depth-0 diag-step-outcome" id="flow-memory-checkout-step-013" data-step="013" data-depth="0">
+<div class="diag-step-head"><span class="diag-step-num">Step 013</span> <span class="diag-badge-outcome">Action</span></div>
+<div class="diag-step-body">
+<p>The Advanced Diagnostics tests finished without detecting a failure. If you suspect an intermittent problem, start an error log. If you need instructions, refer to <a href="#error-log">“Error Log” on page 217</a>.</p>
+</div>
+
+</li>
+</ol>
+<details class="diag-original">
+<summary>Original IBM flowchart diagram (2 pages)</summary>
+<div class="diag-original-body">
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 517.74" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: Memory Checkout (page 1)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 3.3l22.2 0M4.1 3.5l0 14.8M25.8 3.5l0 14.8M3.9 18l22.2 0M6.5 114.6l0 7.7M28.7 114.6l0 7.7M26.1 122l22.2 0M6.5 122.3l0 14.7M26.3 122.3l0 14.7M48.1 122.3l0 14.7M26.1 136.8l22.2 0M6.5 137l0 10M6.5 147l0 7.7M3.9 154.5l22.2 0M4.1 154.7l0 14.8M25.8 154.7l0 14.8M3.9 169.2l22.2 0M6.5 192.5l0 7.7M28.7 192.5l0 7.7M26.1 200l22.2 0M6.5 200.2l0 14.8M26.3 200.2l0 14.8M48.1 200.2l0 14.8M26.1 214.7l22.2 0M6.5 215l0 20M6.5 235l0 7.8M3.9 242.5l22.2 0M4.1 242.8l0 14.7M25.8 242.8l0 14.7M3.9 257.2l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 302.7l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 311l22.2 0M4.1 311.2l0 14.8M25.8 311.2l0 14.8M3.9 325.7l22.2 0M6.5 392.2l0 7.7M28.7 392.2l0 7.7M26.1 399.6l22.2 0M6.5 399.9l0 14.7M26.3 399.9l0 14.7M48.1 399.9l0 14.7M26.1 414.3l22.2 0M6.5 414.6l0 20.1M6.5 434.7l0 7.7M3.9 442.1l22.2 0M4.1 442.4l0 14.7M25.8 442.4l0 14.7M3.9 456.9l22.2 0"/><text x="8.3" y="13.56" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">001</text><text x="3.85" y="28.29" font-size="8" textLength="48.01" lengthAdjust="spacingAndGlyphs">– Power-off (</text><text x="51.86" y="28.29" font-size="8" font-weight="bold">O</text><text x="58.08" y="28.29" font-size="8" textLength="131.59" lengthAdjust="spacingAndGlyphs">) the computer and wait 10 seconds.</text><text x="3.85" y="38.32" font-size="8" textLength="110.25" lengthAdjust="spacingAndGlyphs">– Reseat the memory module.</text><text x="3.85" y="48.36" font-size="8" textLength="184.06" lengthAdjust="spacingAndGlyphs">– Insert the Advanced Diagnostics diskette into the</text><text x="12.3" y="58.39" font-size="8" textLength="49.79" lengthAdjust="spacingAndGlyphs">diskette drive.</text><text x="3.85" y="68.42" font-size="8" textLength="48.01" lengthAdjust="spacingAndGlyphs">– Power-on (</text><text x="51.86" y="68.42" font-size="8" font-weight="bold">|</text><text x="54.1" y="68.42" font-size="8" textLength="54.68" lengthAdjust="spacingAndGlyphs">) the computer.</text><text x="3.85" y="78.45" font-size="8" textLength="164.04" lengthAdjust="spacingAndGlyphs">– Make a note of any error code you receive.</text><text x="3.85" y="91.49" font-size="8" font-weight="bold" textLength="203.6" lengthAdjust="spacingAndGlyphs">DID YOU RECEIVE A 20X XXXXXXXX XXXXXXXX OR</text><text x="3.85" y="101.52" font-size="8" font-weight="bold" textLength="175.56" lengthAdjust="spacingAndGlyphs">02XX POST ERROR OR FAILURE SYMPTOM?</text><text x="3.85" y="111.56" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="132.3" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">002</text><text x="26.08" y="147.03" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 006.</text><text x="8.3" y="164.77" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">003</text><text x="3.85" y="179.51" font-size="8" font-weight="bold" textLength="144.43" lengthAdjust="spacingAndGlyphs">IS A MEMORY MODULE INSTALLED?</text><text x="3.85" y="189.54" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="210.28" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">004</text><text x="26.08" y="225.01" font-size="8" textLength="124.47" lengthAdjust="spacingAndGlyphs">Replace the system board. Press</text><text x="151" y="225.01" font-size="8" font-weight="bold" textLength="9.78" lengthAdjust="spacingAndGlyphs">Fn</text><text x="164.42" y="225.01" font-size="8" textLength="14.59" lengthAdjust="spacingAndGlyphs">and</text><text x="179.45" y="225.01" font-size="8" font-weight="bold" textLength="9.34" lengthAdjust="spacingAndGlyphs">F1</text><text x="192.02" y="225.01" font-size="8" textLength="19.43" lengthAdjust="spacingAndGlyphs">to set</text><text x="26.07" y="235.04" font-size="8" textLength="160.04" lengthAdjust="spacingAndGlyphs">the time and date to remove any 16X errors.</text><text x="8.3" y="252.79" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">005</text><text x="3.85" y="267.52" font-size="8" textLength="116.46" lengthAdjust="spacingAndGlyphs">Replace the memory module kit.</text><text x="3.85" y="277.55" font-size="8" textLength="195.14" lengthAdjust="spacingAndGlyphs">If the error remains, replace the system board. Press</text><text x="199.45" y="277.55" font-size="8" font-weight="bold" textLength="9.78" lengthAdjust="spacingAndGlyphs">Fn</text><text x="3.85" y="287.58" font-size="8" textLength="15.57" lengthAdjust="spacingAndGlyphs">and</text><text x="19.86" y="287.58" font-size="8" font-weight="bold" textLength="9.34" lengthAdjust="spacingAndGlyphs">F1</text><text x="32.93" y="287.58" font-size="8" textLength="160.76" lengthAdjust="spacingAndGlyphs">to set the time and date and remove the 16X</text><text x="3.85" y="297.61" font-size="8" textLength="23.11" lengthAdjust="spacingAndGlyphs">errors.</text><text x="8.3" y="321.26" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">006</text><text x="3.85" y="335.99" font-size="8" textLength="57.78" lengthAdjust="spacingAndGlyphs">(From step 002)</text><text x="3.85" y="346.02" font-size="8" textLength="144.04" lengthAdjust="spacingAndGlyphs">– If you need to bypass an error, press</text><text x="148.35" y="346.02" font-size="8" font-weight="bold" textLength="14.23" lengthAdjust="spacingAndGlyphs">Esc</text><text x="165.58" y="346.02" font-size="8" textLength="9" lengthAdjust="spacingAndGlyphs">or</text><text x="175.02" y="346.02" font-size="8" font-weight="bold" textLength="9.34" lengthAdjust="spacingAndGlyphs">F1</text><text x="184.35" y="346.02" font-size="8">.</text><text x="3.85" y="356.05" font-size="8" textLength="190.74" lengthAdjust="spacingAndGlyphs">– If you cannot continue, you might have a keyboard</text><text x="12.3" y="366.08" font-size="8" textLength="196.05" lengthAdjust="spacingAndGlyphs">problem; go to “Symptom-to-FRU Index” on page 211.</text><text x="3.85" y="379.12" font-size="8" font-weight="bold" textLength="205.76" lengthAdjust="spacingAndGlyphs">DID THE ADVANCED DIAGNOSTICS MENU APPEAR?</text><text x="3.85" y="389.16" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="409.9" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">007</text><text x="26.08" y="424.63" font-size="8" textLength="168.49" lengthAdjust="spacingAndGlyphs">You might have a diskette drive problem; go to</text><text x="26.08" y="434.66" font-size="8" textLength="141.37" lengthAdjust="spacingAndGlyphs">“Symptom-to-FRU Index” on page 211.</text><text x="8.3" y="452.41" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">008</text><text x="3.85" y="467.14" font-size="8" textLength="31.12" lengthAdjust="spacingAndGlyphs">– Press</text><text x="35.41" y="467.14" font-size="8" font-weight="bold" textLength="93.33" lengthAdjust="spacingAndGlyphs">0 (SYSTEM CHECKOUT)</text><text x="128.74" y="467.14" font-size="8" textLength="44.9" lengthAdjust="spacingAndGlyphs">, then press</text><text x="174.09" y="467.14" font-size="8" font-weight="bold" textLength="20.45" lengthAdjust="spacingAndGlyphs">Enter</text><text x="194.54" y="467.14" font-size="8">.</text><text x="3.85" y="477.17" font-size="8" textLength="117.36" lengthAdjust="spacingAndGlyphs">– Follow the screen instructions.</text><text x="12.3" y="490.21" font-size="8" font-weight="bold" textLength="26.66" lengthAdjust="spacingAndGlyphs">Note:</text><text x="39.4" y="490.21" font-size="8" textLength="32.02" lengthAdjust="spacingAndGlyphs">Ignore a</text><text x="71.86" y="490.21" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">199</text><text x="88.31" y="490.21" font-size="8" textLength="18.67" lengthAdjust="spacingAndGlyphs">error.</text><text x="3.84" y="503.25" font-size="8" textLength="31.12" lengthAdjust="spacingAndGlyphs">– Press</text><text x="35.4" y="503.25" font-size="8" font-weight="bold" textLength="99.99" lengthAdjust="spacingAndGlyphs">0 (RUN TESTS ONE TIME)</text><text x="135.4" y="503.25" font-size="8" textLength="44.9" lengthAdjust="spacingAndGlyphs">, then press</text><text x="180.75" y="503.25" font-size="8" font-weight="bold" textLength="20.45" lengthAdjust="spacingAndGlyphs">Enter</text><text x="201.2" y="503.25" font-size="8">.</text><text x="3.84" y="513.28" font-size="8" textLength="19.12" lengthAdjust="spacingAndGlyphs">(Step</text><text x="26.96" y="513.28" font-size="8" font-weight="bold" textLength="12.01" lengthAdjust="spacingAndGlyphs">008</text><text x="42.57" y="513.28" font-size="8" textLength="35.97" lengthAdjust="spacingAndGlyphs">continues)</text></g></svg></div>
+<div class="hmm-flow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220.7 328.63" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original IBM flowchart: Memory Checkout (page 2)"><rect width="100%" height="100%" fill="#1a1a1a"/><g stroke-linecap="round" stroke-linejoin="round" font-family="Helvetica,Arial,sans-serif" fill="#f0f0f0"><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M6.5 79.2l0 7.8M28.7 79.2l0 7.8M26.1 86.7l22.2 0M6.5 87l0 14.7M26.3 87l0 14.7M48.1 87l0 14.7M26.1 101.4l22.2 0M6.5 101.7l0 10M6.5 111.7l0 7.7M3.9 119.2l22.2 0M4.1 119.4l0 14.8M25.8 119.4l0 14.8M3.9 133.9l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 149.2l213 0"/><path fill="none" stroke="#f0f0f0" stroke-width="0.5" d="M3.9 157.5l22.2 0M4.1 157.8l0 14.7M25.8 157.8l0 14.7M3.9 172.3l22.2 0M6.5 215.7l0 7.7M28.7 215.7l0 7.7M26.1 223.1l22.2 0M6.5 223.4l0 14.7M26.3 223.4l0 14.7M48.1 223.4l0 14.7M26.1 237.9l22.2 0M6.5 238.1l0 20.1M6.5 258.2l0 7.7M3.9 265.6l22.2 0M4.1 265.9l0 14.7M25.8 265.9l0 14.7M3.9 280.4l22.2 0"/><path fill="none" stroke="#f0f0f0" stroke-width="1.7" d="M3.9 325.8l213 0"/><text x="8.09" y="9.53" font-size="7" textLength="46.69" lengthAdjust="spacingAndGlyphs">(CONTINUED)</text><text x="3.85" y="33.1" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">008</text><text x="20.75" y="33.1" font-size="8" textLength="39.12" lengthAdjust="spacingAndGlyphs">(continued)</text><text x="3.85" y="43.13" font-size="8" textLength="31.12" lengthAdjust="spacingAndGlyphs">– Press</text><text x="35.41" y="43.13" font-size="8" font-weight="bold" textLength="48.44" lengthAdjust="spacingAndGlyphs">2 (MEMORY)</text><text x="83.85" y="43.13" font-size="8" textLength="44.9" lengthAdjust="spacingAndGlyphs">, then press</text><text x="129.2" y="43.13" font-size="8" font-weight="bold" textLength="20.45" lengthAdjust="spacingAndGlyphs">Enter</text><text x="149.65" y="43.13" font-size="8">.</text><text x="3.85" y="56.17" font-size="8" font-weight="bold" textLength="181.33" lengthAdjust="spacingAndGlyphs">DID YOU RECEIVE A 2XX ERROR OR FAILURE</text><text x="3.85" y="66.21" font-size="8" font-weight="bold" textLength="45.34" lengthAdjust="spacingAndGlyphs">SYMPTOM?</text><text x="3.85" y="76.24" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="96.98" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">009</text><text x="26.08" y="111.71" font-size="8" textLength="57.36" lengthAdjust="spacingAndGlyphs">Go to Step 011.</text><text x="8.3" y="129.46" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">010</text><text x="3.85" y="144.19" font-size="8" textLength="106.72" lengthAdjust="spacingAndGlyphs">Go to Step 003 on page 207.</text><text x="8.3" y="167.83" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">011</text><text x="3.85" y="182.56" font-size="8" textLength="57.78" lengthAdjust="spacingAndGlyphs">(From step 009)</text><text x="3.85" y="192.6" font-size="8" font-weight="bold" textLength="210.2" lengthAdjust="spacingAndGlyphs">DID THE SYSTEM CHECKOUT MENU APPEAR AT THE</text><text x="3.85" y="202.63" font-size="8" font-weight="bold" textLength="77.33" lengthAdjust="spacingAndGlyphs">END OF THE TEST?</text><text x="3.85" y="212.66" font-size="8" font-weight="bold" textLength="32.9" lengthAdjust="spacingAndGlyphs">Yes No</text><text x="30.53" y="233.4" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">012</text><text x="26.08" y="248.13" font-size="8" textLength="169.38" lengthAdjust="spacingAndGlyphs">You might have a power source problem; go to</text><text x="26.08" y="258.16" font-size="8" textLength="149.38" lengthAdjust="spacingAndGlyphs">“Power Systems Checkout” on page 209.</text><text x="8.3" y="275.91" font-size="8" font-weight="bold" textLength="13.34" lengthAdjust="spacingAndGlyphs">013</text><text x="3.85" y="290.64" font-size="8" textLength="208.96" lengthAdjust="spacingAndGlyphs">The Advanced Diagnostics tests finished without detecting</text><text x="3.85" y="300.67" font-size="8" textLength="204.05" lengthAdjust="spacingAndGlyphs">a failure. If you suspect an intermittent problem, start an</text><text x="3.85" y="310.7" font-size="8" textLength="205.37" lengthAdjust="spacingAndGlyphs">error log. If you need instructions, refer to “Error Log” on</text><text x="3.85" y="320.74" font-size="8" textLength="37.36" lengthAdjust="spacingAndGlyphs">page 217.</text></g></svg></div>
+</div>
+</details>
+</div>
 </div>
 
 </article>
@@ -118,10 +249,16 @@
 <p>If the voltages <strong>are not</strong> correct, try recharging the battery pack.</p>
 <p>If the voltages <strong>are</strong> correct, continue with the next step to test the AC adapter voltage.</p></li>
 <li>Unplug the AC adapter from the computer.</li>
-<li><p>Measure the voltage at the points shown.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p221-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p221-1.svg" width="242" height="167" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure></li>
+<li><div class="figure-split">
+<div class="figure-split-text">
+<p>Measure the voltage at the points shown.</p>
+</div>
+<div class="figure-split-art">
+<figure class="hmm-figure" data-diagram-title="Power Systems Checkout" data-diagram-w="161.15" data-diagram-h="111.43"><a class="img-full" href="/static/images/parts/tpvol1/p221-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p221-1.svg" width="242" height="167" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+</div>
+</div></li>
 </ol>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p221-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p221-2.svg" width="326" height="46" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
+<figure class="hmm-figure figure-wide" data-diagram-title="Power Systems Checkout" data-diagram-w="217.60" data-diagram-h="30.51"><a class="img-full" href="/static/images/parts/tpvol1/p221-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p221-2.svg" width="326" height="46" alt="Drawing: Power Systems Checkout" loading="lazy" decoding="async"></a></figure>
 <p>If the voltage <strong>is not</strong> correct, replace the AC adapter.</p>
 <p>If the voltage <strong>is</strong> correct, go to <a href="#undetermined-problems">“Undetermined Problems” on page 214</a>.</p>
 <p id="standby-battery-check"><strong>Standby Battery Check:</strong> To check the standby battery voltage, measure across the two contacts. The voltage should read 3.5 to 4.5 V dc.</p>
@@ -136,15 +273,17 @@
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=221" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 350 and PS/note 425, page 209</a></p>
 <div class="page-body">
 <p>Press <strong>Fn + F1</strong> to select the Configuration Utility. The Power Management Features can be accessed from this menu. Press <strong>F1</strong> for additional online help.</p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p222-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p222-1.svg" width="326" height="822" alt="Drawing: Power Management Features" loading="lazy" decoding="async"></a></figure>
+<div class="hmm-box hmm-box-caution">
+<p class="hmm-box-title"><strong>Important</strong></p>
 <p>Before using the power saving features, be sure to read and observe the following precautions:</p>
 <ul>
-<li>If you enter Suspend mode with a diskette inserted in the diskette drive, the same diskette must be installed in the drive before attempting to</li>
+<li>If you enter Suspend mode with a diskette inserted in the diskette drive, the same diskette must be installed in the drive before attempting to resume normal operation.</li>
 <li>If you enter Suspend mode with a PCMCIA** card inserted in the PCMCIA slot, the same PCMCIA card must be installed in the slot before attempting to resume normal operation.</li>
-<li>If the computer is connected to a Local Area Network (LAN) that periodically polls for station activity, the LAN-connection might be terminated while the computer is in Suspend mode. Any further attempt to access the network results in a brief delay and the computer appears to hang (up to 1 minute, depending on the network). After the delay, an error is displayed. Follow the instructions on the screen to restore normal</li>
-<li>Any software program that was running over the LAN is not re-entered when you resume normal</li>
+<li>If the computer is connected to a Local Area Network (LAN) that periodically polls for station activity, the LAN-connection might be terminated while the computer is in Suspend mode. Any further attempt to access the network results in a brief delay and the computer appears to hang (up to 1 minute, depending on the network). After the delay, an error is displayed. Follow the instructions on the screen to restore normal operation.</li>
+<li>Any software program that was running over the LAN is not re-entered when you resume normal operation from Suspend mode.</li>
 </ul>
-<p>** Trademark of the Personal Computer Memory Card</p>
+</div>
+<p>** Trademark of the Personal Computer Memory Card International Association.</p>
 </div>
 
 </article>
@@ -428,15 +567,11 @@
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=227" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 350 and PS/note 425, page 215</a></p>
 <div class="page-body">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Light</strong></th><th scope="col"><strong>Status Indicated</strong></th></tr></thead><tbody>
-<tr><td></td><td><p><strong>On</strong> Computer using AC power in</p>
-<p>suspend or active mode.</p>
+<tr><td></td><td><p><strong>On</strong> Computer using AC power in suspend or active mode.</p>
 <p>Computer using battery pack and not in suspend mode.</p>
-<p><strong>Off</strong> Computer using battery pack</p>
-<p>and in standby mode.</p></td></tr>
-<tr><td>+</td><td><p><strong>On</strong> Computer is using AC power</p>
-<p>source and battery is being charged.</p>
-<p><strong>Off</strong> Computer is using AC power</p>
-<p>source and no battery pack is installed.</p>
+<p><strong>Off</strong> Computer using battery pack and in standby mode.</p></td></tr>
+<tr><td>+</td><td><p><strong>On</strong> Computer is using AC power source and battery is being charged.</p>
+<p><strong>Off</strong> Computer is using AC power source and no battery pack is installed.</p>
 <p>Computer is using AC power source and battery pack is fully charged.</p>
 <p>Computer is using battery pack.</p>
 <p>Computer is off.</p></td></tr>
@@ -462,7 +597,7 @@
 <h4 class="doc-section-title">Power-On Password <a class="anchor-link" href="#power-on-password" aria-label="Permalink to Power-On Password">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=228" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 350 and PS/note 425, page 216</a></p>
 <div class="page-body">
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>This information is not available in this HMM online format. See your IBM Servicer or IBM Authorized Dealer for this procedure.</p>
 </div>
@@ -593,98 +728,77 @@
 
 </article>
 </section>
-<section class="doc-group" id="product-overview">
-<h3 class="doc-section-title">Product Overview <a class="anchor-link" href="#product-overview" aria-label="Permalink to Product Overview">#</a></h3>
-<p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=232" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 350 and PS/note 425, page 220</a></p>
-<div class="page-body">
-<p>The following table provides a brief overview of the system features.</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Feature</strong></th><th scope="col"><strong>Description</strong></th></tr></thead><tbody>
-<tr><td>Processor (MHz)</td><td>486SL 25-MHz</td></tr>
-<tr><td>Bus Architecture</td><td>AT Bus</td></tr>
-<tr><td>Memory (Standard)</td><td>4MB</td></tr>
-<tr><td>Memory (Maximum)</td><td>20MB</td></tr>
-<tr><td>CMOS RAM</td><td>256KB</td></tr>
-<tr><td>Video</td><td>VGA</td></tr>
-<tr><td>Diskette Drive</td><td>3.5-inch</td></tr>
-<tr><td>Hard Drive</td><td><ul>
-<li>85MB, 2.5-inch</li>
-<li>125MB, 2.5-inch</li>
-<li>250MB, 2.5-inch</li>
-</ul></td></tr>
-<tr><td>PCMCIA</td><td>Type-I or Type-II</td></tr>
-<tr><td>Keyboard</td><td>TrackPoint II</td></tr>
-</tbody></table></div>
-<div class="callout callout-note">
-<p><strong>Notes:</strong></p>
-<ol>
-<li>The Power Switch is located inside the rear I/O door.</li>
-<li>The Suspend/Resume button is located at the rear of the keyboard on the status indicator light cover.</li>
-</ol>
-</div>
-</div>
-
-</section>
 <section class="doc-group" id="fru-removals-and-replacements">
 <h3 class="doc-section-title">FRU Removals and Replacements <a class="anchor-link" href="#fru-removals-and-replacements" aria-label="Permalink to FRU Removals and Replacements">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=233" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 350 and PS/note 425, page 221</a></p>
 <div class="page-body">
 <p>Follow the numerical sequence in the FRU removal sequence list and the exploded view to remove or disconnect parts in the correct order. The letters in parentheses in the list indicate screw types. See the <a href="/static/pdf/tpvol1.pdf#page=31" target="_blank" rel="noopener">“Screw Size Chart” on page 19</a> to match the letters to the correct screw type and size before replacing each screw.</p>
-<p><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol1.pdf#page=25" target="_blank" rel="noopener">page 13</a></strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p233-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p233-1.svg" width="326" height="228" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, then disconnect any interconnecting</p>
-<p><strong>Safety Notice 1: Translation on <a href="/static/pdf/tpvol1.pdf#page=19" target="_blank" rel="noopener">page 7</a></strong></p>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol1.pdf#page=25" target="_blank" rel="noopener">page 13</a></strong></p>
+<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, then disconnect any interconnecting cables.</p>
+</div>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 1: Translation on <a href="/static/pdf/tpvol1.pdf#page=19" target="_blank" rel="noopener">page 7</a></strong></p>
 <p>Before the computer is powered-on after FRU replacement, make sure all screws, springs, or other small parts are in place and are not left loose inside the computer. Verify this by shaking the computer and listening for rattling sounds. Metallic parts or metal flakes can cause electrical shorts.</p>
+</div>
+<div class="figure-legend-group callout-explorer callout-explorer-multi figure-legend-multi" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="ThinkPad 350 Exploded View">
+<p class="figure-slide-caption">ThinkPad 350 Exploded View</p>
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="219.32" data-diagram-h="354.66"><a class="img-full" href="/static/images/parts/tpvol1/p235-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p235-1.svg" width="329" height="532" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="explorer-slide" data-slide-label="ThinkPad 350 Exploded View (continued)">
+<p class="figure-slide-caption">ThinkPad 350 Exploded View (continued)</p>
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="205.58" data-diagram-h="485.44"><a class="img-full" href="/static/images/parts/tpvol1/p236-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p236-1.svg" width="308" height="728" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> <strong>Battery Compartment Door</strong></li>
-<li><span class="callout-num">2</span> <strong>Battery Pack</strong></li>
+<li data-callout="1"><span class="callout-num">1</span> <strong>Battery Compartment Door</strong></li>
+<li data-callout="2"><span class="callout-num">2</span> <strong>Battery Pack</strong></li>
 </ol>
 <div class="callout callout-note">
 <p><strong>Note:</strong> If you are not removing other batteries or the LCD assembly, go to step 18.</p>
 </div>
 <ol class="callout-legend">
-<li><span class="callout-num">3</span> <strong>Open Accessory Door</strong> (Use a coin)</li>
-<li><span class="callout-num">4</span> <strong>RTC Battery</strong></li>
-<li><span class="callout-num">5</span> <strong>Standby Battery</strong></li>
-<li><span class="callout-num">6</span> <strong>Two Hinge Covers</strong> (Open the LCD display completely to the flat position. Use a small screwdriver to gently press the cover latch through the slot while lifting the cover.)</li>
-<li><span class="callout-num">7</span> <strong>Four Hinge Screws (D)</strong></li>
-<li><span class="callout-num">8</span> <strong>Two LCD Bezel Screws (GG)</strong></li>
-<li><span class="callout-num">9</span> <strong>LCD Bezel</strong> (Only remove brightness/contrast slides from the bezel to replace them. They are easily damaged. Move the slides to the lowest position before reattaching the slides.)</li>
-<li><span class="callout-num">10</span> <strong>Four Backlight Lamp Screws (GG)</strong></li>
-<li><span class="callout-num">11</span> <strong>Backlight Lamp (Mono only)</strong> (If tape is present, remove and save tape.) Lamp is fragile, handle only at the ends.</li>
-<li><span class="callout-num">12</span> <strong>Four LCD Screws (GG)</strong></li>
+<li data-callout="3"><span class="callout-num">3</span> <strong>Open Accessory Door</strong> (Use a coin)</li>
+<li data-callout="4"><span class="callout-num">4</span> <strong>RTC Battery</strong></li>
+<li data-callout="5"><span class="callout-num">5</span> <strong>Standby Battery</strong></li>
+<li data-callout="6"><span class="callout-num">6</span> <strong>Two Hinge Covers</strong> (Open the LCD display completely to the flat position. Use a small screwdriver to gently press the cover latch through the slot while lifting the cover.)</li>
+<li data-callout="7"><span class="callout-num">7</span> <strong>Four Hinge Screws (D)</strong></li>
+<li data-callout="8"><span class="callout-num">8</span> <strong>Two LCD Bezel Screws (GG)</strong></li>
+<li data-callout="9"><span class="callout-num">9</span> <strong>LCD Bezel</strong> (Only remove brightness/contrast slides from the bezel to replace them. They are easily damaged. Move the slides to the lowest position before reattaching the slides.)</li>
+<li data-callout="10"><span class="callout-num">10</span> <strong>Four Backlight Lamp Screws (GG)</strong></li>
+<li data-callout="11"><span class="callout-num">11</span> <strong>Backlight Lamp (Mono only)</strong> (If tape is present, remove and save tape.) Lamp is fragile, handle only at the ends.</li>
+<li data-callout="12"><span class="callout-num">12</span> <strong>Four LCD Screws (GG)</strong> <strong>LCD Cable (upper-right)</strong></li>
+<li data-callout="13"><span class="callout-num">13</span> <strong>LCD Display</strong></li>
+<li data-callout="14"><span class="callout-num">14</span> <strong>Left Hinge Cable</strong></li>
+<li data-callout="15"><span class="callout-num">15</span> <strong>Right Hinge Cable</strong></li>
+<li data-callout="16"><span class="callout-num">16</span> <strong>LCD Assembly</strong></li>
+<li data-callout="17"><span class="callout-num">17</span> <strong>Inverter Card</strong> (If tape is present, remove and save tape.)</li>
+<li data-callout="18"><span class="callout-num">18</span> <strong>Two Rear I/O Panel Screws (GG)</strong> (Inside rear access door at opposite ends of the panel)</li>
+<li data-callout="19"><span class="callout-num">19</span> <strong>Separate Bottom Cover</strong> (The bottom cover is held to the keyboard cover with eight hidden latches, two on each side and four at the front. Use a screwdriver in the slots at both sides of the bottom cover while lifting up on keyboard cover. Then use a screwdriver along the front of the bottom cover.</li>
+<li data-callout="20"><span class="callout-num">20</span> <strong>Three Keyboard Cables from System Board</strong> <strong>(upper-right)</strong> (Release cable by pulling the slide at each side.)</li>
+<li data-callout="21"><span class="callout-num">21</span> <strong>Cable</strong> (From upper-right of keyboard)</li>
+<li data-callout="22"><span class="callout-num">22</span> <strong>Keyboard Cover</strong></li>
+<li data-callout="23"><span class="callout-num">23</span> <strong>Eight Keyboard Screws (WW)</strong></li>
+<li data-callout="24"><span class="callout-num">24</span> <strong>Keyboard</strong></li>
+<li data-callout="25"><span class="callout-num">25</span> <strong>Diskette Drive Cable</strong> (Release cable by pulling the slide at each side.)</li>
+<li data-callout="26"><span class="callout-num">26</span> <strong>Two Diskette Drive Screws (HH)</strong></li>
+<li data-callout="27"><span class="callout-num">27</span> <strong>Diskette Drive</strong></li>
+<li data-callout="28"><span class="callout-num">28</span> <strong>Two Ribbon Cables</strong> (Release cable by pulling the slide at each side.)</li>
+<li data-callout="29"><span class="callout-num">29</span> <strong>Hard Disk Drive</strong></li>
+<li data-callout="30"><span class="callout-num">30</span> <strong>Three I/O Card Ribbon Cables</strong> (Release cable by pulling the slide at each side.)</li>
+<li data-callout="31"><span class="callout-num">31</span> <strong>Speaker Cable</strong></li>
+<li data-callout="32"><span class="callout-num">32</span> <strong>System Board</strong></li>
+<li data-callout="33"><span class="callout-num">33</span> <strong>Modem Card</strong></li>
+<li data-callout="34"><span class="callout-num">34</span> <strong>Speaker</strong> (Gently pry the snaps apart to release the speaker.)</li>
+<li data-callout="35"><span class="callout-num">35</span> <strong>Six Threaded Hex Spacers</strong> (From I/O Card)</li>
+<li data-callout="36"><span class="callout-num">36</span> <strong>One Screw (KK)</strong> (Inside rear access door at top-center of I/O panel)</li>
+<li data-callout="37"><span class="callout-num">37</span> <strong>I/O Card</strong></li>
 </ol>
-<p><strong>LCD Cable (upper-right)</strong></p>
-<ol class="callout-legend">
-<li><span class="callout-num">13</span> <strong>LCD Display</strong></li>
-<li><span class="callout-num">14</span> <strong>Left Hinge Cable</strong></li>
-<li><span class="callout-num">15</span> <strong>Right Hinge Cable</strong></li>
-<li><span class="callout-num">16</span> <strong>LCD Assembly</strong></li>
-<li><span class="callout-num">17</span> <strong>Inverter Card</strong> (If tape is present, remove and save tape.)</li>
-<li><span class="callout-num">18</span> <strong>Two Rear I/O Panel Screws (GG)</strong> (Inside rear access door at opposite ends of the panel)</li>
-<li><span class="callout-num">19</span> <strong>Separate Bottom Cover</strong> (The bottom cover is held to the keyboard cover with eight hidden latches, two on each side and four at the front. Use a screwdriver in the slots at both sides of the bottom cover while lifting up on keyboard cover. Then use a screwdriver along the front of the bottom cover.</li>
-<li><span class="callout-num">20</span> <strong>Three Keyboard Cables from System Board</strong> <strong>(upper-right)</strong> (Release cable by pulling the slide at each side.)</li>
-<li><span class="callout-num">21</span> <strong>Cable</strong> (From upper-right of keyboard)</li>
-<li><span class="callout-num">22</span> <strong>Keyboard Cover</strong></li>
-<li><span class="callout-num">23</span> <strong>Eight Keyboard Screws (WW)</strong></li>
-<li><span class="callout-num">24</span> <strong>Keyboard</strong></li>
-<li><span class="callout-num">25</span> <strong>Diskette Drive Cable</strong> (Release cable by pulling the slide at each side.)</li>
-<li><span class="callout-num">26</span> <strong>Two Diskette Drive Screws (HH)</strong></li>
-<li><span class="callout-num">27</span> <strong>Diskette Drive</strong></li>
-<li><span class="callout-num">28</span> <strong>Two Ribbon Cables</strong> (Release cable by pulling the slide at each side.)</li>
-<li><span class="callout-num">29</span> <strong>Hard Disk Drive</strong></li>
-<li><span class="callout-num">30</span> <strong>Three I/O Card Ribbon Cables</strong> (Release cable by pulling the slide at each side.)</li>
-<li><span class="callout-num">31</span> <strong>Speaker Cable</strong></li>
-<li><span class="callout-num">32</span> <strong>System Board</strong></li>
-<li><span class="callout-num">33</span> <strong>Modem Card</strong></li>
-<li><span class="callout-num">34</span> <strong>Speaker</strong> (Gently pry the snaps apart to release the speaker.)</li>
-<li><span class="callout-num">35</span> <strong>Six Threaded Hex Spacers</strong> (From I/O Card)</li>
-<li><span class="callout-num">36</span> <strong>One Screw (KK)</strong> (Inside rear access door at top-center of I/O panel)</li>
-<li><span class="callout-num">37</span> <strong>I/O Card</strong></li>
-</ol>
-<p><strong>ThinkPad 350 Exploded View</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p235-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p235-1.svg" width="329" height="532" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p><strong>ThinkPad 350 Exploded View (continued)</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p236-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p236-1.svg" width="308" height="728" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </section>
@@ -696,19 +810,19 @@
 <h4 class="doc-section-title">System Board <a class="anchor-link" href="#system-board" aria-label="Permalink to System Board">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=237" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 350 and PS/note 425, page 225</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p237-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p237-1.svg" width="312" height="223" alt="Drawing: System Board, callouts 1 to 10" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="System Board" data-diagram-w="208.19" data-diagram-h="148.76"><a class="img-full" href="/static/images/parts/tpvol1/p237-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p237-1.svg" width="312" height="223" alt="Drawing: System Board, callouts 1 to 10" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> LCD Connector</li>
-<li><span class="callout-num">2</span> VGA Connector</li>
-<li><span class="callout-num">3</span> I/O Card Connector</li>
-<li><span class="callout-num">4</span> RTC Battery Connector</li>
-<li><span class="callout-num">5</span> Keyboard Connector</li>
-<li><span class="callout-num">6</span> Speaker Connector</li>
-<li><span class="callout-num">7</span> Lid Switch Cable Connector</li>
-<li><span class="callout-num">8</span> Diskette Drive Connector</li>
-<li><span class="callout-num">9</span> Hard Disk Drive Connector</li>
-<li><span class="callout-num">10</span> Lid Switch Connector</li>
+<li data-callout="1"><span class="callout-num">1</span> LCD Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> VGA Connector</li>
+<li data-callout="3"><span class="callout-num">3</span> I/O Card Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> RTC Battery Connector</li>
+<li data-callout="5"><span class="callout-num">5</span> Keyboard Connector</li>
+<li data-callout="6"><span class="callout-num">6</span> Speaker Connector</li>
+<li data-callout="7"><span class="callout-num">7</span> Lid Switch Cable Connector</li>
+<li data-callout="8"><span class="callout-num">8</span> Diskette Drive Connector</li>
+<li data-callout="9"><span class="callout-num">9</span> Hard Disk Drive Connector</li>
+<li data-callout="10"><span class="callout-num">10</span> Lid Switch Connector</li>
 </ol>
 </div>
 </div>
@@ -719,62 +833,68 @@
 <h3 class="doc-section-title">Parts Listing <a class="anchor-link" href="#parts-listing" aria-label="Permalink to Parts Listing">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=238" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 350 and PS/note 425, page 226</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p238-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p238-1.svg" width="272" height="729" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="Parts Listing" data-diagram-w="181.10" data-diagram-h="486.15"><a class="img-full" href="/static/images/parts/tpvol1/p238-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p238-1.svg" width="272" height="729" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p><strong>System Unit</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>1</td><td>Top Cover Assembly (350, 425)</td><td><a class="fru" href="/fru?q=60G0351">60G0351</a></td></tr>
+<tr data-callout="1"><td>1</td><td>Top Cover Assembly (350, 425)</td><td><a class="fru" href="/fru?q=60G0351">60G0351</a></td></tr>
 <tr><td></td><td>Top Cover Assembly (350C, 425C)</td><td><a class="fru" href="/fru?q=60G0352">60G0352</a></td></tr>
-<tr><td>2</td><td>Inverter Card (350, 425)</td><td><a class="fru" href="/fru?q=60G1743">60G1743</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Inverter Card (350, 425)</td><td><a class="fru" href="/fru?q=60G1743">60G1743</a></td></tr>
 <tr><td></td><td>Inverter Card (350C, 425C)</td><td><a class="fru" href="/fru?q=60G1744">60G1744</a></td></tr>
-<tr><td>3</td><td>LCD Display (425 - E18, E26, E35)</td><td><a class="fru" href="/fru?q=33G4488">33G4488</a></td></tr>
+<tr data-callout="3"><td>3</td><td>LCD Display (425 - E18, E26, E35)</td><td><a class="fru" href="/fru?q=33G4488">33G4488</a></td></tr>
 <tr><td></td><td>LCD Display (350, all other 425)</td><td><a class="fru" href="/fru?q=60G1745">60G1745</a></td></tr>
 <tr><td></td><td>LCD Display and Backlight (350C, 425C)</td><td><a class="fru" href="/fru?q=60G1887">60G1887</a></td></tr>
-<tr><td>4</td><td>Backlight Lamp (350)</td><td><a class="fru" href="/fru?q=60G1746">60G1746</a></td></tr>
-<tr><td>5</td><td>LCD Bezel (350, 425)</td><td><a class="fru" href="/fru?q=60G0353">60G0353</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Backlight Lamp (350)</td><td><a class="fru" href="/fru?q=60G1746">60G1746</a></td></tr>
+<tr data-callout="5"><td>5</td><td>LCD Bezel (350, 425)</td><td><a class="fru" href="/fru?q=60G0353">60G0353</a></td></tr>
 <tr><td></td><td>LCD Bezel (350C, 425C)</td><td><a class="fru" href="/fru?q=60G0354">60G0354</a></td></tr>
-<tr><td>6</td><td>Bright/Contrast Slides (350)</td><td><a class="fru" href="/fru?q=60G1727">60G1727</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Bright/Contrast Slides (350)</td><td><a class="fru" href="/fru?q=60G1727">60G1727</a></td></tr>
 <tr><td></td><td>Bright/Contrast Slides (425)</td><td><a class="fru" href="/fru?q=33G4200">33G4200</a></td></tr>
 <tr><td></td><td>Bright/Contrast Slides (350C, 425C)</td><td><a class="fru" href="/fru?q=60G0195">60G0195</a></td></tr>
-<tr><td>7</td><td>Right Hinge Assembly (350, 425)</td><td><a class="fru" href="/fru?q=60G0209">60G0209</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Right Hinge Assembly (350, 425)</td><td><a class="fru" href="/fru?q=60G0209">60G0209</a></td></tr>
 <tr><td></td><td>Right Hinge Assembly (350C, 425C)</td><td><a class="fru" href="/fru?q=60G0344">60G0344</a></td></tr>
-<tr><td>8</td><td>Lid Switch</td><td><a class="fru" href="/fru?q=60G0358">60G0358</a></td></tr>
-<tr><td>9</td><td>Keyboard Cover</td><td><a class="fru" href="/fru?q=60G0348">60G0348</a></td></tr>
-<tr><td>10</td><td>See Keyboards</td><td></td></tr>
-<tr><td>11</td><td>80MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=60G1806">60G1806</a></td></tr>
+<tr data-callout="8"><td>8</td><td>Lid Switch</td><td><a class="fru" href="/fru?q=60G0358">60G0358</a></td></tr>
+<tr data-callout="9"><td>9</td><td>Keyboard Cover</td><td><a class="fru" href="/fru?q=60G0348">60G0348</a></td></tr>
+<tr data-callout="10"><td>10</td><td>See Keyboards</td><td></td></tr>
+<tr data-callout="11"><td>11</td><td>80MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=60G1806">60G1806</a></td></tr>
 <tr><td></td><td>120MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=60G1807">60G1807</a></td></tr>
 <tr><td></td><td>170MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=84G1201">84G1201</a></td></tr>
 <tr><td></td><td>252MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=60G1809">60G1809</a></td></tr>
 <tr><td></td><td>Hard Disk Drive Cable</td><td><a class="fru" href="/fru?q=33G4163">33G4163</a></td></tr>
-<tr><td>12</td><td>Diskette Drive</td><td><a class="fru" href="/fru?q=60G1792">60G1792</a></td></tr>
+<tr data-callout="12"><td>12</td><td>Diskette Drive</td><td><a class="fru" href="/fru?q=60G1792">60G1792</a></td></tr>
 <tr><td></td><td>Diskette Drive Cable</td><td><a class="fru" href="/fru?q=59G7550">59G7550</a></td></tr>
-<tr><td>13</td><td>System Boards with Flash</td><td></td></tr>
+<tr data-callout="13"><td>13</td><td>System Boards with Flash</td><td></td></tr>
 <tr class="sub-item"><td></td><td>System Board (350, 425)</td><td><a class="fru" href="/fru?q=73G2495">73G2495</a></td></tr>
 <tr class="sub-item"><td></td><td>System Board (350C, 425C)</td><td><a class="fru" href="/fru?q=73G2497">73G2497</a></td></tr>
 <tr class="sub-item"><td></td><td>System Board (425)</td><td><a class="fru" href="/fru?q=73G2496">73G2496</a></td></tr>
 <tr class="sub-item"><td></td><td>System Board (425C)</td><td><a class="fru" href="/fru?q=73G2498">73G2498</a></td></tr>
-<tr><td>13</td><td>System Boards without Flash</td><td></td></tr>
+<tr data-callout="13"><td>13</td><td>System Boards without Flash</td><td></td></tr>
 <tr class="sub-item"><td></td><td>System Board (350, 425)</td><td><a class="fru" href="/fru?q=10H3981">10H3981</a></td></tr>
 <tr class="sub-item"><td></td><td>System Board (350C, 425C)</td><td><a class="fru" href="/fru?q=10H3983">10H3983</a></td></tr>
 <tr class="sub-item"><td></td><td>System Board (425)</td><td><a class="fru" href="/fru?q=10H3982">10H3982</a></td></tr>
 <tr class="sub-item"><td></td><td>System Board (425C)</td><td><a class="fru" href="/fru?q=10H3984">10H3984</a></td></tr>
 <tr><td></td><td>4MB Memory Module</td><td><a class="fru" href="/fru?q=79F1003">79F1003</a></td></tr>
 <tr class="sub-item"><td></td><td>(350/350C does not support 16MB memory modules)</td><td></td></tr>
-<tr><td>15</td><td>Bottom Cover (350x, 425x)</td><td><a class="fru" href="/fru?q=60G0345">60G0345</a></td></tr>
+<tr data-callout="15"><td>15</td><td>Bottom Cover (350x, 425x)</td><td><a class="fru" href="/fru?q=60G0345">60G0345</a></td></tr>
 <tr><td></td><td>Bottom Cover (425x, no PCMCIA)</td><td><a class="fru" href="/fru?q=60G1916">60G1916</a></td></tr>
-<tr><td>16</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=59G7591">59G7591</a></td></tr>
-<tr><td>17</td><td>Accessory Door</td><td><a class="fru" href="/fru?q=60G0288">60G0288</a></td></tr>
-<tr><td>18</td><td>Battery Pack Compartment Door</td><td><a class="fru" href="/fru?q=60G0349">60G0349</a></td></tr>
-<tr><td>19</td><td>RTC battery</td><td><a class="fru" href="/fru?q=59G7581">59G7581</a></td></tr>
+<tr data-callout="16"><td>16</td><td>Standby Battery</td><td><a class="fru" href="/fru?q=59G7591">59G7591</a></td></tr>
+<tr data-callout="17"><td>17</td><td>Accessory Door</td><td><a class="fru" href="/fru?q=60G0288">60G0288</a></td></tr>
+<tr data-callout="18"><td>18</td><td>Battery Pack Compartment Door</td><td><a class="fru" href="/fru?q=60G0349">60G0349</a></td></tr>
+<tr data-callout="19"><td>19</td><td>RTC battery</td><td><a class="fru" href="/fru?q=59G7581">59G7581</a></td></tr>
 <tr><td></td><td>Battery Pads</td><td><a class="fru" href="/fru?q=92G9418">92G9418</a></td></tr>
-<tr><td>20</td><td>Speaker Assembly</td><td><a class="fru" href="/fru?q=33G4418">33G4418</a></td></tr>
-<tr><td>21</td><td>I/O Cables</td><td><a class="fru" href="/fru?q=33G4176">33G4176</a></td></tr>
-<tr><td>22</td><td>VGA Cable</td><td><a class="fru" href="/fru?q=33G4175">33G4175</a></td></tr>
-<tr><td>23</td><td>I/O Card</td><td><a class="fru" href="/fru?q=60G1924">60G1924</a></td></tr>
-<tr><td>23</td><td>I/O Card (425)</td><td><a class="fru" href="/fru?q=33G6008">33G6008</a></td></tr>
-<tr><td>25</td><td>Left Hinge Assembly (350, 425)</td><td><a class="fru" href="/fru?q=60G0186">60G0186</a></td></tr>
-<tr><td>25</td><td>Left Hinge Assembly (350C, 425C)</td><td><a class="fru" href="/fru?q=60G0208">60G0208</a></td></tr>
-<tr><td>26</td><td>Left Hinge Cover</td><td><a class="fru" href="/fru?q=60G0346">60G0346</a></td></tr>
-<tr><td>26</td><td>Right Hinge Cover</td><td><a class="fru" href="/fru?q=60G0347">60G0347</a></td></tr>
+<tr data-callout="20"><td>20</td><td>Speaker Assembly</td><td><a class="fru" href="/fru?q=33G4418">33G4418</a></td></tr>
+<tr data-callout="21"><td>21</td><td>I/O Cables</td><td><a class="fru" href="/fru?q=33G4176">33G4176</a></td></tr>
+<tr data-callout="22"><td>22</td><td>VGA Cable</td><td><a class="fru" href="/fru?q=33G4175">33G4175</a></td></tr>
+<tr data-callout="23"><td>23</td><td>I/O Card</td><td><a class="fru" href="/fru?q=60G1924">60G1924</a></td></tr>
+<tr data-callout="23"><td>23</td><td>I/O Card (425)</td><td><a class="fru" href="/fru?q=33G6008">33G6008</a></td></tr>
+<tr data-callout="25"><td>25</td><td>Left Hinge Assembly (350, 425)</td><td><a class="fru" href="/fru?q=60G0186">60G0186</a></td></tr>
+<tr data-callout="25"><td>25</td><td>Left Hinge Assembly (350C, 425C)</td><td><a class="fru" href="/fru?q=60G0208">60G0208</a></td></tr>
+<tr data-callout="26"><td>26</td><td>Left Hinge Cover</td><td><a class="fru" href="/fru?q=60G0346">60G0346</a></td></tr>
+<tr data-callout="26"><td>26</td><td>Right Hinge Cover</td><td><a class="fru" href="/fru?q=60G0347">60G0347</a></td></tr>
 <tr><td></td><td>TrackPoint Caps</td><td><a class="fru" href="/fru?q=60G1712">60G1712</a></td></tr>
 <tr><td></td><td>Miscellaneous Fastener Kit</td><td><a class="fru" href="/fru?q=60G1907">60G1907</a></td></tr>
 <tr><td></td><td>AC Adapter and Power Supply</td><td><a class="fru" href="/fru?q=33G9616">33G9616</a></td></tr>
@@ -790,7 +910,7 @@
 <tr><td></td><td>Communications Adapter Cable</td><td><a class="fru" href="/fru?q=8529274">8529274</a></td></tr>
 <tr><td></td><td>Car Adapter</td><td><a class="fru" href="/fru?q=92F0094">92F0094</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Modems</strong></th></tr>
-<tr><td>14</td><td>Modem Card</td><td><a class="fru" href="/fru?q=33G6010">33G6010</a></td></tr>
+<tr data-callout="14"><td>14</td><td>Modem Card</td><td><a class="fru" href="/fru?q=33G6010">33G6010</a></td></tr>
 <tr class="sub-item"><td></td><td>(Models N82, S82, W82, and E82 only)</td><td></td></tr>
 <tr><td></td><td>Modem Card, 2400 Data/9600 Send-DCA</td><td></td></tr>
 <tr class="sub-item"><td></td><td>France</td><td><a class="fru" href="/fru?q=60G1826">60G1826</a></td></tr>
@@ -829,7 +949,7 @@
 <tr class="sub-item"><td></td><td>Finland, Switzerland, Belgium, Norway</td><td></td></tr>
 <tr class="sub-item"><td></td><td>UK</td><td><a class="fru" href="/fru?q=73G2365">73G2365</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Keyboards</strong></th></tr>
-<tr><td>10</td><td>Belgium/Dutch</td><td><a class="fru" href="/fru?q=60G0265">60G0265</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Belgium/Dutch</td><td><a class="fru" href="/fru?q=60G0265">60G0265</a></td></tr>
 <tr><td></td><td>Belgium/French</td><td><a class="fru" href="/fru?q=60G1800">60G1800</a></td></tr>
 <tr><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=60G1798">60G1798</a></td></tr>
 <tr><td></td><td>Denmark</td><td><a class="fru" href="/fru?q=60G0258">60G0258</a></td></tr>
@@ -855,31 +975,41 @@
 <tr><td></td><td>Screwdriver Kit</td><td><a class="fru" href="/fru?q=95F3598">95F3598</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Power Cords</strong></th></tr>
 </tbody></table></div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p242-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p242-1.svg" width="254" height="315" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure" data-diagram-title="Parts Listing" data-diagram-w="169.17" data-diagram-h="209.70"><a class="img-full" href="/static/images/parts/tpvol1/p242-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p242-1.svg" width="254" height="315" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <div class="callout callout-caution">
 <p><strong>Warning:</strong> Use the power cord certified for your country.</p>
 </div>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>1</td><td>Colombia, U.S., Venezuela</td><td><a class="fru" href="/fru?q=13F9959">13F9959</a></td></tr>
+<tr data-callout="1"><td>1</td><td>Colombia, U.S., Venezuela</td><td><a class="fru" href="/fru?q=13F9959">13F9959</a></td></tr>
 <tr class="sub-item"><td></td><td>Japan, 2-pin</td><td><a class="fru" href="/fru?q=6454377">6454377</a></td></tr>
 <tr class="sub-item"><td></td><td>Japan, 3-pin</td><td><a class="fru" href="/fru?q=65F0031">65F0031</a></td></tr>
-<tr><td>2</td><td>Hong Kong, Singapore, U.K.</td><td><a class="fru" href="/fru?q=14F0033">14F0033</a></td></tr>
-<tr><td>3</td><td>France, Germany, Spain</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Hong Kong, Singapore, U.K.</td><td><a class="fru" href="/fru?q=14F0033">14F0033</a></td></tr>
+<tr data-callout="3"><td>3</td><td>France, Germany, Spain</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td></tr>
 <tr><td></td><td>France, Germany, Spain (425x)</td><td><a class="fru" href="/fru?q=13F9978">13F9978</a></td></tr>
-<tr><td>4</td><td>Italy</td><td><a class="fru" href="/fru?q=14F0069">14F0069</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Italy</td><td><a class="fru" href="/fru?q=14F0069">14F0069</a></td></tr>
 <tr><td></td><td>Italy (425x)</td><td><a class="fru" href="/fru?q=14F0068">14F0068</a></td></tr>
-<tr><td>5</td><td>Australia, New Zealand</td><td><a class="fru" href="/fru?q=13F9940">13F9940</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Australia, New Zealand</td><td><a class="fru" href="/fru?q=13F9940">13F9940</a></td></tr>
 <tr><td></td><td>Australia (425x)</td><td><a class="fru" href="/fru?q=13F9939">13F9939</a></td></tr>
-<tr><td>6</td><td>Denmark</td><td><a class="fru" href="/fru?q=13F9997">13F9997</a></td></tr>
-<tr><td>7</td><td>Israel</td><td><a class="fru" href="/fru?q=14F0087">14F0087</a></td></tr>
-<tr><td>8</td><td>Bangladesh, Pakistan, Sri Lanka,</td><td><a class="fru" href="/fru?q=14F0015">14F0015</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Denmark</td><td><a class="fru" href="/fru?q=13F9997">13F9997</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Israel</td><td><a class="fru" href="/fru?q=14F0087">14F0087</a></td></tr>
+<tr data-callout="8"><td>8</td><td>Bangladesh, Pakistan, Sri Lanka,</td><td><a class="fru" href="/fru?q=14F0015">14F0015</a></td></tr>
 <tr class="sub-item"><td></td><td>South Africa</td><td></td></tr>
 <tr><td></td><td>Portugal, Finland, Norway, (425x)</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td></tr>
 <tr class="sub-item"><td></td><td>Sweden, Belgium, Netherlands</td><td></td></tr>
-<tr><td>9</td><td>Switzerland</td><td><a class="fru" href="/fru?q=14F0051">14F0051</a></td></tr>
-<tr><td>10</td><td>Thailand</td><td><a class="fru" href="/fru?q=1838574">1838574</a></td></tr>
+<tr data-callout="9"><td>9</td><td>Switzerland</td><td><a class="fru" href="/fru?q=14F0051">14F0051</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Thailand</td><td><a class="fru" href="/fru?q=1838574">1838574</a></td></tr>
 <tr><td></td><td>U.K. (425x)</td><td><a class="fru" href="/fru?q=14F0032">14F0032</a></td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </section>

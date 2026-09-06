@@ -129,25 +129,80 @@ def step_boxes(spans: list[Span], segs: list[tuple]) -> list[Span]:
     return found
 
 
-def frame_of(rect, segs: list[tuple]) -> bool:
+def _edge_coverage(segs: list[tuple], horizontal: bool, at: float, lo: float, hi: float) -> float:
+    total = 0.0
+    for x0, y0, x1, y1 in segs:
+        if horizontal and abs(y1 - y0) < 0.6 and abs(y0 - at) < 1.5:
+            total += max(0.0, min(x1, hi) - max(x0, lo))
+        elif not horizontal and abs(x1 - x0) < 0.6 and abs(x0 - at) < 1.5:
+            total += max(0.0, min(y1, hi) - max(y0, lo))
+    return total / max(1.0, hi - lo)
+
+
+def _has_top_title(rows: list[Row], left: float, top: float, right: float) -> bool:
+    return any(r.x0 >= left - 2 and r.x1 <= right + 2 and r.y0 < top + 2.5 < r.y1 for r in rows)
+
+
+def frame_of(rect, segs: list[tuple], rows: list[Row] | None = None) -> bool:
     """Do straight segments run along the edges of rect? The top edge may be
-    broken by a title such as "When Replacing"."""
-    def coverage(horizontal: bool, at: float, lo: float, hi: float) -> float:
-        total = 0.0
-        for x0, y0, x1, y1 in segs:
-            if horizontal and abs(y1 - y0) < 0.6 and abs(y0 - at) < 1.5:
-                total += max(0.0, min(x1, hi) - max(x0, lo))
-            elif not horizontal and abs(x1 - x0) < 0.6 and abs(x0 - at) < 1.5:
-                total += max(0.0, min(y1, hi) - max(y0, lo))
-        return total / max(1.0, hi - lo)
+    broken by a title such as "When Replacing" or a long "Safety Notice" line."""
     flat = [s for s in segs if abs(s[3] - s[1]) < 0.6]
     upright = [s for s in segs if abs(s[2] - s[0]) < 0.6]
     if not flat or not upright:
         return False
     top, bottom = min(s[1] for s in flat), max(s[1] for s in flat)
     left, right = min(s[0] for s in upright), max(s[0] for s in upright)
-    return (coverage(True, top, left, right) >= 0.5 and coverage(True, bottom, left, right) >= 0.8
-            and coverage(False, left, top, bottom) >= 0.8 and coverage(False, right, top, bottom) >= 0.8)
+    top_cov = _edge_coverage(segs, True, top, left, right)
+    top_ok = top_cov >= 0.5 or (top_cov >= 0.08 and rows is not None and _has_top_title(rows, left, top, right))
+    return (top_ok and _edge_coverage(segs, True, bottom, left, right) >= 0.8
+            and _edge_coverage(segs, False, left, top, bottom) >= 0.8
+            and _edge_coverage(segs, False, right, top, bottom) >= 0.8)
+
+
+def extract_boxes(members: list[dict], rows: list[Row]) -> list[fitz.Rect]:
+    """Split a straight-line cluster into one or more stacked ruled boxes.
+
+    SCRIPT/VS often puts one box's bottom rule into the same PDF path as the
+    next box's top and sides, so `cluster()` merges stacked Safety Notice or
+    Attention boxes together. Grouping matching left/right vertical edge pairs
+    recovers each individual box cleanly.
+    """
+    segs = [s for d in members for s in segments(d)]
+    upright = [s for s in segs if abs(s[2] - s[0]) < 0.6 and s[3] - s[1] >= 18]
+    if len(upright) < 2:
+        return []
+    # Group vertical edges by shared (y_top, y_bot) band.
+    bands: list[list[tuple]] = []
+    for seg in sorted(upright, key=lambda s: (s[1], s[3], s[0])):
+        hit = next((b for b in bands if abs(b[0][1] - seg[1]) <= 2.0 and abs(b[0][3] - seg[3]) <= 2.0), None)
+        if hit is not None:
+            hit.append(seg)
+        else:
+            bands.append([seg])
+    boxes: list[fitz.Rect] = []
+    for band in bands:
+        left = min(s[0] for s in band)
+        right = max(s[2] for s in band)
+        if right - left < 60:
+            return []
+        # Reject bands that have interior vertical dividers (schematics/tables, not boxes).
+        if any(left + 2.0 < s[0] < right - 2.0 for s in band):
+            return []
+        top = min(s[1] for s in band)
+        bottom = max(s[3] for s in band)
+        top_cov = _edge_coverage(segs, True, top, left, right)
+        top_ok = top_cov >= 0.5 or (top_cov >= 0.08 and _has_top_title(rows, left, top, right))
+        if not (top_ok and _edge_coverage(segs, True, bottom, left, right) >= 0.8
+                and _edge_coverage(segs, False, left, top, bottom) >= 0.8
+                and _edge_coverage(segs, False, right, top, bottom) >= 0.8):
+            return []
+        box_rect = fitz.Rect(left, top, right, bottom)
+        inner = [r for r in rows if contains(box_rect, r.rect, 1.5)]
+        if not inner or not any(len(r.text) > 15 for r in inner):
+            return []
+        boxes.append(box_rect)
+    # Every upright segment in the cluster must belong to one of the recovered boxes.
+    return boxes if boxes else []
 
 
 def cluster(drawings: list[dict], tol: float = 6.0) -> list[list[dict]]:
@@ -263,7 +318,12 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
         if rect.width <= 3 and not inner:
             continue  # a revision bar
         if all(straight_only(d) for d in members) and inner and any(len(r.text) > 25 for r in inner):
-            if frame_of(rect, [s for d in members for s in segments(d)]):
+            boxes = extract_boxes(members, rows)
+            if boxes:
+                for box_rect in boxes:
+                    regions.append(Region("box", box_rect, drawings=members, page=page))
+                continue
+            if frame_of(rect, [s for d in members for s in segments(d)], rows):
                 regions.append(Region("box", fitz.Rect(rect), drawings=members, page=page))
                 continue
         if rect.width * rect.height < 40 and not inner:
@@ -276,12 +336,23 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
     def in_other_region(row: Row) -> bool:
         return any(r.kind != "figure" and all(centre_in(s, r.rect, 2) for s in row.spans) for r in regions)
 
+    def continues_prose(idx: int, row: Row) -> bool:
+        """True if row looks like the wrapped tail of the prose line right above it."""
+        if idx <= 0 or not row.text[:1].islower():
+            return False
+        prev = rows[idx - 1]
+        dy = row.baseline - prev.baseline
+        return (0 < dy <= 1.5 * max(row.size, prev.size) and abs(row.x0 - prev.x0) <= 3
+                and len(prev.text) > 32 and not re.search(r"[.:;?!)]$", prev.text))
+
     claimed: set[int] = set()
     for figure in figures:
         art = fitz.Rect(figure.rect)
         for _ in range(2):
-            for row in rows:
+            for idx, row in enumerate(rows):
                 if id(row) in claimed or is_heading(row) or in_other_region(row):
+                    continue
+                if continues_prose(idx, row):
                     continue
                 on_art = all(centre_in(s, art, 1) for s in row.spans)
                 if not on_art and gap(row.rect, figure.rect) >= 12:
@@ -304,6 +375,43 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
                     merged = True
                     break
             if merged:
+                break
+
+    # Merge detached callout-box / arrow / caption-strip satellite fragments into their
+    # neighbouring drawing when no body text row sits between them (e.g. ThinkPad 701C
+    # Top System Board callout boxes floating 10-24 pt outside the board outline).
+    def is_satellite(fig: Region) -> bool:
+        return min(fig.rect.width, fig.rect.height) <= 22.0 and max(fig.rect.width, fig.rect.height) <= 180.0
+
+    unclaimed_rows = [r for r in rows if id(r) not in claimed and not in_other_region(r)]
+    sat_merged = True
+    while sat_merged:
+        sat_merged = False
+        for sat in list(figures):
+            if not is_satellite(sat):
+                continue
+            candidates = []
+            for host in figures:
+                if host is sat or is_satellite(host):
+                    continue
+                if host.rect.width < 50.0 or host.rect.height < 28.0:
+                    continue
+                d = gap(host.rect, sat.rect)
+                if d > 26.0:
+                    continue
+                y_lo, y_hi = min(host.rect.y1, sat.rect.y1), max(host.rect.y0, sat.rect.y0)
+                if y_hi > y_lo and any(y_lo - 1 <= (r.y0 + r.y1) / 2 <= y_hi + 1 for r in unclaimed_rows):
+                    continue
+                candidates.append((d, host))
+            if candidates:
+                candidates.sort(key=lambda item: item[0])
+                host = candidates[0][1]
+                host.rect = union(host.rect, sat.rect)
+                host.drawings += sat.drawings
+                host.spans += sat.spans
+                figures.remove(sat)
+                regions.remove(sat)
+                sat_merged = True
                 break
 
     # 5. Rows inside tables, boxes and flowcharts belong to them; a box also

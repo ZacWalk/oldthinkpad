@@ -7,7 +7,7 @@
   <meta property="og:title" content="ThinkPad 300 (MT 2615) Service Reference – OldThinkPad">
   <meta property="og:description" content="Service reference for the ThinkPad 300 (MT 2615): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.">
 {% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='4') }}">
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='13') }}">
 {% raw %}<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ThinkPad 300 (MT 2615) Service Reference", "description": "Service reference for the ThinkPad 300 (MT 2615): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.", "url": "https://oldthinkpad.com/parts/2615", "mainEntityOfPage": "https://oldthinkpad.com/parts/2615", "inLanguage": "en", "about": {"@type": "Thing", "name": "ThinkPad 300", "alternateName": "IBM machine type 2615"}, "author": {"@type": "Person", "@id": "https://zacwalk.com/#zac", "name": "Zac Walker", "url": "https://zacwalk.com/"}, "isPartOf": {"@type": "WebSite", "@id": "https://oldthinkpad.com/#website", "name": "OldThinkPad", "url": "https://oldthinkpad.com/"}, "image": "https://oldthinkpad.com/static/images/models/2615-720.webp", "isBasedOn": [{"@type": "DigitalDocument", "name": "Hardware Maintenance Manual Volume 1: Laptop, Notebook, Portable and ThinkPad Computers", "url": "https://oldthinkpad.com/static/pdf/tpvol1.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "All machines", "item": "https://oldthinkpad.com/"}, {"@type": "ListItem", "position": 2, "name": "ThinkPad 300"}]}]}</script>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}
@@ -59,7 +59,7 @@
 <nav class="mt-triage" id="start-here" aria-label="Where to start"><ul class="mt-triage-list"><li><span class="mt-triage-symptom">Not sure where to start</span><a href="#general-checkout">General Checkout</a></li><li><span class="mt-triage-symptom">Error code on screen</span><a href="#numeric-error-codes">Numeric Error Codes</a></li><li><span class="mt-triage-symptom">Forgotten password</span><a href="#power-on-password">Power-On Password</a></li><li><span class="mt-triage-symptom">Where things are</span><a href="#locations">Locations</a></li><li><span class="mt-triage-symptom">Taking it apart</span><a href="#fru-removals-and-replacements">FRU Removals and Replacements</a></li><li><span class="mt-triage-symptom">Need a part number</span><a href="#parts-listing">Parts Listing</a></li></ul><div class="mt-find" data-mt="2615" hidden><label for="section-search">Find a section</label><div class="mt-find-box"><input id="section-search" type="search" autocomplete="off" spellcheck="false" placeholder="Part, symptom or error code" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="section-results"><ul class="mt-find-results" id="section-results" role="listbox" aria-label="Matching sections" hidden></ul></div><p class="sr-only" role="status" aria-live="polite"></p></div></nav>
 </header>
 <section class="doc-group" id="specifications" aria-labelledby="specifications-heading"><h2 class="doc-section-title" id="specifications-heading">Specifications</h2><div class="page-body">
-<div class="table-scroll"><table class="data-table spec-matrix"><caption>Specifications by variant</caption><thead><tr><th scope="col">Specification</th><th scope="col">ThinkPad 300</th><th scope="col">ThinkPad 300C</th></tr></thead><tbody><tr><th scope="row">Released</th><td colspan="2" class="spec-common">October 1992</td></tr><tr><th scope="row">Processor</th><td colspan="2" class="spec-common">Intel 386SL, 25 MHz (soldered QFP package)</td></tr><tr><th scope="row">Bus</th><td colspan="2" class="spec-common">AT bus</td></tr><tr><th scope="row">Memory</th><td colspan="2" class="spec-common">Standard 4 MB; maximum 12 MB; proprietary memory</td></tr><tr><th scope="row">Storage</th><td colspan="2" class="spec-common">2.5&quot; IDE: 80 or 120 MB; drive connects through an internal cable</td></tr><tr><th scope="row">Display</th><td>9.5&quot; passive matrix greyscale, 640 × 480</td><td>8.4&quot; active matrix, 640 × 480</td></tr><tr><th scope="row">Graphics</th><td colspan="2" class="spec-common">Cirrus Logic GD6410</td></tr><tr><th scope="row">Audio</th><td colspan="2" class="spec-common">PC speaker</td></tr><tr><th scope="row">Main battery</th><td colspan="2" class="spec-common">NiMH</td></tr><tr><th scope="row">CMOS battery</th><td colspan="2" class="spec-common">NiCad</td></tr><tr><th scope="row">Power connector</th><td colspan="2" class="spec-common">Zenith proprietary connector</td></tr><tr><th scope="row">Media drives</th><td colspan="2" class="spec-common">3.5&quot; 1.44 MB floppy drive</td></tr><tr><th scope="row">PC Card slots</th><td colspan="2" class="spec-common">None</td></tr><tr><th scope="row">Networking</th><td colspan="2" class="spec-common">Modem, AAUI Ethernet</td></tr><tr><th scope="row">Ports</th><td colspan="2" class="spec-common"><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>PS/2</li><li>Docking connector</li></ul></td></tr><tr><th scope="row">Pointing device</th><td colspan="2" class="spec-common">None</td></tr></tbody></table></div>
+<div class="table-scroll"><table class="data-table spec-matrix"><caption>Specifications by variant</caption><thead><tr><th scope="col">Specification</th><th scope="col">ThinkPad 300</th><th scope="col">ThinkPad 300C</th></tr></thead><tbody><tr><th scope="row">Released</th><td colspan="2" class="spec-common">October 1992</td></tr><tr><th scope="row">Processor</th><td colspan="2" class="spec-common">Intel 386SL, 25 MHz (soldered QFP package)</td></tr><tr><th scope="row">Bus</th><td colspan="2" class="spec-common">AT bus</td></tr><tr><th scope="row">Memory</th><td colspan="2" class="spec-common">Standard 4 MB; maximum 12 MB; proprietary memory</td></tr><tr><th scope="row">CMOS RAM</th><td>256KB</td><td>—</td></tr><tr><th scope="row">Storage</th><td colspan="2" class="spec-common">2.5&quot; IDE: 80 or 120 MB; drive connects through an internal cable</td></tr><tr><th scope="row">Display</th><td>9.5&quot; passive matrix greyscale, 640 × 480</td><td>8.4&quot; active matrix, 640 × 480</td></tr><tr><th scope="row">Graphics</th><td colspan="2" class="spec-common">Cirrus Logic GD6410</td></tr><tr><th scope="row">Audio</th><td colspan="2" class="spec-common">PC speaker</td></tr><tr><th scope="row">Main battery</th><td colspan="2" class="spec-common">NiMH</td></tr><tr><th scope="row">CMOS battery</th><td colspan="2" class="spec-common">NiCad</td></tr><tr><th scope="row">Power connector</th><td colspan="2" class="spec-common">Zenith proprietary connector</td></tr><tr><th scope="row">Media drives</th><td colspan="2" class="spec-common">3.5&quot; 1.44 MB floppy drive</td></tr><tr><th scope="row">PC Card slots</th><td colspan="2" class="spec-common">None</td></tr><tr><th scope="row">Networking</th><td colspan="2" class="spec-common">Modem, AAUI Ethernet</td></tr><tr><th scope="row">Ports</th><td colspan="2" class="spec-common"><ul><li>Parallel</li><li>Serial</li><li>VGA out</li><li>PS/2</li><li>Docking connector</li></ul></td></tr><tr><th scope="row">Pointing device</th><td colspan="2" class="spec-common">None</td></tr></tbody></table></div>
 
 </div></section>
 <section class="mt-sources" id="documents" aria-labelledby="documents-heading"><h2 id="documents-heading">Source documents</h2><dl><div><dt>Service manuals</dt><dd><ul class="mt-chips"><li><a href="/static/pdf/tpvol1.pdf#page=195" target="_blank" rel="noopener" title="Hardware Maintenance Manual Volume 1: Laptop, Notebook, Portable and ThinkPad Computers">HMM Volume 1: ThinkPad 300 <span class="mt-chip-detail">pp. 195–216</span></a></li></ul></dd></div><div><dt>Other documents</dt><dd><ul class="mt-chips"><li><a href="/static/pdf/ibm-thinkpad-factsandfeatures.pdf" target="_blank" rel="noopener">ThinkPad Facts and Features (1992)</a></li><li><a href="/static/pdf/ibm-thinkpad300notebook.pdf" target="_blank" rel="noopener">ThinkPad 300 brochure</a></li></ul></dd></div><div><dt>IBM PSREF sheets</dt><dd><ul class="mt-chips"><li><a href="/static/images/parts/twbook/p004.svg" target="_blank" rel="noopener" title="ThinkPad 300, 500, 700, 700C" data-sheet="psref-4">300, 500, 700, 700C</a></li></ul></dd></div></dl><div class="psref-pop" id="psref-4" popover aria-label="IBM PSREF sheet: ThinkPad 300, 500, 700, 700C"><figure><img src="/static/images/parts/twbook/p004.svg" width="612" height="792" loading="lazy" decoding="async" alt="IBM PSREF sheet: ThinkPad 300, 500, 700, 700C"><figcaption><span>ThinkPad 300, 500, 700, 700C, PSREF page 4</span><a href="/static/pdf/twbook.pdf#page=4" target="_blank" rel="noopener">Open in the PDF</a><button type="button" popovertarget="psref-4" popovertargetaction="hide">Close</button></figcaption></figure></div></section>
@@ -71,7 +71,7 @@
 <h3 class="doc-section-title">General Checkout <a class="anchor-link" href="#general-checkout" aria-label="Permalink to General Checkout">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=196" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 300, page 184</a></p>
 <div class="page-body">
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>The diagnostic tests are intended to test only IBM products. Non-IBM products, prototype card, or modified options can give false errors and invalid computer responses.</p>
 </div>
@@ -486,7 +486,7 @@
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=205" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 300, page 193</a></p>
 <div class="page-body">
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Light</strong></th><th scope="col"><strong>State</strong></th><th scope="col"><strong>Status Indicated</strong></th></tr></thead><tbody>
-<tr><td></td><td>Green</td><td>Battery pack is full.</td></tr>
+<tr><td rowspan="5"></td><td>Green</td><td>Battery pack is full.</td></tr>
 <tr><td>Amber</td><td>Battery pack is being fast charged.</td></tr>
 <tr><td>Amber (flashing)</td><td>Battery pack temperature is out of operational range.</td></tr>
 <tr><td>Red</td><td>Problem in battery circuit.</td></tr>
@@ -513,7 +513,7 @@
 <h4 class="doc-section-title">Power-On Password <a class="anchor-link" href="#power-on-password" aria-label="Permalink to Power-On Password">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=206" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 300, page 194</a></p>
 <div class="page-body">
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Important</strong></p>
 <p>This information is not available in this HMM online format. See your IBM Servicer or IBM Authorized Dealer for this procedure.</p>
 </div>
@@ -574,7 +574,7 @@
 <li>To prepare the hard disk drive surface for formatting when installing a new hard disk drive.</li>
 <li>To exclude sectors of the hard disk that have become unusable, indicated by intermittent or continuous hard disk drive read failures.</li>
 </ul>
-<div class="hmm-box">
+<div class="hmm-box hmm-box-caution">
 <p class="hmm-box-title"><strong>Warning</strong></p>
 <p>PREP erases all data on the hard disk. If at all possible, always back up the data on the hard disk to diskettes before running PREP.</p>
 </div>
@@ -598,59 +598,52 @@
 
 </article>
 </section>
-<section class="doc-group" id="product-overview">
-<h3 class="doc-section-title">Product Overview <a class="anchor-link" href="#product-overview" aria-label="Permalink to Product Overview">#</a></h3>
-<p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=208" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 300, page 196</a></p>
-<div class="page-body">
-<p>The following table provides a brief overview of the system features.</p>
-<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Feature</strong></th><th scope="col"><strong>Description</strong></th></tr></thead><tbody>
-<tr><td>Processor (MHz)</td><td>386SL 25-MHz</td></tr>
-<tr><td>Bus Architecture</td><td>AT Bus</td></tr>
-<tr><td>Memory (Standard)</td><td>4MB</td></tr>
-<tr><td>Memory (Maximum)</td><td>12MB</td></tr>
-<tr><td>CMOS RAM</td><td>256KB</td></tr>
-<tr><td>Video</td><td>VGA</td></tr>
-<tr><td>Diskette Drive</td><td>3.5-inch</td></tr>
-<tr><td>Hard Drive</td><td>80MB 120MB</td></tr>
-</tbody></table></div>
-</div>
-
-</section>
 <section class="doc-group" id="fru-removals-and-replacements">
 <h3 class="doc-section-title">FRU Removals and Replacements <a class="anchor-link" href="#fru-removals-and-replacements" aria-label="Permalink to FRU Removals and Replacements">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=209" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 300, page 197</a></p>
 <div class="page-body">
 <p>Follow the numerical sequence in the FRU removal sequence list and in the exploded view to remove or disconnect parts in the correct order. The letters in parentheses in the list indicate screw types. See the <a href="/static/pdf/tpvol1.pdf#page=31" target="_blank" rel="noopener">“Screw Size Chart” on page 19</a> to match the letters to the correct screw type and size before replacing each screw.</p>
-<p><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol1.pdf#page=25" target="_blank" rel="noopener">page 13</a></strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p209-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p209-1.svg" width="326" height="228" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
-<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, then disconnect any interconnecting</p>
-<p><strong>Safety Notice 1: Translation on <a href="/static/pdf/tpvol1.pdf#page=19" target="_blank" rel="noopener">page 7</a></strong></p>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 8: Translation on <a href="/static/pdf/tpvol1.pdf#page=25" target="_blank" rel="noopener">page 13</a></strong></p>
+<p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, then disconnect any interconnecting cables.</p>
+</div>
+<div class="hmm-box hmm-box-danger">
+<p class="hmm-box-title"><strong>Safety Notice 1: Translation on <a href="/static/pdf/tpvol1.pdf#page=19" target="_blank" rel="noopener">page 7</a></strong></p>
 <p>Before the computer is powered-on after FRU replacement, make sure all screws, springs, or other small parts are in place and are not left loose inside the computer. Verify this by shaking the computer and listening for rattling sounds. Metallic parts or metal flakes can cause electrical shorts.</p>
+</div>
+<div class="figure-legend-group callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-legend-art">
+<div class="explorer-slide" data-slide-label="Exploded View">
+<p class="figure-slide-caption">Exploded View</p>
+<figure class="hmm-figure figure-tall" data-diagram-title="FRU Removals and Replacements" data-diagram-w="214.91" data-diagram-h="492.37"><a class="img-full" href="/static/images/parts/tpvol1/p211-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p211-1.svg" width="322" height="739" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-legend-key">
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> <strong>Battery Pack</strong></li>
-<li><span class="callout-num">2</span> <strong>Coprocessor Cover</strong></li>
-<li><span class="callout-num">3</span> <strong>Three Top Cover Screws (1-B, 2-TT)</strong> (At rear of keyboard)</li>
-<li><span class="callout-num">4</span> <strong>Five Bottom Cover Screws (4-B, 1-UU)</strong> (One is inside battery compartment)</li>
-<li><span class="callout-num">5</span> <strong>LCD Cable</strong></li>
-<li><span class="callout-num">6</span> <strong>LCD Ribbon Cable</strong></li>
-<li><span class="callout-num">7</span> <strong>LCD Assembly</strong></li>
-<li><span class="callout-num">8</span> <strong>One Keyboard Screw (D)</strong> (At front of keyboard)</li>
-<li><span class="callout-num">9</span> <strong>Two Ribbon Cables</strong></li>
-<li><span class="callout-num">10</span> <strong>Keyboard Assembly</strong></li>
-<li><span class="callout-num">11</span> <strong>Four System Board Screws (D)</strong></li>
-<li><span class="callout-num">12</span> <strong>Two Threaded Hex Spacers</strong> (At rear of system board)</li>
-<li><span class="callout-num">13</span> <strong>System Board</strong></li>
-<li><span class="callout-num">14</span> <strong>Three Hard Disk Drive Screws (D)</strong></li>
-<li><span class="callout-num">15</span> <strong>Hard Disk Drive and Mounting Brackets</strong> (Have customer backup all information before replacing drive. Do not replace the hard drive if the computer is operating or is in suspend mode. Restore drive system information using the customer's backup copy of the system programs.)</li>
-<li><span class="callout-num">16</span> <strong>Diskette Drive Ribbon Cable</strong></li>
-<li><span class="callout-num">17</span> <strong>Diskette Drive</strong></li>
-<li><span class="callout-num">18</span> <strong>Backup Battery</strong></li>
-<li><span class="callout-num">19</span> <strong>Speaker</strong></li>
-<li><span class="callout-num">20</span> <strong>Five Threaded Spacers</strong></li>
-<li><span class="callout-num">21</span> <strong>Video/Power Board</strong></li>
+<li data-callout="1"><span class="callout-num">1</span> <strong>Battery Pack</strong></li>
+<li data-callout="2"><span class="callout-num">2</span> <strong>Coprocessor Cover</strong></li>
+<li data-callout="3"><span class="callout-num">3</span> <strong>Three Top Cover Screws (1-B, 2-TT)</strong> (At rear of keyboard)</li>
+<li data-callout="4"><span class="callout-num">4</span> <strong>Five Bottom Cover Screws (4-B, 1-UU)</strong> (One is inside battery compartment)</li>
+<li data-callout="5"><span class="callout-num">5</span> <strong>LCD Cable</strong></li>
+<li data-callout="6"><span class="callout-num">6</span> <strong>LCD Ribbon Cable</strong></li>
+<li data-callout="7"><span class="callout-num">7</span> <strong>LCD Assembly</strong></li>
+<li data-callout="8"><span class="callout-num">8</span> <strong>One Keyboard Screw (D)</strong> (At front of keyboard)</li>
+<li data-callout="9"><span class="callout-num">9</span> <strong>Two Ribbon Cables</strong></li>
+<li data-callout="10"><span class="callout-num">10</span> <strong>Keyboard Assembly</strong></li>
+<li data-callout="11"><span class="callout-num">11</span> <strong>Four System Board Screws (D)</strong></li>
+<li data-callout="12"><span class="callout-num">12</span> <strong>Two Threaded Hex Spacers</strong> (At rear of system board)</li>
+<li data-callout="13"><span class="callout-num">13</span> <strong>System Board</strong></li>
+<li data-callout="14"><span class="callout-num">14</span> <strong>Three Hard Disk Drive Screws (D)</strong></li>
+<li data-callout="15"><span class="callout-num">15</span> <strong>Hard Disk Drive and Mounting Brackets</strong> (Have customer backup all information before replacing drive. Do not replace the hard drive if the computer is operating or is in suspend mode. Restore drive system information using the customer's backup copy of the system programs.)</li>
+<li data-callout="16"><span class="callout-num">16</span> <strong>Diskette Drive Ribbon Cable</strong></li>
+<li data-callout="17"><span class="callout-num">17</span> <strong>Diskette Drive</strong></li>
+<li data-callout="18"><span class="callout-num">18</span> <strong>Backup Battery</strong></li>
+<li data-callout="19"><span class="callout-num">19</span> <strong>Speaker</strong></li>
+<li data-callout="20"><span class="callout-num">20</span> <strong>Five Threaded Spacers</strong></li>
+<li data-callout="21"><span class="callout-num">21</span> <strong>Video/Power Board</strong></li>
 </ol>
-<p><strong>Exploded View</strong></p>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p211-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p211-1.svg" width="322" height="739" alt="Drawing: FRU Removals and Replacements" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
 </div>
 
 </section>
@@ -662,34 +655,29 @@
 <h4 class="doc-section-title">System Board <a class="anchor-link" href="#system-board" aria-label="Permalink to System Board">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=212" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 300, page 200</a></p>
 <div class="page-body">
-<div class="figure-legend">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p212-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p212-1.svg" width="322" height="371" alt="Drawing: System Board, callouts 1 to 18" loading="lazy" decoding="async"></a></figure>
+<div class="figure-legend callout-explorer" data-callout-explorer>
+<figure class="hmm-figure" data-diagram-title="System Board" data-diagram-w="214.77" data-diagram-h="269.35"><a class="img-full" href="/static/images/parts/tpvol1/p212-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p212-1.svg" width="322" height="404" alt="Drawing: System Board, callouts 1 to 18" loading="lazy" decoding="async"></a></figure>
 <ol class="callout-legend">
-<li><span class="callout-num">1</span> Serial Connector</li>
-<li><span class="callout-num">2</span> Parallel Connector</li>
-<li><span class="callout-num">3</span> Port Replicator Connector</li>
-<li><span class="callout-num">4</span> Memory Module Connectors</li>
-<li><span class="callout-num">5</span> Math Coprocessor Connector</li>
-<li><span class="callout-num">6</span> Keyboard Connector</li>
-<li><span class="callout-num">7</span> Status Light Panel Connector</li>
-<li><span class="callout-num">8</span> AC Adapter Connector</li>
-<li><span class="callout-num">9</span> External Display Connector</li>
-<li><span class="callout-num">10</span> LAN Connector</li>
-<li><span class="callout-num">11</span> LCD Connectors</li>
-<li><span class="callout-num">12</span> System Board Connectors</li>
-<li><span class="callout-num">13</span> Modem Connector</li>
-<li><span class="callout-num">14</span> Diskette Connector</li>
-<li><span class="callout-num">15</span> Speaker Connector</li>
-<li><span class="callout-num">16</span> Backup Battery Connector</li>
-<li><span class="callout-num">17</span> Hard Disk Drive Connector</li>
-<li><span class="callout-num">18</span> Battery Contacts</li>
+<li data-callout="1"><span class="callout-num">1</span> Serial Connector</li>
+<li data-callout="2"><span class="callout-num">2</span> Parallel Connector</li>
+<li data-callout="3"><span class="callout-num">3</span> Port Replicator Connector</li>
+<li data-callout="4"><span class="callout-num">4</span> Memory Module Connectors</li>
+<li data-callout="5"><span class="callout-num">5</span> Math Coprocessor Connector</li>
+<li data-callout="6"><span class="callout-num">6</span> Keyboard Connector</li>
+<li data-callout="7"><span class="callout-num">7</span> Status Light Panel Connector</li>
+<li data-callout="8"><span class="callout-num">8</span> AC Adapter Connector</li>
+<li data-callout="9"><span class="callout-num">9</span> External Display Connector</li>
+<li data-callout="10"><span class="callout-num">10</span> LAN Connector</li>
+<li data-callout="11"><span class="callout-num">11</span> LCD Connectors</li>
+<li data-callout="12"><span class="callout-num">12</span> System Board Connectors</li>
+<li data-callout="13"><span class="callout-num">13</span> Modem Connector</li>
+<li data-callout="14"><span class="callout-num">14</span> Diskette Connector</li>
+<li data-callout="15"><span class="callout-num">15</span> Speaker Connector</li>
+<li data-callout="16"><span class="callout-num">16</span> Backup Battery Connector</li>
+<li data-callout="17"><span class="callout-num">17</span> Hard Disk Drive Connector</li>
+<li data-callout="18"><span class="callout-num">18</span> Battery Contacts</li>
 </ol>
 </div>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p212-2.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p212-2.svg" width="27" height="20" alt="Drawing: System Board" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p212-3.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p212-3.svg" width="27" height="20" alt="Drawing: System Board" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p212-4.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p212-4.svg" width="27" height="20" alt="Drawing: System Board" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p212-5.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p212-5.svg" width="27" height="20" alt="Drawing: System Board" loading="lazy" decoding="async"></a></figure>
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p212-6.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p212-6.svg" width="27" height="20" alt="Drawing: System Board" loading="lazy" decoding="async"></a></figure>
 </div>
 
 </article>
@@ -698,35 +686,41 @@
 <h3 class="doc-section-title">Parts Listing <a class="anchor-link" href="#parts-listing" aria-label="Permalink to Parts Listing">#</a></h3>
 <p class="mt-source"><a href="/static/pdf/tpvol1.pdf#page=213" target="_blank" rel="noopener">Source: HMM Volume 1: ThinkPad 300, page 201</a></p>
 <div class="page-body">
-<figure class="hmm-figure"><a class="img-full" href="/static/images/parts/tpvol1/p213-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p213-1.svg" width="296" height="722" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+<div class="figure-parts callout-explorer" data-callout-explorer>
+<div class="explorer-art figure-parts-art">
+<div class="explorer-slide" data-slide-label="">
+<figure class="hmm-figure figure-tall" data-diagram-title="Parts Listing" data-diagram-w="197.52" data-diagram-h="481.17"><a class="img-full" href="/static/images/parts/tpvol1/p213-1.svg" target="_blank" rel="noopener"><img src="/static/images/parts/tpvol1/p213-1.svg" width="296" height="722" alt="Drawing: Parts Listing" loading="lazy" decoding="async"></a></figure>
+</div>
+</div>
+<div class="explorer-key figure-parts-table">
 <p><strong>System Unit (300)</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td>1</td><td>Top Cover Assembly, Monochrome</td><td><a class="fru" href="/fru?q=33G9301">33G9301</a></td></tr>
-<tr><td>1</td><td>Top Cover Assembly, Color</td><td><a class="fru" href="/fru?q=33G9320">33G9320</a></td></tr>
-<tr><td>2</td><td>Power Cord, US</td><td><a class="fru" href="/fru?q=6952301">6952301</a></td></tr>
-<tr><td>2</td><td>Power Cord, UK</td><td><a class="fru" href="/fru?q=14F0033">14F0033</a></td></tr>
-<tr><td>2</td><td>Power Cord, Switzerland</td><td><a class="fru" href="/fru?q=14F0051">14F0051</a></td></tr>
-<tr><td>2</td><td>Power Cord, Europe</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td></tr>
-<tr><td>3</td><td>A.C. Power Cube</td><td><a class="fru" href="/fru?q=33G6490">33G6490</a></td></tr>
-<tr><td>4</td><td>System Board, Monochrome (US)</td><td><a class="fru" href="/fru?q=33G9297">33G9297</a></td></tr>
-<tr><td>4</td><td>System Board, Color (US)</td><td><a class="fru" href="/fru?q=33G9487">33G9487</a></td></tr>
-<tr><td>4</td><td>System Board, Monochrome (Europe)</td><td><a class="fru" href="/fru?q=33G9488">33G9488</a></td></tr>
-<tr><td>4</td><td>System Board, Color (Europe)</td><td><a class="fru" href="/fru?q=33G9489">33G9489</a></td></tr>
+<tr data-callout="1"><td>1</td><td>Top Cover Assembly, Monochrome</td><td><a class="fru" href="/fru?q=33G9301">33G9301</a></td></tr>
+<tr data-callout="1"><td>1</td><td>Top Cover Assembly, Color</td><td><a class="fru" href="/fru?q=33G9320">33G9320</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Power Cord, US</td><td><a class="fru" href="/fru?q=6952301">6952301</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Power Cord, UK</td><td><a class="fru" href="/fru?q=14F0033">14F0033</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Power Cord, Switzerland</td><td><a class="fru" href="/fru?q=14F0051">14F0051</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Power Cord, Europe</td><td><a class="fru" href="/fru?q=13F9979">13F9979</a></td></tr>
+<tr data-callout="3"><td>3</td><td>A.C. Power Cube</td><td><a class="fru" href="/fru?q=33G6490">33G6490</a></td></tr>
+<tr data-callout="4"><td>4</td><td>System Board, Monochrome (US)</td><td><a class="fru" href="/fru?q=33G9297">33G9297</a></td></tr>
+<tr data-callout="4"><td>4</td><td>System Board, Color (US)</td><td><a class="fru" href="/fru?q=33G9487">33G9487</a></td></tr>
+<tr data-callout="4"><td>4</td><td>System Board, Monochrome (Europe)</td><td><a class="fru" href="/fru?q=33G9488">33G9488</a></td></tr>
+<tr data-callout="4"><td>4</td><td>System Board, Color (Europe)</td><td><a class="fru" href="/fru?q=33G9489">33G9489</a></td></tr>
 <tr><td></td><td>2MB Memory Module</td><td><a class="fru" href="/fru?q=33G9310">33G9310</a></td></tr>
 <tr><td></td><td>8MB Memory Module</td><td><a class="fru" href="/fru?q=33G9311">33G9311</a></td></tr>
-<tr><td>5</td><td>Video/Power Board</td><td><a class="fru" href="/fru?q=33G9296">33G9296</a></td></tr>
-<tr><td>8</td><td>Parts Pack, Cover</td><td><a class="fru" href="/fru?q=33G9302">33G9302</a></td></tr>
-<tr><td>9</td><td>Bottom Cover Assembly</td><td><a class="fru" href="/fru?q=33G9305">33G9305</a></td></tr>
-<tr><td>10</td><td>Battery Pack</td><td><a class="fru" href="/fru?q=33G9298">33G9298</a></td></tr>
-<tr><td>11</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=33G9295">33G9295</a></td></tr>
+<tr data-callout="5"><td>5</td><td>Video/Power Board</td><td><a class="fru" href="/fru?q=33G9296">33G9296</a></td></tr>
+<tr data-callout="8"><td>8</td><td>Parts Pack, Cover</td><td><a class="fru" href="/fru?q=33G9302">33G9302</a></td></tr>
+<tr data-callout="9"><td>9</td><td>Bottom Cover Assembly</td><td><a class="fru" href="/fru?q=33G9305">33G9305</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Battery Pack</td><td><a class="fru" href="/fru?q=33G9298">33G9298</a></td></tr>
+<tr data-callout="11"><td>11</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=33G9295">33G9295</a></td></tr>
 <tr><td></td><td>Speaker</td><td><a class="fru" href="/fru?q=33G9475">33G9475</a></td></tr>
 <tr><td></td><td>Parts Package, Screws</td><td><a class="fru" href="/fru?q=33G9303">33G9303</a></td></tr>
 <tr><td></td><td>Parts Package, Covers</td><td><a class="fru" href="/fru?q=33G9302">33G9302</a></td></tr>
-<tr><td>12</td><td>See Keyboards (300)</td><td></td></tr>
+<tr data-callout="12"><td>12</td><td>See Keyboards (300)</td><td></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>DASD (300)</strong></th></tr>
-<tr><td>6</td><td>80MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=33G9306">33G9306</a></td></tr>
-<tr><td>6</td><td>120MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=33G9307">33G9307</a></td></tr>
-<tr><td>7</td><td>Diskette Drive</td><td><a class="fru" href="/fru?q=33G9304">33G9304</a></td></tr>
+<tr data-callout="6"><td>6</td><td>80MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=33G9306">33G9306</a></td></tr>
+<tr data-callout="6"><td>6</td><td>120MB Hard Disk Drive</td><td><a class="fru" href="/fru?q=33G9307">33G9307</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Diskette Drive</td><td><a class="fru" href="/fru?q=33G9304">33G9304</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Options and Adapters (300)</strong></th></tr>
 <tr><td></td><td>AC Adapter, Power Cube</td><td><a class="fru" href="/fru?q=33G6490">33G6490</a></td></tr>
 <tr><td></td><td>Charging Cradle</td><td><a class="fru" href="/fru?q=33G9312">33G9312</a></td></tr>
@@ -774,6 +768,8 @@
 <tr><td></td><td>Audio Wrap Cable</td><td><a class="fru" href="/fru?q=66G5180">66G5180</a></td></tr>
 <tr><td></td><td>Screwdriver Kit</td><td><a class="fru" href="/fru?q=95F3598">95F3598</a></td></tr>
 </tbody></table></div>
+</div>
+</div>
 </div>
 
 </section>

@@ -23,6 +23,6 @@
     {"kind":"web","ref":"https://commons.wikimedia.org/wiki/File:IBM_ThinkPad_300C_%28Windows_3.1_Desktop%29.jpg","note":"Christopher Ross Hind, Wikimedia Commons (CC BY-SA 4.0): the 300C has the smaller colour aperture, one right-hand adjustment and an LCD indicator console. The photograph was a visual reference only."},
     {"kind":"drawing","ref":"/parts/2615#parts-listing","note":"Exploded 300: display assembly, keyboard, top and base covers."},
     {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=5","note":"IBM lists charcoal grey, 12.1 × 8.5 × 1.7 inches and no built-in pointing device."},
-    {"kind":"corpus","ref":"/parts/2615#product-overview","note":"300 and 300C display configurations."}
+    {"kind":"corpus","ref":"/parts/2615#specifications","note":"300 and 300C display configurations."}
   ]
 }
