@@ -1,6 +1,8 @@
-// Reference pages use the same rig and light as the poster. Nothing moves
-// until the reader moves it, and the service document never depends on WebGL.
-async function mount(stage) {
+// Reference pages use the same rig and light as the poster. Nothing moves or
+// downloads WebGL/Three.js until the reader interacts, and the service document
+// never depends on WebGL.
+async function mount(stage, options = {}) {
+  const { trigger = null, focusCanvas = false } = options;
   const figure = stage.closest('figure');
   const tools = figure.querySelector('.mt-orbit-tools');
   const hint = figure.querySelector('.mt-orbit-hint');
@@ -29,8 +31,12 @@ async function mount(stage) {
     machine?.disposeFinish();
     renderer?.dispose();
     renderer?.domElement.remove();
+    trigger?.remove();
     showControls(false);
     delete stage.dataset.live;
+    delete stage.dataset.loading;
+    delete stage.dataset.ready;
+    stage.removeAttribute('aria-busy');
   }
 
   function unavailable(reason) {
@@ -181,17 +187,61 @@ async function mount(stage) {
       observer.observe(stage);
     } else window.addEventListener('resize', () => { resize(); invalidate(); }, { signal: events.signal });
     window.addEventListener('pagehide', (e) => { if (!e.persisted) release(); }, { signal: events.signal });
+    trigger?.remove();
+    delete stage.dataset.loading;
+    delete stage.dataset.ready;
+    stage.removeAttribute('aria-busy');
     stage.append(canvas);
     stage.dataset.live = '';
     showControls(true);
     hint.textContent = 'Drag to rotate, or focus the model and use the arrow keys.';
+    if (focusCanvas) canvas.focus({ preventScroll: true });
   } catch (error) { unavailable(error); }
 }
 
+function arm(stage) {
+  const figure = stage.closest('figure');
+  const hint = figure?.querySelector('.mt-orbit-hint');
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'mt-3d-trigger';
+  trigger.setAttribute('aria-label', 'Explore interactive 3D model');
+  trigger.innerHTML =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>' +
+    '<span>Interactive 3D</span>';
+  stage.append(trigger);
+  stage.dataset.ready = '';
+  if (hint) hint.textContent = 'Click or drag to explore in interactive 3D.';
+
+  let started = false;
+  const activate = (focusCanvas) => {
+    if (started) return;
+    started = true;
+    stage.removeEventListener('pointerdown', onPointerDown);
+    trigger.removeEventListener('click', onTriggerClick);
+    trigger.disabled = true;
+    const label = trigger.querySelector('span');
+    if (label) label.textContent = 'Loading 3D…';
+    stage.dataset.loading = '';
+    stage.setAttribute('aria-busy', 'true');
+    mount(stage, { trigger, focusCanvas });
+  };
+
+  const onTriggerClick = (e) => {
+    activate(e.detail === 0);
+  };
+
+  const onPointerDown = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('.mt-orbit-tools, .mt-3d-trigger')) return;
+    activate(false);
+  };
+
+  trigger.addEventListener('click', onTriggerClick);
+  stage.addEventListener('pointerdown', onPointerDown);
+}
+
 const stage = document.querySelector('.mt-turntable');
-if (stage && 'IntersectionObserver' in window) {
-  const visibility = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) { visibility.disconnect(); mount(stage); }
-  }, { rootMargin: '120px' });
-  visibility.observe(stage);
-} else if (stage) mount(stage);
+if (stage) arm(stage);

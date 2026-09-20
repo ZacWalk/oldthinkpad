@@ -274,10 +274,27 @@
   background: radial-gradient(ellipse at 43% 34%, #737779, #585c5e 65%, #43474a);
   border-radius: var(--border-radius);
 }
+.mt-turntable[data-ready] { cursor: grab; }
+.mt-turntable[data-loading] { cursor: wait; }
 .mt-turntable canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; cursor: grab; }
 .mt-turntable canvas:active { cursor: grabbing; }
 .mt-turntable canvas:focus-visible { outline: 3px solid var(--text-primary); outline-offset: -4px; }
 .mt-turntable[data-live] img { visibility: hidden; }
+.mt-3d-trigger {
+  position: absolute; left: .45rem; bottom: .45rem; z-index: 2;
+  display: inline-flex; align-items: center; gap: .35rem;
+  min-height: 2.3rem; padding: .25rem .75rem;
+  border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px;
+  background: rgba(18, 19, 20, .72); color: var(--text-primary);
+  font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.mt-3d-trigger:is(:hover, :focus-visible) {
+  background: rgba(18, 19, 20, .92); border-color: var(--identity-mark);
+}
+.home-hero-art .mt-3d-trigger {
+  left: 50%; transform: translateX(-50%); bottom: .5rem;
+}
 .mt-orbit-tools:not([hidden]) { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .45rem; }
 .mt-orbit-tools button {
   background: var(--thinkpad-black); border: 1px solid var(--bezel-gray); border-radius: var(--border-radius);
@@ -326,7 +343,7 @@
 }
 @media print {
   .mt-turntable[data-live] img { visibility: visible; }
-  .mt-turntable canvas, .mt-orbit-tools, .mt-orbit-tools:not([hidden]), .mt-orbit-hint { display: none; }
+  .mt-turntable canvas, .mt-3d-trigger, .mt-orbit-tools, .mt-orbit-tools:not([hidden]), .mt-orbit-hint { display: none; }
 }
 .machine-card-mt {
   margin-bottom: 0.3rem;

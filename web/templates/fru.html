@@ -42,8 +42,8 @@
   {% if page > 1 or has_next %}
     <nav class="catalog-jumps" aria-label="FRU results pages">
       <ul>
-        {% if page > 1 %}<li><a href="{{ url_for('fru_lookup', q=query, page=page-1) }}">Previous</a></li>{% endif %}
-        {% if has_next %}<li><a href="{{ url_for('fru_lookup', q=query, page=page+1) }}">Next</a></li>{% endif %}
+        {% if page > 1 %}<li><a href="{{ url_for('fru_lookup', q=query or None, page=(page - 1) if page > 2 else None) }}">Previous</a></li>{% endif %}
+        {% if has_next %}<li><a href="{{ url_for('fru_lookup', q=query or None, page=page + 1) }}">Next</a></li>{% endif %}
       </ul>
     </nav>
   {% endif %}

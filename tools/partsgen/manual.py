@@ -26,7 +26,10 @@ def norm(text: str) -> str:
 
 
 def slug(text: str) -> str:
-    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", text.lower())).strip("-") or "section"
+    return (
+        re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", text.lower())).strip("-")
+        or "section"
+    )
 
 
 @dataclass
@@ -73,7 +76,7 @@ def _chapter(doc: Document, title: str | None) -> tuple[int, int, int, list[TocE
                     end = j
                     last = max(entry.page, toc[j].page - 1)
                     break
-            return entry.page, last, entry.level, toc[i + 1:end]
+            return entry.page, last, entry.level, toc[i + 1 : end]
     raise KeyError(f"{doc.filename}: no bookmark starting {title!r}")
 
 
@@ -132,20 +135,32 @@ def build_part(part: Part) -> ManualPart:
             if origins[i] > mark.page + 1:
                 break
             block = blocks[i]
-            if isinstance(block, B.Heading) and origins[i] >= mark.page and _matches(block.text, mark.title):
+            if (
+                isinstance(block, B.Heading)
+                and origins[i] >= mark.page
+                and _matches(block.text, mark.title)
+            ):
                 found = i
                 break
         if found is None:
-            found = next((i for i in range(cursor, len(blocks)) if origins[i] >= mark.page), len(blocks))
-            blocks.insert(found, B.Heading([B.Run(mark.title, True)], 11.0, mark.page, 0.0))
+            found = next(
+                (i for i in range(cursor, len(blocks)) if origins[i] >= mark.page),
+                len(blocks),
+            )
+            blocks.insert(
+                found, B.Heading([B.Run(mark.title, True)], 11.0, mark.page, 0.0)
+            )
             origins.insert(found, mark.page)
         else:
             # A long title can wrap onto a second heading line.
             heading = blocks[found]
             nxt = found + 1
-            if nxt < len(blocks) and isinstance(blocks[nxt], B.Heading) and \
-                    len(norm(mark.title)) > len(norm(heading.text)) + 3 and \
-                    _matches(heading.text + " " + blocks[nxt].text, mark.title):
+            if (
+                nxt < len(blocks)
+                and isinstance(blocks[nxt], B.Heading)
+                and len(norm(mark.title)) > len(norm(heading.text)) + 3
+                and _matches(heading.text + " " + blocks[nxt].text, mark.title)
+            ):
                 heading.runs = [B.Run(mark.title, True)]
                 del blocks[nxt]
                 del origins[nxt]
@@ -172,7 +187,9 @@ def build_part(part: Part) -> ManualPart:
                 skipping_depth = depth
                 current = None
                 continue
-            section = Section(title=re.sub(r"\s+", " ", title).strip(), depth=depth, page=origins[i])
+            section = Section(
+                title=re.sub(r"\s+", " ", title).strip(), depth=depth, page=origins[i]
+            )
             while stack and stack[-1].depth >= depth:
                 stack.pop()
             (stack[-1].children if stack else roots).append(section)
@@ -199,11 +216,13 @@ def _reunite_split_figures(sections: list[Section]) -> None:
         first_child = section.children[0]
         # Parent has only Figure(s) (+ optional Note/Para) while first child starts
         # with a PartsTable (after optional Box/Note/Para) and has no figure.
-        if (section.blocks
-                and any(isinstance(b, B.Figure) for b in section.blocks)
-                and all(isinstance(b, (B.Figure, B.Note, B.Para)) for b in section.blocks)
-                and first_child.blocks
-                and not any(isinstance(b, B.Figure) for b in first_child.blocks)):
+        if (
+            section.blocks
+            and any(isinstance(b, B.Figure) for b in section.blocks)
+            and all(isinstance(b, (B.Figure, B.Note, B.Para)) for b in section.blocks)
+            and first_child.blocks
+            and not any(isinstance(b, B.Figure) for b in first_child.blocks)
+        ):
             has_lead_parts = False
             for blk in first_child.blocks[:4]:
                 if isinstance(blk, B.PartsTable):
@@ -216,14 +235,18 @@ def _reunite_split_figures(sections: list[Section]) -> None:
                 section.blocks = []
                 continue
         # Parent ends with a Legend (no Figure) and its sole child holds only Figure(s).
-        if (len(section.children) == 1
-                and section.blocks
-                and isinstance(section.blocks[-1], B.Legend)
-                and not any(isinstance(b, B.Figure) for b in section.blocks)
-                and first_child.blocks
-                and all(isinstance(b, B.Figure) for b in first_child.blocks)
-                and not first_child.children):
-            cap = B.Heading([B.Run(first_child.title, True)], 10.0, first_child.page, 0.0)
+        if (
+            len(section.children) == 1
+            and section.blocks
+            and isinstance(section.blocks[-1], B.Legend)
+            and not any(isinstance(b, B.Figure) for b in section.blocks)
+            and first_child.blocks
+            and all(isinstance(b, B.Figure) for b in first_child.blocks)
+            and not first_child.children
+        ):
+            cap = B.Heading(
+                [B.Run(first_child.title, True)], 10.0, first_child.page, 0.0
+            )
             section.blocks.append(cap)
             section.blocks.extend(first_child.blocks)
             section.last_page = max(section.last_page, first_child.last_page)

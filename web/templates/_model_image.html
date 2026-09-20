@@ -1,6 +1,6 @@
-{% macro model_image(mt, alt='', sizes='(max-width: 600px) 90vw, 360px', lazy=true) -%}
+{% macro model_image(mt, alt='', sizes='(max-width: 600px) 90vw, 360px', lazy=true, priority=false) -%}
   <img class="model-render" src="{{ url_for('static', filename='images/models/' ~ mt ~ '-360.webp') }}"
        srcset="{{ url_for('static', filename='images/models/' ~ mt ~ '-360.webp') }} 360w, {{ url_for('static', filename='images/models/' ~ mt ~ '-720.webp') }} 720w"
        sizes="{{ sizes }}" width="360" height="240" alt="{{ alt }}"
-       {% if lazy %}loading="lazy"{% endif %} decoding="async">
+       {% if lazy %}loading="lazy"{% endif %}{% if priority %} fetchpriority="high"{% else %} decoding="async"{% endif %}>
 {%- endmacro %}

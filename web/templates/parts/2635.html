@@ -1,14 +1,14 @@
 {% extends "base.html" %}
-{% block title %}ThinkPad 380 / 385 (MT 2635) Service Reference – OldThinkPad{% endblock %}
+{% block title %}ThinkPad 380 / 385 (MT 2635) Service Guide – OldThinkPad{% endblock %}
 {% block meta_description %}
-  <meta name="description" content="Service reference for the ThinkPad 380 / 385 (MT 2635): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.">
+  <meta name="description" content="ThinkPad 380 / 385 (MT 2635): specs, FRU parts lists, removal steps, error codes and IBM manuals.">
 {% endblock %}
 {% block og_tags %}
-  <meta property="og:title" content="ThinkPad 380 / 385 (MT 2635) Service Reference – OldThinkPad">
-  <meta property="og:description" content="Service reference for the ThinkPad 380 / 385 (MT 2635): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.">
+  <meta property="og:title" content="ThinkPad 380 / 385 (MT 2635) Service Guide – OldThinkPad">
+  <meta property="og:description" content="ThinkPad 380 / 385 (MT 2635): specs, FRU parts lists, removal steps, error codes and IBM manuals.">
 {% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/service.css', v='13') }}">
-{% raw %}<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ThinkPad 380 / 385 (MT 2635) Service Reference", "description": "Service reference for the ThinkPad 380 / 385 (MT 2635): specifications, locations, removal steps, FRU part numbers, checkout procedures and error codes, from IBM’s own documents.", "url": "https://oldthinkpad.com/parts/2635", "mainEntityOfPage": "https://oldthinkpad.com/parts/2635", "inLanguage": "en", "about": {"@type": "Thing", "name": "ThinkPad 380 / 385", "alternateName": "IBM machine type 2635"}, "author": {"@type": "Person", "@id": "https://zacwalk.com/#zac", "name": "Zac Walker", "url": "https://zacwalk.com/"}, "isPartOf": {"@type": "WebSite", "@id": "https://oldthinkpad.com/#website", "name": "OldThinkPad", "url": "https://oldthinkpad.com/"}, "image": "https://oldthinkpad.com/static/images/models/2635-720.webp", "isBasedOn": [{"@type": "DigitalDocument", "name": "Hardware Maintenance Manual Volume 4: ThinkPad Computers", "url": "https://oldthinkpad.com/static/pdf/vol4hmm.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}, {"@type": "DigitalDocument", "name": "ThinkPad 380XD and 385XD (2635) Hardware Maintenance Manual", "url": "https://oldthinkpad.com/static/pdf/38xhmm.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}, {"@type": "DigitalDocument", "name": "ThinkPad 380Z (2635) Hardware Maintenance Manual", "url": "https://oldthinkpad.com/static/pdf/38zhmm.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "All machines", "item": "https://oldthinkpad.com/"}, {"@type": "ListItem", "position": 2, "name": "ThinkPad 380 / 385"}]}]}</script>{% endraw %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset_url('css/service.css') }}">
+{% raw %}<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ThinkPad 380 / 385 (MT 2635) Service Guide", "description": "ThinkPad 380 / 385 (MT 2635): specs, FRU parts lists, removal steps, error codes and IBM manuals.", "url": "https://oldthinkpad.com/parts/2635", "mainEntityOfPage": "https://oldthinkpad.com/parts/2635", "inLanguage": "en", "dateModified": "2026-12-21", "about": {"@type": "Thing", "name": "ThinkPad 380 / 385", "alternateName": "IBM machine type 2635"}, "author": {"@type": "Person", "@id": "https://zacwalk.com/#zac", "name": "Zac Walker", "url": "https://zacwalk.com/"}, "isPartOf": {"@type": "WebSite", "@id": "https://oldthinkpad.com/#website", "name": "OldThinkPad", "url": "https://oldthinkpad.com/"}, "image": "https://oldthinkpad.com/static/images/models/2635-720.webp", "isBasedOn": [{"@type": "DigitalDocument", "name": "Hardware Maintenance Manual Volume 4: ThinkPad Computers", "url": "https://oldthinkpad.com/static/pdf/vol4hmm.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}, {"@type": "DigitalDocument", "name": "ThinkPad 380XD and 385XD (2635) Hardware Maintenance Manual", "url": "https://oldthinkpad.com/static/pdf/38xhmm.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}, {"@type": "DigitalDocument", "name": "ThinkPad 380Z (2635) Hardware Maintenance Manual", "url": "https://oldthinkpad.com/static/pdf/38zhmm.pdf", "encodingFormat": "application/pdf", "publisher": {"@type": "Organization", "name": "IBM"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "All machines", "item": "https://oldthinkpad.com/"}, {"@type": "ListItem", "position": 2, "name": "ThinkPad 380 / 385"}]}]}</script>{% endraw %}{% endblock %}
 {% block content %}
 {% raw %}
 <!-- Generated by tools/partsgen from golden.csv and the IBM PDFs. Do not edit by hand. -->
@@ -28,7 +28,7 @@
         <img class="model-render" src="/static/images/models/2635-360.webp"
        srcset="/static/images/models/2635-360.webp 360w, /static/images/models/2635-720.webp 720w"
        sizes="50vw" width="360" height="240" alt="3D reconstruction of the ThinkPad 380XD (12.1-inch TFT)"
-        decoding="async">
+        fetchpriority="high">
         
         <div class="mt-orbit-tools mt-orbit-icons" role="group" aria-label="Model controls">
           <button type="button" data-view="left" aria-label="Rotate left" title="Rotate left" hidden>
@@ -1148,7 +1148,7 @@
 <div class="callout callout-note">
 <p><strong>Note:</strong> The following tools are required:</p>
 </div>
-<p>FDD: Erasable 2HD diskette Parallel: Wrap plug (P/N <a class="fru" href="/fru?q=72X8546">72X8546</a>) Serial: Wrap plug (P/N <a class="fru" href="/fru?q=72X8546">72X8546</a>) PCMCIA: PC Test Card (P/N <a class="fru" href="/fru?q=35G4703">35G4703</a>) CDROM: Any CD (data CD is recommended)</p>
+<p>FDD: Erasable 2HD diskette Parallel: Wrap plug (P/N <a class="fru" href="/fru?q=72X8546" rel="nofollow">72X8546</a>) Serial: Wrap plug (P/N <a class="fru" href="/fru?q=72X8546" rel="nofollow">72X8546</a>) PCMCIA: PC Test Card (P/N <a class="fru" href="/fru?q=35G4703" rel="nofollow">35G4703</a>) CDROM: Any CD (data CD is recommended)</p>
 <ol>
 <li>Press and hold the F1 key; then power on the computer. Hold the F1 key down until the Easy-Setup screen appears.</li>
 <li>Select <strong>Test</strong> and press <strong>Enter</strong>.</li>
@@ -2378,49 +2378,49 @@
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>System Unit</strong></th></tr>
 <tr data-callout="1"><td>1</td><td>LCD Assembly</td><td></td></tr>
 <tr><td></td><td>(see <a href="#models-380-380d-385-385d-2">“Models 380/380D/385/385D” on page 108</a> )</td><td></td></tr>
-<tr data-callout="2"><td>2</td><td>Name Label Kit</td><td><a class="fru" href="/fru?q=05K4462">05K4462</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Name Label Kit</td><td><a class="fru" href="/fru?q=05K4462" rel="nofollow">05K4462</a></td></tr>
 <tr data-callout="3"><td>3</td><td>Keyboard Assembly (see Keyboard Section)</td><td></td></tr>
-<tr data-callout="4"><td>4</td><td>Subcard</td><td><a class="fru" href="/fru?q=73H9928">73H9928</a></td></tr>
-<tr data-callout="5"><td>5</td><td>HDD Bracket</td><td><a class="fru" href="/fru?q=73H9936">73H9936</a></td></tr>
-<tr data-callout="6"><td>6</td><td>Hard Disk Drive (1.08 GB)</td><td><a class="fru" href="/fru?q=39H2221">39H2221</a></td></tr>
-<tr><td></td><td>Hard Disk Drive (1.4 GB)</td><td><a class="fru" href="/fru?q=73H6419">73H6419</a></td></tr>
-<tr><td></td><td>Hard Disk Drive (2.1 GB)</td><td><a class="fru" href="/fru?q=73H6427">73H6427</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Subcard</td><td><a class="fru" href="/fru?q=73H9928" rel="nofollow">73H9928</a></td></tr>
+<tr data-callout="5"><td>5</td><td>HDD Bracket</td><td><a class="fru" href="/fru?q=73H9936" rel="nofollow">73H9936</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Hard Disk Drive (1.08 GB)</td><td><a class="fru" href="/fru?q=39H2221" rel="nofollow">39H2221</a></td></tr>
+<tr><td></td><td>Hard Disk Drive (1.4 GB)</td><td><a class="fru" href="/fru?q=73H6419" rel="nofollow">73H6419</a></td></tr>
+<tr><td></td><td>Hard Disk Drive (2.1 GB)</td><td><a class="fru" href="/fru?q=73H6427" rel="nofollow">73H6427</a></td></tr>
 <tr data-callout="7"><td>7</td><td>System Board</td><td></td></tr>
-<tr class="sub-item"><td></td><td>For 380/380D/385/385D, 150MHz</td><td><a class="fru" href="/fru?q=83H6524">83H6524</a></td></tr>
-<tr class="sub-item"><td></td><td>For 380D/385D, 150MHz-MMX</td><td><a class="fru" href="/fru?q=73H9923">73H9923</a></td></tr>
+<tr class="sub-item"><td></td><td>For 380/380D/385/385D, 150MHz</td><td><a class="fru" href="/fru?q=83H6524" rel="nofollow">83H6524</a></td></tr>
+<tr class="sub-item"><td></td><td>For 380D/385D, 150MHz-MMX</td><td><a class="fru" href="/fru?q=73H9923" rel="nofollow">73H9923</a></td></tr>
 <tr data-callout="8"><td>8</td><td>Audio Jack Holder (see Misc. Parts)</td><td></td></tr>
-<tr data-callout="9"><td>9</td><td>Lower Shield Case</td><td><a class="fru" href="/fru?q=73H9927">73H9927</a></td></tr>
-<tr data-callout="10"><td>10</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=46H4132">46H4132</a></td></tr>
+<tr data-callout="9"><td>9</td><td>Lower Shield Case</td><td><a class="fru" href="/fru?q=73H9927" rel="nofollow">73H9927</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=46H4132" rel="nofollow">46H4132</a></td></tr>
 <tr data-callout="11"><td>11</td><td>Power Switch Knob (see Misc. Parts)</td><td></td></tr>
-<tr data-callout="12"><td>12</td><td>I/O Door</td><td><a class="fru" href="/fru?q=05K4345">05K4345</a></td></tr>
-<tr data-callout="13"><td>13</td><td>Base Cover Assembly</td><td><a class="fru" href="/fru?q=73H9919">73H9919</a></td></tr>
-<tr data-callout="14"><td>14</td><td>DIMM Cover Assembly</td><td><a class="fru" href="/fru?q=73H9921">73H9921</a></td></tr>
-<tr data-callout="15"><td>15</td><td>Battery Pack (Li-ion)</td><td><a class="fru" href="/fru?q=73H9951">73H9951</a></td></tr>
-<tr><td></td><td>Battery Pack (NiMH)</td><td><a class="fru" href="/fru?q=73H9952">73H9952</a></td></tr>
-<tr data-callout="16"><td>16</td><td>Battery Pack Latch Kit</td><td><a class="fru" href="/fru?q=11J8315">11J8315</a></td></tr>
-<tr data-callout="17"><td>17</td><td>FDD Bezel</td><td><a class="fru" href="/fru?q=73H9932">73H9932</a></td></tr>
-<tr data-callout="18"><td>18</td><td>Blank Bezel</td><td><a class="fru" href="/fru?q=73H9934">73H9934</a></td></tr>
-<tr data-callout="19"><td>19</td><td>FDD</td><td><a class="fru" href="/fru?q=11J8338">11J8338</a></td></tr>
-<tr data-callout="20"><td>20</td><td>8X CD-ROM</td><td><a class="fru" href="/fru?q=73H9933">73H9933</a></td></tr>
+<tr data-callout="12"><td>12</td><td>I/O Door</td><td><a class="fru" href="/fru?q=05K4345" rel="nofollow">05K4345</a></td></tr>
+<tr data-callout="13"><td>13</td><td>Base Cover Assembly</td><td><a class="fru" href="/fru?q=73H9919" rel="nofollow">73H9919</a></td></tr>
+<tr data-callout="14"><td>14</td><td>DIMM Cover Assembly</td><td><a class="fru" href="/fru?q=73H9921" rel="nofollow">73H9921</a></td></tr>
+<tr data-callout="15"><td>15</td><td>Battery Pack (Li-ion)</td><td><a class="fru" href="/fru?q=73H9951" rel="nofollow">73H9951</a></td></tr>
+<tr><td></td><td>Battery Pack (NiMH)</td><td><a class="fru" href="/fru?q=73H9952" rel="nofollow">73H9952</a></td></tr>
+<tr data-callout="16"><td>16</td><td>Battery Pack Latch Kit</td><td><a class="fru" href="/fru?q=11J8315" rel="nofollow">11J8315</a></td></tr>
+<tr data-callout="17"><td>17</td><td>FDD Bezel</td><td><a class="fru" href="/fru?q=73H9932" rel="nofollow">73H9932</a></td></tr>
+<tr data-callout="18"><td>18</td><td>Blank Bezel</td><td><a class="fru" href="/fru?q=73H9934" rel="nofollow">73H9934</a></td></tr>
+<tr data-callout="19"><td>19</td><td>FDD</td><td><a class="fru" href="/fru?q=11J8338" rel="nofollow">11J8338</a></td></tr>
+<tr data-callout="20"><td>20</td><td>8X CD-ROM</td><td><a class="fru" href="/fru?q=73H9933" rel="nofollow">73H9933</a></td></tr>
 <tr data-callout="21"><td>21</td><td>Support Structure (see Misc. Parts)</td><td></td></tr>
-<tr data-callout="22"><td>22</td><td>CD/FDD Connector (CD-Model)</td><td><a class="fru" href="/fru?q=73H9935">73H9935</a></td></tr>
-<tr><td></td><td>FDD Connector (non CD-Model)</td><td><a class="fru" href="/fru?q=83H6527">83H6527</a></td></tr>
-<tr data-callout="23"><td>23</td><td>Drive Bracket</td><td><a class="fru" href="/fru?q=73H9930">73H9930</a></td></tr>
-<tr data-callout="24"><td>24</td><td>Speaker Assembly</td><td><a class="fru" href="/fru?q=73H9938">73H9938</a></td></tr>
-<tr data-callout="25"><td>25</td><td>Microphone Assembly</td><td><a class="fru" href="/fru?q=73H9939">73H9939</a></td></tr>
-<tr data-callout="26"><td>26</td><td>PC Card Slot</td><td><a class="fru" href="/fru?q=83H6523">83H6523</a></td></tr>
-<tr data-callout="27"><td>27</td><td>Heat Sink (for fan)</td><td><a class="fru" href="/fru?q=83H6525">83H6525</a></td></tr>
-<tr data-callout="28"><td>28</td><td>Fan</td><td><a class="fru" href="/fru?q=83H6526">83H6526</a></td></tr>
+<tr data-callout="22"><td>22</td><td>CD/FDD Connector (CD-Model)</td><td><a class="fru" href="/fru?q=73H9935" rel="nofollow">73H9935</a></td></tr>
+<tr><td></td><td>FDD Connector (non CD-Model)</td><td><a class="fru" href="/fru?q=83H6527" rel="nofollow">83H6527</a></td></tr>
+<tr data-callout="23"><td>23</td><td>Drive Bracket</td><td><a class="fru" href="/fru?q=73H9930" rel="nofollow">73H9930</a></td></tr>
+<tr data-callout="24"><td>24</td><td>Speaker Assembly</td><td><a class="fru" href="/fru?q=73H9938" rel="nofollow">73H9938</a></td></tr>
+<tr data-callout="25"><td>25</td><td>Microphone Assembly</td><td><a class="fru" href="/fru?q=73H9939" rel="nofollow">73H9939</a></td></tr>
+<tr data-callout="26"><td>26</td><td>PC Card Slot</td><td><a class="fru" href="/fru?q=83H6523" rel="nofollow">83H6523</a></td></tr>
+<tr data-callout="27"><td>27</td><td>Heat Sink (for fan)</td><td><a class="fru" href="/fru?q=83H6525" rel="nofollow">83H6525</a></td></tr>
+<tr data-callout="28"><td>28</td><td>Fan</td><td><a class="fru" href="/fru?q=83H6526" rel="nofollow">83H6526</a></td></tr>
 <tr data-callout="29"><td>29</td><td>Air Duct (see Misc. Parts)</td><td></td></tr>
-<tr data-callout="30"><td>30</td><td>Upper Shield Case</td><td><a class="fru" href="/fru?q=73H9929">73H9929</a></td></tr>
-<tr data-callout="31"><td>31</td><td>Keyboard Bezel</td><td><a class="fru" href="/fru?q=73H9950">73H9950</a></td></tr>
+<tr data-callout="30"><td>30</td><td>Upper Shield Case</td><td><a class="fru" href="/fru?q=73H9929" rel="nofollow">73H9929</a></td></tr>
+<tr data-callout="31"><td>31</td><td>Keyboard Bezel</td><td><a class="fru" href="/fru?q=73H9950" rel="nofollow">73H9950</a></td></tr>
 <tr data-callout="32"><td>32</td><td>LCD GND Holder, Lower (see Misc. Parts)</td><td></td></tr>
 <tr><td></td><td>AC Adapter (35W)</td><td></td></tr>
-<tr class="sub-item"><td></td><td>2-pin</td><td><a class="fru" href="/fru?q=12J1442">12J1442</a></td></tr>
-<tr class="sub-item"><td></td><td>3-pin</td><td><a class="fru" href="/fru?q=12J1444">12J1444</a></td></tr>
-<tr><td></td><td>Cable Holder (Tape)</td><td><a class="fru" href="/fru?q=11J8376">11J8376</a></td></tr>
-<tr><td></td><td>Thermal Rubber</td><td><a class="fru" href="/fru?q=73H9924">73H9924</a></td></tr>
-<tr><td></td><td>TrackPoint III Cap</td><td><a class="fru" href="/fru?q=84G6536">84G6536</a></td></tr>
+<tr class="sub-item"><td></td><td>2-pin</td><td><a class="fru" href="/fru?q=12J1442" rel="nofollow">12J1442</a></td></tr>
+<tr class="sub-item"><td></td><td>3-pin</td><td><a class="fru" href="/fru?q=12J1444" rel="nofollow">12J1444</a></td></tr>
+<tr><td></td><td>Cable Holder (Tape)</td><td><a class="fru" href="/fru?q=11J8376" rel="nofollow">11J8376</a></td></tr>
+<tr><td></td><td>Thermal Rubber</td><td><a class="fru" href="/fru?q=73H9924" rel="nofollow">73H9924</a></td></tr>
+<tr><td></td><td>TrackPoint III Cap</td><td><a class="fru" href="/fru?q=84G6536" rel="nofollow">84G6536</a></td></tr>
 </tbody></table></div>
 </div>
 </div>
@@ -2442,58 +2442,58 @@
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>System Unit</strong></th></tr>
 <tr data-callout="1"><td>1</td><td>LCD Assembly</td><td></td></tr>
 <tr><td></td><td>(see <a href="#models-380e-380ed-385e-385ed-2">“Models 380E/380ED/385E/385ED” on page 111</a>)</td><td></td></tr>
-<tr data-callout="2"><td>2</td><td>Name Label Kit</td><td><a class="fru" href="/fru?q=05K4462">05K4462</a></td></tr>
+<tr data-callout="2"><td>2</td><td>Name Label Kit</td><td><a class="fru" href="/fru?q=05K4462" rel="nofollow">05K4462</a></td></tr>
 <tr data-callout="3"><td>3</td><td>Keyboard Assembly (see Keyboard Section)</td><td></td></tr>
-<tr data-callout="4"><td>4</td><td>Subcard</td><td><a class="fru" href="/fru?q=73H9928">73H9928</a></td></tr>
-<tr data-callout="5"><td>5</td><td>HDD Bracket, upper</td><td><a class="fru" href="/fru?q=12J0142">12J0142</a></td></tr>
-<tr data-callout="6"><td>6</td><td>HDD Spacer</td><td><a class="fru" href="/fru?q=12J0143">12J0143</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Subcard</td><td><a class="fru" href="/fru?q=73H9928" rel="nofollow">73H9928</a></td></tr>
+<tr data-callout="5"><td>5</td><td>HDD Bracket, upper</td><td><a class="fru" href="/fru?q=12J0142" rel="nofollow">12J0142</a></td></tr>
+<tr data-callout="6"><td>6</td><td>HDD Spacer</td><td><a class="fru" href="/fru?q=12J0143" rel="nofollow">12J0143</a></td></tr>
 <tr class="note-row"><td colspan="3">Note: HDD spacer is for slim-type HDD (12.5mm). Order either of the below hard disk drives that match the FRU number of the drive being replaced.</td></tr>
-<tr data-callout="7"><td>7</td><td>Hard Disk Drive (2.1 GB)</td><td><a class="fru" href="/fru?q=73H6427">73H6427</a></td></tr>
-<tr data-callout="7"><td>7</td><td>Hard Disk Drive (2.1 GB)</td><td><a class="fru" href="/fru?q=12J4569">12J4569</a></td></tr>
-<tr data-callout="7"><td>7</td><td>Hard Disk Drive (3 GB)</td><td><a class="fru" href="/fru?q=73H6430">73H6430</a></td></tr>
-<tr data-callout="7"><td>7</td><td>Hard Disk Drive (3 GB)</td><td><a class="fru" href="/fru?q=83H7086">83H7086</a></td></tr>
-<tr data-callout="7"><td>7</td><td>Hard Disk Drive (3 GB)</td><td><a class="fru" href="/fru?q=10L6074">10L6074</a></td></tr>
-<tr data-callout="7"><td>7</td><td>Hard Disk Drive (5.1 GB)</td><td><a class="fru" href="/fru?q=83H7084">83H7084</a></td></tr>
-<tr data-callout="8"><td>8</td><td>HDD Bracket, lower</td><td><a class="fru" href="/fru?q=12J0141">12J0141</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Hard Disk Drive (2.1 GB)</td><td><a class="fru" href="/fru?q=73H6427" rel="nofollow">73H6427</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Hard Disk Drive (2.1 GB)</td><td><a class="fru" href="/fru?q=12J4569" rel="nofollow">12J4569</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Hard Disk Drive (3 GB)</td><td><a class="fru" href="/fru?q=73H6430" rel="nofollow">73H6430</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Hard Disk Drive (3 GB)</td><td><a class="fru" href="/fru?q=83H7086" rel="nofollow">83H7086</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Hard Disk Drive (3 GB)</td><td><a class="fru" href="/fru?q=10L6074" rel="nofollow">10L6074</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Hard Disk Drive (5.1 GB)</td><td><a class="fru" href="/fru?q=83H7084" rel="nofollow">83H7084</a></td></tr>
+<tr data-callout="8"><td>8</td><td>HDD Bracket, lower</td><td><a class="fru" href="/fru?q=12J0141" rel="nofollow">12J0141</a></td></tr>
 <tr data-callout="9"><td>9</td><td>System Board</td><td></td></tr>
-<tr class="sub-item"><td></td><td>For 380E/385E, 150MHz-MMX</td><td><a class="fru" href="/fru?q=05K3115">05K3115</a></td></tr>
-<tr class="sub-item"><td></td><td>For 380ED/385ED, 166MHz-MMX</td><td><a class="fru" href="/fru?q=12J0146">12J0146</a></td></tr>
+<tr class="sub-item"><td></td><td>For 380E/385E, 150MHz-MMX</td><td><a class="fru" href="/fru?q=05K3115" rel="nofollow">05K3115</a></td></tr>
+<tr class="sub-item"><td></td><td>For 380ED/385ED, 166MHz-MMX</td><td><a class="fru" href="/fru?q=12J0146" rel="nofollow">12J0146</a></td></tr>
 <tr data-callout="10"><td>10</td><td>Audio Jack Holder (see Misc. Parts)</td><td></td></tr>
-<tr data-callout="11"><td>11</td><td>Lower Shield Case</td><td><a class="fru" href="/fru?q=12J0140">12J0140</a></td></tr>
-<tr data-callout="12"><td>12</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=46H4132">46H4132</a></td></tr>
+<tr data-callout="11"><td>11</td><td>Lower Shield Case</td><td><a class="fru" href="/fru?q=12J0140" rel="nofollow">12J0140</a></td></tr>
+<tr data-callout="12"><td>12</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=46H4132" rel="nofollow">46H4132</a></td></tr>
 <tr data-callout="13"><td>13</td><td>Power Switch Knob (see Misc. Parts)</td><td></td></tr>
-<tr data-callout="14"><td>14</td><td>I/O Door</td><td><a class="fru" href="/fru?q=05K4345">05K4345</a></td></tr>
-<tr data-callout="15"><td>15</td><td>Base Cover Assembly</td><td><a class="fru" href="/fru?q=73H9919">73H9919</a></td></tr>
-<tr data-callout="16"><td>16</td><td>DIMM Cover Assembly</td><td><a class="fru" href="/fru?q=73H9921">73H9921</a></td></tr>
-<tr data-callout="17"><td>17</td><td>Battery Pack (Li-ion)</td><td><a class="fru" href="/fru?q=73H9951">73H9951</a></td></tr>
-<tr><td></td><td>Battery Pack (NiMH)</td><td><a class="fru" href="/fru?q=73H9952">73H9952</a></td></tr>
-<tr data-callout="18"><td>18</td><td>Battery Pack Latch Kit</td><td><a class="fru" href="/fru?q=11J8315">11J8315</a></td></tr>
-<tr data-callout="19"><td>19</td><td>FDD Bezel</td><td><a class="fru" href="/fru?q=73H9932">73H9932</a></td></tr>
-<tr data-callout="20"><td>20</td><td>Blank Bezel</td><td><a class="fru" href="/fru?q=73H9934">73H9934</a></td></tr>
-<tr data-callout="21"><td>21</td><td>FDD</td><td><a class="fru" href="/fru?q=11J8338">11J8338</a></td></tr>
+<tr data-callout="14"><td>14</td><td>I/O Door</td><td><a class="fru" href="/fru?q=05K4345" rel="nofollow">05K4345</a></td></tr>
+<tr data-callout="15"><td>15</td><td>Base Cover Assembly</td><td><a class="fru" href="/fru?q=73H9919" rel="nofollow">73H9919</a></td></tr>
+<tr data-callout="16"><td>16</td><td>DIMM Cover Assembly</td><td><a class="fru" href="/fru?q=73H9921" rel="nofollow">73H9921</a></td></tr>
+<tr data-callout="17"><td>17</td><td>Battery Pack (Li-ion)</td><td><a class="fru" href="/fru?q=73H9951" rel="nofollow">73H9951</a></td></tr>
+<tr><td></td><td>Battery Pack (NiMH)</td><td><a class="fru" href="/fru?q=73H9952" rel="nofollow">73H9952</a></td></tr>
+<tr data-callout="18"><td>18</td><td>Battery Pack Latch Kit</td><td><a class="fru" href="/fru?q=11J8315" rel="nofollow">11J8315</a></td></tr>
+<tr data-callout="19"><td>19</td><td>FDD Bezel</td><td><a class="fru" href="/fru?q=73H9932" rel="nofollow">73H9932</a></td></tr>
+<tr data-callout="20"><td>20</td><td>Blank Bezel</td><td><a class="fru" href="/fru?q=73H9934" rel="nofollow">73H9934</a></td></tr>
+<tr data-callout="21"><td>21</td><td>FDD</td><td><a class="fru" href="/fru?q=11J8338" rel="nofollow">11J8338</a></td></tr>
 <tr class="note-row"><td colspan="3">Note: Order either of the below CD-ROM drives that match the FRU number of the drive being replaced.</td></tr>
-<tr data-callout="22"><td>22</td><td>8-20x CD-ROM</td><td><a class="fru" href="/fru?q=12J0115">12J0115</a></td></tr>
-<tr data-callout="22"><td>22</td><td>8-20x CD-ROM</td><td><a class="fru" href="/fru?q=02K0491">02K0491</a></td></tr>
+<tr data-callout="22"><td>22</td><td>8-20x CD-ROM</td><td><a class="fru" href="/fru?q=12J0115" rel="nofollow">12J0115</a></td></tr>
+<tr data-callout="22"><td>22</td><td>8-20x CD-ROM</td><td><a class="fru" href="/fru?q=02K0491" rel="nofollow">02K0491</a></td></tr>
 <tr data-callout="23"><td>23</td><td>Support Structure (see Misc. Parts)</td><td></td></tr>
-<tr data-callout="24"><td>24</td><td>CD/FDD Connector (CD-Model)</td><td><a class="fru" href="/fru?q=73H9935">73H9935</a></td></tr>
-<tr><td></td><td>FDD Connector (non CD-Model)</td><td><a class="fru" href="/fru?q=83H6527">83H6527</a></td></tr>
-<tr data-callout="25"><td>25</td><td>Drive Bracket</td><td><a class="fru" href="/fru?q=12J0144">12J0144</a></td></tr>
-<tr data-callout="26"><td>26</td><td>Box Speaker Assembly</td><td><a class="fru" href="/fru?q=02K4311">02K4311</a></td></tr>
-<tr data-callout="27"><td>27</td><td>Microphone Assembly</td><td><a class="fru" href="/fru?q=73H9939">73H9939</a></td></tr>
-<tr data-callout="28"><td>28</td><td>PC Card Slot (<strong>380E/385E</strong>)</td><td><a class="fru" href="/fru?q=83H6523">83H6523</a></td></tr>
-<tr><td></td><td>PC Card Slot (<strong>380ED/385ED</strong>)</td><td><a class="fru" href="/fru?q=05K4495">05K4495</a></td></tr>
-<tr data-callout="29"><td>29</td><td>Heat Sink (for fan)</td><td><a class="fru" href="/fru?q=83H6525">83H6525</a></td></tr>
-<tr data-callout="30"><td>30</td><td>Fan</td><td><a class="fru" href="/fru?q=83H6526">83H6526</a></td></tr>
+<tr data-callout="24"><td>24</td><td>CD/FDD Connector (CD-Model)</td><td><a class="fru" href="/fru?q=73H9935" rel="nofollow">73H9935</a></td></tr>
+<tr><td></td><td>FDD Connector (non CD-Model)</td><td><a class="fru" href="/fru?q=83H6527" rel="nofollow">83H6527</a></td></tr>
+<tr data-callout="25"><td>25</td><td>Drive Bracket</td><td><a class="fru" href="/fru?q=12J0144" rel="nofollow">12J0144</a></td></tr>
+<tr data-callout="26"><td>26</td><td>Box Speaker Assembly</td><td><a class="fru" href="/fru?q=02K4311" rel="nofollow">02K4311</a></td></tr>
+<tr data-callout="27"><td>27</td><td>Microphone Assembly</td><td><a class="fru" href="/fru?q=73H9939" rel="nofollow">73H9939</a></td></tr>
+<tr data-callout="28"><td>28</td><td>PC Card Slot (<strong>380E/385E</strong>)</td><td><a class="fru" href="/fru?q=83H6523" rel="nofollow">83H6523</a></td></tr>
+<tr><td></td><td>PC Card Slot (<strong>380ED/385ED</strong>)</td><td><a class="fru" href="/fru?q=05K4495" rel="nofollow">05K4495</a></td></tr>
+<tr data-callout="29"><td>29</td><td>Heat Sink (for fan)</td><td><a class="fru" href="/fru?q=83H6525" rel="nofollow">83H6525</a></td></tr>
+<tr data-callout="30"><td>30</td><td>Fan</td><td><a class="fru" href="/fru?q=83H6526" rel="nofollow">83H6526</a></td></tr>
 <tr data-callout="31"><td>31</td><td>Air Duct (see Misc. Parts)</td><td></td></tr>
-<tr data-callout="32"><td>32</td><td>Upper Shield Case</td><td><a class="fru" href="/fru?q=73H9929">73H9929</a></td></tr>
-<tr data-callout="33"><td>33</td><td>Keyboard Bezel</td><td><a class="fru" href="/fru?q=73H9950">73H9950</a></td></tr>
+<tr data-callout="32"><td>32</td><td>Upper Shield Case</td><td><a class="fru" href="/fru?q=73H9929" rel="nofollow">73H9929</a></td></tr>
+<tr data-callout="33"><td>33</td><td>Keyboard Bezel</td><td><a class="fru" href="/fru?q=73H9950" rel="nofollow">73H9950</a></td></tr>
 <tr data-callout="34"><td>34</td><td>LCD GND Holder, Lower (see Misc. Parts)</td><td></td></tr>
 <tr><td></td><td>AC Adapter (35W)</td><td></td></tr>
-<tr class="sub-item"><td></td><td>2-pin</td><td><a class="fru" href="/fru?q=12J1442">12J1442</a></td></tr>
-<tr class="sub-item"><td></td><td>3-pin</td><td><a class="fru" href="/fru?q=12J1444">12J1444</a></td></tr>
-<tr><td></td><td>Cable Holder (Tape)</td><td><a class="fru" href="/fru?q=11J8376">11J8376</a></td></tr>
-<tr><td></td><td>Thermal Rubber</td><td><a class="fru" href="/fru?q=73H9924">73H9924</a></td></tr>
-<tr><td></td><td>TrackPoint III Cap</td><td><a class="fru" href="/fru?q=84G6536">84G6536</a></td></tr>
+<tr class="sub-item"><td></td><td>2-pin</td><td><a class="fru" href="/fru?q=12J1442" rel="nofollow">12J1442</a></td></tr>
+<tr class="sub-item"><td></td><td>3-pin</td><td><a class="fru" href="/fru?q=12J1444" rel="nofollow">12J1444</a></td></tr>
+<tr><td></td><td>Cable Holder (Tape)</td><td><a class="fru" href="/fru?q=11J8376" rel="nofollow">11J8376</a></td></tr>
+<tr><td></td><td>Thermal Rubber</td><td><a class="fru" href="/fru?q=73H9924" rel="nofollow">73H9924</a></td></tr>
+<tr><td></td><td>TrackPoint III Cap</td><td><a class="fru" href="/fru?q=84G6536" rel="nofollow">84G6536</a></td></tr>
 </tbody></table></div>
 </div>
 </div>
@@ -2515,8 +2515,8 @@
 <div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
 <tr data-callout="5"><td>5</td><td>LCD Lens (see Misc. Parts)</td><td></td></tr>
-<tr data-callout="6"><td>6</td><td>LCD Panel (12.1" DSTN)</td><td><a class="fru" href="/fru?q=73H9944">73H9944</a></td></tr>
-<tr><td></td><td>LCD Misc. Parts</td><td><a class="fru" href="/fru?q=73H9949">73H9949</a></td></tr>
+<tr data-callout="6"><td>6</td><td>LCD Panel (12.1" DSTN)</td><td><a class="fru" href="/fru?q=73H9944" rel="nofollow">73H9944</a></td></tr>
+<tr><td></td><td>LCD Misc. Parts</td><td><a class="fru" href="/fru?q=73H9949" rel="nofollow">73H9949</a></td></tr>
 <tr><td></td><td>Includes the following:</td><td></td></tr>
 <tr><td></td><td>Control Knob</td><td></td></tr>
 <tr><td></td><td>LCD Upper Holder</td><td></td></tr>
@@ -2547,9 +2547,9 @@
 </div>
 <div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr data-callout="2"><td>2</td><td>LCD Panel (12.1" TFT)</td><td><a class="fru" href="/fru?q=05K9308">05K9308</a></td></tr>
+<tr data-callout="2"><td>2</td><td>LCD Panel (12.1" TFT)</td><td><a class="fru" href="/fru?q=05K9308" rel="nofollow">05K9308</a></td></tr>
 <tr data-callout="5"><td>5</td><td>LCD Lens (see Misc. Parts)</td><td></td></tr>
-<tr><td></td><td>LCD Misc. Parts</td><td><a class="fru" href="/fru?q=73H9949">73H9949</a></td></tr>
+<tr><td></td><td>LCD Misc. Parts</td><td><a class="fru" href="/fru?q=73H9949" rel="nofollow">73H9949</a></td></tr>
 <tr><td></td><td>Include the following:</td><td></td></tr>
 <tr><td></td><td>Control Knob</td><td></td></tr>
 <tr><td></td><td>LCD Upper Holder</td><td></td></tr>
@@ -2579,9 +2579,9 @@
 </div>
 <div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr data-callout="2"><td>2</td><td>LCD Panel (12.1" TFT)</td><td><a class="fru" href="/fru?q=11J9623">11J9623</a></td></tr>
+<tr data-callout="2"><td>2</td><td>LCD Panel (12.1" TFT)</td><td><a class="fru" href="/fru?q=11J9623" rel="nofollow">11J9623</a></td></tr>
 <tr data-callout="6"><td>6</td><td>LCD Lens (see Misc. Parts)</td><td></td></tr>
-<tr><td></td><td>LCD Misc. Parts</td><td><a class="fru" href="/fru?q=73H9949">73H9949</a></td></tr>
+<tr><td></td><td>LCD Misc. Parts</td><td><a class="fru" href="/fru?q=73H9949" rel="nofollow">73H9949</a></td></tr>
 <tr><td></td><td>Includes the following:</td><td></td></tr>
 <tr><td></td><td>Control Knob</td><td></td></tr>
 <tr><td></td><td>LCD Upper Holder</td><td></td></tr>
@@ -2613,8 +2613,8 @@
 <div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
 <tr data-callout="5"><td>5</td><td>LCD Lens (see Misc. Parts)</td><td></td></tr>
-<tr data-callout="6"><td>6</td><td>LCD Panel (12.1" FRSTN)</td><td><a class="fru" href="/fru?q=12J0138">12J0138</a></td></tr>
-<tr><td></td><td>LCD Misc. Parts</td><td><a class="fru" href="/fru?q=73H9949">73H9949</a></td></tr>
+<tr data-callout="6"><td>6</td><td>LCD Panel (12.1" FRSTN)</td><td><a class="fru" href="/fru?q=12J0138" rel="nofollow">12J0138</a></td></tr>
+<tr><td></td><td>LCD Misc. Parts</td><td><a class="fru" href="/fru?q=73H9949" rel="nofollow">73H9949</a></td></tr>
 <tr><td></td><td>Includes the following:</td><td></td></tr>
 <tr><td></td><td>Control Knob</td><td></td></tr>
 <tr><td></td><td>LCD Upper Holder</td><td></td></tr>
@@ -2645,9 +2645,9 @@
 </div>
 <div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr data-callout="2"><td>2</td><td>LCD Panel (12.1" TFT)</td><td><a class="fru" href="/fru?q=05K9308">05K9308</a></td></tr>
+<tr data-callout="2"><td>2</td><td>LCD Panel (12.1" TFT)</td><td><a class="fru" href="/fru?q=05K9308" rel="nofollow">05K9308</a></td></tr>
 <tr data-callout="5"><td>5</td><td>LCD Lens (see Misc. Parts)</td><td></td></tr>
-<tr><td></td><td>LCD Misc. Parts</td><td><a class="fru" href="/fru?q=73H9949">73H9949</a></td></tr>
+<tr><td></td><td>LCD Misc. Parts</td><td><a class="fru" href="/fru?q=73H9949" rel="nofollow">73H9949</a></td></tr>
 <tr><td></td><td>Include the following:</td><td></td></tr>
 <tr><td></td><td>Control Knob</td><td></td></tr>
 <tr><td></td><td>LCD Upper Holder</td><td></td></tr>
@@ -2677,9 +2677,9 @@
 </div>
 <div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr data-callout="2"><td>2</td><td>LCD Panel (12.1" TFT)</td><td><a class="fru" href="/fru?q=11J9623">11J9623</a></td></tr>
+<tr data-callout="2"><td>2</td><td>LCD Panel (12.1" TFT)</td><td><a class="fru" href="/fru?q=11J9623" rel="nofollow">11J9623</a></td></tr>
 <tr data-callout="6"><td>6</td><td>LCD Lens (see Misc. Parts)</td><td></td></tr>
-<tr><td></td><td>LCD Misc. Parts</td><td><a class="fru" href="/fru?q=73H9949">73H9949</a></td></tr>
+<tr><td></td><td>LCD Misc. Parts</td><td><a class="fru" href="/fru?q=73H9949" rel="nofollow">73H9949</a></td></tr>
 <tr><td></td><td>Includes the following:</td><td></td></tr>
 <tr><td></td><td>Control Knob</td><td></td></tr>
 <tr><td></td><td>LCD Upper Holder</td><td></td></tr>
@@ -2695,35 +2695,35 @@
 </div>
 <p><strong>Keyboard</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td></td><td>Arabic</td><td><a class="fru" href="/fru?q=11J8305">11J8305</a></td></tr>
-<tr><td></td><td>Belgian</td><td><a class="fru" href="/fru?q=83H6485">83H6485</a></td></tr>
-<tr><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=83H6488">83H6488</a></td></tr>
-<tr><td></td><td>Czech</td><td><a class="fru" href="/fru?q=11J8306">11J8306</a></td></tr>
-<tr><td></td><td>Danish</td><td><a class="fru" href="/fru?q=83H6487">83H6487</a></td></tr>
-<tr><td></td><td>Dutch</td><td><a class="fru" href="/fru?q=83H6480">83H6480</a></td></tr>
-<tr><td></td><td>French</td><td><a class="fru" href="/fru?q=83H6478">83H6478</a></td></tr>
-<tr><td></td><td>German</td><td><a class="fru" href="/fru?q=83H6477">83H6477</a></td></tr>
-<tr><td></td><td>Greek</td><td><a class="fru" href="/fru?q=11J8307">11J8307</a></td></tr>
-<tr><td></td><td>Hebrew</td><td><a class="fru" href="/fru?q=11J8308">11J8308</a></td></tr>
-<tr><td></td><td>Hungarian</td><td><a class="fru" href="/fru?q=11J8309">11J8309</a></td></tr>
-<tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=83H6479">83H6479</a></td></tr>
-<tr><td></td><td>Japanese</td><td><a class="fru" href="/fru?q=83H6476">83H6476</a></td></tr>
-<tr><td></td><td>Korean</td><td><a class="fru" href="/fru?q=11J8299">11J8299</a></td></tr>
-<tr><td></td><td>Latin Spanish</td><td><a class="fru" href="/fru?q=11J8302">11J8302</a></td></tr>
-<tr><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=83H6486">83H6486</a></td></tr>
-<tr><td></td><td>Poland</td><td><a class="fru" href="/fru?q=11J8311">11J8311</a></td></tr>
-<tr><td></td><td>Portuguese</td><td><a class="fru" href="/fru?q=11J8310">11J8310</a></td></tr>
-<tr><td></td><td>Russian</td><td><a class="fru" href="/fru?q=11J8300">11J8300</a></td></tr>
-<tr><td></td><td>Slovakian</td><td><a class="fru" href="/fru?q=11J8312">11J8312</a></td></tr>
-<tr><td></td><td>Slovenian</td><td><a class="fru" href="/fru?q=11J8313">11J8313</a></td></tr>
-<tr><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=83H6482">83H6482</a></td></tr>
-<tr><td></td><td>Swedish / Finnish</td><td><a class="fru" href="/fru?q=83H6481">83H6481</a></td></tr>
-<tr><td></td><td>Swiss</td><td><a class="fru" href="/fru?q=83H6483">83H6483</a></td></tr>
-<tr><td></td><td>Turkish</td><td><a class="fru" href="/fru?q=11J8304">11J8304</a></td></tr>
-<tr><td></td><td>Taiwanese</td><td><a class="fru" href="/fru?q=11J8301">11J8301</a></td></tr>
-<tr><td></td><td>Thai</td><td><a class="fru" href="/fru?q=11J8303">11J8303</a></td></tr>
-<tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=83H6475">83H6475</a></td></tr>
-<tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=83H6474">83H6474</a></td></tr>
+<tr><td></td><td>Arabic</td><td><a class="fru" href="/fru?q=11J8305" rel="nofollow">11J8305</a></td></tr>
+<tr><td></td><td>Belgian</td><td><a class="fru" href="/fru?q=83H6485" rel="nofollow">83H6485</a></td></tr>
+<tr><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=83H6488" rel="nofollow">83H6488</a></td></tr>
+<tr><td></td><td>Czech</td><td><a class="fru" href="/fru?q=11J8306" rel="nofollow">11J8306</a></td></tr>
+<tr><td></td><td>Danish</td><td><a class="fru" href="/fru?q=83H6487" rel="nofollow">83H6487</a></td></tr>
+<tr><td></td><td>Dutch</td><td><a class="fru" href="/fru?q=83H6480" rel="nofollow">83H6480</a></td></tr>
+<tr><td></td><td>French</td><td><a class="fru" href="/fru?q=83H6478" rel="nofollow">83H6478</a></td></tr>
+<tr><td></td><td>German</td><td><a class="fru" href="/fru?q=83H6477" rel="nofollow">83H6477</a></td></tr>
+<tr><td></td><td>Greek</td><td><a class="fru" href="/fru?q=11J8307" rel="nofollow">11J8307</a></td></tr>
+<tr><td></td><td>Hebrew</td><td><a class="fru" href="/fru?q=11J8308" rel="nofollow">11J8308</a></td></tr>
+<tr><td></td><td>Hungarian</td><td><a class="fru" href="/fru?q=11J8309" rel="nofollow">11J8309</a></td></tr>
+<tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=83H6479" rel="nofollow">83H6479</a></td></tr>
+<tr><td></td><td>Japanese</td><td><a class="fru" href="/fru?q=83H6476" rel="nofollow">83H6476</a></td></tr>
+<tr><td></td><td>Korean</td><td><a class="fru" href="/fru?q=11J8299" rel="nofollow">11J8299</a></td></tr>
+<tr><td></td><td>Latin Spanish</td><td><a class="fru" href="/fru?q=11J8302" rel="nofollow">11J8302</a></td></tr>
+<tr><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=83H6486" rel="nofollow">83H6486</a></td></tr>
+<tr><td></td><td>Poland</td><td><a class="fru" href="/fru?q=11J8311" rel="nofollow">11J8311</a></td></tr>
+<tr><td></td><td>Portuguese</td><td><a class="fru" href="/fru?q=11J8310" rel="nofollow">11J8310</a></td></tr>
+<tr><td></td><td>Russian</td><td><a class="fru" href="/fru?q=11J8300" rel="nofollow">11J8300</a></td></tr>
+<tr><td></td><td>Slovakian</td><td><a class="fru" href="/fru?q=11J8312" rel="nofollow">11J8312</a></td></tr>
+<tr><td></td><td>Slovenian</td><td><a class="fru" href="/fru?q=11J8313" rel="nofollow">11J8313</a></td></tr>
+<tr><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=83H6482" rel="nofollow">83H6482</a></td></tr>
+<tr><td></td><td>Swedish / Finnish</td><td><a class="fru" href="/fru?q=83H6481" rel="nofollow">83H6481</a></td></tr>
+<tr><td></td><td>Swiss</td><td><a class="fru" href="/fru?q=83H6483" rel="nofollow">83H6483</a></td></tr>
+<tr><td></td><td>Turkish</td><td><a class="fru" href="/fru?q=11J8304" rel="nofollow">11J8304</a></td></tr>
+<tr><td></td><td>Taiwanese</td><td><a class="fru" href="/fru?q=11J8301" rel="nofollow">11J8301</a></td></tr>
+<tr><td></td><td>Thai</td><td><a class="fru" href="/fru?q=11J8303" rel="nofollow">11J8303</a></td></tr>
+<tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=83H6475" rel="nofollow">83H6475</a></td></tr>
+<tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=83H6474" rel="nofollow">83H6474</a></td></tr>
 </tbody></table></div>
 </div>
 
@@ -2741,14 +2741,14 @@
 </div>
 <div class="explorer-key figure-parts-table">
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td></td><td>Misc. Parts</td><td><a class="fru" href="/fru?q=12J0145">12J0145</a></td></tr>
+<tr><td></td><td>Misc. Parts</td><td><a class="fru" href="/fru?q=12J0145" rel="nofollow">12J0145</a></td></tr>
 <tr><td></td><td>Include the following:</td><td></td></tr>
 <tr><td></td><td>Support structure</td><td></td></tr>
 <tr><td></td><td>Air Duct</td><td></td></tr>
 <tr><td></td><td>Audio Jack Holder</td><td></td></tr>
 <tr><td></td><td>Power Switch Knob</td><td></td></tr>
 <tr><td></td><td>LCD GNG Holder, Lower</td><td></td></tr>
-<tr><td></td><td>Screw Kits</td><td><a class="fru" href="/fru?q=05K4313">05K4313</a></td></tr>
+<tr><td></td><td>Screw Kits</td><td><a class="fru" href="/fru?q=05K4313" rel="nofollow">05K4313</a></td></tr>
 <tr><td></td><td>Include the following:</td><td></td></tr>
 <tr><td></td><td>Hex Stud, D-Sub (6)</td><td></td></tr>
 <tr><td></td><td>M2 x 2.4, Pan head (4)</td><td></td></tr>
@@ -2767,7 +2767,7 @@
 <tr><td></td><td>M2.6 x 4, Bind head (1)</td><td></td></tr>
 <tr><td></td><td>M2.6 x 2.8, Bind head (3)</td><td></td></tr>
 <tr><td></td><td>M3 x 3, Bind head (4)</td><td></td></tr>
-<tr><td></td><td>Nylon Screw Kit</td><td><a class="fru" href="/fru?q=05K4316">05K4316</a></td></tr>
+<tr><td></td><td>Nylon Screw Kit</td><td><a class="fru" href="/fru?q=05K4316" rel="nofollow">05K4316</a></td></tr>
 <tr><td></td><td>Include the following:</td><td></td></tr>
 <tr><td></td><td>M2.5 x 25 (Nylon) (1000)</td><td></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Options</strong></th></tr>
@@ -2777,70 +2777,70 @@
 <tr><td></td><td>different country.</td><td></td></tr>
 <tr><td></td><td>2. The warranty for the system unit does not apply to all</td><td></td></tr>
 <tr><td></td><td>options.</td><td></td></tr>
-<tr><td></td><td>380/385 Port Replicator</td><td><a class="fru" href="/fru?q=84G1320">84G1320</a></td></tr>
-<tr><td></td><td>8X CD-ROM</td><td><a class="fru" href="/fru?q=73H9933">73H9933</a></td></tr>
+<tr><td></td><td>380/385 Port Replicator</td><td><a class="fru" href="/fru?q=84G1320" rel="nofollow">84G1320</a></td></tr>
+<tr><td></td><td>8X CD-ROM</td><td><a class="fru" href="/fru?q=73H9933" rel="nofollow">73H9933</a></td></tr>
 <tr><td></td><td>AC Adapter (56W)</td><td></td></tr>
-<tr><td></td><td>2-pin</td><td><a class="fru" href="/fru?q=12J2585">12J2585</a></td></tr>
-<tr><td></td><td>3-pin</td><td><a class="fru" href="/fru?q=12J2583">12J2583</a></td></tr>
-<tr><td></td><td>Cover Set for 380/385 Port Replicator</td><td><a class="fru" href="/fru?q=84G1321">84G1321</a></td></tr>
-<tr><td></td><td>2.1 GB Hard Disk Drive Assembly</td><td><a class="fru" href="/fru?q=73H6427">73H6427</a></td></tr>
-<tr><td></td><td>3.2 GB Hard Disk Drive Assembly</td><td><a class="fru" href="/fru?q=83H7086">83H7086</a></td></tr>
-<tr><td></td><td>5.1 GB Hard Disk Drive Assembly</td><td><a class="fru" href="/fru?q=83H7084">83H7084</a></td></tr>
-<tr><td></td><td>Headset</td><td><a class="fru" href="/fru?q=85G1529">85G1529</a></td></tr>
-<tr><td></td><td>Interface Cable to System for Keyboard</td><td><a class="fru" href="/fru?q=84G2531">84G2531</a></td></tr>
-<tr><td></td><td>Interface Cable to Keyboard for Keypad</td><td><a class="fru" href="/fru?q=84G2532">84G2532</a></td></tr>
-<tr><td></td><td>Microphone</td><td><a class="fru" href="/fru?q=66G7871">66G7871</a></td></tr>
-<tr><td></td><td>Mini-DIN to Mini-DIN Cable.</td><td><a class="fru" href="/fru?q=84G6474">84G6474</a></td></tr>
-<tr><td></td><td>PS/2 Miniature Mouse</td><td><a class="fru" href="/fru?q=95F5723">95F5723</a></td></tr>
-<tr><td></td><td>SO-DIMM 8MB</td><td><a class="fru" href="/fru?q=42H2767">42H2767</a></td></tr>
-<tr><td></td><td>SO-DIMM 16MB</td><td><a class="fru" href="/fru?q=42H2768">42H2768</a></td></tr>
-<tr><td></td><td>SO-DIMM 32MB</td><td><a class="fru" href="/fru?q=42H2769">42H2769</a></td></tr>
-<tr><td></td><td>SO-DIMM 64MB</td><td><a class="fru" href="/fru?q=42H2817">42H2817</a></td></tr>
-<tr><td></td><td>ThinkPad 560 Port Replicator</td><td><a class="fru" href="/fru?q=46H4107">46H4107</a></td></tr>
+<tr><td></td><td>2-pin</td><td><a class="fru" href="/fru?q=12J2585" rel="nofollow">12J2585</a></td></tr>
+<tr><td></td><td>3-pin</td><td><a class="fru" href="/fru?q=12J2583" rel="nofollow">12J2583</a></td></tr>
+<tr><td></td><td>Cover Set for 380/385 Port Replicator</td><td><a class="fru" href="/fru?q=84G1321" rel="nofollow">84G1321</a></td></tr>
+<tr><td></td><td>2.1 GB Hard Disk Drive Assembly</td><td><a class="fru" href="/fru?q=73H6427" rel="nofollow">73H6427</a></td></tr>
+<tr><td></td><td>3.2 GB Hard Disk Drive Assembly</td><td><a class="fru" href="/fru?q=83H7086" rel="nofollow">83H7086</a></td></tr>
+<tr><td></td><td>5.1 GB Hard Disk Drive Assembly</td><td><a class="fru" href="/fru?q=83H7084" rel="nofollow">83H7084</a></td></tr>
+<tr><td></td><td>Headset</td><td><a class="fru" href="/fru?q=85G1529" rel="nofollow">85G1529</a></td></tr>
+<tr><td></td><td>Interface Cable to System for Keyboard</td><td><a class="fru" href="/fru?q=84G2531" rel="nofollow">84G2531</a></td></tr>
+<tr><td></td><td>Interface Cable to Keyboard for Keypad</td><td><a class="fru" href="/fru?q=84G2532" rel="nofollow">84G2532</a></td></tr>
+<tr><td></td><td>Microphone</td><td><a class="fru" href="/fru?q=66G7871" rel="nofollow">66G7871</a></td></tr>
+<tr><td></td><td>Mini-DIN to Mini-DIN Cable.</td><td><a class="fru" href="/fru?q=84G6474" rel="nofollow">84G6474</a></td></tr>
+<tr><td></td><td>PS/2 Miniature Mouse</td><td><a class="fru" href="/fru?q=95F5723" rel="nofollow">95F5723</a></td></tr>
+<tr><td></td><td>SO-DIMM 8MB</td><td><a class="fru" href="/fru?q=42H2767" rel="nofollow">42H2767</a></td></tr>
+<tr><td></td><td>SO-DIMM 16MB</td><td><a class="fru" href="/fru?q=42H2768" rel="nofollow">42H2768</a></td></tr>
+<tr><td></td><td>SO-DIMM 32MB</td><td><a class="fru" href="/fru?q=42H2769" rel="nofollow">42H2769</a></td></tr>
+<tr><td></td><td>SO-DIMM 64MB</td><td><a class="fru" href="/fru?q=42H2817" rel="nofollow">42H2817</a></td></tr>
+<tr><td></td><td>ThinkPad 560 Port Replicator</td><td><a class="fru" href="/fru?q=46H4107" rel="nofollow">46H4107</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Numeric Keypad</strong></th></tr>
-<tr><td></td><td>Belgian</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
-<tr><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=95F5466">95F5466</a></td></tr>
-<tr><td></td><td>Danish</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr><td></td><td>Dutch</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr><td></td><td>French</td><td><a class="fru" href="/fru?q=95F6313">95F6313</a></td></tr>
-<tr><td></td><td>German</td><td><a class="fru" href="/fru?q=95F6314">95F6314</a></td></tr>
-<tr><td></td><td>Greek</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr><td></td><td>Hebrew</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
-<tr><td></td><td>Icelandic</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=95F6316">95F6316</a></td></tr>
-<tr><td></td><td>Japanese</td><td><a class="fru" href="/fru?q=79F6401">79F6401</a></td></tr>
-<tr><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=95F6315">95F6315</a></td></tr>
-<tr><td></td><td>Swedish / Finnish</td><td><a class="fru" href="/fru?q=95F5468">95F5468</a></td></tr>
-<tr><td></td><td>Swiss / French</td><td><a class="fru" href="/fru?q=95F5711">95F5711</a></td></tr>
-<tr><td></td><td>Swiss / German</td><td><a class="fru" href="/fru?q=95F5715">95F5715</a></td></tr>
-<tr><td></td><td>Turkish</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
-<tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
+<tr><td></td><td>Belgian</td><td><a class="fru" href="/fru?q=95F5741" rel="nofollow">95F5741</a></td></tr>
+<tr><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=95F5466" rel="nofollow">95F5466</a></td></tr>
+<tr><td></td><td>Danish</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr><td></td><td>Dutch</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr><td></td><td>French</td><td><a class="fru" href="/fru?q=95F6313" rel="nofollow">95F6313</a></td></tr>
+<tr><td></td><td>German</td><td><a class="fru" href="/fru?q=95F6314" rel="nofollow">95F6314</a></td></tr>
+<tr><td></td><td>Greek</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr><td></td><td>Hebrew</td><td><a class="fru" href="/fru?q=95F5741" rel="nofollow">95F5741</a></td></tr>
+<tr><td></td><td>Icelandic</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=95F6316" rel="nofollow">95F6316</a></td></tr>
+<tr><td></td><td>Japanese</td><td><a class="fru" href="/fru?q=79F6401" rel="nofollow">79F6401</a></td></tr>
+<tr><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=95F6315" rel="nofollow">95F6315</a></td></tr>
+<tr><td></td><td>Swedish / Finnish</td><td><a class="fru" href="/fru?q=95F5468" rel="nofollow">95F5468</a></td></tr>
+<tr><td></td><td>Swiss / French</td><td><a class="fru" href="/fru?q=95F5711" rel="nofollow">95F5711</a></td></tr>
+<tr><td></td><td>Swiss / German</td><td><a class="fru" href="/fru?q=95F5715" rel="nofollow">95F5715</a></td></tr>
+<tr><td></td><td>Turkish</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=95F5741" rel="nofollow">95F5741</a></td></tr>
+<tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=95F5741" rel="nofollow">95F5741</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Black Keypad</strong></th></tr>
-<tr><td></td><td>French</td><td><a class="fru" href="/fru?q=84G6286">84G6286</a></td></tr>
-<tr><td></td><td>German</td><td><a class="fru" href="/fru?q=84G6280">84G6280</a></td></tr>
-<tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=84G6292">84G6292</a></td></tr>
-<tr><td></td><td>Swedish</td><td><a class="fru" href="/fru?q=84G6304">84G6304</a></td></tr>
-<tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6298">84G6298</a></td></tr>
-<tr><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=84G6310">84G6310</a></td></tr>
-<tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G2530">84G2530</a></td></tr>
+<tr><td></td><td>French</td><td><a class="fru" href="/fru?q=84G6286" rel="nofollow">84G6286</a></td></tr>
+<tr><td></td><td>German</td><td><a class="fru" href="/fru?q=84G6280" rel="nofollow">84G6280</a></td></tr>
+<tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=84G6292" rel="nofollow">84G6292</a></td></tr>
+<tr><td></td><td>Swedish</td><td><a class="fru" href="/fru?q=84G6304" rel="nofollow">84G6304</a></td></tr>
+<tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6298" rel="nofollow">84G6298</a></td></tr>
+<tr><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=84G6310" rel="nofollow">84G6310</a></td></tr>
+<tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G2530" rel="nofollow">84G2530</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Black Keyboard</strong></th></tr>
-<tr><td></td><td>French</td><td><a class="fru" href="/fru?q=84G6285">84G6285</a></td></tr>
-<tr><td></td><td>German</td><td><a class="fru" href="/fru?q=84G6279">84G6279</a></td></tr>
-<tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=84G6291">84G6291</a></td></tr>
-<tr><td></td><td>Swedish</td><td><a class="fru" href="/fru?q=84G6303">84G6303</a></td></tr>
-<tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6297">84G6297</a></td></tr>
-<tr><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=84G6309">84G6309</a></td></tr>
-<tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G2529">84G2529</a></td></tr>
+<tr><td></td><td>French</td><td><a class="fru" href="/fru?q=84G6285" rel="nofollow">84G6285</a></td></tr>
+<tr><td></td><td>German</td><td><a class="fru" href="/fru?q=84G6279" rel="nofollow">84G6279</a></td></tr>
+<tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=84G6291" rel="nofollow">84G6291</a></td></tr>
+<tr><td></td><td>Swedish</td><td><a class="fru" href="/fru?q=84G6303" rel="nofollow">84G6303</a></td></tr>
+<tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6297" rel="nofollow">84G6297</a></td></tr>
+<tr><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=84G6309" rel="nofollow">84G6309</a></td></tr>
+<tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G2529" rel="nofollow">84G2529</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Accessories</strong></th></tr>
-<tr><td></td><td>Keyboard/Mouse Cable</td><td><a class="fru" href="/fru?q=54G0444">54G0444</a></td></tr>
+<tr><td></td><td>Keyboard/Mouse Cable</td><td><a class="fru" href="/fru?q=54G0444" rel="nofollow">54G0444</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Tools</strong></th></tr>
-<tr><td></td><td>Tri-Connector Wrap Plug</td><td><a class="fru" href="/fru?q=72X8546">72X8546</a></td></tr>
-<tr><td></td><td>PC Test Card</td><td><a class="fru" href="/fru?q=35G4703">35G4703</a></td></tr>
-<tr><td></td><td>Audio Wrap Cable</td><td><a class="fru" href="/fru?q=66G5180">66G5180</a></td></tr>
-<tr><td></td><td>Screwdriver Kit</td><td><a class="fru" href="/fru?q=95F3598">95F3598</a></td></tr>
-<tr><td></td><td>ThinkPad Hardware Maintenance</td><td><a class="fru" href="/fru?q=06J0333">06J0333</a></td></tr>
+<tr><td></td><td>Tri-Connector Wrap Plug</td><td><a class="fru" href="/fru?q=72X8546" rel="nofollow">72X8546</a></td></tr>
+<tr><td></td><td>PC Test Card</td><td><a class="fru" href="/fru?q=35G4703" rel="nofollow">35G4703</a></td></tr>
+<tr><td></td><td>Audio Wrap Cable</td><td><a class="fru" href="/fru?q=66G5180" rel="nofollow">66G5180</a></td></tr>
+<tr><td></td><td>Screwdriver Kit</td><td><a class="fru" href="/fru?q=95F3598" rel="nofollow">95F3598</a></td></tr>
+<tr><td></td><td>ThinkPad Hardware Maintenance</td><td><a class="fru" href="/fru?q=06J0333" rel="nofollow">06J0333</a></td></tr>
 <tr><td></td><td>Diskette Ver 1.40</td><td></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Power Cords</strong></th></tr>
 </tbody></table></div>
@@ -2851,12 +2851,12 @@
 <li>For 2-pin power cords:</li>
 </ul>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>IBM Power Cord Part Number</strong></th><th scope="col"><strong>Used in These Countries</strong></th></tr></thead><tbody>
-<tr><td><a class="fru" href="/fru?q=13H5264">13H5264</a></td><td>Bahamas, Barbados, Bermuda, Bolivia, Canada, Cayman Islands, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Guyana, Haiti, Honduras, Jamaica, Korea (South), Mexico, Netherlands Antilles, Nicaragua, Panama, Peru, Philippines, Saudi Arabia, Suriname, Taiwan, Thailand, Trinidad (West Indies), United States of America, Venezuela</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5267">13H5267</a></td><td>Abu Dhabi, Albania, Antigua, Bahrain, Brunei, Dubai, Fiji, Hong Kong, India, Ireland, Kenya, Kuwait, Macao, Malaysia, Nigeria, Oman, People's Republic of China, Qatar, Singapore, United Kingdom</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5270">13H5270</a></td><td>Austria, Belgium, Bulgaria, Chile, Czech Republic, Denmark, Egypt, Finland, France, Germany, Greece, Hungary, Iceland, Indonesia, Israel, Italy, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Spain, Sweden, Switzerland, Turkey, former Yugoslavia</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5273">13H5273</a></td><td>Japan</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5276">13H5276</a></td><td>Argentina, Australia, New Zealand, Papua New Guinea, Paraguay, Uruguay</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5279">13H5279</a></td><td>Bangladesh, Pakistan, South Africa, Sri Lanka</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5264" rel="nofollow">13H5264</a></td><td>Bahamas, Barbados, Bermuda, Bolivia, Canada, Cayman Islands, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Guyana, Haiti, Honduras, Jamaica, Korea (South), Mexico, Netherlands Antilles, Nicaragua, Panama, Peru, Philippines, Saudi Arabia, Suriname, Taiwan, Thailand, Trinidad (West Indies), United States of America, Venezuela</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5267" rel="nofollow">13H5267</a></td><td>Abu Dhabi, Albania, Antigua, Bahrain, Brunei, Dubai, Fiji, Hong Kong, India, Ireland, Kenya, Kuwait, Macao, Malaysia, Nigeria, Oman, People's Republic of China, Qatar, Singapore, United Kingdom</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5270" rel="nofollow">13H5270</a></td><td>Austria, Belgium, Bulgaria, Chile, Czech Republic, Denmark, Egypt, Finland, France, Germany, Greece, Hungary, Iceland, Indonesia, Israel, Italy, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Spain, Sweden, Switzerland, Turkey, former Yugoslavia</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5273" rel="nofollow">13H5273</a></td><td>Japan</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5276" rel="nofollow">13H5276</a></td><td>Argentina, Australia, New Zealand, Papua New Guinea, Paraguay, Uruguay</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5279" rel="nofollow">13H5279</a></td><td>Bangladesh, Pakistan, South Africa, Sri Lanka</td></tr>
 <tr><td colspan="2"><ul>
 <li><p>For 3-pin power cords:</p>
 <div class="callout callout-note">
@@ -2866,17 +2866,17 @@
 <p>The grounded adapter is required for full MPRII compliance.</p></li>
 </ul></td></tr>
 <tr><td><strong>IBM Power Cord Part Number</strong></td><td><strong>Used in These Countries</strong></td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3514">76H3514</a></td><td>Argentina, Australia, Papua New Guinea, New Zealand, Paraguay, Uruguay</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3516">76H3516</a></td><td>Bahamas, Barbados, Bermuda, Bolivia, Canada, Cayman Islands, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Netherlands Antilles, Nicaragua, Panama, Peru, Philippines, Saudi Arabia, Suriname, Taiwan, Trinidad (West Indies), Thailand United States of America, Venezuela</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3518">76H3518</a></td><td>Austria, Belgium, Bulgaria, Czech Republic, Egypt, Finland, France, Germany, Greece, Hungary, Iceland, Indonesia, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Spain, Sweden, Turkey, former Yugoslavia</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3520">76H3520</a></td><td>Denmark</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3522">76H3522</a></td><td>Bangladesh, Pakistan, South Africa, Sri Lanka</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3524">76H3524</a></td><td>Abu Dhabi, Albania, Antigua, Bahrain, Brunei, Dubai, Fiji, Hong Kong, India, Ireland, Kenya, Kuwait, Macao, Malaysia, Nigeria, Oman, People's Republic of China, Qatar, Singapore, United Kingdom</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3526">76H3526</a></td><td>Japan</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3528">76H3528</a></td><td>Switzerland, Liechtenstein</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3530">76H3530</a></td><td>Chile, Italy, Ethiopia, Libya</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3532">76H3532</a></td><td>Israel</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3535">76H3535</a></td><td>Korea</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3514" rel="nofollow">76H3514</a></td><td>Argentina, Australia, Papua New Guinea, New Zealand, Paraguay, Uruguay</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3516" rel="nofollow">76H3516</a></td><td>Bahamas, Barbados, Bermuda, Bolivia, Canada, Cayman Islands, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Netherlands Antilles, Nicaragua, Panama, Peru, Philippines, Saudi Arabia, Suriname, Taiwan, Trinidad (West Indies), Thailand United States of America, Venezuela</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3518" rel="nofollow">76H3518</a></td><td>Austria, Belgium, Bulgaria, Czech Republic, Egypt, Finland, France, Germany, Greece, Hungary, Iceland, Indonesia, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Spain, Sweden, Turkey, former Yugoslavia</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3520" rel="nofollow">76H3520</a></td><td>Denmark</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3522" rel="nofollow">76H3522</a></td><td>Bangladesh, Pakistan, South Africa, Sri Lanka</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3524" rel="nofollow">76H3524</a></td><td>Abu Dhabi, Albania, Antigua, Bahrain, Brunei, Dubai, Fiji, Hong Kong, India, Ireland, Kenya, Kuwait, Macao, Malaysia, Nigeria, Oman, People's Republic of China, Qatar, Singapore, United Kingdom</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3526" rel="nofollow">76H3526</a></td><td>Japan</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3528" rel="nofollow">76H3528</a></td><td>Switzerland, Liechtenstein</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3530" rel="nofollow">76H3530</a></td><td>Chile, Italy, Ethiopia, Libya</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3532" rel="nofollow">76H3532</a></td><td>Israel</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3535" rel="nofollow">76H3535</a></td><td>Korea</td></tr>
 </tbody></table></div>
 </div>
 
@@ -4066,9 +4066,9 @@
 <p>Use either TrackPoint III or the cursor move keys to interact with the tests.</p>
 <p>The following table lists the special tools used in the diagnostics:</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Tool Name</strong></th><th scope="col"><strong>Part Number</strong></th></tr></thead><tbody>
-<tr><td>PC test card</td><td><a class="fru" href="/fru?q=35G4703">35G4703</a></td></tr>
-<tr><td>Tri-Connector wrap plug</td><td><a class="fru" href="/fru?q=72X8546">72X8546</a></td></tr>
-<tr><td>USB parallel test cable</td><td><a class="fru" href="/fru?q=05K2580">05K2580</a></td></tr>
+<tr><td>PC test card</td><td><a class="fru" href="/fru?q=35G4703" rel="nofollow">35G4703</a></td></tr>
+<tr><td>Tri-Connector wrap plug</td><td><a class="fru" href="/fru?q=72X8546" rel="nofollow">72X8546</a></td></tr>
+<tr><td>USB parallel test cable</td><td><a class="fru" href="/fru?q=05K2580" rel="nofollow">05K2580</a></td></tr>
 </tbody></table></div>
 <p>Use either TrackPoint III or the cursor move keys to interact with the tests. The <strong>Enter</strong> key works in the same way as when selecting the <strong>OK</strong> icon to reply OK.</p>
 <ol>
@@ -4088,7 +4088,7 @@
 <h4 class="doc-section-title">PC Card (PCMCIA) Slots Test <a class="anchor-link" href="#380xd-pc-card-pcmcia-slots-test" aria-label="Permalink to PC Card (PCMCIA) Slots Test">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/38xhmm.pdf#page=58" target="_blank" rel="noopener">Source: ThinkPad 380XD and 385XD HMM, page 50</a></p>
 <div class="page-body">
-<p>The green LED on the PC test card (P/N <a class="fru" href="/fru?q=35G4703">35G4703</a>) turns on when the PC Card (PCMCIA) slot test is running. If the LED does not turn on, check that the card is installed correctly by reseating it. If the LED still does not turn on after the card is reseated, try using another slot for the test. If the LED still does not turn on and the test fails, replace the FRU shown by the diagnostic error code.</p>
+<p>The green LED on the PC test card (P/N <a class="fru" href="/fru?q=35G4703" rel="nofollow">35G4703</a>) turns on when the PC Card (PCMCIA) slot test is running. If the LED does not turn on, check that the card is installed correctly by reseating it. If the LED still does not turn on after the card is reseated, try using another slot for the test. If the LED still does not turn on and the test fails, replace the FRU shown by the diagnostic error code.</p>
 </div>
 
 </article>
@@ -4096,7 +4096,7 @@
 <h4 class="doc-section-title">Universal Serial Bus (USB) Test <a class="anchor-link" href="#380xd-universal-serial-bus-usb-test" aria-label="Permalink to Universal Serial Bus (USB) Test">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/38xhmm.pdf#page=58" target="_blank" rel="noopener">Source: ThinkPad 380XD and 385XD HMM, page 50</a></p>
 <div class="page-body">
-<p>At the advanced diagnostic test menu, connect the USB parallel test cable (P/N <a class="fru" href="/fru?q=05K2580">05K2580</a>) to the computer. Click on the USB icon to run the test. Follow the instructions on the screen. <strong>OK</strong> appears if the test passes and three lines of error codes appear if the test fails. The defective FRU must be the DC/DC card or the system board.</p>
+<p>At the advanced diagnostic test menu, connect the USB parallel test cable (P/N <a class="fru" href="/fru?q=05K2580" rel="nofollow">05K2580</a>) to the computer. Click on the USB icon to run the test. Follow the instructions on the screen. <strong>OK</strong> appears if the test passes and three lines of error codes appear if the test fails. The defective FRU must be the DC/DC card or the system board.</p>
 <p>Use cable number 2 for an external USB port on the port replicator.</p>
 </div>
 
@@ -4388,7 +4388,7 @@
 <p>Before removing any FRU, power-off the computer, unplug all power cords from electrical outlets, remove the battery pack, and then disconnect any interconnecting cables.</p>
 </div>
 <div class="callout callout-caution">
-<p><strong>Attention:</strong> The system board is sensitive to, and can be damaged by, electrostatic discharge. Establish personal grounding by touching a ground point with one hand before touching these units. Use an electrostatic discharge (ESD) strap (P/N <a class="fru" href="/fru?q=6405959">6405959</a>) to establish personal grounding.</p>
+<p><strong>Attention:</strong> The system board is sensitive to, and can be damaged by, electrostatic discharge. Establish personal grounding by touching a ground point with one hand before touching these units. Use an electrostatic discharge (ESD) strap (P/N <a class="fru" href="/fru?q=6405959" rel="nofollow">6405959</a>) to establish personal grounding.</p>
 </div>
 </div>
 <article class="doc-section" id="380xd-important-notice">
@@ -4407,7 +4407,7 @@
 </ul>
 <p>Do the following when you service this machine:</p>
 <ul>
-<li>Keep the screw kit (P/N <a class="fru" href="/fru?q=12J0808">12J0808</a>) in your tool bag.</li>
+<li>Keep the screw kit (P/N <a class="fru" href="/fru?q=12J0808" rel="nofollow">12J0808</a>) in your tool bag.</li>
 <li>Always use new screws.</li>
 <li>Use a torque screwdriver if you have one.</li>
 </ul>
@@ -5485,72 +5485,72 @@
 <tr class="sub-item"><td></td><td>see <a href="#380xd-tft-2-labeled-05k9311-or-05k9321">page 115</a> for LCD FRU</td><td></td></tr>
 <tr data-callout="2"><td>2</td><td>LCD Cable Holder (included in Ref.No.15</td><td></td></tr>
 <tr class="sub-item"><td></td><td>on pages 112, 114 and 116)</td><td></td></tr>
-<tr data-callout="3"><td>3</td><td>Stereo Speaker Assembly</td><td><a class="fru" href="/fru?q=02K4330">02K4330</a></td></tr>
+<tr data-callout="3"><td>3</td><td>Stereo Speaker Assembly</td><td><a class="fru" href="/fru?q=02K4330" rel="nofollow">02K4330</a></td></tr>
 <tr data-callout="4"><td>4</td><td>Support Plate</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Base Misc. Parts Kit on <a href="/static/pdf/38xhmm.pdf#page=117" target="_blank" rel="noopener">page 109</a>)</td><td></td></tr>
 <tr data-callout="5"><td>5</td><td>Right Shield Case</td><td></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=05K4749">05K4749</a></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=05K5237">05K5237</a></td></tr>
-<tr data-callout="6"><td>6</td><td>Fan</td><td><a class="fru" href="/fru?q=05K4746">05K4746</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=05K4749" rel="nofollow">05K4749</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=05K5237" rel="nofollow">05K5237</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Fan</td><td><a class="fru" href="/fru?q=05K4746" rel="nofollow">05K4746</a></td></tr>
 <tr data-callout="7"><td>7</td><td>Air Duct</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Base Misc. Parts Kit on <a href="/static/pdf/38xhmm.pdf#page=117" target="_blank" rel="noopener">page 109</a>)</td><td></td></tr>
-<tr data-callout="8"><td>8</td><td>MMO Spacer for 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=05K5234">05K5234</a></td></tr>
+<tr data-callout="8"><td>8</td><td>MMO Spacer for 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=05K5234" rel="nofollow">05K5234</a></td></tr>
 <tr data-callout="9"><td>9</td><td>Thermal Rubber</td><td></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=05K4748">05K4748</a></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=05K5235">05K5235</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=05K4748" rel="nofollow">05K4748</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=05K5235" rel="nofollow">05K5235</a></td></tr>
 <tr data-callout="10"><td>10</td><td>CPU Card (233 MHz)</td><td></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=12J0408">12J0408</a></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=10L0888">10L0888</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=12J0408" rel="nofollow">12J0408</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=10L0888" rel="nofollow">10L0888</a></td></tr>
 <tr><td></td><td>CPU Card (266 MHz)</td><td></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=10L0885">10L0885</a></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=10L0887">10L0887</a></td></tr>
-<tr data-callout="11"><td>11</td><td>Heat Sink</td><td><a class="fru" href="/fru?q=05K4747">05K4747</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=10L0885" rel="nofollow">10L0885</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=10L0887" rel="nofollow">10L0887</a></td></tr>
+<tr data-callout="11"><td>11</td><td>Heat Sink</td><td><a class="fru" href="/fru?q=05K4747" rel="nofollow">05K4747</a></td></tr>
 <tr data-callout="12"><td>12</td><td>Connector Bracket (see <a href="#380xd-hard-disk-drive-cd-rom-diskette-drive">page 110</a> )</td><td></td></tr>
 <tr data-callout="13"><td>13</td><td>CD/Diskette Drive Connector Assembly</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(with-CD model)</td><td></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=05K2637">05K2637</a></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=05K2657">05K2657</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=05K2637" rel="nofollow">05K2637</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=05K2657" rel="nofollow">05K2657</a></td></tr>
 <tr data-callout="13"><td>13</td><td>Diskette Drive Connector Assembly</td><td></td></tr>
-<tr class="sub-item"><td></td><td>(non-CD model)</td><td><a class="fru" href="/fru?q=83H6527">83H6527</a></td></tr>
+<tr class="sub-item"><td></td><td>(non-CD model)</td><td><a class="fru" href="/fru?q=83H6527" rel="nofollow">83H6527</a></td></tr>
 <tr data-callout="14"><td>14</td><td>CD-ROM/Diskette Drive Assembly (see <a href="#380xd-hard-disk-drive-cd-rom-diskette-drive">page 110</a> )</td><td></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Ref. No. FRU Name FRU No.</strong></th></tr>
-<tr data-callout="15"><td>15</td><td>Connector Cover</td><td><a class="fru" href="/fru?q=05K4744">05K4744</a></td></tr>
-<tr data-callout="16"><td>16</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=02K6498">02K6498</a></td></tr>
+<tr data-callout="15"><td>15</td><td>Connector Cover</td><td><a class="fru" href="/fru?q=05K4744" rel="nofollow">05K4744</a></td></tr>
+<tr data-callout="16"><td>16</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=02K6498" rel="nofollow">02K6498</a></td></tr>
 <tr data-callout="17"><td>17</td><td>SO-DIMM</td><td></td></tr>
 <tr class="sub-item"><td></td><td>see <a href="#380xd-option-parts-list">“Option Parts List” on page 118</a></td><td></td></tr>
-<tr data-callout="18"><td>18</td><td>Memory Slot Cover</td><td><a class="fru" href="/fru?q=05K4758">05K4758</a></td></tr>
+<tr data-callout="18"><td>18</td><td>Memory Slot Cover</td><td><a class="fru" href="/fru?q=05K4758" rel="nofollow">05K4758</a></td></tr>
 <tr data-callout="19"><td>19</td><td>Battery Pack</td><td></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=73H9951">73H9951</a></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=02K6509">02K6509</a></td></tr>
-<tr data-callout="20"><td>20</td><td>Base Cover Assembly</td><td><a class="fru" href="/fru?q=05K4743">05K4743</a></td></tr>
-<tr data-callout="21"><td>21</td><td>Battery Pack Lock Assembly</td><td><a class="fru" href="/fru?q=05K4775">05K4775</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=73H9951" rel="nofollow">73H9951</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=02K6509" rel="nofollow">02K6509</a></td></tr>
+<tr data-callout="20"><td>20</td><td>Base Cover Assembly</td><td><a class="fru" href="/fru?q=05K4743" rel="nofollow">05K4743</a></td></tr>
+<tr data-callout="21"><td>21</td><td>Battery Pack Lock Assembly</td><td><a class="fru" href="/fru?q=05K4775" rel="nofollow">05K4775</a></td></tr>
 <tr data-callout="22"><td>22</td><td>Power Switch Knob</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Base Misc. Parts Kit on <a href="/static/pdf/38xhmm.pdf#page=117" target="_blank" rel="noopener">page 109</a>)</td><td></td></tr>
-<tr data-callout="23"><td>23</td><td>HDD Cable Assembly</td><td><a class="fru" href="/fru?q=05K2636">05K2636</a></td></tr>
+<tr data-callout="23"><td>23</td><td>HDD Cable Assembly</td><td><a class="fru" href="/fru?q=05K2636" rel="nofollow">05K2636</a></td></tr>
 <tr data-callout="24"><td>24</td><td>Hard Disk Drive (see <a href="#380xd-hard-disk-drive-cd-rom-diskette-drive">page 110</a>)</td><td></td></tr>
-<tr data-callout="25"><td>25</td><td>Lower Shield Case</td><td><a class="fru" href="/fru?q=05K4745">05K4745</a></td></tr>
-<tr data-callout="26"><td>26</td><td>HDD Lid</td><td><a class="fru" href="/fru?q=05K4753">05K4753</a></td></tr>
-<tr data-callout="27"><td>27</td><td>HDD Lid Coin Screw</td><td><a class="fru" href="/fru?q=05K4754">05K4754</a></td></tr>
+<tr data-callout="25"><td>25</td><td>Lower Shield Case</td><td><a class="fru" href="/fru?q=05K4745" rel="nofollow">05K4745</a></td></tr>
+<tr data-callout="26"><td>26</td><td>HDD Lid</td><td><a class="fru" href="/fru?q=05K4753" rel="nofollow">05K4753</a></td></tr>
+<tr data-callout="27"><td>27</td><td>HDD Lid Coin Screw</td><td><a class="fru" href="/fru?q=05K4754" rel="nofollow">05K4754</a></td></tr>
 <tr data-callout="28"><td>28</td><td>DC/DC Card</td><td></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=05K3195">05K3195</a></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=10L0930">10L0930</a></td></tr>
-<tr data-callout="29"><td>29</td><td>PC Card Slot</td><td><a class="fru" href="/fru?q=05K4862">05K4862</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=05K3195" rel="nofollow">05K3195</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=10L0930" rel="nofollow">10L0930</a></td></tr>
+<tr data-callout="29"><td>29</td><td>PC Card Slot</td><td><a class="fru" href="/fru?q=05K4862" rel="nofollow">05K4862</a></td></tr>
 <tr data-callout="30"><td>30</td><td>Box Speaker</td><td></td></tr>
-<tr class="sub-item"><td></td><td>(including Power Switch)</td><td><a class="fru" href="/fru?q=02K4328">02K4328</a></td></tr>
-<tr data-callout="31"><td>31</td><td>Microphone Assembly</td><td><a class="fru" href="/fru?q=02K4329">02K4329</a></td></tr>
-<tr data-callout="32"><td>32</td><td>Upper Shield Case</td><td><a class="fru" href="/fru?q=05K4750">05K4750</a></td></tr>
-<tr data-callout="33"><td>33</td><td>Keyboard Bezel</td><td><a class="fru" href="/fru?q=05K4755">05K4755</a></td></tr>
+<tr class="sub-item"><td></td><td>(including Power Switch)</td><td><a class="fru" href="/fru?q=02K4328" rel="nofollow">02K4328</a></td></tr>
+<tr data-callout="31"><td>31</td><td>Microphone Assembly</td><td><a class="fru" href="/fru?q=02K4329" rel="nofollow">02K4329</a></td></tr>
+<tr data-callout="32"><td>32</td><td>Upper Shield Case</td><td><a class="fru" href="/fru?q=05K4750" rel="nofollow">05K4750</a></td></tr>
+<tr data-callout="33"><td>33</td><td>Keyboard Bezel</td><td><a class="fru" href="/fru?q=05K4755" rel="nofollow">05K4755</a></td></tr>
 <tr data-callout="34"><td>34</td><td>Keyboard (see <a href="#380xd-lcd-fru">page 117</a> )</td><td></td></tr>
-<tr data-callout="35"><td>35</td><td>TrackPoint III Cap</td><td><a class="fru" href="/fru?q=84G6536">84G6536</a></td></tr>
+<tr data-callout="35"><td>35</td><td>TrackPoint III Cap</td><td><a class="fru" href="/fru?q=84G6536" rel="nofollow">84G6536</a></td></tr>
 <tr data-callout="36"><td>36</td><td>System Board</td><td></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=05K3196">05K3196</a></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=10L0929">10L0929</a></td></tr>
-<tr class="sub-item"><td></td><td>Base Misc. Parts Kit</td><td><a class="fru" href="/fru?q=05K4774">05K4774</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=05K3196" rel="nofollow">05K3196</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=10L0929" rel="nofollow">10L0929</a></td></tr>
+<tr class="sub-item"><td></td><td>Base Misc. Parts Kit</td><td><a class="fru" href="/fru?q=05K4774" rel="nofollow">05K4774</a></td></tr>
 <tr class="sub-item"><td></td><td>including: Air Duct (Ref.No.2)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Power Switch Knob(Ref.No.21)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Support Plate (Ref.No.4.)</td><td></td></tr>
-<tr class="sub-item"><td></td><td>Logo for LG Korea</td><td><a class="fru" href="/fru?q=11J8373">11J8373</a></td></tr>
-<tr class="sub-item"><td></td><td>Cable Holding Tape</td><td><a class="fru" href="/fru?q=11J8376">11J8376</a></td></tr>
+<tr class="sub-item"><td></td><td>Logo for LG Korea</td><td><a class="fru" href="/fru?q=11J8373" rel="nofollow">11J8373</a></td></tr>
+<tr class="sub-item"><td></td><td>Cable Holding Tape</td><td><a class="fru" href="/fru?q=11J8376" rel="nofollow">11J8376</a></td></tr>
 </tbody></table></div>
 </div>
 </div>
@@ -5573,30 +5573,30 @@
 <tr data-callout="1"><td>1</td><td>Connector Bracket (included in Ref.No.4.</td><td></td></tr>
 <tr class="sub-item"><td></td><td>CD/Diskette Drive Bracket)</td><td></td></tr>
 <tr data-callout="2"><td>2</td><td>CD/Diskette Drive Connector Assembly</td><td></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=05K2637">05K2637</a></td></tr>
-<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=05K2657">05K2657</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-8xx/9xx/Axx/Bxx</td><td><a class="fru" href="/fru?q=05K2637" rel="nofollow">05K2637</a></td></tr>
+<tr class="sub-item"><td></td><td>For 2635-Dxx/Exx/Fxx</td><td><a class="fru" href="/fru?q=05K2657" rel="nofollow">05K2657</a></td></tr>
 <tr data-callout="2"><td>2</td><td>Diskette Drive Connector Assembly</td><td></td></tr>
-<tr class="sub-item"><td></td><td>(for non-CD model)</td><td><a class="fru" href="/fru?q=83H6527">83H6527</a></td></tr>
-<tr data-callout="3"><td>3</td><td>CD-ROM(10 X-24 X)</td><td><a class="fru" href="/fru?q=05K8868">05K8868</a></td></tr>
-<tr data-callout="4"><td>4</td><td>CD/Diskette Drive Bracket Kit</td><td><a class="fru" href="/fru?q=05K4751">05K4751</a></td></tr>
+<tr class="sub-item"><td></td><td>(for non-CD model)</td><td><a class="fru" href="/fru?q=83H6527" rel="nofollow">83H6527</a></td></tr>
+<tr data-callout="3"><td>3</td><td>CD-ROM(10 X-24 X)</td><td><a class="fru" href="/fru?q=05K8868" rel="nofollow">05K8868</a></td></tr>
+<tr data-callout="4"><td>4</td><td>CD/Diskette Drive Bracket Kit</td><td><a class="fru" href="/fru?q=05K4751" rel="nofollow">05K4751</a></td></tr>
 <tr class="sub-item"><td></td><td>including:</td><td></td></tr>
 <tr class="sub-item"><td></td><td>CD/Diskette Drive Bracket (Ref.No.4)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Connector Bracket (Ref.No.1)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Absorber (Ref.No.5)</td><td></td></tr>
 <tr data-callout="5"><td>5</td><td>Absorber (included in Ref.No.4</td><td></td></tr>
 <tr class="sub-item"><td></td><td>CD/Diskette Drive Bracket)</td><td></td></tr>
-<tr data-callout="6"><td>6</td><td>Diskette Drive</td><td><a class="fru" href="/fru?q=11J8338">11J8338</a></td></tr>
-<tr data-callout="7"><td>7</td><td>Diskette Drive Bezel</td><td><a class="fru" href="/fru?q=73H9932">73H9932</a></td></tr>
-<tr data-callout="7"><td>7</td><td>Blank Bezel (for non-CD model)</td><td><a class="fru" href="/fru?q=73H9934">73H9934</a></td></tr>
-<tr data-callout="8"><td>8</td><td>Base Cover Assembly</td><td><a class="fru" href="/fru?q=05K4743">05K4743</a></td></tr>
-<tr data-callout="9"><td>9</td><td>HDD Bracket</td><td><a class="fru" href="/fru?q=05K4752">05K4752</a></td></tr>
-<tr data-callout="10"><td>10</td><td>Hard Disk Drive, 2.1 GB (12.5 mm)</td><td><a class="fru" href="/fru?q=22L0004">22L0004</a></td></tr>
-<tr data-callout="10"><td>10</td><td>Hard Disk Drive, 3.2 GB (12.5 mm)</td><td><a class="fru" href="/fru?q=83H7086">83H7086</a></td></tr>
-<tr data-callout="10"><td>10</td><td>Hard Disk Drive, 4.0 GB (12.5 mm)</td><td><a class="fru" href="/fru?q=83H7085">83H7085</a></td></tr>
-<tr data-callout="10"><td>10</td><td>Hard Disk Drive, 5.1 GB (17 mm)</td><td><a class="fru" href="/fru?q=83H7084">83H7084</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Diskette Drive</td><td><a class="fru" href="/fru?q=11J8338" rel="nofollow">11J8338</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Diskette Drive Bezel</td><td><a class="fru" href="/fru?q=73H9932" rel="nofollow">73H9932</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Blank Bezel (for non-CD model)</td><td><a class="fru" href="/fru?q=73H9934" rel="nofollow">73H9934</a></td></tr>
+<tr data-callout="8"><td>8</td><td>Base Cover Assembly</td><td><a class="fru" href="/fru?q=05K4743" rel="nofollow">05K4743</a></td></tr>
+<tr data-callout="9"><td>9</td><td>HDD Bracket</td><td><a class="fru" href="/fru?q=05K4752" rel="nofollow">05K4752</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Hard Disk Drive, 2.1 GB (12.5 mm)</td><td><a class="fru" href="/fru?q=22L0004" rel="nofollow">22L0004</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Hard Disk Drive, 3.2 GB (12.5 mm)</td><td><a class="fru" href="/fru?q=83H7086" rel="nofollow">83H7086</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Hard Disk Drive, 4.0 GB (12.5 mm)</td><td><a class="fru" href="/fru?q=83H7085" rel="nofollow">83H7085</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Hard Disk Drive, 5.1 GB (17 mm)</td><td><a class="fru" href="/fru?q=83H7084" rel="nofollow">83H7084</a></td></tr>
 <tr><td></td><td>(See <a href="#380xd-1030-hard-disk-drive">page 65</a> for relation between</td><td></td></tr>
 <tr><td></td><td>the HDD and the spacers.)</td><td></td></tr>
-<tr data-callout="11"><td>11</td><td>HDD Spacer</td><td><a class="fru" href="/fru?q=05K4776">05K4776</a></td></tr>
+<tr data-callout="11"><td>11</td><td>HDD Spacer</td><td><a class="fru" href="/fru?q=05K4776" rel="nofollow">05K4776</a></td></tr>
 </tbody></table></div>
 </div>
 </div>
@@ -5621,9 +5621,9 @@
 <tr class="sub-item"><td></td><td>(included in Ref.No.13 LCD Cover Kit)</td><td></td></tr>
 <tr data-callout="2"><td>2</td><td>Contrast Control Knob</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Ref.No.15 LCD Misc. Parts Kit)</td><td></td></tr>
-<tr data-callout="3"><td>3</td><td>LCD Panel</td><td><a class="fru" href="/fru?q=05K9336">05K9336</a></td></tr>
-<tr data-callout="4"><td>4</td><td>Inverter Card</td><td><a class="fru" href="/fru?q=05K3194">05K3194</a></td></tr>
-<tr data-callout="5"><td>5</td><td>LCD Cable Assembly</td><td><a class="fru" href="/fru?q=12J0139">12J0139</a></td></tr>
+<tr data-callout="3"><td>3</td><td>LCD Panel</td><td><a class="fru" href="/fru?q=05K9336" rel="nofollow">05K9336</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Inverter Card</td><td><a class="fru" href="/fru?q=05K3194" rel="nofollow">05K3194</a></td></tr>
+<tr data-callout="5"><td>5</td><td>LCD Cable Assembly</td><td><a class="fru" href="/fru?q=12J0139" rel="nofollow">12J0139</a></td></tr>
 <tr data-callout="6"><td>6</td><td>Right Hinge (included in Ref.No.14 Hinge Kit)</td><td></td></tr>
 <tr data-callout="7"><td>7</td><td>LED Lens (included in Ref.No.15 LCD Misc.Kit)</td><td></td></tr>
 <tr data-callout="8"><td>8</td><td>Insulation Sheet</td><td></td></tr>
@@ -5635,7 +5635,7 @@
 <tr data-callout="11"><td>11</td><td>Left Latch</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Ref.No.15 LCD Misc. Parts Kit)</td><td></td></tr>
 <tr data-callout="12"><td>12</td><td>Left Hinge (included in Ref.No.14 Hinge Kit)</td><td></td></tr>
-<tr data-callout="13"><td>13</td><td>LCD Cover Kit</td><td><a class="fru" href="/fru?q=05K4779">05K4779</a></td></tr>
+<tr data-callout="13"><td>13</td><td>LCD Cover Kit</td><td><a class="fru" href="/fru?q=05K4779" rel="nofollow">05K4779</a></td></tr>
 <tr class="sub-item"><td></td><td>including:</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Front Bezel (Ref.No.1)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Insulation Sheet (Ref.No.8)</td><td></td></tr>
@@ -5643,12 +5643,12 @@
 <tr class="sub-item"><td></td><td>Logo (Front, Rear)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Hinge Cap</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Screw Cap</td><td></td></tr>
-<tr data-callout="14"><td>14</td><td>Hinge Kit</td><td><a class="fru" href="/fru?q=73H9942">73H9942</a></td></tr>
+<tr data-callout="14"><td>14</td><td>Hinge Kit</td><td><a class="fru" href="/fru?q=73H9942" rel="nofollow">73H9942</a></td></tr>
 <tr class="sub-item"><td></td><td>including:</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Right Hinge (Ref.No.6)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Left Hinge (Ref.No.14)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Screw Cap</td><td></td></tr>
-<tr data-callout="15"><td>15</td><td>LCD Misc. Parts Kit</td><td><a class="fru" href="/fru?q=73H9949">73H9949</a></td></tr>
+<tr data-callout="15"><td>15</td><td>LCD Misc. Parts Kit</td><td><a class="fru" href="/fru?q=73H9949" rel="nofollow">73H9949</a></td></tr>
 <tr class="sub-item"><td></td><td>including:</td><td></td></tr>
 <tr class="sub-item"><td></td><td>LCD Cable Holder (Ref.No.2 on <a href="#380xd-system-unit">page 108</a>)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Contrast Control Knob (Ref.No.2)</td><td></td></tr>
@@ -5673,9 +5673,9 @@
 <tr class="sub-item"><td></td><td>(included in Ref.No.13 LCD Cover Kit)</td><td></td></tr>
 <tr data-callout="2"><td>2</td><td>Brightness Control Knob</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Ref.No.15 LCD Misc. Parts Kit)</td><td></td></tr>
-<tr data-callout="3"><td>3</td><td>LCD Panel</td><td><a class="fru" href="/fru?q=05K9335">05K9335</a></td></tr>
-<tr data-callout="4"><td>4</td><td>Inverter Card</td><td><a class="fru" href="/fru?q=05K3197">05K3197</a></td></tr>
-<tr data-callout="5"><td>5</td><td>LCD Cable Assembly</td><td><a class="fru" href="/fru?q=73H9948">73H9948</a></td></tr>
+<tr data-callout="3"><td>3</td><td>LCD Panel</td><td><a class="fru" href="/fru?q=05K9335" rel="nofollow">05K9335</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Inverter Card</td><td><a class="fru" href="/fru?q=05K3197" rel="nofollow">05K3197</a></td></tr>
+<tr data-callout="5"><td>5</td><td>LCD Cable Assembly</td><td><a class="fru" href="/fru?q=73H9948" rel="nofollow">73H9948</a></td></tr>
 <tr data-callout="6"><td>6</td><td>Right Hinge</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Ref.No.14 Hinge Kit)</td><td></td></tr>
 <tr data-callout="7"><td>7</td><td>LED Lens</td><td></td></tr>
@@ -5689,7 +5689,7 @@
 <tr data-callout="11"><td>11</td><td>Left Latch</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Ref.No.15 LCD Misc. Parts Kit)</td><td></td></tr>
 <tr data-callout="12"><td>12</td><td>Left Hinge (included in Ref.No.14 Hinge Kit)</td><td></td></tr>
-<tr data-callout="13"><td>13</td><td>LCD Cover Kit</td><td><a class="fru" href="/fru?q=05K4780">05K4780</a></td></tr>
+<tr data-callout="13"><td>13</td><td>LCD Cover Kit</td><td><a class="fru" href="/fru?q=05K4780" rel="nofollow">05K4780</a></td></tr>
 <tr class="sub-item"><td></td><td>including:</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Front Bezel (Ref.No.1)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Insulation Sheet (Ref.No.8)</td><td></td></tr>
@@ -5697,12 +5697,12 @@
 <tr class="sub-item"><td></td><td>Logo (Front, Rear)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Hinge Cap</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Screw Cap</td><td></td></tr>
-<tr data-callout="14"><td>14</td><td>Hinge Kit</td><td><a class="fru" href="/fru?q=73H9943">73H9943</a></td></tr>
+<tr data-callout="14"><td>14</td><td>Hinge Kit</td><td><a class="fru" href="/fru?q=73H9943" rel="nofollow">73H9943</a></td></tr>
 <tr class="sub-item"><td></td><td>including:</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Right Hinge (Ref.No.6)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Left Hinge (Ref.No.14)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Screw Cap</td><td></td></tr>
-<tr data-callout="15"><td>15</td><td>LCD Misc. Parts Kit</td><td><a class="fru" href="/fru?q=73H9949">73H9949</a></td></tr>
+<tr data-callout="15"><td>15</td><td>LCD Misc. Parts Kit</td><td><a class="fru" href="/fru?q=73H9949" rel="nofollow">73H9949</a></td></tr>
 <tr class="sub-item"><td></td><td>including:</td><td></td></tr>
 <tr class="sub-item"><td></td><td>LCD Cable Holder (Ref.No.2 on <a href="#380xd-system-unit">page 108</a>)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Contrast Control Knob (Ref.No.2)</td><td></td></tr>
@@ -5727,9 +5727,9 @@
 <tr class="sub-item"><td></td><td>(included in Ref.No.13 LCD Cover Kit)</td><td></td></tr>
 <tr data-callout="2"><td>2</td><td>Brightness Control Knob</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Ref.No.15 LCD Misc. Parts Kit)</td><td></td></tr>
-<tr data-callout="3"><td>3</td><td>LCD Panel</td><td><a class="fru" href="/fru?q=05K9315">05K9315</a></td></tr>
-<tr data-callout="4"><td>4</td><td>Inverter Card</td><td><a class="fru" href="/fru?q=05K3150">05K3150</a></td></tr>
-<tr data-callout="5"><td>5</td><td>LCD Cable Assembly</td><td><a class="fru" href="/fru?q=05K4358">05K4358</a></td></tr>
+<tr data-callout="3"><td>3</td><td>LCD Panel</td><td><a class="fru" href="/fru?q=05K9315" rel="nofollow">05K9315</a></td></tr>
+<tr data-callout="4"><td>4</td><td>Inverter Card</td><td><a class="fru" href="/fru?q=05K3150" rel="nofollow">05K3150</a></td></tr>
+<tr data-callout="5"><td>5</td><td>LCD Cable Assembly</td><td><a class="fru" href="/fru?q=05K4358" rel="nofollow">05K4358</a></td></tr>
 <tr data-callout="6"><td>6</td><td>Right Hinge (included in Ref.No.14 Hinge Kit)</td><td></td></tr>
 <tr data-callout="7"><td>7</td><td>LED Lens (included in Ref.No.15 LCD Misc. Kit)</td><td></td></tr>
 <tr data-callout="8"><td>8</td><td>Insulation Sheet</td><td></td></tr>
@@ -5741,7 +5741,7 @@
 <tr data-callout="11"><td>11</td><td>Left Latch</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Ref.No.15 LCD Misc. Parts Kit)</td><td></td></tr>
 <tr data-callout="12"><td>12</td><td>Left Hinge (included in Ref.No.14 Hinge Kit)</td><td></td></tr>
-<tr data-callout="13"><td>13</td><td>LCD Cover Kit</td><td><a class="fru" href="/fru?q=05K4781">05K4781</a></td></tr>
+<tr data-callout="13"><td>13</td><td>LCD Cover Kit</td><td><a class="fru" href="/fru?q=05K4781" rel="nofollow">05K4781</a></td></tr>
 <tr class="sub-item"><td></td><td>including:</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Front Bezel (Ref.No.1)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Insulation Sheet (Ref.No.8)</td><td></td></tr>
@@ -5749,12 +5749,12 @@
 <tr class="sub-item"><td></td><td>Logo (Front, Rear)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Hinge Cap</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Screw Cap</td><td></td></tr>
-<tr data-callout="14"><td>14</td><td>Hinge Kit</td><td><a class="fru" href="/fru?q=73H9943">73H9943</a></td></tr>
+<tr data-callout="14"><td>14</td><td>Hinge Kit</td><td><a class="fru" href="/fru?q=73H9943" rel="nofollow">73H9943</a></td></tr>
 <tr class="sub-item"><td></td><td>including:</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Right Hinge (Ref.No.6)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Left Hinge (Ref.No.14)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Screw Cap</td><td></td></tr>
-<tr data-callout="15"><td>15</td><td>LCD Misc. Parts Kit</td><td><a class="fru" href="/fru?q=73H9949">73H9949</a></td></tr>
+<tr data-callout="15"><td>15</td><td>LCD Misc. Parts Kit</td><td><a class="fru" href="/fru?q=73H9949" rel="nofollow">73H9949</a></td></tr>
 <tr class="sub-item"><td></td><td>including:</td><td></td></tr>
 <tr class="sub-item"><td></td><td>LCD Cable Holder (Ref.No.2 on <a href="#380xd-system-unit">page 108</a>)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Contrast Control Knob (Ref.No.2)</td><td></td></tr>
@@ -5767,35 +5767,35 @@
 </div>
 <p><strong>Keyboard</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td></td><td>Arabic</td><td><a class="fru" href="/fru?q=02K4351">02K4351</a></td></tr>
-<tr><td></td><td>Belgian</td><td><a class="fru" href="/fru?q=02K4341">02K4341</a></td></tr>
-<tr><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=02K4344">02K4344</a></td></tr>
-<tr><td></td><td>Czech</td><td><a class="fru" href="/fru?q=02K4352">02K4352</a></td></tr>
-<tr><td></td><td>Danish</td><td><a class="fru" href="/fru?q=02K4343">02K4343</a></td></tr>
-<tr><td></td><td>Dutch</td><td><a class="fru" href="/fru?q=02K4337">02K4337</a></td></tr>
-<tr><td></td><td>French</td><td><a class="fru" href="/fru?q=02K4335">02K4335</a></td></tr>
-<tr><td></td><td>German</td><td><a class="fru" href="/fru?q=02K4334">02K4334</a></td></tr>
-<tr><td></td><td>Greek</td><td><a class="fru" href="/fru?q=02K4353">02K4353</a></td></tr>
-<tr><td></td><td>Hebrew</td><td><a class="fru" href="/fru?q=02K4354">02K4354</a></td></tr>
-<tr><td></td><td>Hungarian</td><td><a class="fru" href="/fru?q=02K4355">02K4355</a></td></tr>
-<tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=02K4336">02K4336</a></td></tr>
-<tr><td></td><td>Japanese</td><td><a class="fru" href="/fru?q=02K4333">02K4333</a></td></tr>
-<tr><td></td><td>Korean</td><td><a class="fru" href="/fru?q=02K4345">02K4345</a></td></tr>
-<tr><td></td><td>Latin American Spanish</td><td><a class="fru" href="/fru?q=02K4348">02K4348</a></td></tr>
-<tr><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=02K4342">02K4342</a></td></tr>
-<tr><td></td><td>Poland</td><td><a class="fru" href="/fru?q=02K4357">02K4357</a></td></tr>
-<tr><td></td><td>Portuguese</td><td><a class="fru" href="/fru?q=02K4356">02K4356</a></td></tr>
-<tr><td></td><td>Russian</td><td><a class="fru" href="/fru?q=02K4346">02K4346</a></td></tr>
-<tr><td></td><td>Slovakian</td><td><a class="fru" href="/fru?q=02K4358">02K4358</a></td></tr>
-<tr><td></td><td>Slovenian</td><td><a class="fru" href="/fru?q=02K4359">02K4359</a></td></tr>
-<tr><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=02K4339">02K4339</a></td></tr>
-<tr><td></td><td>Swedish or Finnish</td><td><a class="fru" href="/fru?q=02K4338">02K4338</a></td></tr>
-<tr><td></td><td>Swiss</td><td><a class="fru" href="/fru?q=02K4340">02K4340</a></td></tr>
-<tr><td></td><td>Taiwanese</td><td><a class="fru" href="/fru?q=02K4347">02K4347</a></td></tr>
-<tr><td></td><td>Thai</td><td><a class="fru" href="/fru?q=02K4349">02K4349</a></td></tr>
-<tr><td></td><td>Turkish</td><td><a class="fru" href="/fru?q=02K4350">02K4350</a></td></tr>
-<tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=02K4332">02K4332</a></td></tr>
-<tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=02K4331">02K4331</a></td></tr>
+<tr><td></td><td>Arabic</td><td><a class="fru" href="/fru?q=02K4351" rel="nofollow">02K4351</a></td></tr>
+<tr><td></td><td>Belgian</td><td><a class="fru" href="/fru?q=02K4341" rel="nofollow">02K4341</a></td></tr>
+<tr><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=02K4344" rel="nofollow">02K4344</a></td></tr>
+<tr><td></td><td>Czech</td><td><a class="fru" href="/fru?q=02K4352" rel="nofollow">02K4352</a></td></tr>
+<tr><td></td><td>Danish</td><td><a class="fru" href="/fru?q=02K4343" rel="nofollow">02K4343</a></td></tr>
+<tr><td></td><td>Dutch</td><td><a class="fru" href="/fru?q=02K4337" rel="nofollow">02K4337</a></td></tr>
+<tr><td></td><td>French</td><td><a class="fru" href="/fru?q=02K4335" rel="nofollow">02K4335</a></td></tr>
+<tr><td></td><td>German</td><td><a class="fru" href="/fru?q=02K4334" rel="nofollow">02K4334</a></td></tr>
+<tr><td></td><td>Greek</td><td><a class="fru" href="/fru?q=02K4353" rel="nofollow">02K4353</a></td></tr>
+<tr><td></td><td>Hebrew</td><td><a class="fru" href="/fru?q=02K4354" rel="nofollow">02K4354</a></td></tr>
+<tr><td></td><td>Hungarian</td><td><a class="fru" href="/fru?q=02K4355" rel="nofollow">02K4355</a></td></tr>
+<tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=02K4336" rel="nofollow">02K4336</a></td></tr>
+<tr><td></td><td>Japanese</td><td><a class="fru" href="/fru?q=02K4333" rel="nofollow">02K4333</a></td></tr>
+<tr><td></td><td>Korean</td><td><a class="fru" href="/fru?q=02K4345" rel="nofollow">02K4345</a></td></tr>
+<tr><td></td><td>Latin American Spanish</td><td><a class="fru" href="/fru?q=02K4348" rel="nofollow">02K4348</a></td></tr>
+<tr><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=02K4342" rel="nofollow">02K4342</a></td></tr>
+<tr><td></td><td>Poland</td><td><a class="fru" href="/fru?q=02K4357" rel="nofollow">02K4357</a></td></tr>
+<tr><td></td><td>Portuguese</td><td><a class="fru" href="/fru?q=02K4356" rel="nofollow">02K4356</a></td></tr>
+<tr><td></td><td>Russian</td><td><a class="fru" href="/fru?q=02K4346" rel="nofollow">02K4346</a></td></tr>
+<tr><td></td><td>Slovakian</td><td><a class="fru" href="/fru?q=02K4358" rel="nofollow">02K4358</a></td></tr>
+<tr><td></td><td>Slovenian</td><td><a class="fru" href="/fru?q=02K4359" rel="nofollow">02K4359</a></td></tr>
+<tr><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=02K4339" rel="nofollow">02K4339</a></td></tr>
+<tr><td></td><td>Swedish or Finnish</td><td><a class="fru" href="/fru?q=02K4338" rel="nofollow">02K4338</a></td></tr>
+<tr><td></td><td>Swiss</td><td><a class="fru" href="/fru?q=02K4340" rel="nofollow">02K4340</a></td></tr>
+<tr><td></td><td>Taiwanese</td><td><a class="fru" href="/fru?q=02K4347" rel="nofollow">02K4347</a></td></tr>
+<tr><td></td><td>Thai</td><td><a class="fru" href="/fru?q=02K4349" rel="nofollow">02K4349</a></td></tr>
+<tr><td></td><td>Turkish</td><td><a class="fru" href="/fru?q=02K4350" rel="nofollow">02K4350</a></td></tr>
+<tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=02K4332" rel="nofollow">02K4332</a></td></tr>
+<tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=02K4331" rel="nofollow">02K4331</a></td></tr>
 </tbody></table></div>
 </div>
 
@@ -5817,77 +5817,77 @@
 </div>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>FRU Name FRU Number</strong></th></tr>
-<tr><td></td><td>Headset</td><td><a class="fru" href="/fru?q=85G1529">85G1529</a></td></tr>
-<tr><td></td><td>4.0 GB Hard Disk Drive Assembly</td><td><a class="fru" href="/fru?q=83H7085">83H7085</a></td></tr>
-<tr><td></td><td>AC Adapter (56 W, 3-prong)1</td><td><a class="fru" href="/fru?q=11J8956">11J8956</a></td></tr>
-<tr><td></td><td>AC Adapter (56 W, 3-prong)1</td><td><a class="fru" href="/fru?q=02K6496">02K6496</a></td></tr>
-<tr><td></td><td>AC Adapter (for Japan, 2-prong)2</td><td><a class="fru" href="/fru?q=11J8974">11J8974</a></td></tr>
-<tr><td></td><td>AC Adapter (for Japan, 2-prong)2</td><td><a class="fru" href="/fru?q=02K6497">02K6497</a></td></tr>
-<tr><td></td><td>Microphone</td><td><a class="fru" href="/fru?q=66G7871">66G7871</a></td></tr>
-<tr><td></td><td>PS/2 Miniature Mouse</td><td><a class="fru" href="/fru?q=95F5723">95F5723</a></td></tr>
-<tr><td></td><td>ThinkPad 380/385 Port Replicator</td><td><a class="fru" href="/fru?q=84G1320">84G1320</a></td></tr>
-<tr><td></td><td>ThinkPad 560 Port Replicator</td><td><a class="fru" href="/fru?q=12J1602">12J1602</a></td></tr>
-<tr><td></td><td>ThinkPad Enhanced Port Replicator</td><td><a class="fru" href="/fru?q=11J9000">11J9000</a></td></tr>
-<tr><td></td><td>Upper Cover Set</td><td><a class="fru" href="/fru?q=84G1321">84G1321</a></td></tr>
-<tr><td></td><td>SO-DIMM 8 MB 70ns</td><td><a class="fru" href="/fru?q=42H2767">42H2767</a></td></tr>
-<tr><td></td><td>SO-DIMM 16 MB 70ns</td><td><a class="fru" href="/fru?q=42H2768">42H2768</a></td></tr>
-<tr><td></td><td>SO-DIMM 16 MB 60ns</td><td><a class="fru" href="/fru?q=01K1115">01K1115</a></td></tr>
-<tr><td></td><td>SO-DIMM 32 MB 60ns</td><td><a class="fru" href="/fru?q=42H2769">42H2769</a></td></tr>
-<tr><td></td><td>SO-DIMM 64 MB 60ns</td><td><a class="fru" href="/fru?q=42H2817">42H2817</a></td></tr>
-<tr><td></td><td>Interface Cable to System for Keyboard</td><td><a class="fru" href="/fru?q=84G2531">84G2531</a></td></tr>
-<tr><td></td><td>Interface Cable to Keyboard for Keypad</td><td><a class="fru" href="/fru?q=84G2532">84G2532</a></td></tr>
-<tr><td></td><td>Mini-DIN to Mini-DIN Cable</td><td><a class="fru" href="/fru?q=84G6474">84G6474</a></td></tr>
+<tr><td></td><td>Headset</td><td><a class="fru" href="/fru?q=85G1529" rel="nofollow">85G1529</a></td></tr>
+<tr><td></td><td>4.0 GB Hard Disk Drive Assembly</td><td><a class="fru" href="/fru?q=83H7085" rel="nofollow">83H7085</a></td></tr>
+<tr><td></td><td>AC Adapter (56 W, 3-prong)1</td><td><a class="fru" href="/fru?q=11J8956" rel="nofollow">11J8956</a></td></tr>
+<tr><td></td><td>AC Adapter (56 W, 3-prong)1</td><td><a class="fru" href="/fru?q=02K6496" rel="nofollow">02K6496</a></td></tr>
+<tr><td></td><td>AC Adapter (for Japan, 2-prong)2</td><td><a class="fru" href="/fru?q=11J8974" rel="nofollow">11J8974</a></td></tr>
+<tr><td></td><td>AC Adapter (for Japan, 2-prong)2</td><td><a class="fru" href="/fru?q=02K6497" rel="nofollow">02K6497</a></td></tr>
+<tr><td></td><td>Microphone</td><td><a class="fru" href="/fru?q=66G7871" rel="nofollow">66G7871</a></td></tr>
+<tr><td></td><td>PS/2 Miniature Mouse</td><td><a class="fru" href="/fru?q=95F5723" rel="nofollow">95F5723</a></td></tr>
+<tr><td></td><td>ThinkPad 380/385 Port Replicator</td><td><a class="fru" href="/fru?q=84G1320" rel="nofollow">84G1320</a></td></tr>
+<tr><td></td><td>ThinkPad 560 Port Replicator</td><td><a class="fru" href="/fru?q=12J1602" rel="nofollow">12J1602</a></td></tr>
+<tr><td></td><td>ThinkPad Enhanced Port Replicator</td><td><a class="fru" href="/fru?q=11J9000" rel="nofollow">11J9000</a></td></tr>
+<tr><td></td><td>Upper Cover Set</td><td><a class="fru" href="/fru?q=84G1321" rel="nofollow">84G1321</a></td></tr>
+<tr><td></td><td>SO-DIMM 8 MB 70ns</td><td><a class="fru" href="/fru?q=42H2767" rel="nofollow">42H2767</a></td></tr>
+<tr><td></td><td>SO-DIMM 16 MB 70ns</td><td><a class="fru" href="/fru?q=42H2768" rel="nofollow">42H2768</a></td></tr>
+<tr><td></td><td>SO-DIMM 16 MB 60ns</td><td><a class="fru" href="/fru?q=01K1115" rel="nofollow">01K1115</a></td></tr>
+<tr><td></td><td>SO-DIMM 32 MB 60ns</td><td><a class="fru" href="/fru?q=42H2769" rel="nofollow">42H2769</a></td></tr>
+<tr><td></td><td>SO-DIMM 64 MB 60ns</td><td><a class="fru" href="/fru?q=42H2817" rel="nofollow">42H2817</a></td></tr>
+<tr><td></td><td>Interface Cable to System for Keyboard</td><td><a class="fru" href="/fru?q=84G2531" rel="nofollow">84G2531</a></td></tr>
+<tr><td></td><td>Interface Cable to Keyboard for Keypad</td><td><a class="fru" href="/fru?q=84G2532" rel="nofollow">84G2532</a></td></tr>
+<tr><td></td><td>Mini-DIN to Mini-DIN Cable</td><td><a class="fru" href="/fru?q=84G6474" rel="nofollow">84G6474</a></td></tr>
 <tr data-callout="1"><td>1</td><td>The 3-prong adapters are interchangeable; you can order either</td><td></td></tr>
 <tr><td></td><td>one.</td><td></td></tr>
 <tr data-callout="2"><td>2</td><td>The 2-prong adapters are interchangeable; you can order either</td><td></td></tr>
 <tr><td></td><td>one.</td><td></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Numeric Keypad</strong></th></tr>
-<tr class="sub-item"><td></td><td>Belgian</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
-<tr class="sub-item"><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=95F5466">95F5466</a></td></tr>
-<tr class="sub-item"><td></td><td>Danish</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr class="sub-item"><td></td><td>Dutch</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr class="sub-item"><td></td><td>French</td><td><a class="fru" href="/fru?q=95F6313">95F6313</a></td></tr>
-<tr class="sub-item"><td></td><td>German</td><td><a class="fru" href="/fru?q=95F6314">95F6314</a></td></tr>
-<tr class="sub-item"><td></td><td>Greek</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr class="sub-item"><td></td><td>Hebrew</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
-<tr class="sub-item"><td></td><td>Icelandic</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr class="sub-item"><td></td><td>Italian</td><td><a class="fru" href="/fru?q=95F6316">95F6316</a></td></tr>
-<tr class="sub-item"><td></td><td>Japanese</td><td><a class="fru" href="/fru?q=79F6401">79F6401</a></td></tr>
-<tr class="sub-item"><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr class="sub-item"><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=95F6315">95F6315</a></td></tr>
-<tr class="sub-item"><td></td><td>Swedish or Finnish</td><td><a class="fru" href="/fru?q=95F5468">95F5468</a></td></tr>
-<tr class="sub-item"><td></td><td>Swiss French</td><td><a class="fru" href="/fru?q=95F5711">95F5711</a></td></tr>
-<tr class="sub-item"><td></td><td>Swiss German</td><td><a class="fru" href="/fru?q=95F5715">95F5715</a></td></tr>
-<tr class="sub-item"><td></td><td>Turkish</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr class="sub-item"><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
-<tr class="sub-item"><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
+<tr class="sub-item"><td></td><td>Belgian</td><td><a class="fru" href="/fru?q=95F5741" rel="nofollow">95F5741</a></td></tr>
+<tr class="sub-item"><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=95F5466" rel="nofollow">95F5466</a></td></tr>
+<tr class="sub-item"><td></td><td>Danish</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr class="sub-item"><td></td><td>Dutch</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr class="sub-item"><td></td><td>French</td><td><a class="fru" href="/fru?q=95F6313" rel="nofollow">95F6313</a></td></tr>
+<tr class="sub-item"><td></td><td>German</td><td><a class="fru" href="/fru?q=95F6314" rel="nofollow">95F6314</a></td></tr>
+<tr class="sub-item"><td></td><td>Greek</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr class="sub-item"><td></td><td>Hebrew</td><td><a class="fru" href="/fru?q=95F5741" rel="nofollow">95F5741</a></td></tr>
+<tr class="sub-item"><td></td><td>Icelandic</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr class="sub-item"><td></td><td>Italian</td><td><a class="fru" href="/fru?q=95F6316" rel="nofollow">95F6316</a></td></tr>
+<tr class="sub-item"><td></td><td>Japanese</td><td><a class="fru" href="/fru?q=79F6401" rel="nofollow">79F6401</a></td></tr>
+<tr class="sub-item"><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr class="sub-item"><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=95F6315" rel="nofollow">95F6315</a></td></tr>
+<tr class="sub-item"><td></td><td>Swedish or Finnish</td><td><a class="fru" href="/fru?q=95F5468" rel="nofollow">95F5468</a></td></tr>
+<tr class="sub-item"><td></td><td>Swiss French</td><td><a class="fru" href="/fru?q=95F5711" rel="nofollow">95F5711</a></td></tr>
+<tr class="sub-item"><td></td><td>Swiss German</td><td><a class="fru" href="/fru?q=95F5715" rel="nofollow">95F5715</a></td></tr>
+<tr class="sub-item"><td></td><td>Turkish</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr class="sub-item"><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=95F5741" rel="nofollow">95F5741</a></td></tr>
+<tr class="sub-item"><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=95F5741" rel="nofollow">95F5741</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Black Keypad</strong></th></tr>
-<tr class="sub-item"><td></td><td>French</td><td><a class="fru" href="/fru?q=84G6286">84G6286</a></td></tr>
-<tr class="sub-item"><td></td><td>German</td><td><a class="fru" href="/fru?q=84G6280">84G6280</a></td></tr>
-<tr class="sub-item"><td></td><td>Italian</td><td><a class="fru" href="/fru?q=84G6292">84G6292</a></td></tr>
-<tr class="sub-item"><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=84G6310">84G6310</a></td></tr>
-<tr class="sub-item"><td></td><td>Swedish</td><td><a class="fru" href="/fru?q=84G6304">84G6304</a></td></tr>
-<tr class="sub-item"><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6298">84G6298</a></td></tr>
-<tr class="sub-item"><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G2530">84G2530</a></td></tr>
+<tr class="sub-item"><td></td><td>French</td><td><a class="fru" href="/fru?q=84G6286" rel="nofollow">84G6286</a></td></tr>
+<tr class="sub-item"><td></td><td>German</td><td><a class="fru" href="/fru?q=84G6280" rel="nofollow">84G6280</a></td></tr>
+<tr class="sub-item"><td></td><td>Italian</td><td><a class="fru" href="/fru?q=84G6292" rel="nofollow">84G6292</a></td></tr>
+<tr class="sub-item"><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=84G6310" rel="nofollow">84G6310</a></td></tr>
+<tr class="sub-item"><td></td><td>Swedish</td><td><a class="fru" href="/fru?q=84G6304" rel="nofollow">84G6304</a></td></tr>
+<tr class="sub-item"><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6298" rel="nofollow">84G6298</a></td></tr>
+<tr class="sub-item"><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G2530" rel="nofollow">84G2530</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Black Keyboard</strong></th></tr>
-<tr class="sub-item"><td></td><td>French</td><td><a class="fru" href="/fru?q=84G6285">84G6285</a></td></tr>
-<tr class="sub-item"><td></td><td>German</td><td><a class="fru" href="/fru?q=84G6279">84G6279</a></td></tr>
-<tr class="sub-item"><td></td><td>Italian</td><td><a class="fru" href="/fru?q=84G6291">84G6291</a></td></tr>
-<tr class="sub-item"><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=84G6309">84G6309</a></td></tr>
-<tr class="sub-item"><td></td><td>Swedish</td><td><a class="fru" href="/fru?q=84G6303">84G6303</a></td></tr>
-<tr class="sub-item"><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6297">84G6297</a></td></tr>
-<tr class="sub-item"><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G2529">84G2529</a></td></tr>
+<tr class="sub-item"><td></td><td>French</td><td><a class="fru" href="/fru?q=84G6285" rel="nofollow">84G6285</a></td></tr>
+<tr class="sub-item"><td></td><td>German</td><td><a class="fru" href="/fru?q=84G6279" rel="nofollow">84G6279</a></td></tr>
+<tr class="sub-item"><td></td><td>Italian</td><td><a class="fru" href="/fru?q=84G6291" rel="nofollow">84G6291</a></td></tr>
+<tr class="sub-item"><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=84G6309" rel="nofollow">84G6309</a></td></tr>
+<tr class="sub-item"><td></td><td>Swedish</td><td><a class="fru" href="/fru?q=84G6303" rel="nofollow">84G6303</a></td></tr>
+<tr class="sub-item"><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6297" rel="nofollow">84G6297</a></td></tr>
+<tr class="sub-item"><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G2529" rel="nofollow">84G2529</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Accessories</strong></th></tr>
-<tr class="sub-item"><td></td><td>Keyboard/Mouse Cable</td><td><a class="fru" href="/fru?q=54G0444">54G0444</a></td></tr>
+<tr class="sub-item"><td></td><td>Keyboard/Mouse Cable</td><td><a class="fru" href="/fru?q=54G0444" rel="nofollow">54G0444</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Tools</strong></th></tr>
-<tr class="sub-item"><td></td><td>Tri-Connector Wrap Plug</td><td><a class="fru" href="/fru?q=72X8546">72X8546</a></td></tr>
-<tr class="sub-item"><td></td><td>PC Test Card</td><td><a class="fru" href="/fru?q=35G4703">35G4703</a></td></tr>
-<tr class="sub-item"><td></td><td>Audio Wrap Cable</td><td><a class="fru" href="/fru?q=66G5180">66G5180</a></td></tr>
-<tr class="sub-item"><td></td><td>USB Parallel Test Cable</td><td><a class="fru" href="/fru?q=05K2580">05K2580</a></td></tr>
-<tr class="sub-item"><td></td><td>Screwdriver Kit</td><td><a class="fru" href="/fru?q=95F3598">95F3598</a></td></tr>
-<tr class="sub-item"><td></td><td>Torque Screwdriver</td><td><a class="fru" href="/fru?q=05K4695">05K4695</a></td></tr>
-<tr class="sub-item"><td></td><td>5-mm Socket Wrench</td><td><a class="fru" href="/fru?q=05K4694">05K4694</a></td></tr>
-<tr class="sub-item"><td></td><td>Screwdriver</td><td><a class="fru" href="/fru?q=05K4693">05K4693</a></td></tr>
+<tr class="sub-item"><td></td><td>Tri-Connector Wrap Plug</td><td><a class="fru" href="/fru?q=72X8546" rel="nofollow">72X8546</a></td></tr>
+<tr class="sub-item"><td></td><td>PC Test Card</td><td><a class="fru" href="/fru?q=35G4703" rel="nofollow">35G4703</a></td></tr>
+<tr class="sub-item"><td></td><td>Audio Wrap Cable</td><td><a class="fru" href="/fru?q=66G5180" rel="nofollow">66G5180</a></td></tr>
+<tr class="sub-item"><td></td><td>USB Parallel Test Cable</td><td><a class="fru" href="/fru?q=05K2580" rel="nofollow">05K2580</a></td></tr>
+<tr class="sub-item"><td></td><td>Screwdriver Kit</td><td><a class="fru" href="/fru?q=95F3598" rel="nofollow">95F3598</a></td></tr>
+<tr class="sub-item"><td></td><td>Torque Screwdriver</td><td><a class="fru" href="/fru?q=05K4695" rel="nofollow">05K4695</a></td></tr>
+<tr class="sub-item"><td></td><td>5-mm Socket Wrench</td><td><a class="fru" href="/fru?q=05K4694" rel="nofollow">05K4694</a></td></tr>
+<tr class="sub-item"><td></td><td>Screwdriver</td><td><a class="fru" href="/fru?q=05K4693" rel="nofollow">05K4693</a></td></tr>
 <tr class="sub-item"><td></td><td>ThinkPad Hardware Maintenance</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Diskette Version 1.40</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(See <a href="#380xd-maintenance-diskette-download">“Maintenance Diskette Download” on page 57</a>.)</td><td></td></tr>
@@ -5897,26 +5897,26 @@
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>For 2-pin power cords:</strong></th></tr>
 </tbody></table></div>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>IBM Power Cord Part Number</strong></th><th scope="col"><strong>Used in These Countries</strong></th></tr></thead><tbody>
-<tr><td><a class="fru" href="/fru?q=13H5264">13H5264</a></td><td>Bahamas, Barbados, Bermuda, Bolivia, Canada, Cayman Islands, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Guyana, Haiti, Honduras, Jamaica, Korea (South), Mexico, Netherlands Antilles, Nicaragua, Panama, Peru, Philippines, Saudi Arabia, Suriname, Taiwan, Thailand, Trinidad (West Indies), United States of America, Venezuela</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5267">13H5267</a></td><td>Abu Dhabi, Albania, Antigua, Bahrain, Brunei, Dubai, Fiji, India, Ireland, Kenya, Kuwait, Macao, Malaysia, Nigeria, Oman, People's Republic of China (including Hong Kong), Qatar, Singapore, United Kingdom</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5270">13H5270</a></td><td>Austria, Belgium, Bulgaria, Chile, Czech Republic, Denmark, Egypt, Finland, France, Germany, Greece, Hungary, Iceland, Indonesia, Israel, Italy, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Spain, Sweden, Switzerland, Turkey, former Yugoslavia</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5273">13H5273</a></td><td>Japan</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5276">13H5276</a></td><td>Argentina, Australia, New Guinea, New Zealand, Papua New Guinea, Paraguay, Uruguay</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5279">13H5279</a></td><td>Bangladesh, Pakistan, South Africa, Sri Lanka</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5264" rel="nofollow">13H5264</a></td><td>Bahamas, Barbados, Bermuda, Bolivia, Canada, Cayman Islands, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Guyana, Haiti, Honduras, Jamaica, Korea (South), Mexico, Netherlands Antilles, Nicaragua, Panama, Peru, Philippines, Saudi Arabia, Suriname, Taiwan, Thailand, Trinidad (West Indies), United States of America, Venezuela</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5267" rel="nofollow">13H5267</a></td><td>Abu Dhabi, Albania, Antigua, Bahrain, Brunei, Dubai, Fiji, India, Ireland, Kenya, Kuwait, Macao, Malaysia, Nigeria, Oman, People's Republic of China (including Hong Kong), Qatar, Singapore, United Kingdom</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5270" rel="nofollow">13H5270</a></td><td>Austria, Belgium, Bulgaria, Chile, Czech Republic, Denmark, Egypt, Finland, France, Germany, Greece, Hungary, Iceland, Indonesia, Israel, Italy, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Spain, Sweden, Switzerland, Turkey, former Yugoslavia</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5273" rel="nofollow">13H5273</a></td><td>Japan</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5276" rel="nofollow">13H5276</a></td><td>Argentina, Australia, New Guinea, New Zealand, Papua New Guinea, Paraguay, Uruguay</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5279" rel="nofollow">13H5279</a></td><td>Bangladesh, Pakistan, South Africa, Sri Lanka</td></tr>
 </tbody></table></div>
 <p><strong>For 3-pin slim power cords:</strong></p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>IBM Power Cord P/N</strong></th><th scope="col"><strong>Used in These Countries</strong></th></tr></thead><tbody>
-<tr><td><a class="fru" href="/fru?q=76H3514">76H3514</a></td><td>Argentina, Australia, New Zealand, Papua New Guinea, Paraguay, Uruguay</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3516">76H3516</a></td><td>Bahamas, Barbados, Bermuda, Bolivia, Canada, Cayman Islands, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Netherlands Antilles, Nicaragua, Panama, Peru, Philippines, Saudi Arabia, Suriname, Taiwan, Trinidad (West Indies), United States of America, Venezuela, Thailand</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3518">76H3518</a></td><td>Austria, Belgium, Bulgaria, Czech Republic, Egypt, Finland, France, Germany, Greece, Hungary, Iceland, Indonesia, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Spain, Sweden, Turkey, former Yugoslavia</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3520">76H3520</a></td><td>Denmark</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3522">76H3522</a></td><td>Bangladesh, Pakistan, South Africa, Sri Lanka</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3524">76H3524</a></td><td>Abu Dhabi, Albania, Antigua, Bahrain, Brunei, Dubai, Fiji, India, Ireland, Kenya, Kuwait, Macao, Malaysia, Nigeria, Oman, People's Republic of China (including Hong Kong), Qatar, Singapore, United Kingdom</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3526">76H3526</a></td><td>Japan</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3528">76H3528</a></td><td>Liechtenstein, Switzerland</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3530">76H3530</a></td><td>Chile, Ethiopia, Italy, Libya</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3532">76H3532</a></td><td>Israel</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3535">76H3535</a></td><td>Korea</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3514" rel="nofollow">76H3514</a></td><td>Argentina, Australia, New Zealand, Papua New Guinea, Paraguay, Uruguay</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3516" rel="nofollow">76H3516</a></td><td>Bahamas, Barbados, Bermuda, Bolivia, Canada, Cayman Islands, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Netherlands Antilles, Nicaragua, Panama, Peru, Philippines, Saudi Arabia, Suriname, Taiwan, Trinidad (West Indies), United States of America, Venezuela, Thailand</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3518" rel="nofollow">76H3518</a></td><td>Austria, Belgium, Bulgaria, Czech Republic, Egypt, Finland, France, Germany, Greece, Hungary, Iceland, Indonesia, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Spain, Sweden, Turkey, former Yugoslavia</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3520" rel="nofollow">76H3520</a></td><td>Denmark</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3522" rel="nofollow">76H3522</a></td><td>Bangladesh, Pakistan, South Africa, Sri Lanka</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3524" rel="nofollow">76H3524</a></td><td>Abu Dhabi, Albania, Antigua, Bahrain, Brunei, Dubai, Fiji, India, Ireland, Kenya, Kuwait, Macao, Malaysia, Nigeria, Oman, People's Republic of China (including Hong Kong), Qatar, Singapore, United Kingdom</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3526" rel="nofollow">76H3526</a></td><td>Japan</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3528" rel="nofollow">76H3528</a></td><td>Liechtenstein, Switzerland</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3530" rel="nofollow">76H3530</a></td><td>Chile, Ethiopia, Italy, Libya</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3532" rel="nofollow">76H3532</a></td><td>Israel</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3535" rel="nofollow">76H3535</a></td><td>Korea</td></tr>
 </tbody></table></div>
 </div>
 
@@ -6945,9 +6945,9 @@
 <p>Use either the TrackPoint or the cursor move keys to interact with the tests.</p>
 <p>The following table lists the special tools used in the diagnostics:</p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>Tool Name</strong></th><th scope="col"><strong>Part Number</strong></th></tr></thead><tbody>
-<tr><td>PC test card</td><td><a class="fru" href="/fru?q=35G4703">35G4703</a></td></tr>
-<tr><td>Tri-Connector wrap plug</td><td><a class="fru" href="/fru?q=72X8546">72X8546</a></td></tr>
-<tr><td>USB parallel test cable</td><td><a class="fru" href="/fru?q=05K2580">05K2580</a></td></tr>
+<tr><td>PC test card</td><td><a class="fru" href="/fru?q=35G4703" rel="nofollow">35G4703</a></td></tr>
+<tr><td>Tri-Connector wrap plug</td><td><a class="fru" href="/fru?q=72X8546" rel="nofollow">72X8546</a></td></tr>
+<tr><td>USB parallel test cable</td><td><a class="fru" href="/fru?q=05K2580" rel="nofollow">05K2580</a></td></tr>
 </tbody></table></div>
 <p>Use either the TrackPoint or the cursor move keys to interact with the tests. The <strong>Enter</strong> key works in the same way as when selecting the <strong>OK</strong> icon to reply OK.</p>
 <ol>
@@ -6969,7 +6969,7 @@
 <h4 class="doc-section-title">PC Card (PCMCIA) Slots Test <a class="anchor-link" href="#380z-pc-card-pcmcia-slots-test" aria-label="Permalink to PC Card (PCMCIA) Slots Test">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/38zhmm.pdf#page=37" target="_blank" rel="noopener">Source: ThinkPad 380Z HMM, page 35</a></p>
 <div class="page-body">
-<p>The green LED on the PC test card (P/N <a class="fru" href="/fru?q=35G4703">35G4703</a>) turns on when the PC Card (PCMCIA) slot test is running. If the LED does not turn on, check that the card is installed correctly by reseating it. If the LED still does not turn on after the card is reseated, try using another slot for the test. If the LED still does not turn on and the test fails, replace the FRU shown by the diagnostic error code.</p>
+<p>The green LED on the PC test card (P/N <a class="fru" href="/fru?q=35G4703" rel="nofollow">35G4703</a>) turns on when the PC Card (PCMCIA) slot test is running. If the LED does not turn on, check that the card is installed correctly by reseating it. If the LED still does not turn on after the card is reseated, try using another slot for the test. If the LED still does not turn on and the test fails, replace the FRU shown by the diagnostic error code.</p>
 </div>
 
 </article>
@@ -6977,7 +6977,7 @@
 <h4 class="doc-section-title">Universal Serial Bus (USB) Test <a class="anchor-link" href="#380z-universal-serial-bus-usb-test" aria-label="Permalink to Universal Serial Bus (USB) Test">#</a></h4>
 <p class="mt-source"><a href="/static/pdf/38zhmm.pdf#page=37" target="_blank" rel="noopener">Source: ThinkPad 380Z HMM, page 35</a></p>
 <div class="page-body">
-<p>At the advanced diagnostic test menu, connect the USB parallel test cable (P/N <a class="fru" href="/fru?q=05K2580">05K2580</a>) to the computer. Click on the USB icon to run the test. Follow the instructions on the screen. <strong>OK</strong> appears if the test passes and three lines of error codes appear if the test fails. The defective FRU must be the DC/DC card or the system board.</p>
+<p>At the advanced diagnostic test menu, connect the USB parallel test cable (P/N <a class="fru" href="/fru?q=05K2580" rel="nofollow">05K2580</a>) to the computer. Click on the USB icon to run the test. Follow the instructions on the screen. <strong>OK</strong> appears if the test passes and three lines of error codes appear if the test fails. The defective FRU must be the DC/DC card or the system board.</p>
 <p>Use cable number 2 for an external USB port on the port replicator.</p>
 </div>
 
@@ -7225,7 +7225,7 @@
 <p><strong>Attention:</strong> Before the computer is powered on after FRU replacement, make sure all screws, springs, or other small parts are in place and are not left loose inside the computer. Verify this by shaking the computer and listening for rattling sounds. Metallic parts or metal flakes can cause electrical short circuits.</p>
 </div>
 <div class="callout callout-caution">
-<p><strong>Attention:</strong> The system board is sensitive to, and can be damaged by, electrostatic discharge. Establish personal grounding by touching a ground point with one hand before touching these units. You must use an electrostatic discharge (ESD) strap (P/N <a class="fru" href="/fru?q=6405959">6405959</a>) to establish personal grounding.</p>
+<p><strong>Attention:</strong> The system board is sensitive to, and can be damaged by, electrostatic discharge. Establish personal grounding by touching a ground point with one hand before touching these units. You must use an electrostatic discharge (ESD) strap (P/N <a class="fru" href="/fru?q=6405959" rel="nofollow">6405959</a>) to establish personal grounding.</p>
 </div>
 </div>
 </div>
@@ -7240,7 +7240,7 @@
 <p>They need additional force to tighten.</p>
 <p>They should not be reused.</p>
 <p>Do the following when you service this machine:</p>
-<p>Keep the screw kit (P/N <a class="fru" href="/fru?q=12J0808">12J0808</a>) in your tool bag. Always use new screws. Use a torque screwdriver if you have one.</p>
+<p>Keep the screw kit (P/N <a class="fru" href="/fru?q=12J0808" rel="nofollow">12J0808</a>) in your tool bag. Always use new screws. Use a torque screwdriver if you have one.</p>
 </div>
 
 </article>
@@ -8053,56 +8053,56 @@
 <tr data-callout="1"><td>1</td><td>LCD Assembly (See <a href="#380z-lcd-assembly">page 91</a>)</td><td></td></tr>
 <tr data-callout="2"><td>2</td><td>LCD Cable Holder</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Base Misc. Parts Kit on <a href="#380z-lcd-assembly">page 92</a>.)</td><td></td></tr>
-<tr data-callout="3"><td>3</td><td>Stereo Speaker Assembly</td><td><a class="fru" href="/fru?q=05K5498">05K5498</a></td></tr>
-<tr data-callout="4"><td>4</td><td>ESD Spring</td><td><a class="fru" href="/fru?q=05K5499">05K5499</a></td></tr>
+<tr data-callout="3"><td>3</td><td>Stereo Speaker Assembly</td><td><a class="fru" href="/fru?q=05K5498" rel="nofollow">05K5498</a></td></tr>
+<tr data-callout="4"><td>4</td><td>ESD Spring</td><td><a class="fru" href="/fru?q=05K5499" rel="nofollow">05K5499</a></td></tr>
 <tr data-callout="5"><td>5</td><td>Support Plate</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Base Misc. Parts Kit on <a href="/static/pdf/38zhmm.pdf#page=91" target="_blank" rel="noopener">page 89</a>)</td><td></td></tr>
-<tr data-callout="6"><td>6</td><td>Right Shield Case</td><td><a class="fru" href="/fru?q=05K5237">05K5237</a></td></tr>
-<tr data-callout="7"><td>7</td><td>Fan</td><td><a class="fru" href="/fru?q=05K5494">05K5494</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Right Shield Case</td><td><a class="fru" href="/fru?q=05K5237" rel="nofollow">05K5237</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Fan</td><td><a class="fru" href="/fru?q=05K5494" rel="nofollow">05K5494</a></td></tr>
 <tr data-callout="8"><td>8</td><td>Air Duct</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Base Misc. Parts Kit on <a href="/static/pdf/38zhmm.pdf#page=91" target="_blank" rel="noopener">page 89</a>)</td><td></td></tr>
-<tr data-callout="9"><td>9</td><td>MMO Spacer</td><td><a class="fru" href="/fru?q=05K5234">05K5234</a></td></tr>
-<tr data-callout="10"><td>10</td><td>Thermal Rubber</td><td><a class="fru" href="/fru?q=05K5235">05K5235</a></td></tr>
+<tr data-callout="9"><td>9</td><td>MMO Spacer</td><td><a class="fru" href="/fru?q=05K5234" rel="nofollow">05K5234</a></td></tr>
+<tr data-callout="10"><td>10</td><td>Thermal Rubber</td><td><a class="fru" href="/fru?q=05K5235" rel="nofollow">05K5235</a></td></tr>
 <tr data-callout="11"><td>11</td><td>CPU Card</td><td></td></tr>
-<tr class="sub-item"><td></td><td>(233 MHz)</td><td><a class="fru" href="/fru?q=10L0888">10L0888</a></td></tr>
-<tr class="sub-item"><td></td><td>(300 MHz)</td><td><a class="fru" href="/fru?q=10L1020">10L1020</a></td></tr>
-<tr data-callout="12"><td>12</td><td>Heat Sink</td><td><a class="fru" href="/fru?q=05K4747">05K4747</a></td></tr>
+<tr class="sub-item"><td></td><td>(233 MHz)</td><td><a class="fru" href="/fru?q=10L0888" rel="nofollow">10L0888</a></td></tr>
+<tr class="sub-item"><td></td><td>(300 MHz)</td><td><a class="fru" href="/fru?q=10L1020" rel="nofollow">10L1020</a></td></tr>
+<tr data-callout="12"><td>12</td><td>Heat Sink</td><td><a class="fru" href="/fru?q=05K4747" rel="nofollow">05K4747</a></td></tr>
 <tr data-callout="13"><td>13</td><td>Connector Bracket (See <a href="#380z-hard-disk-drive-and-cd-rom-diskette-drive-assembly">page 90</a>)</td><td></td></tr>
 <tr data-callout="14"><td>14</td><td>CD/Diskette Drive Connector Assembly</td><td></td></tr>
-<tr class="sub-item"><td></td><td>(with-CD Model)</td><td><a class="fru" href="/fru?q=05K2709">05K2709</a></td></tr>
+<tr class="sub-item"><td></td><td>(with-CD Model)</td><td><a class="fru" href="/fru?q=05K2709" rel="nofollow">05K2709</a></td></tr>
 <tr data-callout="15"><td>15</td><td>CD-ROM/Diskette Drive Assembly</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(See <a href="#380z-hard-disk-drive-and-cd-rom-diskette-drive-assembly">page 90</a>)</td><td></td></tr>
-<tr data-callout="16"><td>16</td><td>Connector Cover</td><td><a class="fru" href="/fru?q=05K4744">05K4744</a></td></tr>
-<tr data-callout="17"><td>17</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=02K6498">02K6498</a></td></tr>
+<tr data-callout="16"><td>16</td><td>Connector Cover</td><td><a class="fru" href="/fru?q=05K4744" rel="nofollow">05K4744</a></td></tr>
+<tr data-callout="17"><td>17</td><td>Backup Battery</td><td><a class="fru" href="/fru?q=02K6498" rel="nofollow">02K6498</a></td></tr>
 <tr data-callout="18"><td>18</td><td>SO-DIMM (See <a href="#380z-miscellaneous-and-option-parts-list">page 94</a>)</td><td></td></tr>
-<tr data-callout="19"><td>19</td><td>Memory Slot Cover</td><td><a class="fru" href="/fru?q=05K4758">05K4758</a></td></tr>
-<tr data-callout="20"><td>20</td><td>Battery Pack</td><td><a class="fru" href="/fru?q=05K6509">05K6509</a></td></tr>
-<tr data-callout="21"><td>21</td><td>Base Cover Assembly</td><td><a class="fru" href="/fru?q=05K4743">05K4743</a></td></tr>
-<tr data-callout="22"><td>22</td><td>Battery Pack Lock Assembly</td><td><a class="fru" href="/fru?q=05K4775">05K4775</a></td></tr>
+<tr data-callout="19"><td>19</td><td>Memory Slot Cover</td><td><a class="fru" href="/fru?q=05K4758" rel="nofollow">05K4758</a></td></tr>
+<tr data-callout="20"><td>20</td><td>Battery Pack</td><td><a class="fru" href="/fru?q=05K6509" rel="nofollow">05K6509</a></td></tr>
+<tr data-callout="21"><td>21</td><td>Base Cover Assembly</td><td><a class="fru" href="/fru?q=05K4743" rel="nofollow">05K4743</a></td></tr>
+<tr data-callout="22"><td>22</td><td>Battery Pack Lock Assembly</td><td><a class="fru" href="/fru?q=05K4775" rel="nofollow">05K4775</a></td></tr>
 <tr data-callout="23"><td>23</td><td>Power Switch Knob</td><td></td></tr>
 <tr class="sub-item"><td></td><td>(included in Base Misc. Parts Kit on <a href="/static/pdf/38zhmm.pdf#page=91" target="_blank" rel="noopener">page 89</a>)</td><td></td></tr>
 <tr data-callout="24"><td>24</td><td>Hard Disk Drive (See <a href="#380z-hard-disk-drive-and-cd-rom-diskette-drive-assembly">page 90</a>)</td><td></td></tr>
-<tr data-callout="25"><td>25</td><td>Lower Shield Case</td><td><a class="fru" href="/fru?q=05K4745">05K4745</a></td></tr>
-<tr data-callout="26"><td>26</td><td>HDD Lid</td><td><a class="fru" href="/fru?q=05K5496">05K5496</a></td></tr>
-<tr data-callout="27"><td>27</td><td>HDD Lid Coin Screw</td><td><a class="fru" href="/fru?q=05K4754">05K4754</a></td></tr>
-<tr data-callout="28"><td>28</td><td>DC/DC Card</td><td><a class="fru" href="/fru?q=10L0930">10L0930</a></td></tr>
-<tr data-callout="29"><td>29</td><td>PC Card Slot</td><td><a class="fru" href="/fru?q=05K4862">05K4862</a></td></tr>
+<tr data-callout="25"><td>25</td><td>Lower Shield Case</td><td><a class="fru" href="/fru?q=05K4745" rel="nofollow">05K4745</a></td></tr>
+<tr data-callout="26"><td>26</td><td>HDD Lid</td><td><a class="fru" href="/fru?q=05K5496" rel="nofollow">05K5496</a></td></tr>
+<tr data-callout="27"><td>27</td><td>HDD Lid Coin Screw</td><td><a class="fru" href="/fru?q=05K4754" rel="nofollow">05K4754</a></td></tr>
+<tr data-callout="28"><td>28</td><td>DC/DC Card</td><td><a class="fru" href="/fru?q=10L0930" rel="nofollow">10L0930</a></td></tr>
+<tr data-callout="29"><td>29</td><td>PC Card Slot</td><td><a class="fru" href="/fru?q=05K4862" rel="nofollow">05K4862</a></td></tr>
 <tr data-callout="30"><td>30</td><td>Box Speaker</td><td></td></tr>
-<tr class="sub-item"><td></td><td>(includes the Power Switch)</td><td><a class="fru" href="/fru?q=02K4328">02K4328</a></td></tr>
-<tr data-callout="31"><td>31</td><td>Microphone Assembly</td><td><a class="fru" href="/fru?q=02K4329">02K4329</a></td></tr>
-<tr data-callout="32"><td>32</td><td>Upper Shield Case</td><td><a class="fru" href="/fru?q=05K5495">05K5495</a></td></tr>
-<tr data-callout="33"><td>33</td><td>Keyboard Bezel</td><td><a class="fru" href="/fru?q=05K5497">05K5497</a></td></tr>
+<tr class="sub-item"><td></td><td>(includes the Power Switch)</td><td><a class="fru" href="/fru?q=02K4328" rel="nofollow">02K4328</a></td></tr>
+<tr data-callout="31"><td>31</td><td>Microphone Assembly</td><td><a class="fru" href="/fru?q=02K4329" rel="nofollow">02K4329</a></td></tr>
+<tr data-callout="32"><td>32</td><td>Upper Shield Case</td><td><a class="fru" href="/fru?q=05K5495" rel="nofollow">05K5495</a></td></tr>
+<tr data-callout="33"><td>33</td><td>Keyboard Bezel</td><td><a class="fru" href="/fru?q=05K5497" rel="nofollow">05K5497</a></td></tr>
 <tr data-callout="34"><td>34</td><td>Keyboard (See <a href="#380z-lcd-assembly">page 93</a>)</td><td></td></tr>
-<tr data-callout="35"><td>35</td><td>TrackPoint Cap</td><td><a class="fru" href="/fru?q=84G6536">84G6536</a></td></tr>
-<tr data-callout="36"><td>36</td><td>System Board</td><td><a class="fru" href="/fru?q=10L1157">10L1157</a></td></tr>
+<tr data-callout="35"><td>35</td><td>TrackPoint Cap</td><td><a class="fru" href="/fru?q=84G6536" rel="nofollow">84G6536</a></td></tr>
+<tr data-callout="36"><td>36</td><td>System Board</td><td><a class="fru" href="/fru?q=10L1157" rel="nofollow">10L1157</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Ref. No. FRU Name FRU No.</strong></th></tr>
-<tr><td></td><td>NS Base Misc. Parts Kit includes:</td><td><a class="fru" href="/fru?q=05K5696">05K5696</a></td></tr>
+<tr><td></td><td>NS Base Misc. Parts Kit includes:</td><td><a class="fru" href="/fru?q=05K5696" rel="nofollow">05K5696</a></td></tr>
 <tr class="sub-item"><td></td><td>LCD Cable Holder (Ref.No.2)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Support Plate (Ref.No.4.)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Air Duct (Ref.No.8)</td><td></td></tr>
 <tr class="sub-item"><td></td><td>Power Switch Knob (Ref.No.23)</td><td></td></tr>
-<tr><td></td><td>NS Logo for LG Korea</td><td><a class="fru" href="/fru?q=11J8373">11J8373</a></td></tr>
-<tr><td></td><td>NS Cable Holding Tape</td><td><a class="fru" href="/fru?q=11J8376">11J8376</a></td></tr>
+<tr><td></td><td>NS Logo for LG Korea</td><td><a class="fru" href="/fru?q=11J8373" rel="nofollow">11J8373</a></td></tr>
+<tr><td></td><td>NS Cable Holding Tape</td><td><a class="fru" href="/fru?q=11J8376" rel="nofollow">11J8376</a></td></tr>
 <tr class="note-row"><td colspan="3"><strong>Note: NS</strong>: Not Shown</td></tr>
 </tbody></table></div>
 </div>
@@ -8123,7 +8123,7 @@
 <p>Ref.No.4. CD/Diskette Drive Bracket)</p>
 <p><strong>2</strong> CD/Diskette Drive Connector Assembly 05K2767</p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr data-callout="3"><td>3</td><td>CD-ROM (10X - 24X)</td><td><a class="fru" href="/fru?q=05K8868">05K8868</a></td></tr>
+<tr data-callout="3"><td>3</td><td>CD-ROM (10X - 24X)</td><td><a class="fru" href="/fru?q=05K8868" rel="nofollow">05K8868</a></td></tr>
 </tbody></table></div>
 </div>
 </div>
@@ -8132,18 +8132,18 @@
 <p><strong>5</strong> Absorber (included in</p>
 <p>Ref.No.4 CD/Diskette Drive Bracket)</p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr data-callout="6"><td>6</td><td>Diskette Drive</td><td><a class="fru" href="/fru?q=11J8338">11J8338</a></td></tr>
-<tr data-callout="7"><td>7</td><td>Diskette Drive Bezel</td><td><a class="fru" href="/fru?q=73H9932">73H9932</a></td></tr>
-<tr data-callout="8"><td>8</td><td>Base Cover Assembly</td><td><a class="fru" href="/fru?q=05K5697">05K5697</a></td></tr>
-<tr data-callout="9"><td>9</td><td>HDD Bracket</td><td><a class="fru" href="/fru?q=05K4752">05K4752</a></td></tr>
+<tr data-callout="6"><td>6</td><td>Diskette Drive</td><td><a class="fru" href="/fru?q=11J8338" rel="nofollow">11J8338</a></td></tr>
+<tr data-callout="7"><td>7</td><td>Diskette Drive Bezel</td><td><a class="fru" href="/fru?q=73H9932" rel="nofollow">73H9932</a></td></tr>
+<tr data-callout="8"><td>8</td><td>Base Cover Assembly</td><td><a class="fru" href="/fru?q=05K5697" rel="nofollow">05K5697</a></td></tr>
+<tr data-callout="9"><td>9</td><td>HDD Bracket</td><td><a class="fru" href="/fru?q=05K4752" rel="nofollow">05K4752</a></td></tr>
 </tbody></table></div>
 <p><strong>10</strong> Hard Disk Drive Assembly</p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td></td><td>4.0GB HDD Assembly (9.5 mm)</td><td><a class="fru" href="/fru?q=22L0024">22L0024</a></td></tr>
+<tr><td></td><td>4.0GB HDD Assembly (9.5 mm)</td><td><a class="fru" href="/fru?q=22L0024" rel="nofollow">22L0024</a></td></tr>
 </tbody></table></div>
 <p>with Spacer</p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td></td><td>4.0GB HDD Assembly (12.5 mm)</td><td><a class="fru" href="/fru?q=83H7085">83H7085</a></td></tr>
+<tr><td></td><td>4.0GB HDD Assembly (12.5 mm)</td><td><a class="fru" href="/fru?q=83H7085" rel="nofollow">83H7085</a></td></tr>
 </tbody></table></div>
 <p>(See <a href="#380z-1030-hard-disk-drive">page 48</a> for the relationship between the HDD and the spacer.)</p>
 </div>
@@ -8165,13 +8165,13 @@
 </div>
 </div>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr data-callout="3"><td>3</td><td>LCD Panel</td><td><a class="fru" href="/fru?q=05K9377">05K9377</a></td></tr>
-<tr data-callout="4"><td>4</td><td>LCD Inverter Card</td><td><a class="fru" href="/fru?q=05K3472">05K3472</a></td></tr>
+<tr data-callout="3"><td>3</td><td>LCD Panel</td><td><a class="fru" href="/fru?q=05K9377" rel="nofollow">05K9377</a></td></tr>
+<tr data-callout="4"><td>4</td><td>LCD Inverter Card</td><td><a class="fru" href="/fru?q=05K3472" rel="nofollow">05K3472</a></td></tr>
 </tbody></table></div>
 <p><strong>5</strong> Right Hinge</p>
 <p>(included Hinge Kit)</p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr data-callout="6"><td>6</td><td>LCD Cable Assembly</td><td><a class="fru" href="/fru?q=05K2765">05K2765</a></td></tr>
+<tr data-callout="6"><td>6</td><td>LCD Cable Assembly</td><td><a class="fru" href="/fru?q=05K2765" rel="nofollow">05K2765</a></td></tr>
 </tbody></table></div>
 <p><strong>a</strong>Cable Bush-Front <strong>b</strong>Cable Bush-Rear</p>
 <p><strong>7</strong> Hinge Holder</p>
@@ -8187,50 +8187,50 @@
 <p><strong>12</strong> Left Hinge</p>
 <p>(included in Hinge Kit)</p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td></td><td><strong>NS</strong> LCD Cover Kit includes:</td><td><a class="fru" href="/fru?q=05K5500">05K5500</a></td></tr>
+<tr><td></td><td><strong>NS</strong> LCD Cover Kit includes:</td><td><a class="fru" href="/fru?q=05K5500" rel="nofollow">05K5500</a></td></tr>
 </tbody></table></div>
 <p>Front Cover (Ref.No.1) Hinge Holder (Ref.No.7) LCD Cover (Ref.No.9) Logo (Front, Rear) Hinge Cap Screw Cap</p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td></td><td><strong>NS</strong> Hinge Kit includes:</td><td><a class="fru" href="/fru?q=05K5502">05K5502</a></td></tr>
+<tr><td></td><td><strong>NS</strong> Hinge Kit includes:</td><td><a class="fru" href="/fru?q=05K5502" rel="nofollow">05K5502</a></td></tr>
 </tbody></table></div>
 <p>Right Hinge (Ref.No.6) Left Hinge (Ref.No.14) Screw Cap</p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td></td><td><strong>NS</strong> LCD Misc. Parts Kit includes:</td><td><a class="fru" href="/fru?q=05K5503">05K5503</a></td></tr>
+<tr><td></td><td><strong>NS</strong> LCD Misc. Parts Kit includes:</td><td><a class="fru" href="/fru?q=05K5503" rel="nofollow">05K5503</a></td></tr>
 </tbody></table></div>
 <p>LCD Cable Holder (Ref.No.2 on <a href="#380z-parts-list">page 88</a>) Brightness Control Knob (Ref.No.2) Insulation Sheet (Ref.No.8) Right Latch, Spring, Holder (Ref.No.10) Left Latch, Spring, Holder (Ref.No.11) Screw Cap</p>
 <p><strong>NS</strong>: Not Shown</p>
 <p><strong>Keyboard</strong></p>
 <p><strong>Nomenclature FRU No.</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td></td><td>Arabic</td><td><a class="fru" href="/fru?q=02K4351">02K4351</a></td></tr>
-<tr><td></td><td>Belgian</td><td><a class="fru" href="/fru?q=02K4341">02K4341</a></td></tr>
-<tr><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=02K4344">02K4344</a></td></tr>
-<tr><td></td><td>Czech</td><td><a class="fru" href="/fru?q=02K4352">02K4352</a></td></tr>
-<tr><td></td><td>Danish</td><td><a class="fru" href="/fru?q=02K4343">02K4343</a></td></tr>
-<tr><td></td><td>Dutch</td><td><a class="fru" href="/fru?q=02K4337">02K4337</a></td></tr>
-<tr><td></td><td>French</td><td><a class="fru" href="/fru?q=02K4335">02K4335</a></td></tr>
-<tr><td></td><td>German</td><td><a class="fru" href="/fru?q=02K4334">02K4334</a></td></tr>
-<tr><td></td><td>Greek</td><td><a class="fru" href="/fru?q=02K4353">02K4353</a></td></tr>
-<tr><td></td><td>Hebrew</td><td><a class="fru" href="/fru?q=02K4354">02K4354</a></td></tr>
-<tr><td></td><td>Hungarian</td><td><a class="fru" href="/fru?q=02K4355">02K4355</a></td></tr>
-<tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=02K4336">02K4336</a></td></tr>
-<tr><td></td><td>Japanese</td><td><a class="fru" href="/fru?q=02K4333">02K4333</a></td></tr>
-<tr><td></td><td>Korean</td><td><a class="fru" href="/fru?q=02K4345">02K4345</a></td></tr>
-<tr><td></td><td>Latin American Spanish</td><td><a class="fru" href="/fru?q=02K4348">02K4348</a></td></tr>
-<tr><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=02K4342">02K4342</a></td></tr>
-<tr><td></td><td>Poland</td><td><a class="fru" href="/fru?q=02K4357">02K4357</a></td></tr>
-<tr><td></td><td>Portuguese</td><td><a class="fru" href="/fru?q=02K4356">02K4356</a></td></tr>
-<tr><td></td><td>Russian</td><td><a class="fru" href="/fru?q=02K4346">02K4346</a></td></tr>
-<tr><td></td><td>Slovakian</td><td><a class="fru" href="/fru?q=02K4358">02K4358</a></td></tr>
-<tr><td></td><td>Slovenian</td><td><a class="fru" href="/fru?q=02K4359">02K4359</a></td></tr>
-<tr><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=02K4339">02K4339</a></td></tr>
-<tr><td></td><td>Swedish or Finnish</td><td><a class="fru" href="/fru?q=02K4338">02K4338</a></td></tr>
-<tr><td></td><td>Swiss</td><td><a class="fru" href="/fru?q=02K4340">02K4340</a></td></tr>
-<tr><td></td><td>Taiwanese</td><td><a class="fru" href="/fru?q=02K4347">02K4347</a></td></tr>
-<tr><td></td><td>Thai</td><td><a class="fru" href="/fru?q=02K4349">02K4349</a></td></tr>
-<tr><td></td><td>Turkish</td><td><a class="fru" href="/fru?q=02K4350">02K4350</a></td></tr>
-<tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=02K4332">02K4332</a></td></tr>
-<tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=02K4331">02K4331</a></td></tr>
+<tr><td></td><td>Arabic</td><td><a class="fru" href="/fru?q=02K4351" rel="nofollow">02K4351</a></td></tr>
+<tr><td></td><td>Belgian</td><td><a class="fru" href="/fru?q=02K4341" rel="nofollow">02K4341</a></td></tr>
+<tr><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=02K4344" rel="nofollow">02K4344</a></td></tr>
+<tr><td></td><td>Czech</td><td><a class="fru" href="/fru?q=02K4352" rel="nofollow">02K4352</a></td></tr>
+<tr><td></td><td>Danish</td><td><a class="fru" href="/fru?q=02K4343" rel="nofollow">02K4343</a></td></tr>
+<tr><td></td><td>Dutch</td><td><a class="fru" href="/fru?q=02K4337" rel="nofollow">02K4337</a></td></tr>
+<tr><td></td><td>French</td><td><a class="fru" href="/fru?q=02K4335" rel="nofollow">02K4335</a></td></tr>
+<tr><td></td><td>German</td><td><a class="fru" href="/fru?q=02K4334" rel="nofollow">02K4334</a></td></tr>
+<tr><td></td><td>Greek</td><td><a class="fru" href="/fru?q=02K4353" rel="nofollow">02K4353</a></td></tr>
+<tr><td></td><td>Hebrew</td><td><a class="fru" href="/fru?q=02K4354" rel="nofollow">02K4354</a></td></tr>
+<tr><td></td><td>Hungarian</td><td><a class="fru" href="/fru?q=02K4355" rel="nofollow">02K4355</a></td></tr>
+<tr><td></td><td>Italian</td><td><a class="fru" href="/fru?q=02K4336" rel="nofollow">02K4336</a></td></tr>
+<tr><td></td><td>Japanese</td><td><a class="fru" href="/fru?q=02K4333" rel="nofollow">02K4333</a></td></tr>
+<tr><td></td><td>Korean</td><td><a class="fru" href="/fru?q=02K4345" rel="nofollow">02K4345</a></td></tr>
+<tr><td></td><td>Latin American Spanish</td><td><a class="fru" href="/fru?q=02K4348" rel="nofollow">02K4348</a></td></tr>
+<tr><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=02K4342" rel="nofollow">02K4342</a></td></tr>
+<tr><td></td><td>Poland</td><td><a class="fru" href="/fru?q=02K4357" rel="nofollow">02K4357</a></td></tr>
+<tr><td></td><td>Portuguese</td><td><a class="fru" href="/fru?q=02K4356" rel="nofollow">02K4356</a></td></tr>
+<tr><td></td><td>Russian</td><td><a class="fru" href="/fru?q=02K4346" rel="nofollow">02K4346</a></td></tr>
+<tr><td></td><td>Slovakian</td><td><a class="fru" href="/fru?q=02K4358" rel="nofollow">02K4358</a></td></tr>
+<tr><td></td><td>Slovenian</td><td><a class="fru" href="/fru?q=02K4359" rel="nofollow">02K4359</a></td></tr>
+<tr><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=02K4339" rel="nofollow">02K4339</a></td></tr>
+<tr><td></td><td>Swedish or Finnish</td><td><a class="fru" href="/fru?q=02K4338" rel="nofollow">02K4338</a></td></tr>
+<tr><td></td><td>Swiss</td><td><a class="fru" href="/fru?q=02K4340" rel="nofollow">02K4340</a></td></tr>
+<tr><td></td><td>Taiwanese</td><td><a class="fru" href="/fru?q=02K4347" rel="nofollow">02K4347</a></td></tr>
+<tr><td></td><td>Thai</td><td><a class="fru" href="/fru?q=02K4349" rel="nofollow">02K4349</a></td></tr>
+<tr><td></td><td>Turkish</td><td><a class="fru" href="/fru?q=02K4350" rel="nofollow">02K4350</a></td></tr>
+<tr><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=02K4332" rel="nofollow">02K4332</a></td></tr>
+<tr><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=02K4331" rel="nofollow">02K4331</a></td></tr>
 </tbody></table></div>
 </div>
 
@@ -8252,106 +8252,106 @@
 </div>
 <p><strong>FRU Name FRU No.</strong></p>
 <div class="table-scroll"><table class="data-table parts-table"><thead><tr><th scope="col">Index</th><th scope="col">Description</th><th scope="col">FRU no.</th></tr></thead><tbody>
-<tr><td></td><td>Headset</td><td><a class="fru" href="/fru?q=85G1529">85G1529</a></td></tr>
-<tr><td></td><td>6.4GB HDD Assembly</td><td><a class="fru" href="/fru?q=02K0520">02K0520</a></td></tr>
-<tr><td></td><td>AC Adapter (56 W, 3-prong)1</td><td><a class="fru" href="/fru?q=02K7007">02K7007</a></td></tr>
-<tr><td></td><td>AC Adapter (56 W, 3-prong)1</td><td><a class="fru" href="/fru?q=02K7011">02K7011</a></td></tr>
-<tr><td></td><td>AC Adapter (for Japan, 2-prong)2</td><td><a class="fru" href="/fru?q=11J8974">11J8974</a></td></tr>
-<tr><td></td><td>AC Adapter (for Japan, 2-prong)2</td><td><a class="fru" href="/fru?q=02K6497">02K6497</a></td></tr>
-<tr><td></td><td>Microphone</td><td><a class="fru" href="/fru?q=66G7871">66G7871</a></td></tr>
-<tr><td></td><td>PS/2 Miniature Mouse</td><td><a class="fru" href="/fru?q=95F5723">95F5723</a></td></tr>
+<tr><td></td><td>Headset</td><td><a class="fru" href="/fru?q=85G1529" rel="nofollow">85G1529</a></td></tr>
+<tr><td></td><td>6.4GB HDD Assembly</td><td><a class="fru" href="/fru?q=02K0520" rel="nofollow">02K0520</a></td></tr>
+<tr><td></td><td>AC Adapter (56 W, 3-prong)1</td><td><a class="fru" href="/fru?q=02K7007" rel="nofollow">02K7007</a></td></tr>
+<tr><td></td><td>AC Adapter (56 W, 3-prong)1</td><td><a class="fru" href="/fru?q=02K7011" rel="nofollow">02K7011</a></td></tr>
+<tr><td></td><td>AC Adapter (for Japan, 2-prong)2</td><td><a class="fru" href="/fru?q=11J8974" rel="nofollow">11J8974</a></td></tr>
+<tr><td></td><td>AC Adapter (for Japan, 2-prong)2</td><td><a class="fru" href="/fru?q=02K6497" rel="nofollow">02K6497</a></td></tr>
+<tr><td></td><td>Microphone</td><td><a class="fru" href="/fru?q=66G7871" rel="nofollow">66G7871</a></td></tr>
+<tr><td></td><td>PS/2 Miniature Mouse</td><td><a class="fru" href="/fru?q=95F5723" rel="nofollow">95F5723</a></td></tr>
 <tr><td></td><td>ThinkPad Port Replicator</td><td></td></tr>
 <tr><td></td><td>with Advanced EtherJet Feature</td><td></td></tr>
-<tr><td></td><td>Box Assembly</td><td><a class="fru" href="/fru?q=05K4874">05K4874</a></td></tr>
-<tr><td></td><td>Upper Cover Assembly</td><td><a class="fru" href="/fru?q=05K4875">05K4875</a></td></tr>
-<tr><td></td><td>ThinkPad 560 Port Replicator I</td><td><a class="fru" href="/fru?q=05K4645">05K4645</a></td></tr>
-<tr><td></td><td>DIMM 16MB (60 ns)</td><td><a class="fru" href="/fru?q=01K1115">01K1115</a></td></tr>
-<tr><td></td><td>DIMM 32MB (60 ns)</td><td><a class="fru" href="/fru?q=42H2769">42H2769</a></td></tr>
-<tr><td></td><td>DIMM 64MB (60 ns)</td><td><a class="fru" href="/fru?q=42H2817">42H2817</a></td></tr>
+<tr><td></td><td>Box Assembly</td><td><a class="fru" href="/fru?q=05K4874" rel="nofollow">05K4874</a></td></tr>
+<tr><td></td><td>Upper Cover Assembly</td><td><a class="fru" href="/fru?q=05K4875" rel="nofollow">05K4875</a></td></tr>
+<tr><td></td><td>ThinkPad 560 Port Replicator I</td><td><a class="fru" href="/fru?q=05K4645" rel="nofollow">05K4645</a></td></tr>
+<tr><td></td><td>DIMM 16MB (60 ns)</td><td><a class="fru" href="/fru?q=01K1115" rel="nofollow">01K1115</a></td></tr>
+<tr><td></td><td>DIMM 32MB (60 ns)</td><td><a class="fru" href="/fru?q=42H2769" rel="nofollow">42H2769</a></td></tr>
+<tr><td></td><td>DIMM 64MB (60 ns)</td><td><a class="fru" href="/fru?q=42H2817" rel="nofollow">42H2817</a></td></tr>
 <tr><td></td><td>Interface Cable to System for Keyboard 84G2531</td><td></td></tr>
 <tr><td></td><td>Interface Cable to Keyboard for Keypad 84G2532</td><td></td></tr>
-<tr><td></td><td>Mini-DIN to Mini-DIN Cable</td><td><a class="fru" href="/fru?q=84G6474">84G6474</a></td></tr>
+<tr><td></td><td>Mini-DIN to Mini-DIN Cable</td><td><a class="fru" href="/fru?q=84G6474" rel="nofollow">84G6474</a></td></tr>
 <tr data-callout="1"><td>1</td><td>The 3-prong adapters are interchangeable; you can order either</td><td></td></tr>
 <tr><td></td><td>one.</td><td></td></tr>
 <tr data-callout="2"><td>2</td><td>The 2-prong adapters are interchangeable; you can order either</td><td></td></tr>
 <tr><td></td><td>one.</td><td></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Numeric Keypad</strong></th></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>FRU Name FRU No.</strong></th></tr>
-<tr class="sub-item"><td></td><td>Belgian</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
-<tr class="sub-item"><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=95F5466">95F5466</a></td></tr>
-<tr class="sub-item"><td></td><td>Danish</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr class="sub-item"><td></td><td>Dutch</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr class="sub-item"><td></td><td>French</td><td><a class="fru" href="/fru?q=95F6313">95F6313</a></td></tr>
-<tr class="sub-item"><td></td><td>German</td><td><a class="fru" href="/fru?q=95F6314">95F6314</a></td></tr>
-<tr class="sub-item"><td></td><td>Greek</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr class="sub-item"><td></td><td>Hebrew</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
-<tr class="sub-item"><td></td><td>Icelandic</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr class="sub-item"><td></td><td>Italian</td><td><a class="fru" href="/fru?q=95F6316">95F6316</a></td></tr>
-<tr class="sub-item"><td></td><td>Japanese</td><td><a class="fru" href="/fru?q=79F6401">79F6401</a></td></tr>
-<tr class="sub-item"><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr class="sub-item"><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=95F6315">95F6315</a></td></tr>
-<tr class="sub-item"><td></td><td>Swedish or Finnish</td><td><a class="fru" href="/fru?q=95F5468">95F5468</a></td></tr>
-<tr class="sub-item"><td></td><td>Swiss French</td><td><a class="fru" href="/fru?q=95F5711">95F5711</a></td></tr>
-<tr class="sub-item"><td></td><td>Swiss German</td><td><a class="fru" href="/fru?q=95F5715">95F5715</a></td></tr>
-<tr class="sub-item"><td></td><td>Turkish</td><td><a class="fru" href="/fru?q=95F5467">95F5467</a></td></tr>
-<tr class="sub-item"><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
-<tr class="sub-item"><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=95F5741">95F5741</a></td></tr>
+<tr class="sub-item"><td></td><td>Belgian</td><td><a class="fru" href="/fru?q=95F5741" rel="nofollow">95F5741</a></td></tr>
+<tr class="sub-item"><td></td><td>Canadian French</td><td><a class="fru" href="/fru?q=95F5466" rel="nofollow">95F5466</a></td></tr>
+<tr class="sub-item"><td></td><td>Danish</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr class="sub-item"><td></td><td>Dutch</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr class="sub-item"><td></td><td>French</td><td><a class="fru" href="/fru?q=95F6313" rel="nofollow">95F6313</a></td></tr>
+<tr class="sub-item"><td></td><td>German</td><td><a class="fru" href="/fru?q=95F6314" rel="nofollow">95F6314</a></td></tr>
+<tr class="sub-item"><td></td><td>Greek</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr class="sub-item"><td></td><td>Hebrew</td><td><a class="fru" href="/fru?q=95F5741" rel="nofollow">95F5741</a></td></tr>
+<tr class="sub-item"><td></td><td>Icelandic</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr class="sub-item"><td></td><td>Italian</td><td><a class="fru" href="/fru?q=95F6316" rel="nofollow">95F6316</a></td></tr>
+<tr class="sub-item"><td></td><td>Japanese</td><td><a class="fru" href="/fru?q=79F6401" rel="nofollow">79F6401</a></td></tr>
+<tr class="sub-item"><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr class="sub-item"><td></td><td>Spanish</td><td><a class="fru" href="/fru?q=95F6315" rel="nofollow">95F6315</a></td></tr>
+<tr class="sub-item"><td></td><td>Swedish or Finnish</td><td><a class="fru" href="/fru?q=95F5468" rel="nofollow">95F5468</a></td></tr>
+<tr class="sub-item"><td></td><td>Swiss French</td><td><a class="fru" href="/fru?q=95F5711" rel="nofollow">95F5711</a></td></tr>
+<tr class="sub-item"><td></td><td>Swiss German</td><td><a class="fru" href="/fru?q=95F5715" rel="nofollow">95F5715</a></td></tr>
+<tr class="sub-item"><td></td><td>Turkish</td><td><a class="fru" href="/fru?q=95F5467" rel="nofollow">95F5467</a></td></tr>
+<tr class="sub-item"><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=95F5741" rel="nofollow">95F5741</a></td></tr>
+<tr class="sub-item"><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=95F5741" rel="nofollow">95F5741</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Black Keypad</strong></th></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>FRU Name FRU No.</strong></th></tr>
-<tr class="sub-item"><td></td><td>French</td><td><a class="fru" href="/fru?q=84G6286">84G6286</a></td></tr>
-<tr class="sub-item"><td></td><td>German</td><td><a class="fru" href="/fru?q=84G6280">84G6280</a></td></tr>
-<tr class="sub-item"><td></td><td>Italian</td><td><a class="fru" href="/fru?q=84G6292">84G6292</a></td></tr>
-<tr class="sub-item"><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=84G6310">84G6310</a></td></tr>
-<tr class="sub-item"><td></td><td>Swedish</td><td><a class="fru" href="/fru?q=84G6304">84G6304</a></td></tr>
-<tr class="sub-item"><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6298">84G6298</a></td></tr>
-<tr class="sub-item"><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G2530">84G2530</a></td></tr>
+<tr class="sub-item"><td></td><td>French</td><td><a class="fru" href="/fru?q=84G6286" rel="nofollow">84G6286</a></td></tr>
+<tr class="sub-item"><td></td><td>German</td><td><a class="fru" href="/fru?q=84G6280" rel="nofollow">84G6280</a></td></tr>
+<tr class="sub-item"><td></td><td>Italian</td><td><a class="fru" href="/fru?q=84G6292" rel="nofollow">84G6292</a></td></tr>
+<tr class="sub-item"><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=84G6310" rel="nofollow">84G6310</a></td></tr>
+<tr class="sub-item"><td></td><td>Swedish</td><td><a class="fru" href="/fru?q=84G6304" rel="nofollow">84G6304</a></td></tr>
+<tr class="sub-item"><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6298" rel="nofollow">84G6298</a></td></tr>
+<tr class="sub-item"><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G2530" rel="nofollow">84G2530</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Black Keyboard</strong></th></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>FRU Name FRU No.</strong></th></tr>
-<tr class="sub-item"><td></td><td>French</td><td><a class="fru" href="/fru?q=84G6285">84G6285</a></td></tr>
-<tr class="sub-item"><td></td><td>German</td><td><a class="fru" href="/fru?q=84G6279">84G6279</a></td></tr>
-<tr class="sub-item"><td></td><td>Italian</td><td><a class="fru" href="/fru?q=84G6291">84G6291</a></td></tr>
-<tr class="sub-item"><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=84G6309">84G6309</a></td></tr>
-<tr class="sub-item"><td></td><td>Swedish</td><td><a class="fru" href="/fru?q=84G6303">84G6303</a></td></tr>
-<tr class="sub-item"><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6297">84G6297</a></td></tr>
-<tr class="sub-item"><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G2529">84G2529</a></td></tr>
+<tr class="sub-item"><td></td><td>French</td><td><a class="fru" href="/fru?q=84G6285" rel="nofollow">84G6285</a></td></tr>
+<tr class="sub-item"><td></td><td>German</td><td><a class="fru" href="/fru?q=84G6279" rel="nofollow">84G6279</a></td></tr>
+<tr class="sub-item"><td></td><td>Italian</td><td><a class="fru" href="/fru?q=84G6291" rel="nofollow">84G6291</a></td></tr>
+<tr class="sub-item"><td></td><td>Norwegian</td><td><a class="fru" href="/fru?q=84G6309" rel="nofollow">84G6309</a></td></tr>
+<tr class="sub-item"><td></td><td>Swedish</td><td><a class="fru" href="/fru?q=84G6303" rel="nofollow">84G6303</a></td></tr>
+<tr class="sub-item"><td></td><td>U.K. English</td><td><a class="fru" href="/fru?q=84G6297" rel="nofollow">84G6297</a></td></tr>
+<tr class="sub-item"><td></td><td>U.S. English</td><td><a class="fru" href="/fru?q=84G2529" rel="nofollow">84G2529</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Accessories</strong></th></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>FRU Name FRU No.</strong></th></tr>
-<tr class="sub-item"><td></td><td>Keyboard/Mouse Cable</td><td><a class="fru" href="/fru?q=54G0444">54G0444</a></td></tr>
+<tr class="sub-item"><td></td><td>Keyboard/Mouse Cable</td><td><a class="fru" href="/fru?q=54G0444" rel="nofollow">54G0444</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Tools</strong></th></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>FRU Name FRU No.</strong></th></tr>
-<tr class="sub-item"><td></td><td>Tri-Connector Wrap Plug</td><td><a class="fru" href="/fru?q=72X8546">72X8546</a></td></tr>
-<tr class="sub-item"><td></td><td>PC Test Card</td><td><a class="fru" href="/fru?q=35G4703">35G4703</a></td></tr>
-<tr class="sub-item"><td></td><td>USB Parallel Test Cable</td><td><a class="fru" href="/fru?q=05K2580">05K2580</a></td></tr>
-<tr class="sub-item"><td></td><td>Screwdriver Kit</td><td><a class="fru" href="/fru?q=95F3598">95F3598</a></td></tr>
-<tr class="sub-item"><td></td><td>Torque Screwdriver</td><td><a class="fru" href="/fru?q=05K4695">05K4695</a></td></tr>
-<tr class="sub-item"><td></td><td>5-mm Socket Wrench</td><td><a class="fru" href="/fru?q=05K4694">05K4694</a></td></tr>
-<tr class="sub-item"><td></td><td>Screwdriver</td><td><a class="fru" href="/fru?q=05K4693">05K4693</a></td></tr>
+<tr class="sub-item"><td></td><td>Tri-Connector Wrap Plug</td><td><a class="fru" href="/fru?q=72X8546" rel="nofollow">72X8546</a></td></tr>
+<tr class="sub-item"><td></td><td>PC Test Card</td><td><a class="fru" href="/fru?q=35G4703" rel="nofollow">35G4703</a></td></tr>
+<tr class="sub-item"><td></td><td>USB Parallel Test Cable</td><td><a class="fru" href="/fru?q=05K2580" rel="nofollow">05K2580</a></td></tr>
+<tr class="sub-item"><td></td><td>Screwdriver Kit</td><td><a class="fru" href="/fru?q=95F3598" rel="nofollow">95F3598</a></td></tr>
+<tr class="sub-item"><td></td><td>Torque Screwdriver</td><td><a class="fru" href="/fru?q=05K4695" rel="nofollow">05K4695</a></td></tr>
+<tr class="sub-item"><td></td><td>5-mm Socket Wrench</td><td><a class="fru" href="/fru?q=05K4694" rel="nofollow">05K4694</a></td></tr>
+<tr class="sub-item"><td></td><td>Screwdriver</td><td><a class="fru" href="/fru?q=05K4693" rel="nofollow">05K4693</a></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>Power Cords</strong></th></tr>
 <tr><td></td><td>IBM power cords for a specific country are usually</td><td></td></tr>
 <tr><td></td><td>available only in that country:</td><td></td></tr>
 <tr class="group-row"><th colspan="3" scope="colgroup"><strong>For 2-pin power cords:</strong></th></tr>
 </tbody></table></div>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>IBM Power Cord Part Number</strong></th><th scope="col"><strong>Used in These Countries</strong></th></tr></thead><tbody>
-<tr><td><a class="fru" href="/fru?q=13H5264">13H5264</a></td><td>Bahamas, Barbados, Bermuda, Bolivia, Canada, Cayman Islands, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Guyana, Haiti, Honduras, Jamaica, Korea (South), Mexico, Netherlands Antilles, Nicaragua, Panama, Peru, Philippines, Saudi Arabia, Suriname, Taiwan, Thailand, Trinidad (West Indies), United States of America, Venezuela</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5267">13H5267</a></td><td>Abu Dhabi, Albania, Antigua, Bahrain, Brunei, Dubai, Fiji, India, Ireland, Kenya, Kuwait, Macao, Malaysia, Nigeria, Oman, People's Republic of China (including Hong Kong), Qatar, Singapore, United Kingdom</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5270">13H5270</a></td><td>Austria, Belgium, Bulgaria, Chile, Czech Republic, Denmark, Egypt, Finland, France, Germany, Greece, Hungary, Iceland, Indonesia, Israel, Italy, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Spain, Sweden, Switzerland, Turkey, former Yugoslavia</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5273">13H5273</a></td><td>Japan</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5276">13H5276</a></td><td>Argentina, Australia, New Guinea, New Zealand, Papua New Guinea, Paraguay, Uruguay</td></tr>
-<tr><td><a class="fru" href="/fru?q=13H5279">13H5279</a></td><td>Bangladesh, Pakistan, South Africa, Sri Lanka</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5264" rel="nofollow">13H5264</a></td><td>Bahamas, Barbados, Bermuda, Bolivia, Canada, Cayman Islands, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Guyana, Haiti, Honduras, Jamaica, Korea (South), Mexico, Netherlands Antilles, Nicaragua, Panama, Peru, Philippines, Saudi Arabia, Suriname, Taiwan, Thailand, Trinidad (West Indies), United States of America, Venezuela</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5267" rel="nofollow">13H5267</a></td><td>Abu Dhabi, Albania, Antigua, Bahrain, Brunei, Dubai, Fiji, India, Ireland, Kenya, Kuwait, Macao, Malaysia, Nigeria, Oman, People's Republic of China (including Hong Kong), Qatar, Singapore, United Kingdom</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5270" rel="nofollow">13H5270</a></td><td>Austria, Belgium, Bulgaria, Chile, Czech Republic, Denmark, Egypt, Finland, France, Germany, Greece, Hungary, Iceland, Indonesia, Israel, Italy, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Spain, Sweden, Switzerland, Turkey, former Yugoslavia</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5273" rel="nofollow">13H5273</a></td><td>Japan</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5276" rel="nofollow">13H5276</a></td><td>Argentina, Australia, New Guinea, New Zealand, Papua New Guinea, Paraguay, Uruguay</td></tr>
+<tr><td><a class="fru" href="/fru?q=13H5279" rel="nofollow">13H5279</a></td><td>Bangladesh, Pakistan, South Africa, Sri Lanka</td></tr>
 </tbody></table></div>
 <p><strong>For 3-pin slim power cords:</strong></p>
 <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col"><strong>IBM Power Cord P/N</strong></th><th scope="col"><strong>Used in These Countries</strong></th></tr></thead><tbody>
-<tr><td><a class="fru" href="/fru?q=76H3514">76H3514</a></td><td>Argentina, Australia, New Zealand, Papua New Guinea, Paraguay, Uruguay</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3516">76H3516</a></td><td>Bahamas, Barbados, Bermuda, Bolivia, Canada, Cayman Islands, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Netherlands Antilles, Nicaragua, Panama, Peru, Philippines, Saudi Arabia, Suriname, Taiwan, Trinidad (West Indies), United States of America, Venezuela, Thailand</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3518">76H3518</a></td><td>Austria, Belgium, Bulgaria, Czech Republic, Egypt, Finland, France, Germany, Greece, Hungary, Iceland, Indonesia, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Spain, Sweden, Turkey, former Yugoslavia</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3520">76H3520</a></td><td>Denmark</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3522">76H3522</a></td><td>Bangladesh, Pakistan, South Africa, Sri Lanka</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3524">76H3524</a></td><td>Abu Dhabi, Albania, Antigua, Bahrain, Brunei, Dubai, Fiji, India, Ireland, Kenya, Kuwait, Macao, Malaysia, Nigeria, Oman, People's Republic of China (including Hong Kong), Qatar, Singapore, United Kingdom</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3526">76H3526</a></td><td>Japan</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3528">76H3528</a></td><td>Liechtenstein, Switzerland</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3530">76H3530</a></td><td>Chile, Ethiopia, Italy, Libya</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3532">76H3532</a></td><td>Israel</td></tr>
-<tr><td><a class="fru" href="/fru?q=76H3535">76H3535</a></td><td>Korea</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3514" rel="nofollow">76H3514</a></td><td>Argentina, Australia, New Zealand, Papua New Guinea, Paraguay, Uruguay</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3516" rel="nofollow">76H3516</a></td><td>Bahamas, Barbados, Bermuda, Bolivia, Canada, Cayman Islands, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Guatemala, Guyana, Haiti, Honduras, Jamaica, Mexico, Netherlands Antilles, Nicaragua, Panama, Peru, Philippines, Saudi Arabia, Suriname, Taiwan, Trinidad (West Indies), United States of America, Venezuela, Thailand</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3518" rel="nofollow">76H3518</a></td><td>Austria, Belgium, Bulgaria, Czech Republic, Egypt, Finland, France, Germany, Greece, Hungary, Iceland, Indonesia, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Spain, Sweden, Turkey, former Yugoslavia</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3520" rel="nofollow">76H3520</a></td><td>Denmark</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3522" rel="nofollow">76H3522</a></td><td>Bangladesh, Pakistan, South Africa, Sri Lanka</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3524" rel="nofollow">76H3524</a></td><td>Abu Dhabi, Albania, Antigua, Bahrain, Brunei, Dubai, Fiji, India, Ireland, Kenya, Kuwait, Macao, Malaysia, Nigeria, Oman, People's Republic of China (including Hong Kong), Qatar, Singapore, United Kingdom</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3526" rel="nofollow">76H3526</a></td><td>Japan</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3528" rel="nofollow">76H3528</a></td><td>Liechtenstein, Switzerland</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3530" rel="nofollow">76H3530</a></td><td>Chile, Ethiopia, Italy, Libya</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3532" rel="nofollow">76H3532</a></td><td>Israel</td></tr>
+<tr><td><a class="fru" href="/fru?q=76H3535" rel="nofollow">76H3535</a></td><td>Korea</td></tr>
 </tbody></table></div>
 </div>
 

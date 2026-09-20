@@ -32,7 +32,9 @@ def _shade(r: float, g: float, b: float) -> str:
     luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
     # IBM's black ink is #231f20; stretch it to full-strength light ink.
     weight = min(1.0, (1.0 - luminance) / 0.86)
-    return "#" + "".join(f"{round(p + weight * (i - p)):02x}" for p, i in zip(BACKGROUND, INK))
+    return "#" + "".join(
+        f"{round(p + weight * (i - p)):02x}" for p, i in zip(BACKGROUND, INK)
+    )
 
 
 PAPER_HEX = _shade(1, 1, 1)
@@ -46,7 +48,9 @@ def _colour(rgb) -> str | None:
 
 
 def _int_colour(value: int) -> str:
-    return _shade((value >> 16 & 255) / 255, (value >> 8 & 255) / 255, (value & 255) / 255)
+    return _shade(
+        (value >> 16 & 255) / 255, (value >> 8 & 255) / 255, (value & 255) / 255
+    )
 
 
 def _tenths(value: int) -> str:
@@ -105,8 +109,10 @@ class _Path:
         elif kind == "re":
             r = item[1]
             a, b = self._q(r.tl), self._q(r.br)
-            self.parts.append(f"M{_join(list(a))}h{_tenths(b[0] - a[0])}v{_tenths(b[1] - a[1])}"
-                              f"h{_tenths(a[0] - b[0])}z")
+            self.parts.append(
+                f"M{_join(list(a))}h{_tenths(b[0] - a[0])}v{_tenths(b[1] - a[1])}"
+                f"h{_tenths(a[0] - b[0])}z"
+            )
             self.point = self.start = a
         elif kind == "qu":
             q = item[1]
@@ -146,7 +152,9 @@ def _attributes(style: tuple) -> str:
         if dashes:
             pattern = dashes.strip()[1:].split("]")[0].strip()
             if pattern:
-                attrs.append(f'stroke-dasharray="{" ".join(_num(float(v)) for v in pattern.split())}"')
+                attrs.append(
+                    f'stroke-dasharray="{" ".join(_num(float(v)) for v in pattern.split())}"'
+                )
     if even_odd:
         attrs.append('fill-rule="evenodd"')
     if opacity is not None and opacity < 0.99:
@@ -163,26 +171,37 @@ def _text(span: Span, ox: float, oy: float) -> str:
     x = span.x0 - ox
     if span.callout:
         # Reverse-video marker: a light box with a dark number on this theme.
-        return (f'<rect x="{_num(x)}" y="{_num(span.y0 - oy + 0.8)}" width="{_num(span.x1 - span.x0)}" '
-                f'height="{_num(span.y1 - span.y0 - 1.6)}" fill="{INK_HEX}"/>'
-                f'<text x="{_num(span.cx - ox)}" y="{_num(span.baseline - oy - 0.6)}" '
-                f'font-size="{_num(span.size * 0.9)}" font-weight="bold" fill="{PAPER_HEX}" '
-                f'text-anchor="middle">{escape(text)}</text>')
+        return (
+            f'<rect x="{_num(x)}" y="{_num(span.y0 - oy + 0.8)}" width="{_num(span.x1 - span.x0)}" '
+            f'height="{_num(span.y1 - span.y0 - 1.6)}" fill="{INK_HEX}"/>'
+            f'<text x="{_num(span.cx - ox)}" y="{_num(span.baseline - oy - 0.6)}" '
+            f'font-size="{_num(span.size * 0.9)}" font-weight="bold" fill="{PAPER_HEX}" '
+            f'text-anchor="middle">{escape(text)}</text>'
+        )
     lead = len(span.text) - len(span.text.lstrip())
     if lead and len(span.text) > 0:
         x += (span.x1 - span.x0) * lead / len(span.text)
-    width = span.x1 - span.x0 - ((span.x1 - span.x0) * lead / len(span.text) if lead else 0)
+    width = (
+        span.x1 - span.x0 - ((span.x1 - span.x0) * lead / len(span.text) if lead else 0)
+    )
     fit = ""
     if len(text) > 1 and width > 0:
         fit = f' textLength="{_num(width)}" lengthAdjust="spacingAndGlyphs"'
     colour = _int_colour(span.color)
     fill = "" if colour == INK_HEX else f' fill="{colour}"'
-    return (f'<text x="{_num(x)}" y="{_num(span.baseline - oy)}" font-size="{_num(span.size)}"'
-            f'{weight}{style}{fill}{fit}>{escape(text)}</text>')
+    return (
+        f'<text x="{_num(x)}" y="{_num(span.baseline - oy)}" font-size="{_num(span.size)}"'
+        f"{weight}{style}{fill}{fit}>{escape(text)}</text>"
+    )
 
 
-def render(rect: fitz.Rect, drawings: list[dict], spans: list[Span], pad: float = 2.0,
-           title: str | None = None) -> str:
+def render(
+    rect: fitz.Rect,
+    drawings: list[dict],
+    spans: list[Span],
+    pad: float = 2.0,
+    title: str | None = None,
+) -> str:
     """One standalone SVG document for the region `rect` (PDF points).
 
     Fixed `width`/`height` attributes are intentionally omitted so browsers
@@ -192,11 +211,15 @@ def render(rect: fitz.Rect, drawings: list[dict], spans: list[Span], pad: float 
     """
     box = fitz.Rect(rect) + (-pad, -pad, pad, pad)
     ox, oy = box.x0, box.y0
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_num(box.width)} {_num(box.height)}" '
-           f'preserveAspectRatio="xMidYMid meet" role="img"'
-           f'{f" aria-label=\"{escape(title)}\"" if title else ""}>']
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_num(box.width)} {_num(box.height)}" '
+        f'preserveAspectRatio="xMidYMid meet" role="img"'
+        f'{f" aria-label=\"{escape(title)}\"" if title else ""}>'
+    ]
     out.append(f'<rect width="100%" height="100%" fill="{PAPER_HEX}"/>')
-    out.append(f'<g stroke-linecap="round" stroke-linejoin="round" font-family="{FONT}" fill="{INK_HEX}">')
+    out.append(
+        f'<g stroke-linecap="round" stroke-linejoin="round" font-family="{FONT}" fill="{INK_HEX}">'
+    )
     current, parts = None, []
 
     def flush():
@@ -208,7 +231,12 @@ def render(rect: fitz.Rect, drawings: list[dict], spans: list[Span], pad: float 
         if style[0] is None and style[1] is None:
             continue
         fill = drawing.get("fill")
-        if drawing.get("type") == "f" and fill and min(fill[:3]) > 0.99 and drawing["rect"].contains(box):
+        if (
+            drawing.get("type") == "f"
+            and fill
+            and min(fill[:3]) > 0.99
+            and drawing["rect"].contains(box)
+        ):
             continue  # a page-sized white background
         path = _Path(ox, oy)
         for item in drawing["items"]:

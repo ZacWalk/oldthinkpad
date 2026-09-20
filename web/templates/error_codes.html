@@ -44,8 +44,8 @@
   {% endif %}
   {% if page > 1 or has_next %}
     <nav aria-label="Error code result pages" class="catalog-jumps"><ul>
-      {% if page > 1 %}<li><a href="{{ url_for('error_code_lookup', q=query, mt=mt, page=page-1) }}">Previous</a></li>{% endif %}
-      {% if has_next %}<li><a href="{{ url_for('error_code_lookup', q=query, mt=mt, page=page+1) }}">Next</a></li>{% endif %}
+      {% if page > 1 %}<li><a href="{{ url_for('error_code_lookup', q=query or None, mt=mt or None, page=(page - 1) if page > 2 else None) }}">Previous</a></li>{% endif %}
+      {% if has_next %}<li><a href="{{ url_for('error_code_lookup', q=query or None, mt=mt or None, page=page + 1) }}">Next</a></li>{% endif %}
     </ul></nav>
   {% endif %}
   <p><small>References without a numeric table:

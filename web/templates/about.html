@@ -10,6 +10,14 @@
 {% endblock %}
 {% block head %}
   {{ site_menu.cards_css() }}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": site_url ~ "/"},
+      {"@type": "ListItem", "position": 2, "name": "About"}
+    ]
+  }|tojson }}</script>
 {% endblock %}
 {% block content %}
   <nav class="breadcrumbs" aria-label="Breadcrumb">

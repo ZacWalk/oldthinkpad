@@ -91,8 +91,12 @@ def join_spans(spans: list[Span]) -> str:
     previous = None
     for span in spans:
         text = f"[{span.callout}]" if span.callout else span.text
-        if previous is not None and span.x0 - previous.x1 > 1.2 and not out.endswith(" ") \
-                and not text.startswith(" "):
+        if (
+            previous is not None
+            and span.x0 - previous.x1 > 1.2
+            and not out.endswith(" ")
+            and not text.startswith(" ")
+        ):
             out += " "
         out += text
         previous = span
@@ -144,18 +148,38 @@ class Page:
                         continue
                     font = raw["font"]
                     bold = bool(raw["flags"] & 16) or "Bold" in font
-                    italic = bool(raw["flags"] & 2) or "Oblique" in font or "Italic" in font
+                    italic = (
+                        bool(raw["flags"] & 2) or "Oblique" in font or "Italic" in font
+                    )
                     x0, y0, x1, y1 = raw["bbox"]
-                    base = dict(x0=x0, y0=y0, x1=x1, y1=y1, baseline=raw["origin"][1], font=font,
-                                size=round(raw["size"], 1), bold=bold, italic=italic,
-                                color=raw["color"], horizontal=horizontal)
+                    base = dict(
+                        x0=x0,
+                        y0=y0,
+                        x1=x1,
+                        y1=y1,
+                        baseline=raw["origin"][1],
+                        font=font,
+                        size=round(raw["size"], 1),
+                        bold=bold,
+                        italic=italic,
+                        color=raw["color"],
+                        horizontal=horizontal,
+                    )
                     marks = CALLOUT.findall(raw["text"]) if "Reverse" in font else []
                     if marks and CALLOUT.sub("", raw["text"]).strip() == "":
                         width = (x1 - x0) / len(marks)
                         for i, mark in enumerate(marks):
-                            spans.append(Span(text=mark.replace("ð", "0"), **{
-                                **base, "x0": x0 + i * width, "x1": x0 + (i + 1) * width},
-                                callout=mark.replace("ð", "0")))
+                            spans.append(
+                                Span(
+                                    text=mark.replace("ð", "0"),
+                                    **{
+                                        **base,
+                                        "x0": x0 + i * width,
+                                        "x1": x0 + (i + 1) * width,
+                                    },
+                                    callout=mark.replace("ð", "0"),
+                                )
+                            )
                     else:
                         spans.append(Span(text=clean_text(raw["text"], font), **base))
         for seq, span in enumerate(spans):
@@ -194,7 +218,12 @@ class Page:
         for drawing in self.page.get_drawings():
             r = drawing["rect"]
             pad = max(0.3, (drawing.get("width") or 0) / 2)
-            out.append({**drawing, "rect": fitz.Rect(r.x0 - pad, r.y0 - pad, r.x1 + pad, r.y1 + pad)})
+            out.append(
+                {
+                    **drawing,
+                    "rect": fitz.Rect(r.x0 - pad, r.y0 - pad, r.x1 + pad, r.y1 + pad),
+                }
+            )
         return out
 
     @cached_property
@@ -214,8 +243,11 @@ def group_rows(spans: list[Span]) -> list[Row]:
             continue
         for row in reversed(rows[-4:]):
             anchor = row[0]
-            if anchor.horizontal and abs(anchor.baseline - span.baseline) <= max(1.2, 0.3 * span.size) \
-                    and all(span.x0 >= s.x1 - 1 or span.x1 <= s.x0 + 1 for s in row):
+            if (
+                anchor.horizontal
+                and abs(anchor.baseline - span.baseline) <= max(1.2, 0.3 * span.size)
+                and all(span.x0 >= s.x1 - 1 or span.x1 <= s.x0 + 1 for s in row)
+            ):
                 row.append(span)
                 break
         else:
@@ -257,11 +289,19 @@ class Document:
         """Left text margin of odd (1) and even (0) pages; SCRIPT/VS mirrors them."""
         by_parity: dict[int, Counter] = {0: Counter(), 1: Counter()}
         for number in range(1, self.page_count + 1):
-            starts = Counter(round(s.x0) for s in self.page(number).spans
-                             if s.size == self.body_size and not s.callout)
+            starts = Counter(
+                round(s.x0)
+                for s in self.page(number).spans
+                if s.size == self.body_size and not s.callout
+            )
             if starts:
-                by_parity[number % 2][min(x for x, n in starts.items() if n >= max(starts.values()) / 2)] += 1
-        return {parity: (counts.most_common(1)[0][0] if counts else 0.0) for parity, counts in by_parity.items()}
+                by_parity[number % 2][
+                    min(x for x, n in starts.items() if n >= max(starts.values()) / 2)
+                ] += 1
+        return {
+            parity: (counts.most_common(1)[0][0] if counts else 0.0)
+            for parity, counts in by_parity.items()
+        }
 
     def shift(self, number: int) -> float:
         """How far page `number` sits right of an odd page; subtract to compare indents."""
@@ -294,8 +334,12 @@ class Document:
         """
         bottoms, tops = Counter(), Counter()
         for page in self.doc:
-            lines = [line for block in page.get_text("dict")["blocks"] for line in block.get("lines", [])
-                     if "".join(s["text"] for s in line["spans"]).strip()]
+            lines = [
+                line
+                for block in page.get_text("dict")["blocks"]
+                for line in block.get("lines", [])
+                if "".join(s["text"] for s in line["spans"]).strip()
+            ]
             if not lines:
                 continue
             last = max(lines, key=lambda line: line["bbox"][1])
@@ -303,9 +347,17 @@ class Document:
                 bottoms[round(last["bbox"][1])] += 1
             top = min(lines, key=lambda line: line["bbox"][1])
             first = "".join(s["text"] for s in top["spans"]).strip()
-            heading = all(s["size"] >= 9.5 and (s["flags"] & 16 or "Bold" in s["font"])
-                          for s in top["spans"] if s["text"].strip())
-            if first[:1].isalpha() and first.isupper() and len(first) <= 30 and not heading:
+            heading = all(
+                s["size"] >= 9.5 and (s["flags"] & 16 or "Bold" in s["font"])
+                for s in top["spans"]
+                if s["text"].strip()
+            )
+            if (
+                first[:1].isalpha()
+                and first.isupper()
+                and len(first) <= 30
+                and not heading
+            ):
                 tops[first] += 1
         footer = None
         if bottoms:

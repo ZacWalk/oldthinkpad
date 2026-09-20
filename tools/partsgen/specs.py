@@ -49,7 +49,11 @@ _FEATURE_PATTERNS: tuple[tuple[re.Pattern, str, bool], ...] = (
     (re.compile(r"^memory\b", re.I), "ram", False),
     (re.compile(r"^hard\s+(?:disk\s+)?drive\b", re.I), "storage", False),
     (re.compile(r"^(?:vga|svga)?\s*video\b|^lcd\b", re.I), "display", False),
-    (re.compile(r"^(?:diskette\s+drive|(?:optional\s+)?cd-rom)\b", re.I), "media_drives", False),
+    (
+        re.compile(r"^(?:diskette\s+drive|(?:optional\s+)?cd-rom)\b", re.I),
+        "media_drives",
+        False,
+    ),
     (re.compile(r"^(?:pcmcia|pc\s+card)\b", re.I), "pc_cards", False),
     (re.compile(r"^internal\s+modem\b", re.I), "networking", False),
     (re.compile(r"^i/o\s+ports?\b", re.I), "other_io", False),
@@ -62,8 +66,13 @@ _FEATURE_PATTERNS: tuple[tuple[re.Pattern, str, bool], ...] = (
     (re.compile(r"^thinkpad\s+multiport\b", re.I), "dock_port", True),
 )
 
-_MODEL_CODE = re.compile(r"\b(?:[2-9]\d{2}[A-Za-z]{0,4}|[NP]\d{2}(?:\s*(?:SX|SL|SLC))?)\b")
-_SUFFIX_ONLY = re.compile(r"^(?:C|CD|CDV|CE|CS|CSD|CSE|CV|CX|D|E|ED|EL|ELD|L|LD|P|PE|X|XD|XL|Z|SX|SL|SLC)$", re.I)
+_MODEL_CODE = re.compile(
+    r"\b(?:[2-9]\d{2}[A-Za-z]{0,4}|[NP]\d{2}(?:\s*(?:SX|SL|SLC))?)\b"
+)
+_SUFFIX_ONLY = re.compile(
+    r"^(?:C|CD|CDV|CE|CS|CSD|CSE|CV|CX|D|E|ED|EL|ELD|L|LD|P|PE|X|XD|XL|Z|SX|SL|SLC)$",
+    re.I,
+)
 
 
 def _clean_text(text: str) -> str:
@@ -80,8 +89,12 @@ def _clean_text(text: str) -> str:
 
 
 def _is_spec_table(table: B.Table) -> bool:
-    return (table.header_rows == 1 and len(table.rows) > 1
-            and [" ".join(_cell_items(c)).lower() for c in table.rows[0]] == ["feature", "description"])
+    return (
+        table.header_rows == 1
+        and len(table.rows) > 1
+        and [" ".join(_cell_items(c)).lower() for c in table.rows[0]]
+        == ["feature", "description"]
+    )
 
 
 def _expand_tokens(text: str) -> list[str]:
@@ -137,7 +150,9 @@ def _feature_target(raw_label: str) -> tuple[str | None, list[str]]:
     return None, inline_tokens
 
 
-def _split_inline_variant_items(items: list[str], rows: list[dict]) -> list[tuple[list[str], list[str]]]:
+def _split_inline_variant_items(
+    items: list[str], rows: list[dict]
+) -> list[tuple[list[str], list[str]]]:
     """If a cell lists per-model sub-groups (e.g. ['760CD', 'Video accelerator', ...]),
     return [(model_tokens, clean_items), ...]; otherwise [([], clean_items)]."""
     groups: list[tuple[list[str], list[str]]] = []
@@ -150,8 +165,14 @@ def _split_inline_variant_items(items: list[str], rows: list[dict]) -> list[tupl
             continue
         # Standalone short model-only line like "760CD", "560E", or "760ED (enhanced model)".
         head = re.sub(r"\s*\([^)]*\)\s*$", "", item).strip()
-        if len(head) <= 18 and _expand_tokens(head) and re.fullmatch(
-            r"(?:Models?\s+)?(?:[2-9]\d{2}[A-Za-z]{0,4}(?:\s*[,/&]\s*|\s+or\s+)?)+", head, re.I
+        if (
+            len(head) <= 18
+            and _expand_tokens(head)
+            and re.fullmatch(
+                r"(?:Models?\s+)?(?:[2-9]\d{2}[A-Za-z]{0,4}(?:\s*[,/&]\s*|\s+or\s+)?)+",
+                head,
+                re.I,
+            )
         ):
             toks = _expand_tokens(head)
             if _match_variants(rows, toks):
@@ -163,17 +184,24 @@ def _split_inline_variant_items(items: list[str], rows: list[dict]) -> list[tupl
         cur_items.append(item)
     if cur_items:
         groups.append((cur_tokens, cur_items))
-    return groups if matched_any else [([], [_clean_text(x) for x in items if _clean_text(x)])]
+    return (
+        groups
+        if matched_any
+        else [([], [_clean_text(x) for x in items if _clean_text(x)])]
+    )
 
 
 def _iter_overview_tables(parts):
     """Yield (section, part, table, scope_tokens) for every Feature|Description overview table."""
+
     def walk_overviews(sections, part, part_tokens):
         for section in sections:
             if OVERVIEW.match(section.title.strip()):
                 sec_tokens = _expand_tokens(section.title)
                 for node in section.walk():
-                    node_tokens = _expand_tokens(node.title) if node is not section else []
+                    node_tokens = (
+                        _expand_tokens(node.title) if node is not section else []
+                    )
                     scope = node_tokens or sec_tokens or part_tokens
                     for blk in node.blocks:
                         if isinstance(blk, B.Table) and _is_spec_table(blk):
@@ -207,11 +235,21 @@ def enrich(rows: list[dict], parts) -> list[dict]:
             field_key, inline_tokens = _feature_target(label)
             if not field_key:
                 continue
-            target_rows = _match_variants(scoped_rows, inline_tokens) if inline_tokens else scoped_rows
+            target_rows = (
+                _match_variants(scoped_rows, inline_tokens)
+                if inline_tokens
+                else scoped_rows
+            )
             if not target_rows:
                 continue
-            for item_tokens, clean_items in _split_inline_variant_items(raw_items, target_rows):
-                final_rows = _match_variants(target_rows, item_tokens) if item_tokens else target_rows
+            for item_tokens, clean_items in _split_inline_variant_items(
+                raw_items, target_rows
+            ):
+                final_rows = (
+                    _match_variants(target_rows, item_tokens)
+                    if item_tokens
+                    else target_rows
+                )
                 for row in final_rows:
                     # Never overwrite curated golden.csv values; only fill blank cells.
                     if (row.get(field_key) or "").strip():
@@ -261,7 +299,9 @@ def _prune_sections(sections: list) -> list:
             for blk in node.blocks
         )
         if not has_any_spec:
-            kept.append(section)  # e.g. Dock II operational overview (Security/Main Card)
+            kept.append(
+                section
+            )  # e.g. Dock II operational overview (Security/Main Card)
             continue
         # Keep any non-spec child sections (e.g. 390E Fn Key Combinations, Status Indicators).
         for child in section.children:
@@ -282,8 +322,11 @@ def prune_overviews(parts) -> None:
 def load(types: tuple[str, ...], path: Path = GOLDEN) -> list[dict]:
     """golden.csv rows for any of the machine types, in file order."""
     with path.open(encoding="utf-8", newline="") as handle:
-        return [row for row in csv.DictReader(handle)
-                if set((row["machine_type"] or "").split(";")) & set(types)]
+        return [
+            row
+            for row in csv.DictReader(handle)
+            if set((row["machine_type"] or "").split(";")) & set(types)
+        ]
 
 
 def _value(text: str) -> str:
@@ -314,9 +357,11 @@ def matrix(rows: list[dict], fields: tuple[tuple[str, str], ...] = FIELDS) -> st
             cells.append(f"<td{attrs}>{_value(values[i])}</td>")
             i = j + 1
         body.append(f'<tr><th scope="row">{label}</th>{"".join(cells)}</tr>')
-    return ('<div class="table-scroll"><table class="data-table spec-matrix">'
-            f'<caption>Specifications by variant</caption><thead><tr><th scope="col">Specification</th>{head}'
-            f'</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
+    return (
+        '<div class="table-scroll"><table class="data-table spec-matrix">'
+        f'<caption>Specifications by variant</caption><thead><tr><th scope="col">Specification</th>{head}'
+        f'</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+    )
 
 
 def _cell_items(cell: B.Cell) -> list[str]:
@@ -325,7 +370,10 @@ def _cell_items(cell: B.Cell) -> list[str]:
         if isinstance(block, B.Para):
             items.append(block.text)
         elif isinstance(block, B.ListBlock):
-            items += [" ".join(b.text for b in item.blocks if isinstance(b, B.Para)) for item in block.items]
+            items += [
+                " ".join(b.text for b in item.blocks if isinstance(b, B.Para))
+                for item in block.items
+            ]
     return [item for item in items if item]
 
 
@@ -341,8 +389,16 @@ def overview(parts, name: str) -> tuple[list[dict], tuple[tuple[str, str], ...]]
                 continue
             row = {"variant": match["variant"] or name}
             for cells in table.rows[1:]:
-                label = _clean_text(" ".join(_cell_items(cells[0]))) if len(cells) == 2 else ""
-                items = [_clean_text(x) for x in _cell_items(cells[1]) if _clean_text(x)] if label else []
+                label = (
+                    _clean_text(" ".join(_cell_items(cells[0])))
+                    if len(cells) == 2
+                    else ""
+                )
+                items = (
+                    [_clean_text(x) for x in _cell_items(cells[1]) if _clean_text(x)]
+                    if label
+                    else []
+                )
                 if items:
                     row[label] = " | ".join(items)
                     fields.setdefault(label, label)
@@ -354,15 +410,22 @@ def model_codes(rows: list[dict], types: tuple[str, ...]) -> str:
     """IBM type-model numbers per variant, folded away under a summary."""
     lines, total = [], set()
     for row in rows:
-        codes = [c.strip() for c in (row.get("ibm_model_codes") or "").split(";")
-                 if c.strip() and not c.strip().endswith("-ALL")]
+        codes = [
+            c.strip()
+            for c in (row.get("ibm_model_codes") or "").split(";")
+            if c.strip() and not c.strip().endswith("-ALL")
+        ]
         if codes:
             total.update(codes)
-            lines.append(f'<tr><th scope="row">{escape(row["variant"])}</th><td>{escape(", ".join(codes))}</td></tr>')
+            lines.append(
+                f'<tr><th scope="row">{escape(row["variant"])}</th><td>{escape(", ".join(codes))}</td></tr>'
+            )
     if not lines:
         return ""
     noun = "model" if len(total) == 1 else "models"
-    return ('<details class="model-codes"><summary>IBM model codes &mdash; '
-            f'{len(total)} {noun} of machine type {escape(" / ".join(types))}</summary>'
-            '<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Variant</th>'
-            f'<th scope="col">Model codes</th></tr></thead><tbody>{"".join(lines)}</tbody></table></div></details>')
+    return (
+        '<details class="model-codes"><summary>IBM model codes &mdash; '
+        f'{len(total)} {noun} of machine type {escape(" / ".join(types))}</summary>'
+        '<div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Variant</th>'
+        f'<th scope="col">Model codes</th></tr></thead><tbody>{"".join(lines)}</tbody></table></div></details>'
+    )

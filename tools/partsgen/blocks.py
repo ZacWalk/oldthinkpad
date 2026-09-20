@@ -17,11 +17,25 @@ from .layout import Region, centre_in, is_heading
 from .pdf import Row, Span, group_rows
 
 FRU = re.compile(r"^(?:\d{2}[A-Z]\d{4}|\d{7})$")
-NOTE_LABEL = re.compile(r"^(Notes?|Attention|Warning|Caution|CAUTION|DANGER|Danger|Important|IMPORTANT)\s*:?$")
+NOTE_LABEL = re.compile(
+    r"^(Notes?|Attention|Warning|Caution|CAUTION|DANGER|Danger|Important|IMPORTANT)\s*:?$"
+)
 BULLETS = {"•", "–", "−", "-", "—", "\u2022", "o"}
 PARTS_TITLE = re.compile(r"\bparts?\b|\bFRU\b|\boptions?\b|\bkeyboards?\b", re.I)
-NOT_PARTS = re.compile(r"remov|replac|code|symptom|check|index|notice|strategy|procedure", re.I)
-COLUMN_HEADS = {"part", "parts", "part no.", "fru", "fru no.", "fru no", "p/n", "description", "fru p/n"}
+NOT_PARTS = re.compile(
+    r"remov|replac|code|symptom|check|index|notice|strategy|procedure", re.I
+)
+COLUMN_HEADS = {
+    "part",
+    "parts",
+    "part no.",
+    "fru",
+    "fru no.",
+    "fru no",
+    "p/n",
+    "description",
+    "fru p/n",
+}
 TOL = 2.5
 
 
@@ -46,7 +60,12 @@ def runs_of(spans: list[Span]) -> list[Run]:
             text = span.text
             if spaced or (runs and runs[-1].callout):
                 text = " " + text.lstrip()
-            if runs and not runs[-1].callout and runs[-1].bold == span.bold and runs[-1].italic == span.italic:
+            if (
+                runs
+                and not runs[-1].callout
+                and runs[-1].bold == span.bold
+                and runs[-1].italic == span.italic
+            ):
                 runs[-1].text += text
             else:
                 runs.append(Run(text, span.bold, span.italic))
@@ -57,7 +76,9 @@ def runs_of(spans: list[Span]) -> list[Run]:
 
 
 def plain(runs: list[Run]) -> str:
-    return re.sub(r"\s+", " ", "".join(f"[{r.callout}]" if r.callout else r.text for r in runs)).strip()
+    return re.sub(
+        r"\s+", " ", "".join(f"[{r.callout}]" if r.callout else r.text for r in runs)
+    ).strip()
 
 
 @dataclass
@@ -68,9 +89,13 @@ class Para:
     baseline: float
     size: float
     anchor: str = ""  # set for a run-in title such as "Checking the AC Adapter:"
-    hang_x: float | None = None  # second-column x for hanging-indent definitions ("SIMUL   Allows...")
+    hang_x: float | None = (
+        None  # second-column x for hanging-indent definitions ("SIMUL   Allows...")
+    )
 
-    def extend(self, row: Row, page: int, vocabulary: frozenset | set = frozenset()) -> None:
+    def extend(
+        self, row: Row, page: int, vocabulary: frozenset | set = frozenset()
+    ) -> None:
         more = runs_of(row.spans)
         if self.runs and more:
             last = self.runs[-1]
@@ -78,15 +103,30 @@ class Para:
             if not last.callout and last.text.endswith(("-", "/")):
                 glue = ""
                 head = re.search(r"([A-Za-z]+)-$", last.text)
-                tail = re.match(r"\s*([a-z]+)", more[0].text) if not more[0].callout else None
-                if head and tail and (head[1] + tail[1]).lower() in vocabulary \
-                        and f"{head[1]}-{tail[1]}".lower() not in vocabulary:
-                    last.text = last.text[:-1]  # "pos-" + "sible": a line-end hyphenation
+                tail = (
+                    re.match(r"\s*([a-z]+)", more[0].text)
+                    if not more[0].callout
+                    else None
+                )
+                if (
+                    head
+                    and tail
+                    and (head[1] + tail[1]).lower() in vocabulary
+                    and f"{head[1]}-{tail[1]}".lower() not in vocabulary
+                ):
+                    last.text = last.text[
+                        :-1
+                    ]  # "pos-" + "sible": a line-end hyphenation
             if more[0].callout:
                 more.insert(0, Run(glue))
             else:
                 more[0].text = glue + more[0].text.lstrip()
-            if not last.callout and not more[0].callout and last.bold == more[0].bold and last.italic == more[0].italic:
+            if (
+                not last.callout
+                and not more[0].callout
+                and last.bold == more[0].bold
+                and last.italic == more[0].italic
+            ):
                 last.text += more[0].text
                 more = more[1:]
         self.runs.extend(more)
@@ -249,8 +289,15 @@ class Builder:
     odd/even page margin, so a list or paragraph can continue across a page.
     """
 
-    def __init__(self, body_size: float, indent: float = -1e9, headings: bool = True,
-                 doc=None, vocabulary: frozenset | set = frozenset(), parts: bool = True):
+    def __init__(
+        self,
+        body_size: float,
+        indent: float = -1e9,
+        headings: bool = True,
+        doc=None,
+        vocabulary: frozenset | set = frozenset(),
+        parts: bool = True,
+    ):
         self.body = body_size
         self.root = Container(indent)
         self.stack: list[Container] = [self.root]
@@ -261,7 +308,9 @@ class Builder:
         self.headings = headings
         self.parts = parts  # False inside a table cell, which never holds a parts list
         self.doc = doc
-        self.vocabulary = vocabulary or (doc.vocabulary if doc is not None else frozenset())
+        self.vocabulary = vocabulary or (
+            doc.vocabulary if doc is not None else frozenset()
+        )
         self._entry_row: Row | None = None
         self._entry_label_x: float = 0.0
         self._entry_page: int = 0
@@ -287,14 +336,21 @@ class Builder:
         self._page = page
         self._shift = self.doc.shift(page) if self.doc is not None else 0.0
         if isinstance(item, Row) and self._shift:
-            item = Row([replace(s, x0=s.x0 - self._shift, x1=s.x1 - self._shift) for s in item.spans])
+            item = Row(
+                [
+                    replace(s, x0=s.x0 - self._shift, x1=s.x1 - self._shift)
+                    for s in item.spans
+                ]
+            )
         if isinstance(item, Row):
             if not is_heading(item) and self._parts_candidate(item):
                 self.small.append((item, page))
                 return
             self._flush_small()
             if is_heading(item):
-                self.parts_context = bool(PARTS_TITLE.search(item.text) and not NOT_PARTS.search(item.text))
+                self.parts_context = bool(
+                    PARTS_TITLE.search(item.text) and not NOT_PARTS.search(item.text)
+                )
             self._row(item, page)
         else:
             self._flush_small()
@@ -309,7 +365,9 @@ class Builder:
             return True  # small type: parts and code tables
         if self.small:
             return self.parts_context or _fru_column(row)
-        return _fru_column(row) or (self.parts_context and (_index_row(row) or _index_header(row)))
+        return _fru_column(row) or (
+            self.parts_context and (_index_row(row) or _index_header(row))
+        )
 
     def _pop_to(self, x: float) -> None:
         while len(self.stack) > 1 and x < self.stack[-1].indent - TOL:
@@ -325,18 +383,28 @@ class Builder:
         if para is None:
             return False
         if page != para.page:
-            return (abs(row.x0 - para.x) <= 4 and row.text[:1].islower()
-                    and not re.search(r"[.:;?!)]$", para.text))
+            return (
+                abs(row.x0 - para.x) <= 4
+                and row.text[:1].islower()
+                and not re.search(r"[.:;?!)]$", para.text)
+            )
         dy = row.baseline - para.baseline
         if dy <= 0 or dy > 1.5 * max(row.size, para.size):
             return False
         top = self.stack[-1]
-        if isinstance(top, Note) and para in top.blocks and abs(row.x0 - top.label_x) <= 3:
+        if (
+            isinstance(top, Note)
+            and para in top.blocks
+            and abs(row.x0 - top.label_x) <= 3
+        ):
             return True  # a note whose second line returns under its label
         if para.hang_x is not None and abs(row.x0 - para.hang_x) <= 3:
             return True  # hanging-indent continuation ("SIMUL   Allows..." / "display on...")
-        return abs(row.x0 - para.x) <= 3 or (para.x - 3 <= row.x0 <= para.x + 12 and len(para.runs) == 1
-                                              and self.stack[-1].indent - TOL <= row.x0)
+        return abs(row.x0 - para.x) <= 3 or (
+            para.x - 3 <= row.x0 <= para.x + 12
+            and len(para.runs) == 1
+            and self.stack[-1].indent - TOL <= row.x0
+        )
 
     def _row(self, row: Row, page: int) -> None:
         if self.headings and is_heading(row):
@@ -344,8 +412,13 @@ class Builder:
             self.stack = [self.root]
             self._close()
             last = self.root.blocks[-1] if self.root.blocks else None
-            if (isinstance(last, Heading) and last.page == page and abs(last.size - row.size) < 0.5
-                    and 0 < row.y0 - last.y <= 1.35 * row.size and not re.match(r"\d{4}\b", row.text)):
+            if (
+                isinstance(last, Heading)
+                and last.page == page
+                and abs(last.size - row.size) < 0.5
+                and 0 < row.y0 - last.y <= 1.35 * row.size
+                and not re.match(r"\d{4}\b", row.text)
+            ):
                 # The second line of a wrapped title ("Disassembling the ThinkPad" / "701C/701CS").
                 last.runs += [Run(" ")] + runs_of(row.spans)
                 last.y = row.y0
@@ -380,8 +453,12 @@ class Builder:
         if kind == "item":
             ordered, style = _style(marker)
             current = top.blocks[-1] if top.blocks else None
-            if not (isinstance(current, ListBlock) and abs(current.marker_x - x) <= 4
-                    and current.ordered == ordered and current.style == style):
+            if not (
+                isinstance(current, ListBlock)
+                and abs(current.marker_x - x) <= 4
+                and current.ordered == ordered
+                and current.style == style
+            ):
                 start = int(marker[:-1]) if style == "1" else 1
                 current = ListBlock(ordered, style, x, start=start)
                 top.blocks.append(current)
@@ -391,8 +468,12 @@ class Builder:
             self._para(item, content, row, page)
         elif kind == "note":
             label_x = row.spans[0].x0
-            note = Note(indent=content[0].x0 if content else label_x + 4, label=marker.rstrip(":"),
-                        kind=_note_kind(marker), label_x=label_x)
+            note = Note(
+                indent=content[0].x0 if content else label_x + 4,
+                label=marker.rstrip(":"),
+                kind=_note_kind(marker),
+                label_x=label_x,
+            )
             top.blocks.append(note)
             self.stack.append(note)
             if content:
@@ -401,7 +482,11 @@ class Builder:
                 self.para = None
                 self.pending_note = note
         elif kind == "legend":
-            legend = top.blocks[-1] if top.blocks and isinstance(top.blocks[-1], Legend) else None
+            legend = (
+                top.blocks[-1]
+                if top.blocks and isinstance(top.blocks[-1], Legend)
+                else None
+            )
             if legend is None:
                 legend = Legend(x)
                 top.blocks.append(legend)
@@ -420,14 +505,26 @@ class Builder:
             return False
         if page == self._entry_page:
             dy = row.baseline - last.baseline
-            return 0 < dy <= 1.6 * max(row.size, last.size) and row.x0 >= self._entry_label_x - 3
+            return (
+                0 < dy <= 1.6 * max(row.size, last.size)
+                and row.x0 >= self._entry_label_x - 3
+            )
         if page == self._entry_page + 1:
             return row.x0 >= self._entry_label_x - 3
         return False
 
     def _para(self, owner: Container, spans: list[Span], row: Row, page: int) -> None:
-        hang_x = spans[1].x0 if len(spans) >= 2 and spans[1].x0 - spans[0].x1 >= 12 else None
-        para = Para(runs_of(spans), page, spans[0].x0 if spans else row.x0, row.baseline, row.size, hang_x=hang_x)
+        hang_x = (
+            spans[1].x0 if len(spans) >= 2 and spans[1].x0 - spans[0].x1 >= 12 else None
+        )
+        para = Para(
+            runs_of(spans),
+            page,
+            spans[0].x0 if spans else row.x0,
+            row.baseline,
+            row.size,
+            hang_x=hang_x,
+        )
         owner.blocks.append(para)
         self.para = para
 
@@ -475,16 +572,26 @@ def _fru_span(row: Row) -> Span | None:
 
 def _fru_column(row: Row) -> bool:
     """A part number set apart in its own column, not one mentioned in a sentence."""
-    return len(row.spans) >= 2 and _fru_span(row) is not None and row.spans[-1].x0 - row.spans[-2].x1 > 15
+    return (
+        len(row.spans) >= 2
+        and _fru_span(row) is not None
+        and row.spans[-1].x0 - row.spans[-2].x1 > 15
+    )
 
 
 def _index_row(row: Row) -> bool:
     first = row.spans[0]
-    return len(row.spans) >= 2 and first.bold and re.fullmatch(r"\d{1,3}[a-z]?", first.text.strip()) is not None
+    return (
+        len(row.spans) >= 2
+        and first.bold
+        and re.fullmatch(r"\d{1,3}[a-z]?", first.text.strip()) is not None
+    )
 
 
 def _index_header(row: Row) -> bool:
-    return row.bold and (row.text.split()[0] == "Index" or row.text.startswith("Ref. No."))
+    return row.bold and (
+        row.text.split()[0] == "Index" or row.text.startswith("Ref. No.")
+    )
 
 
 def _looks_like_parts(rows: list[tuple[Row, int]]) -> bool:
@@ -512,7 +619,9 @@ def build_parts(rows: list[tuple[Row, int]]) -> PartsTable:
         elif own is not None:
             own.frus.append(number.text.strip())
         else:
-            above = next((p for p in reversed(items) if p.kind == "item" and not p.frus), None)
+            above = next(
+                (p for p in reversed(items) if p.kind == "item" and not p.frus), None
+            )
             if above is not None:
                 above.frus.append(number.text.strip())
             else:
@@ -528,7 +637,11 @@ def build_parts(rows: list[tuple[Row, int]]) -> PartsTable:
             previous = None
             continue
         numbers: list[Span] = []
-        while spans and FRU.match(spans[-1].text.strip()) and (len(spans) == 1 or spans[-1].x0 > spans[-2].x1 + 4):
+        while (
+            spans
+            and FRU.match(spans[-1].text.strip())
+            and (len(spans) == 1 or spans[-1].x0 > spans[-2].x1 + 4)
+        ):
             numbers.insert(0, spans.pop())
         if not spans:
             for number in numbers:
@@ -539,8 +652,13 @@ def build_parts(rows: list[tuple[Row, int]]) -> PartsTable:
             index = spans.pop(0).text.strip()
         runs = runs_of(spans)
         label = plain(runs)
-        if previous is not None and previous[1].kind == "note" and not index and not numbers \
-                and 0 < row.baseline - previous[0].baseline <= 1.6 * row.size:
+        if (
+            previous is not None
+            and previous[1].kind == "note"
+            and not index
+            and not numbers
+            and 0 < row.baseline - previous[0].baseline <= 1.6 * row.size
+        ):
             previous[1].runs.extend([Run(" ")] + runs)
             previous = (row, previous[1])
             continue
@@ -551,7 +669,9 @@ def build_parts(rows: list[tuple[Row, int]]) -> PartsTable:
         else:
             first_span = spans[0]
             lead = len(first_span.text) - len(first_span.text.lstrip())
-            x = first_span.x0 + (first_span.x1 - first_span.x0) * lead / max(1, len(first_span.text))
+            x = first_span.x0 + (first_span.x1 - first_span.x0) * lead / max(
+                1, len(first_span.text)
+            )
             if index and (desc_x is None or x < desc_x):
                 desc_x = x
             part = PartRow("item", runs, index=index)
@@ -565,7 +685,9 @@ def build_parts(rows: list[tuple[Row, int]]) -> PartsTable:
     return PartsTable(items, page)
 
 
-def build_table(region: Region, page: int, body: float, vocabulary: frozenset | set = frozenset()) -> Table:
+def build_table(
+    region: Region, page: int, body: float, vocabulary: frozenset | set = frozenset()
+) -> Table:
     table = region.table
     cells = [c for c in table.cells if c]
     xs = sorted({round(c[0], 1) for c in cells} | {round(c[2], 1) for c in cells})
@@ -597,7 +719,9 @@ def build_table(region: Region, page: int, body: float, vocabulary: frozenset | 
                 if (r_idx, col_cursor) not in covered:
                     out.append(Cell([], 1))
                 col_cursor += 1
-            span_cols = max(1, sum(1 for x in col_xs if rect.x0 + 1.5 < x < rect.x1 - 1.5) + 1)
+            span_cols = max(
+                1, sum(1 for x in col_xs if rect.x0 + 1.5 < x < rect.x1 - 1.5) + 1
+            )
             span_rows = 1
             for future_r in range(r_idx + 1, len(row_y0s)):
                 if row_y0s[future_r] < rect.y1 - 2.0:
@@ -608,9 +732,13 @@ def build_table(region: Region, page: int, body: float, vocabulary: frozenset | 
                 for dc in range(span_cols):
                     if dr > 0 or dc > 0:
                         covered.add((r_idx + dr, start_col + dc))
-            spans = [s for s in region.spans if id(s) not in used and centre_in(s, rect, 0.5)]
+            spans = [
+                s for s in region.spans if id(s) not in used and centre_in(s, rect, 0.5)
+            ]
             used.update(id(s) for s in spans)
-            sub = Builder(body, indent=rect.x0, headings=False, vocabulary=vocabulary, parts=False)
+            sub = Builder(
+                body, indent=rect.x0, headings=False, vocabulary=vocabulary, parts=False
+            )
             for r in group_rows(spans):
                 sub.feed(r, page)
             out.append(Cell(sub.blocks, span_cols, rowspan=span_rows))
@@ -621,7 +749,9 @@ def build_table(region: Region, page: int, body: float, vocabulary: frozenset | 
     if out_rows and len(out_rows) > 1:
         first = out_rows[0]
         texts = [_cell_runs(c) for c in first]
-        if all(runs and all(r.bold or r.callout for r in runs) for runs in texts if runs) and any(texts):
+        if all(
+            runs and all(r.bold or r.callout for r in runs) for runs in texts if runs
+        ) and any(texts):
             header = 1
             for c in first:
                 c.header = True
@@ -638,7 +768,9 @@ def _cell_runs(cell: Cell) -> list[Run]:
     return runs
 
 
-def build_box(region: Region, page: int, body: float, vocabulary: frozenset | set = frozenset()) -> Box:
+def build_box(
+    region: Region, page: int, body: float, vocabulary: frozenset | set = frozenset()
+) -> Box:
     rows = group_rows(region.spans)
     title = None
     if rows and rows[0].y0 < region.rect.y0 + 2 and rows[0].bold:

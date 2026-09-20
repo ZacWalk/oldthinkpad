@@ -56,12 +56,21 @@ class Layout:
 
 # Geometry that also works for zero-width or zero-height rects.
 def contains(outer, inner, tol: float = 0.5) -> bool:
-    return (inner.x0 >= outer.x0 - tol and inner.y0 >= outer.y0 - tol
-            and inner.x1 <= outer.x1 + tol and inner.y1 <= outer.y1 + tol)
+    return (
+        inner.x0 >= outer.x0 - tol
+        and inner.y0 >= outer.y0 - tol
+        and inner.x1 <= outer.x1 + tol
+        and inner.y1 <= outer.y1 + tol
+    )
 
 
 def overlaps(a, b, tol: float = 0.0) -> bool:
-    return a.x0 <= b.x1 + tol and b.x0 <= a.x1 + tol and a.y0 <= b.y1 + tol and b.y0 <= a.y1 + tol
+    return (
+        a.x0 <= b.x1 + tol
+        and b.x0 <= a.x1 + tol
+        and a.y0 <= b.y1 + tol
+        and b.y0 <= a.y1 + tol
+    )
 
 
 def union(a, b) -> fitz.Rect:
@@ -75,14 +84,20 @@ def gap(a, b) -> float:
 
 
 def centre_in(span: Span, rect, margin: float = 1.5) -> bool:
-    return (rect.x0 - margin <= span.cx <= rect.x1 + margin
-            and rect.y0 - margin <= span.cy <= rect.y1 + margin)
+    return (
+        rect.x0 - margin <= span.cx <= rect.x1 + margin
+        and rect.y0 - margin <= span.cy <= rect.y1 + margin
+    )
 
 
 def is_heading(row: Row) -> bool:
     text = row.text
-    return (row.bold and row.size >= 9.5 and len(text) < 140
-            and len(re.findall(r"[A-Za-z]", text)) >= 3)  # not a step number or an "or" between titles
+    return (
+        row.bold
+        and row.size >= 9.5
+        and len(text) < 140
+        and len(re.findall(r"[A-Za-z]", text)) >= 3
+    )  # not a step number or an "or" between titles
 
 
 def segments(drawing: dict):
@@ -122,14 +137,23 @@ def step_boxes(spans: list[Span], segs: list[tuple]) -> list[Span]:
             continue
 
         def edge(lo: float, hi: float) -> bool:
-            return any(abs(s[1] - s[3]) < 0.6 and lo <= s[1] <= hi and s[0] <= span.x0 + 1
-                       and s[2] >= span.x1 - 1 and s[2] - s[0] < 60 for s in segs)
+            return any(
+                abs(s[1] - s[3]) < 0.6
+                and lo <= s[1] <= hi
+                and s[0] <= span.x0 + 1
+                and s[2] >= span.x1 - 1
+                and s[2] - s[0] < 60
+                for s in segs
+            )
+
         if edge(span.y0 - 7, span.y0 + 1.5) and edge(span.y1 - 1.5, span.y1 + 7):
             found.append(span)
     return found
 
 
-def _edge_coverage(segs: list[tuple], horizontal: bool, at: float, lo: float, hi: float) -> float:
+def _edge_coverage(
+    segs: list[tuple], horizontal: bool, at: float, lo: float, hi: float
+) -> float:
     total = 0.0
     for x0, y0, x1, y1 in segs:
         if horizontal and abs(y1 - y0) < 0.6 and abs(y0 - at) < 1.5:
@@ -140,7 +164,9 @@ def _edge_coverage(segs: list[tuple], horizontal: bool, at: float, lo: float, hi
 
 
 def _has_top_title(rows: list[Row], left: float, top: float, right: float) -> bool:
-    return any(r.x0 >= left - 2 and r.x1 <= right + 2 and r.y0 < top + 2.5 < r.y1 for r in rows)
+    return any(
+        r.x0 >= left - 2 and r.x1 <= right + 2 and r.y0 < top + 2.5 < r.y1 for r in rows
+    )
 
 
 def frame_of(rect, segs: list[tuple], rows: list[Row] | None = None) -> bool:
@@ -153,10 +179,15 @@ def frame_of(rect, segs: list[tuple], rows: list[Row] | None = None) -> bool:
     top, bottom = min(s[1] for s in flat), max(s[1] for s in flat)
     left, right = min(s[0] for s in upright), max(s[0] for s in upright)
     top_cov = _edge_coverage(segs, True, top, left, right)
-    top_ok = top_cov >= 0.5 or (top_cov >= 0.08 and rows is not None and _has_top_title(rows, left, top, right))
-    return (top_ok and _edge_coverage(segs, True, bottom, left, right) >= 0.8
-            and _edge_coverage(segs, False, left, top, bottom) >= 0.8
-            and _edge_coverage(segs, False, right, top, bottom) >= 0.8)
+    top_ok = top_cov >= 0.5 or (
+        top_cov >= 0.08 and rows is not None and _has_top_title(rows, left, top, right)
+    )
+    return (
+        top_ok
+        and _edge_coverage(segs, True, bottom, left, right) >= 0.8
+        and _edge_coverage(segs, False, left, top, bottom) >= 0.8
+        and _edge_coverage(segs, False, right, top, bottom) >= 0.8
+    )
 
 
 def extract_boxes(members: list[dict], rows: list[Row]) -> list[fitz.Rect]:
@@ -174,7 +205,14 @@ def extract_boxes(members: list[dict], rows: list[Row]) -> list[fitz.Rect]:
     # Group vertical edges by shared (y_top, y_bot) band.
     bands: list[list[tuple]] = []
     for seg in sorted(upright, key=lambda s: (s[1], s[3], s[0])):
-        hit = next((b for b in bands if abs(b[0][1] - seg[1]) <= 2.0 and abs(b[0][3] - seg[3]) <= 2.0), None)
+        hit = next(
+            (
+                b
+                for b in bands
+                if abs(b[0][1] - seg[1]) <= 2.0 and abs(b[0][3] - seg[3]) <= 2.0
+            ),
+            None,
+        )
         if hit is not None:
             hit.append(seg)
         else:
@@ -191,10 +229,15 @@ def extract_boxes(members: list[dict], rows: list[Row]) -> list[fitz.Rect]:
         top = min(s[1] for s in band)
         bottom = max(s[3] for s in band)
         top_cov = _edge_coverage(segs, True, top, left, right)
-        top_ok = top_cov >= 0.5 or (top_cov >= 0.08 and _has_top_title(rows, left, top, right))
-        if not (top_ok and _edge_coverage(segs, True, bottom, left, right) >= 0.8
-                and _edge_coverage(segs, False, left, top, bottom) >= 0.8
-                and _edge_coverage(segs, False, right, top, bottom) >= 0.8):
+        top_ok = top_cov >= 0.5 or (
+            top_cov >= 0.08 and _has_top_title(rows, left, top, right)
+        )
+        if not (
+            top_ok
+            and _edge_coverage(segs, True, bottom, left, right) >= 0.8
+            and _edge_coverage(segs, False, left, top, bottom) >= 0.8
+            and _edge_coverage(segs, False, right, top, bottom) >= 0.8
+        ):
             return []
         box_rect = fitz.Rect(left, top, right, bottom)
         inner = [r for r in rows if contains(box_rect, r.rect, 1.5)]
@@ -269,10 +312,14 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
     # 1. Step flowcharts: from the first step box (or the top, when continued)
     #    to the next heading.
     boxes = step_boxes(spans, segs)
-    if len(boxes) == 1 and not any(re.fullmatch(r"Yes\s*No|Yes|No", r.text.strip()) for r in rows):
+    if len(boxes) == 1 and not any(
+        re.fullmatch(r"Yes\s*No|Yes|No", r.text.strip()) for r in rows
+    ):
         boxes = []  # a lone boxed number is a label, not a flowchart
     first = rows[0] if rows else None
-    continued = first is not None and bool(CONTINUED.match(first.text) or (in_flow and not is_heading(first)))
+    continued = first is not None and bool(
+        CONTINUED.match(first.text) or (in_flow and not is_heading(first))
+    )
     ends_in_flow = False
     if boxes or continued:
         start = body_top if continued else min(b.y0 for b in boxes) - 3
@@ -280,12 +327,20 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
         end = body_bottom
         if headings:
             end = headings[0].y0 - 1
-            rules = [s for s in segs if abs(s[3] - s[1]) < 0.6 and s[2] - s[0] > 40 and end - 9 <= s[1] <= end + 1]
+            rules = [
+                s
+                for s in segs
+                if abs(s[3] - s[1]) < 0.6
+                and s[2] - s[0] > 40
+                and end - 9 <= s[1] <= end + 1
+            ]
             if rules:
                 end = min(s[1] for s in rules) - 1
         else:
             ends_in_flow = True
-        regions.append(Region("flow", fitz.Rect(left - 1, start, right + 1, end), page=page))
+        regions.append(
+            Region("flow", fitz.Rect(left - 1, start, right + 1, end), page=page)
+        )
 
     def free(rect) -> bool:
         return not any(overlaps(r.rect, rect) for r in regions)
@@ -300,7 +355,11 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
         if rect.width < 60 or table.row_count * table.col_count < 2 or not free(rect):
             continue
         words = " ".join(s.text for s in spans if centre_in(s, rect, 1)).split()
-        codes = sum(1 for w in words if re.fullmatch(r"[\d/.,()-]+|[A-Z]{0,2}\d{1,3}[A-Za-z]?", w))
+        codes = sum(
+            1
+            for w in words
+            if re.fullmatch(r"[\d/.,()-]+|[A-Z]{0,2}\d{1,3}[A-Za-z]?", w)
+        )
         if not words or codes >= 0.8 * len(words):
             continue  # a line drawing labelled with callouts or connector names, not a table
         regions.append(Region("table", rect, table=table, page=page))
@@ -317,14 +376,20 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
             continue  # a rule over a heading
         if rect.width <= 3 and not inner:
             continue  # a revision bar
-        if all(straight_only(d) for d in members) and inner and any(len(r.text) > 25 for r in inner):
+        if (
+            all(straight_only(d) for d in members)
+            and inner
+            and any(len(r.text) > 25 for r in inner)
+        ):
             boxes = extract_boxes(members, rows)
             if boxes:
                 for box_rect in boxes:
                     regions.append(Region("box", box_rect, drawings=members, page=page))
                 continue
             if frame_of(rect, [s for d in members for s in segments(d)], rows):
-                regions.append(Region("box", fitz.Rect(rect), drawings=members, page=page))
+                regions.append(
+                    Region("box", fitz.Rect(rect), drawings=members, page=page)
+                )
                 continue
         if rect.width * rect.height < 40 and not inner:
             continue
@@ -334,7 +399,10 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
 
     # 4. Labels on or just beside each figure.
     def in_other_region(row: Row) -> bool:
-        return any(r.kind != "figure" and all(centre_in(s, r.rect, 2) for s in row.spans) for r in regions)
+        return any(
+            r.kind != "figure" and all(centre_in(s, r.rect, 2) for s in row.spans)
+            for r in regions
+        )
 
     def continues_prose(idx: int, row: Row) -> bool:
         """True if row looks like the wrapped tail of the prose line right above it."""
@@ -342,8 +410,12 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
             return False
         prev = rows[idx - 1]
         dy = row.baseline - prev.baseline
-        return (0 < dy <= 1.5 * max(row.size, prev.size) and abs(row.x0 - prev.x0) <= 3
-                and len(prev.text) > 32 and not re.search(r"[.:;?!)]$", prev.text))
+        return (
+            0 < dy <= 1.5 * max(row.size, prev.size)
+            and abs(row.x0 - prev.x0) <= 3
+            and len(prev.text) > 32
+            and not re.search(r"[.:;?!)]$", prev.text)
+        )
 
     claimed: set[int] = set()
     for figure in figures:
@@ -381,9 +453,14 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
     # neighbouring drawing when no body text row sits between them (e.g. ThinkPad 701C
     # Top System Board callout boxes floating 10-24 pt outside the board outline).
     def is_satellite(fig: Region) -> bool:
-        return min(fig.rect.width, fig.rect.height) <= 22.0 and max(fig.rect.width, fig.rect.height) <= 180.0
+        return (
+            min(fig.rect.width, fig.rect.height) <= 22.0
+            and max(fig.rect.width, fig.rect.height) <= 180.0
+        )
 
-    unclaimed_rows = [r for r in rows if id(r) not in claimed and not in_other_region(r)]
+    unclaimed_rows = [
+        r for r in rows if id(r) not in claimed and not in_other_region(r)
+    ]
     sat_merged = True
     while sat_merged:
         sat_merged = False
@@ -399,8 +476,12 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
                 d = gap(host.rect, sat.rect)
                 if d > 26.0:
                     continue
-                y_lo, y_hi = min(host.rect.y1, sat.rect.y1), max(host.rect.y0, sat.rect.y0)
-                if y_hi > y_lo and any(y_lo - 1 <= (r.y0 + r.y1) / 2 <= y_hi + 1 for r in unclaimed_rows):
+                y_lo, y_hi = min(host.rect.y1, sat.rect.y1), max(
+                    host.rect.y0, sat.rect.y0
+                )
+                if y_hi > y_lo and any(
+                    y_lo - 1 <= (r.y0 + r.y1) / 2 <= y_hi + 1 for r in unclaimed_rows
+                ):
                     continue
                 candidates.append((d, host))
             if candidates:
@@ -420,20 +501,39 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
     for row in rows:
         if id(row) in claimed:
             continue
-        owner = next((r for r in regions if r.kind in ("flow", "table", "box")
-                      and all(centre_in(s, r.rect, 2) for s in row.spans)), None)
+        owner = next(
+            (
+                r
+                for r in regions
+                if r.kind in ("flow", "table", "box")
+                and all(centre_in(s, r.rect, 2) for s in row.spans)
+            ),
+            None,
+        )
         if owner is None:
-            owner = next((r for r in regions if r.kind == "box" and overlaps(r.rect, row.rect)
-                          and row.y0 < r.rect.y0 < row.y1), None)
+            owner = next(
+                (
+                    r
+                    for r in regions
+                    if r.kind == "box"
+                    and overlaps(r.rect, row.rect)
+                    and row.y0 < r.rect.y0 < row.y1
+                ),
+                None,
+            )
         if owner is not None:
             owner.spans.extend(row.spans)
         else:
             items.append(row)
     for region in regions:
         if region.kind == "flow":
-            region.drawings = [d for d in drawings if contains(region.rect, d["rect"], 0.5)]
+            region.drawings = [
+                d for d in drawings if contains(region.rect, d["rect"], 0.5)
+            ]
         items.append(region)
     items.sort(key=lambda item: (round(item.y0), item.x0))
-    for number, figure in enumerate((i for i in items if isinstance(i, Region) and i.kind == "figure"), 1):
+    for number, figure in enumerate(
+        (i for i in items if isinstance(i, Region) and i.kind == "figure"), 1
+    ):
         figure.index = number
     return Layout(page, items, ends_in_flow)

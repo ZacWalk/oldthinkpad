@@ -109,7 +109,8 @@ def load_extras(path: Path) -> dict[str, dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as handle:
         return {
             row["designator"]: {
-                col: (row.get(col) or "").strip() for col in (*EXTRA_COLUMNS, "evidence")
+                col: (row.get(col) or "").strip()
+                for col in (*EXTRA_COLUMNS, "evidence")
             }
             for row in csv.DictReader(handle)
             if row.get("designator")
@@ -224,9 +225,18 @@ def _chip(item: str) -> str:
     """'Intel Pentium MMX "Tillamook" @200 or 233MHz' -> 'Intel Pentium MMX (Tillamook), 200 or 233 MHz'."""
     item = re.sub(r'\s*"([^"]+)"', r" (\1)", item)
     item = re.sub(r"\s*@\s*", ", ", item)
-    item = re.sub(r"\s*\((\d+(?:\.\d+)?)\s*MHz upgradeable\)", r", upgradeable to \1 MHz", item, flags=re.I)
+    item = re.sub(
+        r"\s*\((\d+(?:\.\d+)?)\s*MHz upgradeable\)",
+        r", upgradeable to \1 MHz",
+        item,
+        flags=re.I,
+    )
     item = re.sub(r"\s*\((upgradeable to [^)]*)\)", r", \1", item, flags=re.I)
-    item = re.sub(r"\b(Coprocessor|Support|Socketed|Optional)\b", lambda m: m.group(1).lower(), item)
+    item = re.sub(
+        r"\b(Coprocessor|Support|Socketed|Optional)\b",
+        lambda m: m.group(1).lower(),
+        item,
+    )
     return _cap(_units(item))
 
 
@@ -242,7 +252,10 @@ def _cpu(value: str) -> str:
             chips.extend(_chip(item) for item in _items(part))
     if package:
         # Stated on each processor so a list item never depends on its neighbour.
-        chips = [f"{c} ({package})" if re.search(r"\d (?:MHz|GHz)\b", c) else c for c in chips]
+        chips = [
+            f"{c} ({package})" if re.search(r"\d (?:MHz|GHz)\b", c) else c
+            for c in chips
+        ]
     return _join(chips)
 
 
@@ -278,7 +291,9 @@ def _memory_type(text: str) -> str:
         return "proprietary memory"
     text = re.sub(r"\bIC DRAM\b(?! card)", "IC DRAM card", text)
     text = re.sub(r"\b72-pin\b(?! SIMM| slot| module)", "72-pin module", text)
-    text = re.sub(r"\b(Slots?|Parity|Proprietary|Socket)\b", lambda m: m.group(1).lower(), text)
+    text = re.sub(
+        r"\b(Slots?|Parity|Proprietary|Socket)\b", lambda m: m.group(1).lower(), text
+    )
     return _units(_counts(text))
 
 
@@ -361,7 +376,11 @@ def _panel(item: str) -> str:
     item = re.sub(r"\s*@\s*", ", ", item)
     item = RESOLUTION_RE.sub(r"\1 × \2", item)
     item = re.sub(r"\bHPA/Passive Matrix\b", "HPA passive matrix", item)
-    item = re.sub(r"\b(Backlit|Transflective|Active|Passive|Matrix|Monochrome)\b", lambda m: m.group(1).lower(), item)
+    item = re.sub(
+        r"\b(Backlit|Transflective|Active|Passive|Matrix|Monochrome)\b",
+        lambda m: m.group(1).lower(),
+        item,
+    )
     item = re.sub(r"\s+LCD\b", "", item)
     item = re.sub(r"\bGr[ae]yscale\b", "greyscale", item, flags=re.I)
     item = re.sub(r"\bColou?r\b", "colour", item, flags=re.I)
@@ -427,8 +446,12 @@ def _main_battery(value: str) -> str:
         item = re.sub(r"\((\d+) cell\)", r"(\1-cell)", item)
         item = re.sub(r"\((\d+) or (\d+) cell\)", r"(\1- or \2-cell)", item)
         item = item.replace("(Penitum only)", "(Pentium models only)")
-        item = item.replace("(Optional, later became standard)", "(optional, later standard)")
-        item = re.sub(r"\((Smart|Standard)\)", lambda m: f"({m.group(1).lower()})", item)
+        item = item.replace(
+            "(Optional, later became standard)", "(optional, later standard)"
+        )
+        item = re.sub(
+            r"\((Smart|Standard)\)", lambda m: f"({m.group(1).lower()})", item
+        )
         item = re.sub(r"(\d)\s*V\b", r"\1 V", item)
         item = re.sub(r"(\d)\s*(m?)A[hH]\b", r"\1 \2Ah", item)
         out.append(_cap(_units(_counts(item))))
@@ -445,7 +468,9 @@ def _cmos_battery(value: str) -> str:
             item,
         )
         # A bare "1220 Lithium" names the cell, not the chemistry alone.
-        item = re.sub(r"\blithium(?=\s*(?:\((?:socketed|soldered)\))?$)", "lithium cell", item)
+        item = re.sub(
+            r"\blithium(?=\s*(?:\((?:socketed|soldered)\))?$)", "lithium cell", item
+        )
         out.append(_cap(" ".join(item.split())))
     return _join(out)
 
@@ -479,7 +504,9 @@ def _media(value: str) -> str:
         item = re.sub(r"^((?:CD|DVD)-ROM) Standard$", r"\1 drive (standard)", item)
         item = re.sub(r"\b3 Spindle\b", "three-spindle", item)
         item = re.sub(
-            r"\b(Floppy|Drives?|Optional|Original|No|Support|Internal)\b", lambda m: m.group(1).lower(), item
+            r"\b(Floppy|Drives?|Optional|Original|No|Support|Internal)\b",
+            lambda m: m.group(1).lower(),
+            item,
         )
         item = item.replace("(removeable)", "(removable)")
         out.append(_cap(_units(item)))
@@ -494,7 +521,9 @@ def _pc_cards(value: str) -> str:
         item = re.sub(r"(Type I+)/(\d+)x", r"\1 or \2x", item)
         item = re.sub(r"\bZoomVideo Support\b", "Zoomed Video support", item)
         item = re.sub(r"\bZoomVideo\b", "Zoomed Video", item)
-        item = re.sub(r"\((Lower|Upper) slot", lambda m: f"({m.group(1).lower()} slot", item)
+        item = re.sub(
+            r"\((Lower|Upper) slot", lambda m: f"({m.group(1).lower()} slot", item
+        )
         item = re.sub(r"\bController\b", "controller", item)
         out.append(_cap(_units(_counts(item))))
     return _join(out)
@@ -540,8 +569,7 @@ PORT_NAMES = {
     "composite out (optional)": "Composite out (optional)",
     "proprietary midi/game port": "MIDI/game port (proprietary)",
     "proprietary multimedia connector": "Multimedia connector (proprietary)",
-    "proprietary multimedia ports for composite/s-video in/out and midi/game port":
-        "Multimedia ports for composite and S-Video in/out and MIDI/game port (proprietary)",
+    "proprietary multimedia ports for composite/s-video in/out and midi/game port": "Multimedia ports for composite and S-Video in/out and MIDI/game port (proprietary)",
     "proprietary video out": "Video out (proprietary)",
     "proprietary keyboard/mouse connector": "Keyboard/mouse connector (proprietary)",
     "at expansion bus connector": "AT expansion bus connector",
@@ -557,17 +585,45 @@ PORT_NAMES = {
 # Matched against the start of each port's name; anything else keeps its place
 # at the end.
 PORT_ORDER = [
-    "parallel", "serial", "vga", "video out", "s-video", "composite", "ps/2", "mouse",
-    "keyboard", "numeric", "usb", "ieee1394", "scsi", "docking", "port replicator",
-    "at expansion", "expansion", "micro channel", "ultraport", "external floppy",
-    "midi", "multimedia", "microphone", "audio input", "line in", "line out",
-    "audio output", "headphone", "audio jacks", "infrared",
+    "parallel",
+    "serial",
+    "vga",
+    "video out",
+    "s-video",
+    "composite",
+    "ps/2",
+    "mouse",
+    "keyboard",
+    "numeric",
+    "usb",
+    "ieee1394",
+    "scsi",
+    "docking",
+    "port replicator",
+    "at expansion",
+    "expansion",
+    "micro channel",
+    "ultraport",
+    "external floppy",
+    "midi",
+    "multimedia",
+    "microphone",
+    "audio input",
+    "line in",
+    "line out",
+    "audio output",
+    "headphone",
+    "audio jacks",
+    "infrared",
 ]
 
 
 def _port_rank(item: str) -> int:
     lowered = re.sub(r"^\d+ × ", "", item.lower())
-    return next((i for i, word in enumerate(PORT_ORDER) if lowered.startswith(word)), len(PORT_ORDER))
+    return next(
+        (i for i, word in enumerate(PORT_ORDER) if lowered.startswith(word)),
+        len(PORT_ORDER),
+    )
 
 
 def _ports(value: str) -> str:
@@ -592,7 +648,9 @@ def _bios(value: str) -> str:
 
 
 def _pointing(value: str) -> str:
-    return _join(["Pen (digitiser)" if item == "Pen Touch" else item for item in _items(value)])
+    return _join(
+        ["Pen (digitiser)" if item == "Pen Touch" else item for item in _items(value)]
+    )
 
 
 def _plain(value: str) -> str:
@@ -624,32 +682,49 @@ NORMALISERS = {
 # Values too irregular for a rule. Phrasing only - no fact differs from the
 # survey's own text.
 EXACT = {
-    ("chipset", "Intel 430TX (MMX models) or 440BX (PII models)"):
-        "Intel 430TX (Pentium MMX models) | Intel 440BX (Pentium II models)",
-    ("graphics", "One of the following: | - Silicon Motion LynxEM+ (SM712) | "
-                 "- Silicon Motion LynxEM4+ (SM712) | VRAM: 2 or 4MB"):
-        "Silicon Motion LynxEM+ or LynxEM4+ (SM712), 2 or 4 MB video memory",
-    ("graphics", "Trident Cyber9320 (SVGA) or Cyber9385 (XGA) | VRAM: 1MB (SVGA) or 2MB (XGA)"):
-        "Trident Cyber9320, 1 MB video memory (SVGA models) | "
-        "Trident Cyber9385, 2 MB video memory (XGA models)",
+    (
+        "chipset",
+        "Intel 430TX (MMX models) or 440BX (PII models)",
+    ): "Intel 430TX (Pentium MMX models) | Intel 440BX (Pentium II models)",
+    (
+        "graphics",
+        "One of the following: | - Silicon Motion LynxEM+ (SM712) | "
+        "- Silicon Motion LynxEM4+ (SM712) | VRAM: 2 or 4MB",
+    ): "Silicon Motion LynxEM+ or LynxEM4+ (SM712), 2 or 4 MB video memory",
+    (
+        "graphics",
+        "Trident Cyber9320 (SVGA) or Cyber9385 (XGA) | VRAM: 1MB (SVGA) or 2MB (XGA)",
+    ): "Trident Cyber9320, 1 MB video memory (SVGA models) | "
+    "Trident Cyber9385, 2 MB video memory (XGA models)",
     ("main_battery", "Lithium Ion or NiMH"): "NiMH or lithium-ion",
-    ("media_drives", "UltraBay Thick supporting the following: | - 3.5\" 1.44MB Floppy Drive | "
-                     "- 3.5\" 2.88MB Floppy Drive | - CD-ROM Drive | - PCMCIA Module | - 2nd HDD | "
-                     "- 2nd Battery | - Wireless CDPD Modem | - Wireless ARDIS Modem | - TV Tuner | "
-                     "- ZIP 100 Drive | - Travel Bezel"):
-        "UltraBay Thick, taking a 3.5\" 1.44 MB or 2.88 MB floppy drive, CD-ROM drive, PCMCIA "
-        "module, second hard disk, second battery, CDPD or ARDIS wireless modem, TV tuner, "
-        "Zip 100 drive or travel bezel",
-    ("media_drives", "Ultrabay II | - Optional DVD-ROM (standard on 14.1\" models)"):
-        "UltraBay II | DVD-ROM drive (optional; standard on 14.1\" models)",
-    ("media_drives", "Ultrabay II | - Optional DVD-ROM"): "UltraBay II | DVD-ROM drive (optional)",
-    ("pc_cards", "1x PCMCIA Type II (Hard Disk Model) or 3x PCMCIA Type II (Solid State Model)"):
-        "1 × PCMCIA Type II (hard disk models) or 3 × Type II (solid-state models)",
-    ("pc_cards", "Two PCMCIA slots: | - Slot 1 holds 2x Type II or 1x Type III Cards, or 1x Type II "
-                 "if memory expansion is installed | - Slot 2 holds the hard drive (if installed, "
-                 "otherwise it can hold 2x Type II or 1x Type III cards)"):
-        "2 × PCMCIA | Slot 1: 2 × Type II or 1 × Type III (1 × Type II with a memory card fitted) | "
-        "Slot 2: the PCMCIA hard disk if fitted, otherwise 2 × Type II or 1 × Type III",
+    (
+        "media_drives",
+        'UltraBay Thick supporting the following: | - 3.5" 1.44MB Floppy Drive | '
+        '- 3.5" 2.88MB Floppy Drive | - CD-ROM Drive | - PCMCIA Module | - 2nd HDD | '
+        "- 2nd Battery | - Wireless CDPD Modem | - Wireless ARDIS Modem | - TV Tuner | "
+        "- ZIP 100 Drive | - Travel Bezel",
+    ): 'UltraBay Thick, taking a 3.5" 1.44 MB or 2.88 MB floppy drive, CD-ROM drive, PCMCIA '
+    "module, second hard disk, second battery, CDPD or ARDIS wireless modem, TV tuner, "
+    "Zip 100 drive or travel bezel",
+    (
+        "media_drives",
+        'Ultrabay II | - Optional DVD-ROM (standard on 14.1" models)',
+    ): 'UltraBay II | DVD-ROM drive (optional; standard on 14.1" models)',
+    (
+        "media_drives",
+        "Ultrabay II | - Optional DVD-ROM",
+    ): "UltraBay II | DVD-ROM drive (optional)",
+    (
+        "pc_cards",
+        "1x PCMCIA Type II (Hard Disk Model) or 3x PCMCIA Type II (Solid State Model)",
+    ): "1 × PCMCIA Type II (hard disk models) or 3 × Type II (solid-state models)",
+    (
+        "pc_cards",
+        "Two PCMCIA slots: | - Slot 1 holds 2x Type II or 1x Type III Cards, or 1x Type II "
+        "if memory expansion is installed | - Slot 2 holds the hard drive (if installed, "
+        "otherwise it can hold 2x Type II or 1x Type III cards)",
+    ): "2 × PCMCIA | Slot 1: 2 × Type II or 1 × Type III (1 × Type II with a memory card fitted) | "
+    "Slot 2: the PCMCIA hard disk if fitted, otherwise 2 × Type II or 1 × Type III",
 }
 
 
@@ -709,8 +784,16 @@ def _read(path: Path) -> list[dict[str, str]]:
 
 
 def load_ibm(path: Path):
-    by_designator = defaultdict(lambda: {"codes": set(), "cpu": set(), "speed": set(),
-                                         "types": set(), "eccn": set(), "names": set()})
+    by_designator = defaultdict(
+        lambda: {
+            "codes": set(),
+            "cpu": set(),
+            "speed": set(),
+            "types": set(),
+            "eccn": set(),
+            "names": set(),
+        }
+    )
     by_type = defaultdict(list)
     for row in _read(path):
         row["model"] = model_code(row["model"])
@@ -748,8 +831,11 @@ def build(
         # 9547, 760C is 9546); fall back to the page map only when IBM has no row.
         conflicts = []
         mapped = set(PAGE_TO_TYPE.get(rec["page"], set()))
-        mapped |= {t for t in re.findall(r"\b(\d{4})\b", rec["variant"] + " " + rec["model"])
-                   if t in ibm_by_type}
+        mapped |= {
+            t
+            for t in re.findall(r"\b(\d{4})\b", rec["variant"] + " " + rec["model"])
+            if t in ibm_by_type
+        }
         if entry and entry["types"]:
             types, origin = set(entry["types"]), "ibm model codes"
             if mapped and not (types & mapped):
@@ -797,7 +883,9 @@ def build(
                 continue
             fix["applied"] = True
             row[field] = fix["value"]
-            settled = [c for c in conflicts if CONFLICT_FIELDS.get(c.split(":")[0]) == field]
+            settled = [
+                c for c in conflicts if CONFLICT_FIELDS.get(c.split(":")[0]) == field
+            ]
             conflicts = [c for c in conflicts if c not in settled]
             note = f"{field}: {fix['evidence']}"
             if settled:
@@ -830,7 +918,9 @@ def build(
         if machine_type in used_types:
             continue
         names = sorted({r["product_name"] for r in records})
-        codes = sorted({f"{r['machine_type']}-{r['model']}" for r in records if r["model"]})
+        codes = sorted(
+            {f"{r['machine_type']}-{r['model']}" for r in records if r["model"]}
+        )
         cpus = sorted({r["processor_type"] for r in records if r["processor_type"]})
         stats["ibm_only_types"] += 1
         rows.append(
@@ -885,9 +975,18 @@ FIELDS = (
     ["machine_type", "variant", "designator", "model_group", "series"]
     + list(SPEC_COLUMNS.values())
     + EXTRA_COLUMNS
-    + ["ibm_model_codes", "ibm_type_model_codes", "ibm_product_names",
-       "ibm_processor", "eccn", "sources", "machine_type_source", "conflicts",
-       "evidence", "macdat_url"]
+    + [
+        "ibm_model_codes",
+        "ibm_type_model_codes",
+        "ibm_product_names",
+        "ibm_processor",
+        "eccn",
+        "sources",
+        "machine_type_source",
+        "conflicts",
+        "evidence",
+        "macdat_url",
+    ]
 )
 
 
@@ -904,7 +1003,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--macdat", type=Path, default=root / "macdat-specs-wide.csv")
     parser.add_argument("--products", type=Path, default=root / "products-site.csv")
     parser.add_argument("--extras", type=Path, default=root / "golden-extras.csv")
-    parser.add_argument("--corrections", type=Path, default=root / "golden-corrections.csv")
+    parser.add_argument(
+        "--corrections", type=Path, default=root / "golden-corrections.csv"
+    )
     parser.add_argument("--output", type=Path, default=root / "golden.csv")
     args = parser.parse_args(argv)
 

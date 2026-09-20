@@ -5,7 +5,9 @@ import re
 
 def normalize(value: str) -> str:
     value = value.strip().upper()
-    return re.sub(r"\s+", "", value) if re.fullmatch(r"I?[0-9A-GX\s]+", value) else value
+    return (
+        re.sub(r"\s+", "", value) if re.fullmatch(r"I?[0-9A-GX\s]+", value) else value
+    )
 
 
 def match_rank(query: str, pattern: str) -> int:
@@ -14,8 +16,12 @@ def match_rank(query: str, pattern: str) -> int:
         return 0
     low, sep, high = pattern.partition("..")
     if sep:
-        if (query.isascii() and query.isdigit() and len(query) == len(low) == len(high)
-                and low.replace("X", "0") <= query <= high.replace("X", "9")):
+        if (
+            query.isascii()
+            and query.isdigit()
+            and len(query) == len(low) == len(high)
+            and low.replace("X", "0") <= query <= high.replace("X", "9")
+        ):
             return 1
     elif "X" in pattern and len(pattern) == len(query):
         if re.fullmatch(re.escape(pattern).replace("X", "[0-9]"), query):

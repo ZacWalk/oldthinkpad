@@ -230,7 +230,7 @@ class Context:
 
 
 def fru_link(number: str) -> str:
-    return f'<a class="fru" href="/fru?q={number}">{number}</a>'
+    return f'<a class="fru" href="/fru?q={number}" rel="nofollow">{number}</a>'
 
 
 def _a(href: str) -> str:

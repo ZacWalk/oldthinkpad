@@ -78,7 +78,9 @@ def _is_connector_drawing(drawing: dict, step_rects: list[fitz.Rect]) -> bool:
     items = drawing["items"]
     has_curve = any(item[0] in ("c", "qu") for item in items)
     has_diag = any(
-        item[0] == "l" and abs(item[1].x - item[2].x) > 1.0 and abs(item[1].y - item[2].y) > 1.0
+        item[0] == "l"
+        and abs(item[1].x - item[2].x) > 1.0
+        and abs(item[1].y - item[2].y) > 1.0
         for item in items
     )
     if has_curve or has_diag:
@@ -107,7 +109,8 @@ def _extract_step_art(
     band = fitz.Rect(region.rect.x0 - 2, y0 - 2, region.rect.x1 + 2, y1 + 2)
     # Candidate drawings inside this step that are NOT spine lines or step boxes.
     candidates = [
-        d for d in region.drawings
+        d
+        for d in region.drawings
         if contains(band, d["rect"], 2.0) and not _is_connector_drawing(d, step_rects)
     ]
     if not candidates:
@@ -123,8 +126,10 @@ def _extract_step_art(
             continue
         # Pull in straight lines/rules that live inside this embedded graphic's frame.
         inner_drawings = [
-            d for d in region.drawings
-            if contains(rect, d["rect"], 2.0) and not any(contains(sr, d["rect"], 4.0) for sr in step_rects)
+            d
+            for d in region.drawings
+            if contains(rect, d["rect"], 2.0)
+            and not any(contains(sr, d["rect"], 4.0) for sr in step_rects)
         ]
         # Claim text rows inside the graphic (except Yes/No labels or bold questions).
         art_spans: list[Span] = []
@@ -205,7 +210,11 @@ def parse_flow(flows: list[B.Flow]) -> list[FlowStep] | None:
                 st = FlowStep(num=num, depth=depth, page=region.page.number)
                 steps.append(st)
                 current = st
-                end_idx = step_row_indices[pos + 1][0] if pos + 1 < len(step_row_indices) else len(rows)
+                end_idx = (
+                    step_row_indices[pos + 1][0]
+                    if pos + 1 < len(step_row_indices)
+                    else len(rows)
+                )
                 y0 = rows[r_idx].y1
                 y1 = rows[end_idx].y0 - 4.0 if end_idx < len(rows) else region.rect.y1
                 slices.append((st, r_idx + 1, end_idx, y0, y1))
@@ -215,7 +224,9 @@ def parse_flow(flows: list[B.Flow]) -> list[FlowStep] | None:
         for st, r_start, r_end, y0, y1 in slices:
             if st is None:
                 continue
-            arts, claimed = _extract_step_art(region, y0, y1, step_rects, rows, art_counter)
+            arts, claimed = _extract_step_art(
+                region, y0, y1, step_rects, rows, art_counter
+            )
             st.art.extend(arts)
             for row in rows[r_start:r_end]:
                 if id(row) in claimed:
@@ -262,7 +273,11 @@ def parse_flow(flows: list[B.Flow]) -> list[FlowStep] | None:
                 st.goto_step = m_pure.group(1)
                 st.pure_redirect = True
             else:
-                matches = [m.group(1) for m in GOTO_STEP.finditer(joined) if m.group(1) in known]
+                matches = [
+                    m.group(1)
+                    for m in GOTO_STEP.finditer(joined)
+                    if m.group(1) in known
+                ]
                 if len(matches) == 1:
                     st.goto_step = matches[0]
 
@@ -293,7 +308,11 @@ def _format_runs_html(rows: list[Row]) -> str:
             continue
         if not parts:
             parts.append(html)
-        elif parts[-1].endswith("-") and not parts[-1].endswith(" -") and re.match(r"^(?:<[^>]+>)?[a-z]", html):
+        elif (
+            parts[-1].endswith("-")
+            and not parts[-1].endswith(" -")
+            and re.match(r"^(?:<[^>]+>)?[a-z]", html)
+        ):
             parts[-1] = parts[-1][:-1] + html
         else:
             parts.append(" " + html)
@@ -359,6 +378,7 @@ def _link_step_refs(html: str, flow_id: str, known: set[str], ctx) -> str:
         elif depth or not token:
             out.append(token)
         else:
+
             def _sub(m: re.Match) -> str:
                 num = m.group(2)
                 if num in known:
@@ -379,7 +399,9 @@ def _link_step_refs(html: str, flow_id: str, known: set[str], ctx) -> str:
     return html
 
 
-def _render_step_body(step: FlowStep, flow_id: str, known: set[str], ctx, title: str) -> str:
+def _render_step_body(
+    step: FlowStep, flow_id: str, known: set[str], ctx, title: str
+) -> str:
     """Group a step's text rows into paragraphs, bullet/ordered lists, notes, and embedded SVGs."""
     blocks_html: list[str] = []
     # Partition rows into structured groups: ('p' | 'ul' | 'ol' | 'note' | 'or', list[list[Row]])
@@ -389,7 +411,10 @@ def _render_step_body(step: FlowStep, flow_id: str, known: set[str], ctx, title:
         if items and items[-1][0] == "p":
             prev_row = items[-1][1][-1]
             dy = row.baseline - prev_row.baseline
-            if 0 < dy <= 1.6 * max(row.size, prev_row.size) and abs(row.x0 - prev_row.x0) <= 6.0:
+            if (
+                0 < dy <= 1.6 * max(row.size, prev_row.size)
+                and abs(row.x0 - prev_row.x0) <= 6.0
+            ):
                 items[-1][1].append(row)
                 return
         items.append(("p", [row]))
@@ -421,13 +446,23 @@ def _render_step_body(step: FlowStep, flow_id: str, known: set[str], ctx, title:
         # Wrapped continuation of a previous note, bullet item, or numbered item.
         if items and items[-1][0] == "note":
             prev_row = items[-1][1][1][-1]
-            if 0 < row.baseline - prev_row.baseline <= 1.6 * max(row.size, prev_row.size) and row.x0 >= prev_row.x0 - 2:
+            if (
+                0
+                < row.baseline - prev_row.baseline
+                <= 1.6 * max(row.size, prev_row.size)
+                and row.x0 >= prev_row.x0 - 2
+            ):
                 items[-1][1][1].append(row)
                 continue
         if items and items[-1][0] in ("ul", "ol"):
             last_item_rows = items[-1][1][-1]
             prev_row = last_item_rows[-1]
-            if 0 < row.baseline - prev_row.baseline <= 1.6 * max(row.size, prev_row.size) and row.x0 >= prev_row.x0 - 3:
+            if (
+                0
+                < row.baseline - prev_row.baseline
+                <= 1.6 * max(row.size, prev_row.size)
+                and row.x0 >= prev_row.x0 - 3
+            ):
                 last_item_rows.append(row)
                 continue
         push_para(row)
@@ -443,9 +478,17 @@ def _render_step_body(step: FlowStep, flow_id: str, known: set[str], ctx, title:
             label, note_rows = data
             body = _format_runs_html(note_rows)
             # Strip leading "Note:" so we can bold it cleanly.
-            body = re.sub(rf"^(?:<strong>)?{re.escape(label)}:(?:</strong>)?\s*", "", body, count=1, flags=re.I)
+            body = re.sub(
+                rf"^(?:<strong>)?{re.escape(label)}:(?:</strong>)?\s*",
+                "",
+                body,
+                count=1,
+                flags=re.I,
+            )
             body = _link_step_refs(body, flow_id, known, ctx)
-            blocks_html.append(f'<div class="callout callout-note"><p><strong>{escape(label)}:</strong> {body}</p></div>')
+            blocks_html.append(
+                f'<div class="callout callout-note"><p><strong>{escape(label)}:</strong> {body}</p></div>'
+            )
         elif kind == "ul":
             lis = "\n".join(
                 f"<li>{_link_step_refs(_format_runs_html(item_rows), flow_id, known, ctx)}</li>"
@@ -540,7 +583,7 @@ def render_flow(flows: list[B.Flow], ctx, title: str) -> str:
             f'<li {" ".join(attrs)}>\n'
             f'<div class="diag-step-head"><span class="diag-step-num">Step {st.num}</span>{badge_kind}</div>\n'
             f'<div class="diag-step-body">\n{body}\n</div>\n'
-            f'{question_html}\n'
+            f"{question_html}\n"
             f"</li>"
         )
 
@@ -564,9 +607,7 @@ def render_flow(flows: list[B.Flow], ctx, title: str) -> str:
         f"</div>\n"
         f"</div>\n"
         f'<div class="diag-wizard" hidden aria-live="polite"></div>\n'
-        f'<ol class="diag-steps">\n'
-        + "\n".join(rendered_steps)
-        + "\n</ol>\n"
+        f'<ol class="diag-steps">\n' + "\n".join(rendered_steps) + "\n</ol>\n"
         f'<details class="diag-original">\n'
         f"<summary>Original IBM flowchart diagram ({len(flows)} {page_label})</summary>\n"
         f'<div class="diag-original-body">\n{orig_svgs}\n</div>\n'

@@ -90,9 +90,9 @@ def layout(src: Path) -> tuple[list[tuple[int, int]], int, int]:
     spans, ruler_at = find_ruler(preamble[:40])
     body_start = ruler_at + 1
     # The ruler carries trailing spaces, so measure the real width from the data.
-    width = Counter(
-        len(l) for l in preamble[body_start:] if l[:5].strip()
-    ).most_common(1)[0][0]
+    width = Counter(len(l) for l in preamble[body_start:] if l[:5].strip()).most_common(
+        1
+    )[0][0]
     return spans, body_start, width
 
 
@@ -133,7 +133,7 @@ def convert(src: Path, dst: Path, types: set[str] | None = None) -> dict[str, in
                 stats["filtered_out"] += 1
                 return
             fields = [norm(row[s:e]) for s, e in spans[:-1]]
-            fields.append(norm(row[spans[-1][0]:]))  # comments run to end of line
+            fields.append(norm(row[spans[-1][0] :]))  # comments run to end of line
             writer.writerow(fields)
             stats["records"] += 1
 
@@ -188,8 +188,10 @@ def main(argv: list[str] | None = None) -> int:
         types = {t.strip() for t in args.types.split(",") if t.strip()}
     elif args.types_from:
         types = read_types(args.types_from)
-    for pattern in (CLASSIC_RE if args.classic else None,
-                    re.compile(args.name_regex) if args.name_regex else None):
+    for pattern in (
+        CLASSIC_RE if args.classic else None,
+        re.compile(args.name_regex) if args.name_regex else None,
+    ):
         if pattern is not None:
             types = (types or set()) | types_matching_name(args.input, pattern)
     if types is not None:

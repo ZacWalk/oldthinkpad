@@ -1074,6 +1074,11 @@ dialog.diagram-lightbox::backdrop {
 .doc-manual > .mt-source {
     margin-top: 0;
 }
+.doc-group,
+.doc-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+}
 .mt-doc .doc-group {
     margin-top: 1.5rem;
 }

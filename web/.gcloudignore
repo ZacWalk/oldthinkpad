@@ -21,3 +21,7 @@ tests/
 
 # README screenshot (docs only)
 screenshot.png
+
+# Build-only notes and unused source art
+static/pdf/docs.md
+static/images/home/thinkpad-701c-cutout.png

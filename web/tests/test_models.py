@@ -30,9 +30,35 @@ PROVENANCE = {"estimated", "diagram", "drawing", "replica", "photo"}
 # Assemblies the generator builds whatever the spec: the display, the case
 # above the bottom cover and the bottom cover itself.
 EXPLODE_ASSEMBLIES = {"lcd-assembly", "keyboard-unit", "base-cover", "bottom-cover"}
-GENERIC_WORDS = {"and", "the", "with", "for", "see", "from", "behind", "front", "rear", "left", "right", "upper",
-                 "lower", "internal", "removable", "assembly", "assy", "asm", "unit", "includes", "include", "list",
-                 "page", "models", "model", "bay", "middle"}
+GENERIC_WORDS = {
+    "and",
+    "the",
+    "with",
+    "for",
+    "see",
+    "from",
+    "behind",
+    "front",
+    "rear",
+    "left",
+    "right",
+    "upper",
+    "lower",
+    "internal",
+    "removable",
+    "assembly",
+    "assy",
+    "asm",
+    "unit",
+    "includes",
+    "include",
+    "list",
+    "page",
+    "models",
+    "model",
+    "bay",
+    "middle",
+}
 
 
 def _words(text: str) -> set[str]:
@@ -41,7 +67,11 @@ def _words(text: str) -> set[str]:
 
 def _same_part(name: str, description: str) -> bool:
     """A spec's part name and a parts-list description share a significant word (or its plural)."""
-    return any(a.startswith(b) or b.startswith(a) for a in _words(name) for b in _words(description))
+    return any(
+        a.startswith(b) or b.startswith(a)
+        for a in _words(name)
+        for b in _words(description)
+    )
 
 
 def _parts_rows(page: BeautifulSoup, drawing: str) -> dict[str, str]:
@@ -50,7 +80,9 @@ def _parts_rows(page: BeautifulSoup, drawing: str) -> dict[str, str]:
     if image is None:
         return {}
     rows = {}
-    for row in image.find_parent(["article", "section"]).select("table.parts-table tbody tr"):
+    for row in image.find_parent(["article", "section"]).select(
+        "table.parts-table tbody tr"
+    ):
         cells = [cell.get_text(" ", strip=True) for cell in row.find_all("td")]
         if len(cells) >= 2 and cells[0]:
             rows.setdefault(cells[0], cells[1])
@@ -60,7 +92,9 @@ def _parts_rows(page: BeautifulSoup, drawing: str) -> dict[str, str]:
 def _drawing_labels(svg: Path) -> dict[str, list[float]]:
     """The y of each catalog number printed as text in a parts drawing."""
     labels: dict[str, list[float]] = {}
-    for text in ElementTree.parse(svg).getroot().iter("{http://www.w3.org/2000/svg}text"):
+    for text in (
+        ElementTree.parse(svg).getroot().iter("{http://www.w3.org/2000/svg}text")
+    ):
         value = re.sub(r"(?<=\d)\s+(?=\d)", "", (text.text or "").strip())
         if re.fullmatch(r"\d{1,3}[a-z]?", value):
             labels.setdefault(value, []).append(float(text.get("y")))
@@ -97,8 +131,11 @@ def _drawing_under(target):
     for sibling in target.find_next_siblings():
         if re.fullmatch(r"h[1-6]", sibling.name or "") and int(sibling.name[1]) <= rank:
             return None
-        found = sibling if sibling.name == "figure" and "hmm-figure" in sibling.get("class", []) \
+        found = (
+            sibling
+            if sibling.name == "figure" and "hmm-figure" in sibling.get("class", [])
             else sibling.select_one("figure.hmm-figure")
+        )
         if found is not None:
             return found
     return None
@@ -118,7 +155,7 @@ def _legend_entries(page: BeautifulSoup, section_id: str) -> dict[int, str]:
             continue
         number_text = number_node.get_text(" ", strip=True)
         text = item.get_text(" ", strip=True)
-        entries[int(number_text)] = text[len(number_text):].strip()
+        entries[int(number_text)] = text[len(number_text) :].strip()
     return entries
 
 
@@ -132,7 +169,9 @@ def _callout_items(spec: dict):
         for feature in group.get("features", []) + group.get("lidFeatures", []):
             yield f"{'/'.join(group['variants'])}: {feature['id']}", feature
     for config in spec["configurations"]:
-        for feature in config.get("features", []) + config.get("lid", {}).get("features", []):
+        for feature in config.get("features", []) + config.get("lid", {}).get(
+            "features", []
+        ):
             yield f"{config['id']}: {feature['id']}", feature
     trackpoint = spec.get("deck", {}).get("keyboard", {}).get("trackpoint")
     if isinstance(trackpoint, dict):
@@ -155,7 +194,10 @@ def _sections(spec: dict):
             yield key, deck[key]["section"]
     if spec.get("lid", {}).get("section"):
         yield "lid", spec["lid"]["section"]
-    for exterior in [spec.get("exterior", {}), *(c.get("exterior", {}) for c in spec["configurations"])]:
+    for exterior in [
+        spec.get("exterior", {}),
+        *(c.get("exterior", {}) for c in spec["configurations"]),
+    ]:
         if exterior.get("section"):
             yield "exterior", exterior["section"]
 
@@ -164,16 +206,25 @@ class ModelSpecTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.paths = sorted(Path(MODELS_DIR).glob("*.json"))
-        cls.specs = {path.stem: json.loads(path.read_text(encoding="utf-8")) for path in cls.paths}
-        cls.builders = _object_keys((MODEL_JS / "components.js").read_text(encoding="utf-8"),
-                                    "const BUILDERS = {")
-        cls.faces = _object_keys((MODEL_JS / "generator.js").read_text(encoding="utf-8"),
-                                 "const FACES = {")
-        cls.page_sources = {
-            mt: (PARTS_DIR / f"{mt}.html").read_text(encoding="utf-8") for mt in cls.specs
+        cls.specs = {
+            path.stem: json.loads(path.read_text(encoding="utf-8"))
+            for path in cls.paths
         }
-        cls.pages = {mt: BeautifulSoup(source, "html.parser")
-                     for mt, source in cls.page_sources.items()}
+        cls.builders = _object_keys(
+            (MODEL_JS / "components.js").read_text(encoding="utf-8"),
+            "const BUILDERS = {",
+        )
+        cls.faces = _object_keys(
+            (MODEL_JS / "generator.js").read_text(encoding="utf-8"), "const FACES = {"
+        )
+        cls.page_sources = {
+            mt: (PARTS_DIR / f"{mt}.html").read_text(encoding="utf-8")
+            for mt in cls.specs
+        }
+        cls.pages = {
+            mt: BeautifulSoup(source, "html.parser")
+            for mt, source in cls.page_sources.items()
+        }
 
     def test_specs_exist_and_are_served(self) -> None:
         self.assertLessEqual(set(self.specs), {m.mt for m in MACHINES})
@@ -185,35 +236,54 @@ class ModelSpecTests(unittest.TestCase):
                 response = client.get(f"/api/models/{mt}.json")
                 self.assertEqual(response.status_code, 200)
                 served = response.get_json()
-                self.assertNotIn("sources", served)  # notes for model authors, not the viewer
-                self.assertEqual(served, {k: v for k, v in spec.items() if k != "sources"})
+                self.assertNotIn(
+                    "sources", served
+                )  # notes for model authors, not the viewer
+                self.assertEqual(
+                    served, {k: v for k, v in spec.items() if k != "sources"}
+                )
                 for key in ("width", "depth", "height"):
                     self.assertGreater(spec["chassis"][key], 0)
 
     def test_configuration_picker_covers_the_reference_tables(self) -> None:
         # Four reference-table naming conventions are not retail model identifiers.
-        other_ids = {"N33SX(12MHZ)": "n33-12", "N33SX(16MHZ)": "n33-16",
-                     "700PS/2": "700", "700CPS/2": "700c"}
-        tables = {machine.mt: load(machine.types or (machine.mt,)) for machine in MACHINES}
+        other_ids = {
+            "N33SX(12MHZ)": "n33-12",
+            "N33SX(16MHZ)": "n33-16",
+            "700PS/2": "700",
+            "700CPS/2": "700c",
+        }
+        tables = {
+            machine.mt: load(machine.types or (machine.mt,)) for machine in MACHINES
+        }
         for mt, spec in self.specs.items():
             with self.subTest(mt=mt):
                 variants = spec["configurations"]
                 ids = {v["id"] for v in variants}
                 self.assertEqual(len(ids), len(variants))
                 for group in spec.get("featureGroups", []):
-                    self.assertTrue(group["variants"] and set(group["variants"]) <= ids,
-                                    "A feature group must select real configurations.")
+                    self.assertTrue(
+                        group["variants"] and set(group["variants"]) <= ids,
+                        "A feature group must select real configurations.",
+                    )
                 self.assertTrue(all(v["label"].strip() for v in variants))
-                expected = {other_ids.get(s, s.removeprefix("IBMPS/2").lower())
-                            for s in (row["designator"] for row in tables[mt]) if s}
+                expected = {
+                    other_ids.get(s, s.removeprefix("IBMPS/2").lower())
+                    for s in (row["designator"] for row in tables[mt])
+                    if s
+                }
                 self.assertLessEqual(expected, ids)
                 self.assertEqual(spec["page"], f"/parts/{mt}")
                 if "slate" in spec:
-                    self.assertFalse({"lid", "deck", "exterior", "mechanisms", "parts"} & spec.keys())
+                    self.assertFalse(
+                        {"lid", "deck", "exterior", "mechanisms", "parts"} & spec.keys()
+                    )
                     self.assertGreater(spec["slate"]["screen"]["diagonalIn"], 0)
                 elif "unit" in spec:
                     # Luggables and docks are built from blocks, without a base and lid.
-                    self.assertFalse({"lid", "deck", "exterior", "mechanisms", "parts"} & spec.keys())
+                    self.assertFalse(
+                        {"lid", "deck", "exterior", "mechanisms", "parts"} & spec.keys()
+                    )
                     blocks = spec["unit"]["blocks"]
                     self.assertEqual(len({b["id"] for b in blocks}), len(blocks))
                     for feature in spec.get("features", []):
@@ -228,7 +298,9 @@ class ModelSpecTests(unittest.TestCase):
         for mt, spec in self.specs.items():
             ids = set()
             part_ids = {p["id"] for p in spec.get("parts", [])}
-            features = spec.get("features", []) + spec.get("lid", {}).get("features", [])
+            features = spec.get("features", []) + spec.get("lid", {}).get(
+                "features", []
+            )
             for feature in features:
                 with self.subTest(mt=mt, feature=feature["id"]):
                     self.assertNotIn(feature["id"], ids, "Feature ids must be unique.")
@@ -239,11 +311,17 @@ class ModelSpecTests(unittest.TestCase):
                     if feature in spec.get("features", []):
                         self.assertIn(feature["face"], self.faces | SPECIAL_FACES)
                         if feature["face"] in {"shelf", "hinge-bar"}:
-                            self.assertIn("shelf", spec.get("deck", {}).get("topCover", {}),
-                                          "Features mounted on a shelf need a keyboard shelf.")
+                            self.assertIn(
+                                "shelf",
+                                spec.get("deck", {}).get("topCover", {}),
+                                "Features mounted on a shelf need a keyboard shelf.",
+                            )
                         if "part" in feature:
-                            self.assertIn(feature["part"], part_ids,
-                                          "A feature can only travel with a listed part.")
+                            self.assertIn(
+                                feature["part"],
+                                part_ids,
+                                "A feature can only travel with a listed part.",
+                            )
                     else:
                         self.assertIn(feature.get("face", "front"), LID_FACES)
                         self.assertNotIn("part", feature)
@@ -267,15 +345,21 @@ class ModelSpecTests(unittest.TestCase):
                     self.assertIsNotNone(section.select_one("figure.hmm-figure"))
                     heading = section.find(["h2", "h3", "h4", "h5", "h6"])
                     self.assertIsNotNone(heading)
-                    self.assertIn(view.casefold(), heading.get_text(" ", strip=True).casefold())
+                    self.assertIn(
+                        view.casefold(), heading.get_text(" ", strip=True).casefold()
+                    )
 
     def test_exterior_sources_lead_to_the_evidence(self) -> None:
-        documents = json.loads(Path(LIBRARY_DOCS_PATH).read_text(encoding="utf-8"))["documents"]
+        documents = json.loads(Path(LIBRARY_DOCS_PATH).read_text(encoding="utf-8"))[
+            "documents"
+        ]
         page_counts = {entry["filename"]: entry["pages"] for entry in documents}
         for mt, spec in self.specs.items():
             page = self.pages[mt]
             sources = spec["sources"]
-            self.assertTrue({"drawing", "pdf"} & {source["kind"] for source in sources}, mt)
+            self.assertTrue(
+                {"drawing", "pdf"} & {source["kind"] for source in sources}, mt
+            )
             for source in sources:
                 with self.subTest(mt=mt, ref=source["ref"]):
                     self.assertTrue(source["note"].strip())
@@ -284,7 +368,11 @@ class ModelSpecTests(unittest.TestCase):
                     if kind in {"corpus", "drawing"}:
                         self.assertEqual(url.path, spec["page"])
                         if url.fragment or kind == "drawing":
-                            target = page.find(id=unquote(url.fragment)) if url.fragment else None
+                            target = (
+                                page.find(id=unquote(url.fragment))
+                                if url.fragment
+                                else None
+                            )
                             self.assertIsNotNone(target)
                             if kind == "drawing":
                                 self.assertIsNotNone(_drawing_under(target))
@@ -308,7 +396,11 @@ class ModelSpecTests(unittest.TestCase):
                 if item.get("callout") is None:
                     continue
                 with self.subTest(mt=mt, item=where):
-                    self.assertIn(item.get("view"), legends, "A callout needs the view it was read from.")
+                    self.assertIn(
+                        item.get("view"),
+                        legends,
+                        "A callout needs the view it was read from.",
+                    )
                     section_id = legends[item["view"]]
                     section = page.find(id=section_id)
                     self.assertIsNotNone(section)
@@ -318,8 +410,10 @@ class ModelSpecTests(unittest.TestCase):
                     self.assertIn(item["callout"], labels)
                     legend = _normalise(labels[item["callout"]])
                     label = _normalise(item["label"])
-                    self.assertTrue(label.startswith(legend) or legend.startswith(label),
-                                    f"{item['label']!r} is callout {item['callout']} {labels[item['callout']]!r}")
+                    self.assertTrue(
+                        label.startswith(legend) or legend.startswith(label),
+                        f"{item['label']!r} is callout {item['callout']} {labels[item['callout']]!r}",
+                    )
 
     def test_elevation_placements_follow_the_drawing(self) -> None:
         # Side and rear elevations number their callouts left to right as the
@@ -327,11 +421,20 @@ class ModelSpecTests(unittest.TestCase):
         for mt, spec in self.specs.items():
             groups = {}
             for feature in spec.get("features", []):
-                if feature.get("placement") == "diagram" and feature["face"] in EDGE_FACES:
-                    groups.setdefault((feature["face"], feature["view"]), []).append(feature)
+                if (
+                    feature.get("placement") == "diagram"
+                    and feature["face"] in EDGE_FACES
+                ):
+                    groups.setdefault((feature["face"], feature["view"]), []).append(
+                        feature
+                    )
             for (face, view), features in groups.items():
                 with self.subTest(mt=mt, face=face):
-                    self.assertEqual(face, view, "Elevation placements must come from that face's view.")
+                    self.assertEqual(
+                        face,
+                        view,
+                        "Elevation placements must come from that face's view.",
+                    )
                     ordered = sorted(features, key=lambda f: f["callout"])
                     us = [f["u"] for f in ordered]
                     self.assertEqual(us, sorted(us))
@@ -345,15 +448,21 @@ class ModelSpecTests(unittest.TestCase):
             deck = spec.get("deck", {})
             parts = list(spec.get("parts", []))
             parts += [p for p in (deck.get("topCover"), deck.get("palmrest")) if p]
-            parts.append({"id": deck.get("keyboard", {}).get("id", "keyboard-unit"),
-                          "order": deck.get("keyboard", {}).get("order")})
+            parts.append(
+                {
+                    "id": deck.get("keyboard", {}).get("id", "keyboard-unit"),
+                    "order": deck.get("keyboard", {}).get("order"),
+                }
+            )
             parts.append({"id": "lcd-assembly", "order": spec["lid"].get("order")})
             with self.subTest(mt=mt):
                 ids = [p["id"] for p in parts]
                 self.assertEqual(len(ids), len(set(ids)))
                 orders = [p["order"] for p in parts]
                 self.assertTrue(all(isinstance(o, int) for o in orders))
-                self.assertEqual(len(orders), len(set(orders)), "Removal order must be unambiguous.")
+                self.assertEqual(
+                    len(orders), len(set(orders)), "Removal order must be unambiguous."
+                )
                 for part in spec.get("parts", []):
                     self.assertEqual(len(part["at"]), 3)
                     self.assertTrue(all(size > 0 for size in part["size"]))
@@ -365,10 +474,17 @@ class ModelSpecTests(unittest.TestCase):
             for layout in spec.get("interiors", []):
                 with self.subTest(mt=mt, drawing=layout["drawing"]):
                     selected = set(layout.get("variants", variants))
-                    self.assertTrue(selected and selected <= variants and selected.isdisjoint(covered))
+                    self.assertTrue(
+                        selected
+                        and selected <= variants
+                        and selected.isdisjoint(covered)
+                    )
                     covered.update(selected)
                     drawing = layout["drawing"]
-                    self.assertTrue(drawing.startswith("/static/images/parts/") and drawing.endswith(".svg"))
+                    self.assertTrue(
+                        drawing.startswith("/static/images/parts/")
+                        and drawing.endswith(".svg")
+                    )
                     self.assertTrue((WEB_DIR / drawing.lstrip("/")).is_file())
                     self.assertIn(f'href="{drawing}"', self.page_sources[mt])
                     if "section" in layout:
@@ -377,12 +493,17 @@ class ModelSpecTests(unittest.TestCase):
                     self.assertTrue(parts)
                     self.assertEqual(len({p["id"] for p in parts}), len(parts))
                     for p in layout.get("parts", []):
-                        self.assertNotIn("order", p, "A catalog index is not a removal step.")
+                        self.assertNotIn(
+                            "order", p, "A catalog index is not a removal step."
+                        )
                         self.assertGreater(p["index"], 0)
                         self.assertTrue(all(size > 0 for size in p["size"]))
                         for axis, span in [(0, "width"), (2, "depth")]:
-                            self.assertLessEqual(abs(p["at"][axis]) + p["size"][axis] / 2,
-                                                 spec["chassis"][span] / 2, p["id"])
+                            self.assertLessEqual(
+                                abs(p["at"][axis]) + p["size"][axis] / 2,
+                                spec["chassis"][span] / 2,
+                                p["id"],
+                            )
 
     def test_exploded_views_follow_the_parts_list(self) -> None:
         # Every catalog number names the parts-list row it was read from, and the
@@ -390,25 +511,49 @@ class ModelSpecTests(unittest.TestCase):
         for mt, spec in self.specs.items():
             for layout in spec.get("interiors", []):
                 parts = layout.get("parts", spec.get("parts", []))
-                numbered = {p["id"]: (p["index"], p["name"]) for p in parts if "index" in p}
-                numbered.update({key: (a["index"], a["name"]) for key, a in layout.get("assemblies", {}).items()
-                                 if "index" in a})
+                numbered = {
+                    p["id"]: (p["index"], p["name"]) for p in parts if "index" in p
+                }
+                numbered.update(
+                    {
+                        key: (a["index"], a["name"])
+                        for key, a in layout.get("assemblies", {}).items()
+                        if "index" in a
+                    }
+                )
                 blocks = spec.get("unit", {}).get("blocks", [])
-                numbered.update({b["id"]: (b["index"], b["name"]) for b in blocks if "index" in b})
+                numbered.update(
+                    {b["id"]: (b["index"], b["name"]) for b in blocks if "index" in b}
+                )
                 if not numbered:
                     continue
                 with self.subTest(mt=mt, drawing=layout["drawing"]):
                     rows = _parts_rows(self.pages[mt], layout["drawing"])
-                    self.assertTrue(rows, "The drawing needs its parts table beside it.")
+                    self.assertTrue(
+                        rows, "The drawing needs its parts table beside it."
+                    )
                     for key, (index, name) in numbered.items():
-                        self.assertIn(str(index), rows, f"{key}: no parts-list row {index}")
-                        self.assertTrue(_same_part(name, rows[str(index)]),
-                                        f"{key} {name!r} is row {index} {rows[str(index)]!r}")
+                        self.assertIn(
+                            str(index), rows, f"{key}: no parts-list row {index}"
+                        )
+                        self.assertTrue(
+                            _same_part(name, rows[str(index)]),
+                            f"{key} {name!r} is row {index} {rows[str(index)]!r}",
+                        )
                     tiers = layout.get("tiers", [])
                     flat = [key for tier in tiers for key in tier]
-                    self.assertEqual(len(flat), len(set(flat)), "A part belongs to one tier.")
-                    known = {p["id"] for p in parts} | set(layout.get("assemblies", {})) | EXPLODE_ASSEMBLIES
-                    known |= {spec.get("deck", {}).get(k, {}).get("id") for k in ("keyboard", "topCover", "palmrest")}
+                    self.assertEqual(
+                        len(flat), len(set(flat)), "A part belongs to one tier."
+                    )
+                    known = (
+                        {p["id"] for p in parts}
+                        | set(layout.get("assemblies", {}))
+                        | EXPLODE_ASSEMBLIES
+                    )
+                    known |= {
+                        spec.get("deck", {}).get(k, {}).get("id")
+                        for k in ("keyboard", "topCover", "palmrest")
+                    }
                     known |= {b["id"] for b in blocks}
                     self.assertLessEqual(set(flat), known)
                     if "anchor" in layout:
@@ -416,15 +561,29 @@ class ModelSpecTests(unittest.TestCase):
                     labels = _drawing_labels(WEB_DIR / layout["drawing"].lstrip("/"))
                     if not labels:
                         continue  # numbers drawn as outlines; the order was read by eye
-                    height = float(ElementTree.parse(WEB_DIR / layout["drawing"].lstrip("/")).getroot()
-                                   .get("viewBox").split()[3])
+                    height = float(
+                        ElementTree.parse(WEB_DIR / layout["drawing"].lstrip("/"))
+                        .getroot()
+                        .get("viewBox")
+                        .split()[3]
+                    )
                     # A number may be printed twice; a tier only needs a label at or above the next one's.
-                    ys = [[y for key in tier if key in numbered for y in labels.get(str(numbered[key][0]), [])]
-                          for tier in tiers]
+                    ys = [
+                        [
+                            y
+                            for key in tier
+                            if key in numbered
+                            for y in labels.get(str(numbered[key][0]), [])
+                        ]
+                        for tier in tiers
+                    ]
                     ys = [y for y in ys if y]
                     for upper, lower in zip(ys, ys[1:]):
-                        self.assertLessEqual(min(upper), max(lower) + height * 0.06,
-                                             f"tiers out of drawing order: {tiers}")
+                        self.assertLessEqual(
+                            min(upper),
+                            max(lower) + height * 0.06,
+                            f"tiers out of drawing order: {tiers}",
+                        )
 
     def test_keyboard_rows_fill_the_key_field(self) -> None:
         # Gaps are negative widths, so every row, gaps included, must span the
@@ -436,11 +595,20 @@ class ModelSpecTests(unittest.TestCase):
             with self.subTest(mt=mt):
                 units = keyboard["units"]
                 for index, row in enumerate(keyboard["rows"]):
-                    self.assertAlmostEqual(sum(abs(w) for w in row["widths"]), units, places=6,
-                                           msg=f"row {index}")
-                    self.assertTrue(any(w > 0 for w in row["widths"]), f"row {index} has no keys")
-                    self.assertEqual(len(row["legends"].split()), sum(w > 0 for w in row["widths"]),
-                                     "Gaps must not consume a printed key legend.")
+                    self.assertAlmostEqual(
+                        sum(abs(w) for w in row["widths"]),
+                        units,
+                        places=6,
+                        msg=f"row {index}",
+                    )
+                    self.assertTrue(
+                        any(w > 0 for w in row["widths"]), f"row {index} has no keys"
+                    )
+                    self.assertEqual(
+                        len(row["legends"].split()),
+                        sum(w > 0 for w in row["widths"]),
+                        "Gaps must not consume a printed key legend.",
+                    )
                 trackpoint = keyboard.get("trackpoint", {})
                 if "row" in trackpoint:
                     self.assertTrue(0 < trackpoint["row"] < len(keyboard["rows"]))
@@ -455,18 +623,27 @@ class ModelSpecTests(unittest.TestCase):
             published = spec.get("calibration", {}).get("published", {})
             with self.subTest(mt=mt):
                 if "heightClosed" in published:
-                    self.assertAlmostEqual(spec["chassis"]["height"] + lid["thickness"],
-                                           published["heightClosed"], delta=0.5)
-                self.assertLessEqual(lid.get("defaultAngle", 105), lid.get("maxAngle", 140))
+                    self.assertAlmostEqual(
+                        spec["chassis"]["height"] + lid["thickness"],
+                        published["heightClosed"],
+                        delta=0.5,
+                    )
+                self.assertLessEqual(
+                    lid.get("defaultAngle", 105), lid.get("maxAngle", 140)
+                )
                 self.assertLessEqual(lid.get("maxAngle", 140), 180)
                 if "hinge" in lid:
-                    self.assertTrue(0 < lid["hinge"]["inset"] < spec["chassis"]["depth"] / 4)
+                    self.assertTrue(
+                        0 < lid["hinge"]["inset"] < spec["chassis"]["depth"] / 4
+                    )
                 if "skirt" in lid:
                     self.assertLess(lid["skirt"]["depth"], lid["thickness"])
                 for span in lid.get("knuckles", {}).get("spans", []):
                     start, end = span[:2]
                     self.assertTrue(0 <= start < end <= lid["width"])
-                    self.assertIn(len(span), (2, 3), "A span is [from, to] or [from, to, radius].")
+                    self.assertIn(
+                        len(span), (2, 3), "A span is [from, to] or [from, to, radius]."
+                    )
 
     def _split_butterflies(self):
         for mt, spec in self.specs.items():
@@ -479,13 +656,21 @@ class ModelSpecTests(unittest.TestCase):
             with self.subTest(mt=mt):
                 rows, split = keyboard["rows"], butterfly["split"]
                 self.assertEqual(len(split), len(rows), "One split point per row.")
-                self.assertEqual(split, sorted(split), "The seam must step one way across the rows.")
+                self.assertEqual(
+                    split, sorted(split), "The seam must step one way across the rows."
+                )
                 border = []
                 for index, (row, seam) in enumerate(zip(rows, split)):
                     for start, end in _keys(row):
-                        self.assertFalse(start + 1e-6 < seam < end - 1e-6, f"row {index}: the split cuts a key")
-                    left = [label for (_, end), label in zip(_keys(row), row["legends"].split())
-                            if end <= seam + 1e-6]
+                        self.assertFalse(
+                            start + 1e-6 < seam < end - 1e-6,
+                            f"row {index}: the split cuts a key",
+                        )
+                    left = [
+                        label
+                        for (_, end), label in zip(_keys(row), row["legends"].split())
+                        if end <= seam + 1e-6
+                    ]
                     border.append(left[-1] if left else None)
                 # Left-pallet border, IBM US5543787A fig. 2C; arrows stay on the right.
                 self.assertEqual(border, ["Esc", "F4", "4", "T", "H", "M", "Alt", None])
@@ -505,8 +690,11 @@ class ModelSpecTests(unittest.TestCase):
                 for i, (l0, l1) in enumerate(bands):
                     for j, (r0, r1) in enumerate(bands):
                         if l0 + shift < r1 and r0 < l1 + shift:
-                            self.assertLessEqual(left[i] + travel, right[j],
-                                                 f"stowed left row {i} overlaps right row {j}")
+                            self.assertLessEqual(
+                                left[i] + travel,
+                                right[j],
+                                f"stowed left row {i} overlaps right row {j}",
+                            )
 
     def test_stowed_butterfly_fits_inside_the_closed_lid(self) -> None:
         # The stowed halves must clear the closed lid's skirt, the shelf's rail
@@ -522,14 +710,20 @@ class ModelSpecTests(unittest.TestCase):
                 self.assertLessEqual(plate_half - inward, lid["width"] / 2 - wall)
 
                 bands = _row_bands(keyboard)
-                front = (chassis["depth"] / 2 - deck.get("palmrestDepth", 60) - deck.get("keyboardGap", 4)
-                         + PLATE_MARGIN)
+                front = (
+                    chassis["depth"] / 2
+                    - deck.get("palmrestDepth", 60)
+                    - deck.get("keyboardGap", 4)
+                    + PLATE_MARGIN
+                )
                 rear = front - (bands[-1][1] - bands[0][0]) * key
                 self.assertLessEqual(front, chassis["depth"] / 2 - wall)
                 stowed_rear = rear - butterfly["stowSlide"]
                 rail = deck.get("topCover", {}).get("shelf", {}).get("rail")
                 if rail:
-                    self.assertGreaterEqual(stowed_rear, -chassis["depth"] / 2 + rail["depth"])
+                    self.assertGreaterEqual(
+                        stowed_rear, -chassis["depth"] / 2 + rail["depth"]
+                    )
 
                 # The right half's rear row runs from its plate edge to the
                 # plate's right end; a knuckle above it must clear its rear.
@@ -542,9 +736,12 @@ class ModelSpecTests(unittest.TestCase):
                     x0, x1 = span[0] - lid["width"] / 2, span[1] - lid["width"] / 2
                     if x1 <= row_from or x0 >= plate_half - inward or rise >= radius:
                         continue
-                    reach = (radius ** 2 - rise ** 2) ** 0.5
-                    self.assertGreaterEqual(stowed_rear, axis + reach,
-                                            f"the knuckle at {span[:2]} meets the stowed keyboard")
+                    reach = (radius**2 - rise**2) ** 0.5
+                    self.assertGreaterEqual(
+                        stowed_rear,
+                        axis + reach,
+                        f"the knuckle at {span[:2]} meets the stowed keyboard",
+                    )
 
     def test_keyboard_shelf_clears_the_keys_and_the_lid(self) -> None:
         # Heights are in mm above the base's underside. A raised panel must
@@ -560,32 +757,55 @@ class ModelSpecTests(unittest.TestCase):
             with self.subTest(mt=mt):
                 base = chassis["height"]
                 bezel = base + lid["skirt"]["depth"]
-                key_top = (base - deck.get("keyboardDrop", 6)
-                           + deck["keyboard"].get("plateThickness", 2.4) + KEY_HEIGHT)
+                key_top = (
+                    base
+                    - deck.get("keyboardDrop", 6)
+                    + deck["keyboard"].get("plateThickness", 2.4)
+                    + KEY_HEIGHT
+                )
                 panel_top = base + shelf.get("thickness", 1.5)
                 if "overKeys" in shelf:
                     self.assertGreaterEqual(shelf["overKeys"], 0.3)
-                    panel_top = key_top + shelf["overKeys"] + shelf.get("thickness", 1.5)
+                    panel_top = (
+                        key_top + shelf["overKeys"] + shelf.get("thickness", 1.5)
+                    )
                     # The raised panel starts at the rail's front, ahead of the axis.
                     self.assertGreater(rail["depth"], hinge["inset"])
-                self.assertLessEqual(max(key_top, panel_top), bezel - 1, "the closed lid meets the keyboard or shelf")
+                self.assertLessEqual(
+                    max(key_top, panel_top),
+                    bezel - 1,
+                    "the closed lid meets the keyboard or shelf",
+                )
 
                 limit = hinge.get("recess", lid["skirt"]["depth"] - hinge["height"])
-                self.assertLessEqual(_rail_reach(rail, hinge), limit - 0.5, "the turning lid meets the rail")
+                self.assertLessEqual(
+                    _rail_reach(rail, hinge),
+                    limit - 0.5,
+                    "the turning lid meets the rail",
+                )
                 if "recess" in hinge:
                     # The recess must leave some of the lid's back, and reach
                     # past the chamfer under it, which buildLid makes 0.55 of
                     # the lid's depth behind the bezel.
-                    self.assertLessEqual(hinge["recess"], lid["thickness"] - hinge["height"] - 2)
-                    chamfer = (lid["thickness"] - hinge["height"]
-                               - (lid["thickness"] - lid["skirt"]["depth"]) * 0.55)
-                    self.assertGreaterEqual(hinge["recess"], math.hypot(chamfer, hinge["inset"]))
+                    self.assertLessEqual(
+                        hinge["recess"], lid["thickness"] - hinge["height"] - 2
+                    )
+                    chamfer = (
+                        lid["thickness"]
+                        - hinge["height"]
+                        - (lid["thickness"] - lid["skirt"]["depth"]) * 0.55
+                    )
+                    self.assertGreaterEqual(
+                        hinge["recess"], math.hypot(chamfer, hinge["inset"])
+                    )
 
                 # Features on the rail sit on its face above the panel.
                 face = base + rail["height"] - rail.get("radius", 3) - panel_top
                 for feature in spec.get("features", []):
                     if feature.get("face") == "hinge-bar":
-                        self.assertLessEqual(feature["options"]["height"], face, feature["id"])
+                        self.assertLessEqual(
+                            feature["options"]["height"], face, feature["id"]
+                        )
 
 
 # How far the generator's key plate reaches past the key field, and how far
@@ -604,7 +824,10 @@ def _rail_reach(rail: dict, hinge: dict) -> float:
     rear, front = -hinge["inset"], rail["depth"] - hinge["inset"]
     bottom, top = -hinge["height"], rail["height"] - hinge["height"]
     reach = max(math.hypot(rear, bottom), math.hypot(front, bottom))
-    for z, radius, inward in ((front, rail.get("radius", 3), -1), (rear, rail.get("rearRadius", 0), 1)):
+    for z, radius, inward in (
+        (front, rail.get("radius", 3), -1),
+        (rear, rail.get("rearRadius", 0), 1),
+    ):
         reach = max(reach, math.hypot(z + inward * radius, top - radius) + radius)
     return reach
 

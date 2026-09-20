@@ -895,6 +895,29 @@ class AtomicPublicationTests(unittest.TestCase):
             self.assertEqual(target.read_text(encoding="utf-8"), "ORIGINAL")
             self.assertEqual(list(Path(tmp).glob("*.tmp")), [])
 
+    def test_fru_link_sets_nofollow_and_page_metadata_is_concise(self) -> None:
+        import json
+        from tools.partsgen import page as partsgen_page
+        from tools.partsgen import render
+        from web.main import MACHINES
+
+        self.assertEqual(
+            render.fru_link("95F4878"),
+            '<a class="fru" href="/fru?q=95F4878" rel="nofollow">95F4878</a>',
+        )
+        for machine in MACHINES:
+            desc = partsgen_page.describe(machine, parts=[object()])
+            self.assertGreater(len(desc), 40)
+            self.assertLessEqual(len(desc), 160)
+        ld = partsgen_page.structured_data(MACHINES[0], [], [], None)
+        payload = json.loads(
+            ld.removeprefix('<script type="application/ld+json">').removesuffix(
+                "</script>"
+            )
+        )
+        article = next(n for n in payload["@graph"] if n["@type"] == "TechArticle")
+        self.assertIn("dateModified", article)
+
 
 if __name__ == "__main__":
     unittest.main()

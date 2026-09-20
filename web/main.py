@@ -27,6 +27,7 @@ from flask import (
     render_template,
     request,
     send_from_directory,
+    url_for,
 )
 
 if __package__:
@@ -349,6 +350,10 @@ MACHINES = (
     ),
 )
 MACHINES_BY_MT = {machine.mt: machine for machine in MACHINES}
+_LOOKUP_MACHINE_NAMES = {
+    **{machine.mt: machine.name for machine in MACHINES},
+    "8551": "IBM PS/2 Note N51 SX / N51 SLC",
+}
 
 
 def machine_families():
@@ -430,8 +435,20 @@ OTHER_CATEGORY = LibraryCategory(
 _CATEGORIES_BY_KEY = {category.key: category for category in LIBRARY_CATEGORIES}
 
 
+_LIBRARY_CACHE: dict[tuple[str, str], tuple[tuple, tuple[dict, ...]]] = {}
+_LIBRARY_CACHE_LOCK = threading.Lock()
+
+
+def _stat_stamp(path) -> tuple[int, int] | None:
+    try:
+        stat = os.stat(path)
+        return (stat.st_mtime_ns, stat.st_size)
+    except OSError:
+        return None
+
+
 def _read_library_metadata() -> list:
-    """Curated entries from library_documents.json, read on every call so edits show live."""
+    """Curated entries from library_documents.json."""
     try:
         with open(LIBRARY_DOCS_PATH, "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -457,7 +474,21 @@ def load_library_documents():
     Documents keep the order of library_documents.json; files without an entry
     follow in filename order. An entry with ``alias_of`` is a byte-identical copy,
     offered as an alternative download of that document rather than listed twice.
+    Cached by (library_documents.json, static/pdf/) stat stamp so edits show live
+    in local dev without re-scanning disk on every request.
     """
+    cache_key = (LIBRARY_DOCS_PATH, PDF_DIR)
+    if _IS_PROD:
+        with _LIBRARY_CACHE_LOCK:
+            cached = _LIBRARY_CACHE.get(cache_key)
+            if cached is not None:
+                return list(cached[1])
+    stamp = (_stat_stamp(LIBRARY_DOCS_PATH), _stat_stamp(PDF_DIR))
+    with _LIBRARY_CACHE_LOCK:
+        cached = _LIBRARY_CACHE.get(cache_key)
+        if cached is not None and cached[0] == stamp:
+            return list(cached[1])
+
     files = []
     if os.path.isdir(PDF_DIR):
         files = sorted(f for f in os.listdir(PDF_DIR) if f.lower().endswith(".pdf"))
@@ -511,7 +542,10 @@ def load_library_documents():
             by_name[target]["aliases"].append(
                 {"filename": filename, "url": _pdf_url(filename)}
             )
-    return documents
+    frozen = tuple(documents)
+    with _LIBRARY_CACHE_LOCK:
+        _LIBRARY_CACHE[cache_key] = (stamp, frozen)
+    return list(frozen)
 
 
 def group_library_documents(documents):
@@ -542,36 +576,110 @@ def format_file_size(size) -> str:
 # ---------------------------------------------------------------------------
 # 3D model specs
 # ---------------------------------------------------------------------------
-def load_model_spec(code: str):
-    """Return one machine's 3D model spec, or None."""
+_MODEL_SPEC_CACHE: dict[str, tuple[tuple[int, int] | None, dict | None, str | None]] = (
+    {}
+)
+_MODEL_SPEC_CACHE_LOCK = threading.Lock()
+_MODEL_LIST_CACHE: dict[str, tuple[tuple, tuple[dict, ...]]] = {}
+_MODEL_LIST_CACHE_LOCK = threading.Lock()
+
+
+def _load_model_entry(code: str) -> tuple[dict | None, str | None]:
+    """Return (spec_dict, public_json) for one machine, cached by (mtime_ns, size)."""
     if not re.fullmatch(r"[0-9]{4}", code):
-        return None
+        return None, None
     path = os.path.join(MODELS_DIR, f"{code}.json")
-    if not os.path.isfile(path):
-        return None
+    if _IS_PROD:
+        with _MODEL_SPEC_CACHE_LOCK:
+            cached = _MODEL_SPEC_CACHE.get(path)
+            if cached is not None:
+                return cached[1], cached[2]
+    stamp = _stat_stamp(path)
+    if stamp is None:
+        if _IS_PROD:
+            with _MODEL_SPEC_CACHE_LOCK:
+                _MODEL_SPEC_CACHE[path] = (None, None, None)
+        return None, None
+    with _MODEL_SPEC_CACHE_LOCK:
+        cached = _MODEL_SPEC_CACHE.get(path)
+        if cached is not None and cached[0] == stamp:
+            return cached[1], cached[2]
     try:
         with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
+            spec = json.load(f)
     except (OSError, ValueError):
-        return None
+        return None, None
+    public = {key: value for key, value in spec.items() if key != "sources"}
+    public_json = json.dumps(public)
+    with _MODEL_SPEC_CACHE_LOCK:
+        _MODEL_SPEC_CACHE[path] = (stamp, spec, public_json)
+    return spec, public_json
+
+
+def load_model_spec(code: str):
+    """Return one machine's 3D model spec, or None."""
+    return _load_model_entry(code)[0]
 
 
 def list_model_specs():
     """Available workbench entries in catalogue order, with the pictured configuration."""
-    specs = []
-    for machine in MACHINES:
-        spec = load_model_spec(machine.mt)
-        if spec:
-            specs.append(
-                {
-                    "mt": machine.mt,
-                    "name": machine.name,
-                    "type_label": machine.type_label,
-                    "url": machine.url,
-                    "pictured": spec["configurations"][0]["label"],
-                }
-            )
-    return specs
+    if _IS_PROD:
+        with _MODEL_LIST_CACHE_LOCK:
+            cached = _MODEL_LIST_CACHE.get(MODELS_DIR)
+            if cached is not None:
+                return list(cached[1])
+    loaded = [(machine, load_model_spec(machine.mt)) for machine in MACHINES]
+    stamp = tuple(id(spec) for _, spec in loaded)
+    with _MODEL_LIST_CACHE_LOCK:
+        cached = _MODEL_LIST_CACHE.get(MODELS_DIR)
+        if cached is not None and cached[0] == stamp:
+            return list(cached[1])
+    specs = tuple(
+        {
+            "mt": machine.mt,
+            "name": machine.name,
+            "type_label": machine.type_label,
+            "url": machine.url,
+            "pictured": spec["configurations"][0]["label"],
+        }
+        for machine, spec in loaded
+        if spec
+    )
+    with _MODEL_LIST_CACHE_LOCK:
+        _MODEL_LIST_CACHE[MODELS_DIR] = (stamp, specs)
+    return list(specs)
+
+
+# ---------------------------------------------------------------------------
+# Static asset versioning
+# ---------------------------------------------------------------------------
+_ASSET_HASH_CACHE: dict[str, tuple[tuple[int, int], str]] = {}
+_ASSET_HASH_LOCK = threading.Lock()
+
+
+def asset_url(filename: str) -> str:
+    """Return /static/<filename>?v=<short-sha256> so 30d caching stays fresh after deploys."""
+    if _IS_PROD:
+        with _ASSET_HASH_LOCK:
+            cached = _ASSET_HASH_CACHE.get(filename)
+            if cached is not None:
+                return url_for("static", filename=filename, v=cached[1])
+    path = os.path.join(STATIC_DIR, *filename.split("/"))
+    stamp = _stat_stamp(path)
+    if stamp is None:
+        return url_for("static", filename=filename)
+    with _ASSET_HASH_LOCK:
+        cached = _ASSET_HASH_CACHE.get(filename)
+        if cached is not None and cached[0] == stamp:
+            return url_for("static", filename=filename, v=cached[1])
+    digest = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for chunk in iter(lambda: stream.read(65536), b""):
+            digest.update(chunk)
+    version = digest.hexdigest()[:10]
+    with _ASSET_HASH_LOCK:
+        _ASSET_HASH_CACHE[filename] = (stamp, version)
+    return url_for("static", filename=filename, v=version)
 
 
 # ---------------------------------------------------------------------------
@@ -585,6 +693,7 @@ def inject_site_context():
         "site_author": SITE_AUTHOR,
         "report_url": REPORT_URL,
         "repository_url": REPOSITORY_URL,
+        "asset_url": asset_url,
     }
 
 
@@ -611,7 +720,25 @@ _CONTENT_SECURITY_POLICY = "; ".join(
     )
 )
 
+
+@dataclass(frozen=True)
+class _FruIndex:
+    entries: tuple[tuple[str, str, dict[str, str]], ...]
+    by_number: dict[str, list[dict[str, str]]]
+    all_items: tuple[tuple[str, list[dict[str, str]]], ...]
+
+
+@dataclass(frozen=True)
+class _PostIndex:
+    rows: tuple[dict[str, str], ...]
+    by_mt: dict[str, tuple[dict[str, str], ...]]
+    all_groups: tuple[tuple[str, list[dict[str, str]]], ...]
+    uncovered: tuple[str, ...]
+
+
 _CSV_CACHE: dict[str, tuple[tuple[int, int], tuple[dict[str, str], ...]]] = {}
+_FRU_INDEX_CACHE: dict[str, tuple[tuple[dict[str, str], ...], _FruIndex]] = {}
+_POST_INDEX_CACHE: dict[str, tuple[tuple[dict[str, str], ...], _PostIndex]] = {}
 _CSV_CACHE_LOCK = threading.Lock()
 
 
@@ -629,6 +756,74 @@ def _load_csv_rows(path) -> tuple[dict[str, str], ...]:
     with _CSV_CACHE_LOCK:
         _CSV_CACHE[key] = (stamp, rows)
     return rows
+
+
+def _load_fru_index(path) -> _FruIndex:
+    """Return pre-indexed FRU lookup structures tied to `_load_csv_rows(path)`."""
+    key = os.fspath(path)
+    rows = _load_csv_rows(key)
+    with _CSV_CACHE_LOCK:
+        cached = _FRU_INDEX_CACHE.get(key)
+        if cached is not None and cached[0] is rows:
+            return cached[1]
+    entries = []
+    by_number: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in rows:
+        machine = _LOOKUP_MACHINE_NAMES[row["machine"]]
+        searchable = " ".join((machine, *row.values())).casefold()
+        item = {**row, "name": machine}
+        number = row["number"]
+        entries.append((number, searchable, item))
+        by_number[number].append(item)
+    index = _FruIndex(
+        entries=tuple(entries),
+        by_number=dict(by_number),
+        all_items=tuple(by_number.items()),
+    )
+    with _CSV_CACHE_LOCK:
+        _FRU_INDEX_CACHE[key] = (rows, index)
+    return index
+
+
+def _load_post_index(path) -> _PostIndex:
+    """Return pre-indexed POST/diagnostic lookup structures tied to `_load_csv_rows(path)`."""
+    key = os.fspath(path)
+    rows = _load_csv_rows(key)
+    with _CSV_CACHE_LOCK:
+        cached = _POST_INDEX_CACHE.get(key)
+        if cached is not None and cached[0] is rows:
+            return cached[1]
+    grouped_mt: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in rows:
+        grouped_mt[row["mt"]].append(row)
+    by_code: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for machine_rows in grouped_mt.values():
+        for row in machine_rows:
+            by_code[row["pattern"]].append(row)
+    index = _PostIndex(
+        rows=rows,
+        by_mt={mt: tuple(machine_rows) for mt, machine_rows in grouped_mt.items()},
+        all_groups=tuple(sorted(by_code.items())),
+        uncovered=tuple(sorted(_LOOKUP_MACHINE_NAMES.keys() - grouped_mt.keys())),
+    )
+    with _CSV_CACHE_LOCK:
+        _POST_INDEX_CACHE[key] = (rows, index)
+    return index
+
+
+_ENDPOINT_CACHE_CONTROL = {
+    "index": "public, max-age=3600, stale-while-revalidate=86400",
+    "parts_machine": "public, max-age=3600, stale-while-revalidate=86400",
+    "library": "public, max-age=3600, stale-while-revalidate=86400",
+    "about": "public, max-age=3600, stale-while-revalidate=86400",
+    "models_workbench": "public, max-age=3600, stale-while-revalidate=86400",
+    "robots_txt": "public, max-age=3600, stale-while-revalidate=86400",
+    "sitemap_xml": "public, max-age=3600, stale-while-revalidate=86400",
+    "model_spec": "public, max-age=86400",
+    "fru_lookup": "public, max-age=300",
+    "error_code_lookup": "public, max-age=300",
+    "health": "no-store",
+}
 
 
 @app.before_request
@@ -663,6 +858,13 @@ def _security_headers(response):
         response.headers.setdefault(
             "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
         )
+    if request.method in ("GET", "HEAD") and response.status_code == 200:
+        cache_control = _ENDPOINT_CACHE_CONTROL.get(request.endpoint)
+        if cache_control:
+            response.headers.setdefault("Cache-Control", cache_control)
+            if cache_control != "no-store" and not response.direct_passthrough:
+                response.add_etag()
+                response.make_conditional(request)
     return response
 
 
@@ -699,6 +901,19 @@ def library():
     )
 
 
+@app.route("/library/")
+@app.route("/fru/")
+@app.route("/error-codes/")
+@app.route("/models/")
+@app.route("/about/")
+def trailing_slash_redirect():
+    """Canonicalize trailing-slash top-level URLs without a trailing slash."""
+    target = request.path.rstrip("/")
+    if request.query_string:
+        target = f"{target}?{request.query_string.decode('utf-8', 'ignore')}"
+    return redirect(target, code=301)
+
+
 @app.route("/fru")
 def fru_lookup():
     """Search source listings, not a guarantee of compatibility."""
@@ -709,25 +924,28 @@ def fru_lookup():
         re.fullmatch(r"[0-9]{2}[A-Z][0-9]{4}|[0-9]{7,8}[A-Z]?", number_query)
     )
     page = max(1, request.args.get("page", 1, type=int))
-    machine_names = {machine.mt: machine.name for machine in MACHINES}
-    machine_names["8551"] = "IBM PS/2 Note N51 SX / N51 SLC"
-    by_number = defaultdict(list)
-    for row in _load_csv_rows(FRU_INDEX_PATH):
-        machine = machine_names[row["machine"]]
-        searchable = " ".join((machine, *row.values())).casefold()
-        if row["number"] == number_query or (
-            not exact_number and all(term in searchable for term in terms)
-        ):
-            by_number[row["number"]].append({**row, "name": machine})
+    fru_index = _load_fru_index(FRU_INDEX_PATH)
+    if not query:
+        items = fru_index.all_items
+    elif exact_number:
+        matched = fru_index.by_number.get(number_query)
+        items = ((number_query, matched),) if matched else ()
+    else:
+        by_number = defaultdict(list)
+        for number, searchable, item in fru_index.entries:
+            if number == number_query or all(term in searchable for term in terms):
+                by_number[number].append(item)
+        items = list(by_number.items())
     page_size = 50
     start = (page - 1) * page_size
+    total = len(items)
     return render_template(
         "fru.html",
         query=query,
         page=page,
-        total=len(by_number),
-        results=list(by_number.items())[start : start + page_size],
-        has_next=start + page_size < len(by_number),
+        total=total,
+        results=items[start : start + page_size],
+        has_next=start + page_size < total,
     )
 
 
@@ -737,19 +955,23 @@ def error_code_lookup():
     needle = post_codes.normalize(query)
     mt = request.args.get("mt", "")
     page = max(1, request.args.get("page", 1, type=int))
-    names = {m.mt: m.name for m in MACHINES}
-    names["8551"] = "IBM PS/2 Note N51 SX / N51 SLC"
-    covered, matches = set(), defaultdict(list)
-    for row in _load_csv_rows(POST_INDEX_PATH):
-        machine = row["mt"]
-        covered.add(machine)
-        if mt and machine != mt:
-            continue
-        rank = post_codes.match_rank(needle, row["pattern"]) if query else 0
-        if rank < 0:
-            continue
-        matches[machine].append({**row, "rank": rank})
-    if query:
+    names = _LOOKUP_MACHINE_NAMES
+    post_index = _load_post_index(POST_INDEX_PATH)
+    if not query and not mt:
+        groups = post_index.all_groups
+    elif not query:
+        by_code = defaultdict(list)
+        for row in post_index.by_mt.get(mt, ()):
+            by_code[row["pattern"]].append(row)
+        groups = sorted(by_code.items())
+    else:
+        source_rows = post_index.by_mt.get(mt, ()) if mt else post_index.rows
+        matches = defaultdict(list)
+        for row in source_rows:
+            rank = post_codes.match_rank(needle, row["pattern"])
+            if rank < 0:
+                continue
+            matches[row["mt"]].append({**row, "rank": rank})
         # A specific entry outranks the generic catch-all for this model/test,
         # but must not suppress a match for a different variant or diagnostic.
         for machine, rows in matches.items():
@@ -760,8 +982,6 @@ def error_code_lookup():
             matches[machine] = [
                 r for r in rows if r["rank"] == best[r["kind"], r["scope"]]
             ]
-    groups = []
-    if query:
         groups = [
             (
                 names[key],
@@ -769,14 +989,9 @@ def error_code_lookup():
             )
             for key, rows in sorted(matches.items(), key=lambda item: names[item[0]])
         ]
-    else:
-        by_code = defaultdict(list)
-        for rows in matches.values():
-            for row in rows:
-                by_code[row["pattern"]].append(row)
-        groups = sorted(by_code.items())
     size = 30
     start = (page - 1) * size
+    total = len(groups)
     return render_template(
         "error_codes.html",
         query=query,
@@ -784,9 +999,9 @@ def error_code_lookup():
         page=page,
         names=names,
         groups=groups[start : start + size],
-        total=len(groups),
-        has_next=start + size < len(groups),
-        uncovered=sorted(names.keys() - covered),
+        total=total,
+        has_next=start + size < total,
+        uncovered=list(post_index.uncovered),
     )
 
 
@@ -830,12 +1045,10 @@ def models_workbench():
 
 @app.route("/api/models/<code>.json")
 def model_spec(code: str):
-    spec = load_model_spec(code)
-    if spec is None:
+    _, public_json = _load_model_entry(code)
+    if public_json is None:
         abort(404)
-    # The sources are notes for whoever builds the models; the viewer does not use them.
-    public = {key: value for key, value in spec.items() if key != "sources"}
-    return Response(json.dumps(public), mimetype="application/json")
+    return Response(public_json, mimetype="application/json")
 
 
 @app.route("/health")

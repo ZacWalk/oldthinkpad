@@ -7,6 +7,29 @@
   <meta property="og:title" content="{{ self.title() }}">
   <meta property="og:description" content="IBM&rsquo;s hardware maintenance manuals, specification books and brochures for early ThinkPads and IBM portables, as searchable PDFs.">
 {% endblock %}
+{% block head %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "IBM ThinkPad Manuals & Document Library",
+        "description": total_count ~ " original IBM documents as PDFs: hardware maintenance manuals, PSREF specification books, user guides, brochures and advertisements for early ThinkPads and IBM portables.",
+        "url": site_url ~ "/library",
+        "inLanguage": "en",
+        "author": site_author,
+        "isPartOf": {"@type": "WebSite", "@id": site_url ~ "/#website", "name": "OldThinkPad", "url": site_url ~ "/"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": site_url ~ "/"},
+          {"@type": "ListItem", "position": 2, "name": "Document library"}
+        ]
+      }
+    ]
+  }|tojson }}</script>
+{% endblock %}
 {% block content %}
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <ol><li><a href="{{ url_for('index') }}">Home</a></li><li aria-current="page">Document library</li></ol>
@@ -88,5 +111,5 @@
   </div>
 {% endblock %}
 {% block scripts %}
-  <script src="{{ url_for('static', filename='js/library.js') }}" defer></script>
+  <script src="{{ asset_url('js/library.js') }}" defer></script>
 {% endblock %}

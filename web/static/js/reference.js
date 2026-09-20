@@ -1,22 +1,35 @@
 (() => {
   const scrollRegions = [...document.querySelectorAll('.table-scroll, .page-body pre')];
-  const updateScrollRegion = element => {
-    if (element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1) {
-      const heading = element.closest('.doc-section')?.querySelector('.doc-section-title');
-      const name = heading?.textContent.replace(/\s*#\s*$/, '').trim() || 'Service reference';
-      element.tabIndex = 0;
-      element.setAttribute('role', 'region');
-      element.setAttribute('aria-label', `${name}: scrollable ${element.tagName === 'PRE' ? 'text' : 'table'}`);
-    } else {
-      element.removeAttribute('tabindex');
-      element.removeAttribute('role');
-      element.removeAttribute('aria-label');
+  // Batch all geometry reads before DOM writes to avoid forced synchronous reflows.
+  const updateScrollRegions = elements => {
+    const measurements = elements.map(element => ({
+      element,
+      scrollable: element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1,
+    }));
+    for (const { element, scrollable } of measurements) {
+      if (scrollable) {
+        if (element.getAttribute('role') !== 'region') {
+          const heading = element.closest('.doc-section')?.querySelector('.doc-section-title');
+          const name = heading?.textContent.replace(/\s*#\s*$/, '').trim() || 'Service reference';
+          element.tabIndex = 0;
+          element.setAttribute('role', 'region');
+          element.setAttribute('aria-label', `${name}: scrollable ${element.tagName === 'PRE' ? 'text' : 'table'}`);
+        }
+      } else if (
+        element.hasAttribute('tabindex') ||
+        element.hasAttribute('role') ||
+        element.hasAttribute('aria-label')
+      ) {
+        element.removeAttribute('tabindex');
+        element.removeAttribute('role');
+        element.removeAttribute('aria-label');
+      }
     }
   };
-  const refreshScrollRegions = () => scrollRegions.forEach(updateScrollRegion);
+  const refreshScrollRegions = () => updateScrollRegions(scrollRegions);
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(entries => {
-      for (const entry of entries) updateScrollRegion(entry.target);
+      updateScrollRegions(entries.map(entry => entry.target));
     });
     scrollRegions.forEach(element => observer.observe(element));
   } else {
@@ -25,7 +38,7 @@
   document.addEventListener('load', event => {
     if (event.target instanceof HTMLImageElement) {
       const region = event.target.closest('.table-scroll, pre');
-      if (region) updateScrollRegion(region);
+      if (region) updateScrollRegions([region]);
     }
   }, true);
   window.addEventListener('load', refreshScrollRegions);

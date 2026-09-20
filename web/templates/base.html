@@ -18,9 +18,9 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/thinkpad.css', v='15') }}">
+    <link rel="stylesheet" href="{{ asset_url('css/thinkpad.css') }}">
     {{ site_menu.identity_css() }}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css', v='12') }}">
+    <link rel="stylesheet" href="{{ asset_url('css/pages.css') }}">
     {{ site_menu.reading_css() }}
     {{ site_menu.assets() }}
     <meta property="og:site_name" content="OldThinkPad">
@@ -101,11 +101,11 @@
     </footer>
     {% block reference_script %}
       {% if request.endpoint == 'parts_machine' %}
-        <script src="{{ url_for('static', filename='js/reference.js', v='6') }}" defer></script>
+        <script src="{{ asset_url('js/reference.js') }}" defer></script>
       {% endif %}
       {% if request.endpoint in ('index', 'parts_machine') %}
         <script type="importmap">{"imports":{"three":"{{ url_for('static', filename='js/vendor/three.module.js') }}"}}</script>
-        <script type="module" src="{{ url_for('static', filename='js/model/inline.js') }}"></script>
+        <script type="module" src="{{ asset_url('js/model/inline.js') }}"></script>
       {% endif %}
     {% endblock %}
     {% block scripts %}{% endblock %}

@@ -52,20 +52,44 @@ def fru_rows(mt: str, parts: list[ManualPart]) -> list[dict]:
                         text = B.plain(row.runs)
                         if row.index or not row.level:
                             parent = text
-                        description = text if (row.index or not row.level or not parent) else f"{parent} – {text}"
+                        description = (
+                            text
+                            if (row.index or not row.level or not parent)
+                            else f"{parent} – {text}"
+                        )
                         for number in row.frus:
-                            rows.append(dict(number=number, machine=mt, section=section.anchor,
-                                             heading=section.title, description=description or parent))
+                            rows.append(
+                                dict(
+                                    number=number,
+                                    machine=mt,
+                                    section=section.anchor,
+                                    heading=section.title,
+                                    description=description or parent,
+                                )
+                            )
                 elif isinstance(block, B.Table):
-                    for cells in block.rows[block.header_rows:]:
+                    for cells in block.rows[block.header_rows :]:
                         texts = [_cell_text(c) for c in cells]
                         numbers = [t for t in texts if B.FRU.match(t)]
                         if not numbers:
                             continue
-                        words = [t for t in texts if t and not B.FRU.match(t) and not re.fullmatch(r"\d{1,3}", t)]
+                        words = [
+                            t
+                            for t in texts
+                            if t
+                            and not B.FRU.match(t)
+                            and not re.fullmatch(r"\d{1,3}", t)
+                        ]
                         for number in numbers:
-                            rows.append(dict(number=number, machine=mt, section=section.anchor,
-                                             heading=section.title, description=" – ".join(words)))
+                            rows.append(
+                                dict(
+                                    number=number,
+                                    machine=mt,
+                                    section=section.anchor,
+                                    heading=section.title,
+                                    description=" – ".join(words),
+                                )
+                            )
     return rows
 
 
@@ -89,19 +113,36 @@ def post_rows(mt: str, parts: list[ManualPart]) -> list[dict]:
     for part in parts:
         scope = part.part.label if len(parts) > 1 else ""
         for section in part.walk():
-            kind = next((k for pattern, k in CODE_SECTIONS if re.search(pattern, section.title, re.I)), None)
+            kind = next(
+                (
+                    k
+                    for pattern, k in CODE_SECTIONS
+                    if re.search(pattern, section.title, re.I)
+                ),
+                None,
+            )
             if kind is None:
                 continue
             for block in _walk(section.blocks):
                 if not isinstance(block, B.Table):
                     continue
-                for cells in block.rows[block.header_rows:]:
+                for cells in block.rows[block.header_rows :]:
                     if len(cells) < 2:
                         continue
                     code = _cell_text(cells[0])
                     action = _cell_text(cells[1])
                     entry = f"{code} → {action}" if action else code
                     for pattern in code_patterns(code):
-                        rows.append(dict(pattern=pattern, mt=mt, section=section.anchor, kind=kind,
-                                         scope=scope, entry=entry[:240], pdf="", page=""))
+                        rows.append(
+                            dict(
+                                pattern=pattern,
+                                mt=mt,
+                                section=section.anchor,
+                                kind=kind,
+                                scope=scope,
+                                entry=entry[:240],
+                                pdf="",
+                                page="",
+                            )
+                        )
     return rows

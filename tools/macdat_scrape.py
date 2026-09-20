@@ -84,7 +84,9 @@ def parse_specs(html: str, url: str, series: str) -> list[dict]:
     if table is None:
         return []
     rows = table.find_all("tr")
-    header = next((r for r in rows if r.find(["th", "td"]).get_text(strip=True) == "Spec"), None)
+    header = next(
+        (r for r in rows if r.find(["th", "td"]).get_text(strip=True) == "Spec"), None
+    )
     if header is None:
         return []
 
@@ -95,7 +97,7 @@ def parse_specs(html: str, url: str, series: str) -> list[dict]:
 
     page = url.rsplit("/", 1)[-1].removesuffix(".php")
     out = []
-    for row in rows[rows.index(header) + 1:]:
+    for row in rows[rows.index(header) + 1 :]:
         cells = row.find_all(["th", "td"])
         if len(cells) < 2:
             continue
@@ -104,7 +106,7 @@ def parse_specs(html: str, url: str, series: str) -> list[dict]:
         for cell in cells[1:]:
             span = int(cell.get("colspan") or 1)
             value = cell_text(cell)
-            for variant in variants[column:column + span]:
+            for variant in variants[column : column + span]:
                 out.append(
                     {
                         "series": series,
@@ -125,7 +127,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=root / "macdat-specs.csv")
     parser.add_argument("--cache-dir", type=Path, default=root / "tmp" / "macdat")
-    parser.add_argument("--delay", type=float, default=1.0, help="seconds between fetches")
+    parser.add_argument(
+        "--delay", type=float, default=1.0, help="seconds between fetches"
+    )
     parser.add_argument("--limit", type=int, help="only scrape the first N pages")
     parser.add_argument(
         "--wide",

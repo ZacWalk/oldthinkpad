@@ -8,6 +8,7 @@
   <meta property="og:title" content="{{ self.title() }}">
   <meta property="og:description" content="Explore vintage IBM portables in 3D, from their keyboards and casework to the parts inside.">
 {% endblock %}
+{% block robots %}{% if 'mt' in request.args %}<meta name="robots" content="noindex, follow">{% endif %}{% endblock %}
 {% block content %}
   <section id="workbench" aria-labelledby="pictured">
     <div id="viewport" aria-busy="false">
@@ -16,7 +17,7 @@
         <h1 id="pictured">{{ selected.pictured }}</h1>
       </div>
       <div id="viewer-placeholder">
-        {{ model_image(selected.mt, 'Reference reconstruction of the ' ~ selected.pictured, '90vw', false) }}
+        {{ model_image(selected.mt, 'Reference reconstruction of the ' ~ selected.pictured, '90vw', false, true) }}
         <p><span id="poster-caption">{{ selected.pictured }}</span> &middot; <a id="poster-reference" href="{{ selected.url }}">Machine page</a></p>
       </div>
       <div class="mw-message">
@@ -60,5 +61,5 @@
 {% endblock %}
 {% block scripts %}
   <script type="importmap">{"imports":{"three":"{{ url_for('static', filename='js/vendor/three.module.js') }}"}}</script>
-  <script type="module" src="{{ url_for('static', filename='js/model/viewer.js') }}"></script>
+  <script type="module" src="{{ asset_url('js/model/viewer.js') }}"></script>
 {% endblock %}

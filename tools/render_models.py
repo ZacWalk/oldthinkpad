@@ -21,11 +21,22 @@ OUT = ROOT / "web" / "static" / "images" / "models"
 
 
 def browser_path() -> str:
-    candidates = [os.getenv("CHROME_BIN"), *(shutil.which(name) for name in
-                  ("chromium", "chromium-browser", "google-chrome", "msedge", "chrome")),
-                  r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-                  r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-                  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
+    candidates = [
+        os.getenv("CHROME_BIN"),
+        *(
+            shutil.which(name)
+            for name in (
+                "chromium",
+                "chromium-browser",
+                "google-chrome",
+                "msedge",
+                "chrome",
+            )
+        ),
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    ]
     for path in candidates:
         if path and Path(path).is_file():
             return path
@@ -36,7 +47,7 @@ def image_bytes(uri: str, subtype: str) -> bytes:
     prefix = f"data:image/{subtype};base64,"
     if not uri.startswith(prefix):
         raise ValueError(f"Chromium did not return a {subtype} image.")
-    return base64.b64decode(uri[len(prefix):], validate=True)
+    return base64.b64decode(uri[len(prefix) :], validate=True)
 
 
 class StudioHandler(BaseHTTPRequestHandler):
@@ -48,7 +59,10 @@ class StudioHandler(BaseHTTPRequestHandler):
         if self.path == "/":
             body, mime = self.page, "text/html; charset=utf-8"
         elif self.path == "/model_checks.js":
-            body, mime = Path(__file__).with_name("model_checks.js").read_bytes(), "text/javascript"
+            body, mime = (
+                Path(__file__).with_name("model_checks.js").read_bytes(),
+                "text/javascript",
+            )
         elif re.fullmatch(r"/js/(model|vendor)/[\w.-]+\.js", self.path):
             path = JS / self.path.removeprefix("/js/")
             if not path.is_file():
@@ -70,53 +84,102 @@ class StudioHandler(BaseHTTPRequestHandler):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mt", nargs="*", help="four-digit reference codes (default: all)")
+    parser.add_argument(
+        "mt", nargs="*", help="four-digit reference codes (default: all)"
+    )
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--check", action="store_true", help="render and check every configuration without writing images")
-    mode.add_argument("--cutout", type=Path, metavar="OUTPUT.png",
-                      help="write one transparent 1600 x 1200 PNG instead of publishing catalogue images")
-    mode.add_argument("--brand", action="store_true", help="render the 701C brand master, transparent web sizes and social preview")
+    mode.add_argument(
+        "--check",
+        action="store_true",
+        help="render and check every configuration without writing images",
+    )
+    mode.add_argument(
+        "--cutout",
+        type=Path,
+        metavar="OUTPUT.png",
+        help="write one transparent 1600 x 1200 PNG instead of publishing catalogue images",
+    )
+    mode.add_argument(
+        "--brand",
+        action="store_true",
+        help="render the 701C brand master, transparent web sizes and social preview",
+    )
     args = parser.parse_args()
     if args.brand:
         if args.mt:
-            parser.error("--brand always renders the 701C; do not supply a machine type")
+            parser.error(
+                "--brand always renders the 701C; do not supply a machine type"
+            )
         args.mt = ["2630"]
     if args.cutout and (len(args.mt) != 1 or args.cutout.suffix.lower() != ".png"):
         parser.error("--cutout requires one machine type and a .png output path")
     paths = sorted(MODELS.glob("[0-9][0-9][0-9][0-9].json"))
     if missing := set(args.mt) - {p.stem for p in paths}:
         parser.error(f"Unknown machine type(s): {', '.join(sorted(missing))}")
-    specs = [json.loads(p.read_text(encoding="utf-8")) for p in paths if not args.mt or p.stem in args.mt]
-    job = json.dumps({"specs": specs, "check": args.check, "cutout": bool(args.cutout or args.brand),
-                      "brand": args.brand}).replace("<", "\\u003c")
+    specs = [
+        json.loads(p.read_text(encoding="utf-8"))
+        for p in paths
+        if not args.mt or p.stem in args.mt
+    ]
+    job = json.dumps(
+        {
+            "specs": specs,
+            "check": args.check,
+            "cutout": bool(args.cutout or args.brand),
+            "brand": args.brand,
+        }
+    ).replace("<", "\\u003c")
     template = Path(__file__).with_name("model_studio.html").read_text(encoding="utf-8")
-    handler = partial(StudioHandler, page=template.replace("__JOB__", job).encode("utf-8"))
+    handler = partial(
+        StudioHandler, page=template.replace("__JOB__", job).encode("utf-8")
+    )
     executable = browser_path()
-    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, tempfile.TemporaryDirectory() as profile:
+    with ThreadingHTTPServer(
+        ("127.0.0.1", 0), handler
+    ) as server, tempfile.TemporaryDirectory() as profile:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
             run = subprocess.run(
-                [executable, "--headless", "--no-first-run", "--disable-background-networking",
-                 "--use-angle=swiftshader", "--enable-unsafe-swiftshader", f"--user-data-dir={profile}",
-                 "--dump-dom", f"http://127.0.0.1:{server.server_port}/"],
-                capture_output=True, timeout=480, check=True,
+                [
+                    executable,
+                    "--headless",
+                    "--no-first-run",
+                    "--disable-background-networking",
+                    "--use-angle=swiftshader",
+                    "--enable-unsafe-swiftshader",
+                    f"--user-data-dir={profile}",
+                    "--dump-dom",
+                    f"http://127.0.0.1:{server.server_port}/",
+                ],
+                capture_output=True,
+                timeout=480,
+                check=True,
             )
         finally:
             server.shutdown()
             thread.join()
     match = re.search(r'<pre id="result">([^<]+)</pre>', run.stdout.decode("utf-8"))
     if not match:
-        raise SystemExit("Chromium did not complete the render:\n" + run.stderr.decode("utf-8", errors="replace")[-1800:])
+        raise SystemExit(
+            "Chromium did not complete the render:\n"
+            + run.stderr.decode("utf-8", errors="replace")[-1800:]
+        )
     report = json.loads(unescape(match[1]))
     if "error" in report:
         raise SystemExit(report["error"])
     results = report["results"]
-    expected = [(s["mt"], c["id"]) for s in specs for c in (s["configurations"] if args.check else s["configurations"][:1])]
+    expected = [
+        (s["mt"], c["id"])
+        for s in specs
+        for c in (s["configurations"] if args.check else s["configurations"][:1])
+    ]
     if [(r["mt"], r["variant"]) for r in results] != expected:
         raise SystemExit("Incomplete set of rendered configurations.")
     if args.check:
-        print(f"Rendered and checked {len(results)} configurations across {len(specs)} machine references.")
+        print(
+            f"Rendered and checked {len(results)} configurations across {len(specs)} machine references."
+        )
         return
     if args.cutout or args.brand:
         home = OUT.parent / "home"
@@ -124,8 +187,13 @@ def main() -> None:
         outputs = {master: image_bytes(results[0]["cutout"], "png")}
         if args.brand:
             art = results[0]["brand"]
-            outputs.update({home / f"thinkpad-701c-{size}.webp": image_bytes(art[str(size)], "webp")
-                            for size in (96, 320, 640)})
+            outputs.update(
+                {
+                    home
+                    / f"thinkpad-701c-{size}.webp": image_bytes(art[str(size)], "webp")
+                    for size in (96, 320, 640)
+                }
+            )
             outputs[OUT.parent / "og-701c.jpg"] = image_bytes(art["social"], "jpeg")
         for dest, image in outputs.items():
             dest.write_bytes(image)
@@ -136,8 +204,10 @@ def main() -> None:
         for width in ("360", "720"):
             image = image_bytes(result["images"][width], "webp")
             (OUT / f"{result['mt']}-{width}.webp").write_bytes(image)
-    print(f"Published {len(results) * 2} WebP renders to {OUT}. "
-          "Run `python -m tools.partsgen` if a pictured configuration's name changed.")
+    print(
+        f"Published {len(results) * 2} WebP renders to {OUT}. "
+        "Run `python -m tools.partsgen` if a pictured configuration's name changed."
+    )
 
 
 if __name__ == "__main__":

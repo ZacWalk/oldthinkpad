@@ -297,7 +297,7 @@ class SitePageTests(unittest.TestCase):
                 )
                 self.assertIsNone(page.select_one(".mt-header img:not(.model-render)"))
                 self.assertIsNotNone(
-                    page.select_one('script[type="module"][src$="/inline.js"]')
+                    page.select_one('script[type="module"][src*="/inline.js"]')
                 )
                 link = urlsplit(header.a["href"])
                 self.assertEqual(
@@ -335,7 +335,7 @@ class SitePageTests(unittest.TestCase):
             {"Rotate left", "Rotate right", "Fold keyboard", "Reset view"},
         )
         self.assertIsNotNone(
-            self.pages["/"].select_one('script[type="module"][src$="/inline.js"]')
+            self.pages["/"].select_one('script[type="module"][src*="/inline.js"]')
         )
         for item in hero.img["srcset"].split(","):
             url, width = item.split()
@@ -966,6 +966,122 @@ class SitePageTests(unittest.TestCase):
     def test_app_yaml_sets_scaling_cap(self) -> None:
         config = yaml.safe_load((WEB_DIR / "app.yaml").read_text(encoding="utf-8"))
         self.assertEqual(config["automatic_scaling"]["max_instances"], 2)
+        self.assertEqual(config["default_expiration"], "30d")
+        self.assertIn("--workers 1 --threads 8 --timeout 0", config["entrypoint"])
+        handlers = config["handlers"]
+        static_handlers = [
+            h for h in handlers if "static_files" in h or "static_dir" in h
+        ]
+        self.assertTrue(static_handlers)
+        for handler in static_handlers:
+            with self.subTest(url=handler["url"]):
+                headers = handler.get("http_headers", {})
+                self.assertEqual(
+                    headers.get("Strict-Transport-Security"),
+                    "max-age=31536000; includeSubDomains",
+                )
+        urls = [h["url"] for h in handlers]
+        self.assertIn(r"/favicon\.ico", urls)
+        parts_idx = urls.index("/static/images/parts")
+        static_idx = urls.index("/static")
+        self.assertLess(parts_idx, static_idx)
+        self.assertEqual(
+            handlers[parts_idx]["http_headers"].get("X-Robots-Tag"), "noindex"
+        )
+
+    def test_top_level_trailing_slashes_redirect(self) -> None:
+        for path in ("/library", "/fru", "/error-codes", "/models", "/about"):
+            with self.subTest(path=path):
+                response = self.client.get(f"{path}/")
+                self.assertEqual(response.status_code, 301)
+                self.assertEqual(response.headers["Location"], path)
+        response = self.client.get("/fru/?q=95F4878")
+        self.assertEqual(response.status_code, 301)
+        self.assertEqual(response.headers["Location"], "/fru?q=95F4878")
+
+    def test_models_noindex_with_mt_query(self) -> None:
+        self.assertIsNone(self.pages["/models"].find("meta", attrs={"name": "robots"}))
+        filtered = BeautifulSoup(self.client.get("/models?mt=2630").data, "html.parser")
+        robots = filtered.find("meta", attrs={"name": "robots"})
+        self.assertIsNotNone(robots)
+        self.assertEqual(robots["content"], "noindex, follow")
+
+    def test_pagination_links_omit_empty_params_and_page_one(self) -> None:
+        fru_next = self.pages["/fru"].select_one(
+            'nav[aria-label="FRU results pages"] a'
+        )
+        self.assertEqual(fru_next["href"], "/fru?page=2")
+        fru_p2 = BeautifulSoup(self.client.get("/fru?page=2").data, "html.parser")
+        fru_prev = fru_p2.select_one('nav[aria-label="FRU results pages"] a')
+        self.assertEqual(fru_prev["href"], "/fru")
+
+        err_next = self.pages["/error-codes"].select_one(
+            'nav[aria-label="Error code result pages"] a'
+        )
+        self.assertEqual(err_next["href"], "/error-codes?page=2")
+        err_p2 = BeautifulSoup(
+            self.client.get("/error-codes?page=2").data, "html.parser"
+        )
+        err_prev = err_p2.select_one('nav[aria-label="Error code result pages"] a')
+        self.assertEqual(err_prev["href"], "/error-codes")
+
+    def test_cache_control_and_etag_headers(self) -> None:
+        for route, expected_cc in (
+            ("/", "public, max-age=3600, stale-while-revalidate=86400"),
+            ("/library", "public, max-age=3600, stale-while-revalidate=86400"),
+            ("/about", "public, max-age=3600, stale-while-revalidate=86400"),
+            ("/models", "public, max-age=3600, stale-while-revalidate=86400"),
+            ("/parts/2630", "public, max-age=3600, stale-while-revalidate=86400"),
+            ("/robots.txt", "public, max-age=3600, stale-while-revalidate=86400"),
+            ("/sitemap.xml", "public, max-age=3600, stale-while-revalidate=86400"),
+            ("/api/models/2630.json", "public, max-age=86400"),
+            ("/fru", "public, max-age=300"),
+            ("/error-codes", "public, max-age=300"),
+        ):
+            with self.subTest(route=route):
+                response = self.client.get(route)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.headers.get("Cache-Control"), expected_cc)
+                etag = response.headers.get("ETag")
+                self.assertTrue(etag)
+                conditional = self.client.get(route, headers={"If-None-Match": etag})
+                self.assertEqual(conditional.status_code, 304)
+        health = self.client.get("/health")
+        self.assertEqual(health.headers.get("Cache-Control"), "no-store")
+
+    def test_library_and_about_structured_data(self) -> None:
+        lib_scripts = self.pages["/library"].select(
+            'script[type="application/ld+json"]'
+        )
+        self.assertEqual(len(lib_scripts), 1)
+        lib_nodes = {
+            node["@type"]: node for node in json.loads(lib_scripts[0].string)["@graph"]
+        }
+        self.assertIn("CollectionPage", lib_nodes)
+        self.assertIn("BreadcrumbList", lib_nodes)
+        self.assertEqual(
+            [item["name"] for item in lib_nodes["BreadcrumbList"]["itemListElement"]],
+            ["Home", "Document library"],
+        )
+
+        about_scripts = self.pages["/about"].select(
+            'script[type="application/ld+json"]'
+        )
+        self.assertEqual(len(about_scripts), 1)
+        about_data = json.loads(about_scripts[0].string)
+        self.assertEqual(about_data["@type"], "BreadcrumbList")
+        self.assertEqual(
+            [item["name"] for item in about_data["itemListElement"]],
+            ["Home", "About"],
+        )
+
+    def test_hero_posters_set_high_fetchpriority(self) -> None:
+        hero_img = self.pages["/"].select_one(".home-hero-art img")
+        self.assertEqual(hero_img.get("fetchpriority"), "high")
+        self.assertIsNone(hero_img.get("decoding"))
+        workbench_img = self.pages["/models"].select_one("#viewer-placeholder img")
+        self.assertEqual(workbench_img.get("fetchpriority"), "high")
+        self.assertIsNone(workbench_img.get("decoding"))
 
 
 if __name__ == "__main__":
