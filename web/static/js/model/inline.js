@@ -120,8 +120,11 @@ async function mount(stage, options = {}) {
       label(explode, on, on ? 'Assemble the parts' : 'Explode the parts');
       if (fold) fold.disabled = on;
       if (on) {
-        openAngle = spec.lid ? machine.getLidAngle() : undefined;
-        before = view();
+        // Return to where the machine was headed, not to a frame of a movement still running.
+        if (!exploded) {
+          openAngle = fold?.getAttribute('aria-pressed') === 'true' ? 0 : spec.lid?.defaultAngle;
+          before = view();
+        }
         // Keep the reader's bearing but look from lower down, so the gaps between tiers read;
         // a machine whose parts separate front to back is seen from its side.
         const direction = view();
@@ -131,7 +134,7 @@ async function mount(stage, options = {}) {
         // Frame the finished stack first, so that nothing leaves the view as it rises.
         exploded = true;
         machine.setCutaway(true, 1); fit(direction); machine.setCutaway(false);
-        animate([...(spec.lid && openAngle > 0 ? [lidTo(0)] : []),
+        animate([...(spec.lid && machine.getLidAngle() > 0 ? [lidTo(0)] : []),
           { duration: 900, apply: (e) => machine.setCutaway(true, e) }]);
       } else {
         const reopen = spec.lid && openAngle > 0;

@@ -48,6 +48,12 @@ For search engines, the page's head carries JSON-LD written from the same facts:
 - [manual.py](../tools/partsgen/manual.py) matches PDF bookmarks to headings and nests the sections. In a chapter shared by several machine types, a section titled for other models is left out, at the top two levels only.
 - [svg.py](../tools/partsgen/svg.py) writes figures from the PDF vectors as light line art on the site's dark background without fixed PDF-point `width`/`height` attributes so they scale sharply at any zoom level. [flow.py](../tools/partsgen/flow.py) parses IBM Maintenance Analysis Procedure (MAP) step flowcharts into structured decision trees (preserving embedded step diagrams and the original flowchart as a fallback/archival view). [render.py](../tools/partsgen/render.py) and [page.py](../tools/partsgen/page.py) write the HTML, pairing diagrams and their numbered parts tables, screw/pinout tables, and callout keys inside the shared `.callout-explorer` two-pane control; [lookups.py](../tools/partsgen/lookups.py) writes `web/data/fru_index.csv` and `web/data/post_codes.csv` for the FRU and error-code lookups. [reference.js](../web/static/js/reference.js) progressively enhances diagrams with true-vector `viewBox` pan/zoom, full-screen inspection, view tabs for multi-diagram sections, and bidirectional callout highlighting between diagrams and tables/legends, and enhances parsed flowcharts into a guided step-by-step troubleshooter.
 
+### Drawings and their numbers
+
+- Many IBM drawings outline their callout numbers as shapes, leaving no text to find. `render.py` lists the numbers that are text in each figure's `data-callouts`, and only those become buttons in the parts table or key; the rest stay plain numbers.
+- Neighbouring numbers can share one text node ("2 3"). `_drawn_callouts` in `render.py` and `calloutLabels` in `reference.js` split labels by the same rule, so change them together.
+- In a flowchart, "Go to", "Return to" and "Continue with" a step all become links to it.
+
 ## Where a change belongs
 
 | Change | Edit |

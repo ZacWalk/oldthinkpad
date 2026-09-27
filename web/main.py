@@ -819,7 +819,7 @@ _ENDPOINT_CACHE_CONTROL = {
     "models_workbench": "public, max-age=3600, stale-while-revalidate=86400",
     "robots_txt": "public, max-age=3600, stale-while-revalidate=86400",
     "sitemap_xml": "public, max-age=3600, stale-while-revalidate=86400",
-    "model_spec": "public, max-age=86400",
+    "model_spec": "public, no-cache",
     "fru_lookup": "public, max-age=300",
     "error_code_lookup": "public, max-age=300",
     "health": "no-store",

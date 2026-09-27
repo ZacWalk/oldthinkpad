@@ -31,6 +31,7 @@ class NumericErrorTests(unittest.TestCase):
     def test_match_width_range_and_test_identifiers(self):
         self.assertEqual(normalize(" i9990303 "), "I9990303")
         self.assertEqual(normalize("000 161 00"), "00016100")
+        self.assertEqual(normalize("0210xxxu"), "0210XXXU")
         self.assertEqual(match_rank("0211", "0211"), 0)
         self.assertEqual(match_rank("211", "0211"), -1)
         self.assertGreater(match_rank("00067423", "000670XX..000675XX"), 0)

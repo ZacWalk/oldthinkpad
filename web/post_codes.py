@@ -6,7 +6,7 @@ import re
 def normalize(value: str) -> str:
     value = value.strip().upper()
     return (
-        re.sub(r"\s+", "", value) if re.fullmatch(r"I?[0-9A-GX\s]+", value) else value
+        re.sub(r"\s+", "", value) if re.fullmatch(r"I?[0-9A-JUX\s]+", value) else value
     )
 
 

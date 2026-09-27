@@ -293,10 +293,29 @@
       svgCache.set(url, fetch(url).then(res => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.text();
+      }).catch(error => {
+        svgCache.delete(url); // let the next attempt retry
+        throw error;
       }));
     }
     return svgCache.get(url);
   };
+
+  // Callout labels in a drawing's text node: "7", "2A", or neighbours sharing one node, "2 3".
+  // tools/partsgen/render.py lists the same labels in each figure's data-callouts.
+  const CALLOUT_TEXT = /^(?:\d{1,3}[A-Za-z]?|[A-Za-z]\d{0,2})(?:\s+(?:\d{1,3}[A-Za-z]?|[A-Za-z]\d{0,2}))*$/;
+  const calloutLabels = node => {
+    const text = node.textContent.trim();
+    return CALLOUT_TEXT.test(text) ? text.split(/\s+/) : [];
+  };
+  function calloutBox(node, label) {
+    const labels = calloutLabels(node);
+    if (labels.length < 2) return node.getBBox();
+    const at = [...node.textContent.matchAll(/\S+/g)].find(m => m[0] === label).index;
+    const first = node.getExtentOfChar(at);
+    const last = node.getExtentOfChar(at + label.length - 1);
+    return { x: first.x, y: first.y, width: last.x + last.width - first.x, height: first.height };
+  }
 
   function parseSvgElement(markup) {
     const doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
@@ -482,7 +501,7 @@
       overlayGroup.replaceChildren();
       const want = label.trim();
       if (!want) return false;
-      const matches = [...rotGroup.querySelectorAll('text')].filter(t => t.textContent.trim() === want);
+      const matches = [...rotGroup.querySelectorAll('text')].filter(t => calloutLabels(t).includes(want));
       if (!matches.length) return false;
       if (rotation !== 0) {
         rotation = 0;
@@ -491,7 +510,7 @@
       }
       let focusBox = null;
       for (const node of matches) {
-        const box = node.getBBox();
+        const box = calloutBox(node, want);
         const cx = box.x + box.width / 2;
         const cy = box.y + box.height / 2;
         const r = Math.max(box.width, box.height, 8) * 0.95;
@@ -546,6 +565,7 @@
     // Pointer pan + pinch-to-zoom + click-on-callout detection (bidirectional sync).
     const pointers = new Map();
     let lastPinchDist = null;
+    let lastPinchMid = null;
     let dragStart = null;
     let downOrigin = null;
     let dragged = false;
@@ -554,7 +574,7 @@
     const knownCallouts = options.knownCallouts instanceof Set ? options.knownCallouts : null;
     if (onCalloutSelect && knownCallouts?.size) {
       for (const t of rotGroup.querySelectorAll('text')) {
-        if (knownCallouts.has(t.textContent.trim())) {
+        if (calloutLabels(t).some(label => knownCallouts.has(label))) {
           t.classList.add('is-callout-target');
         }
       }
@@ -582,11 +602,13 @@
       if (pointers.size === 2) {
         const [a, b] = [...pointers.values()];
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
         if (lastPinchDist && dist > 0) {
-          const mid = clientToSvg((a.x + b.x) / 2, (a.y + b.y) / 2);
-          zoomBy(dist / lastPinchDist, mid);
+          panByPixels(mid.x - lastPinchMid.x, mid.y - lastPinchMid.y);
+          zoomBy(dist / lastPinchDist, clientToSvg(mid.x, mid.y));
         }
         lastPinchDist = dist;
+        lastPinchMid = mid;
         dragged = true;
       } else if (dragStart) {
         if (downOrigin && Math.hypot(event.clientX - downOrigin.x, event.clientY - downOrigin.y) > 4) {
@@ -598,7 +620,8 @@
     });
 
     const releasePointer = event => {
-      const wasClick = !dragged && pointers.size === 1 && downOrigin !== null;
+      // The browser cancels the pointer when it takes a touch over to scroll the page.
+      const wasClick = event.type === 'pointerup' && !dragged && pointers.size === 1 && downOrigin !== null;
       pointers.delete(event.pointerId);
       if (pointers.size < 2) lastPinchDist = null;
       if (pointers.size === 0) {
@@ -611,13 +634,15 @@
         let best = null;
         let bestDist = 14;
         for (const t of rotGroup.querySelectorAll('text.is-callout-target')) {
-          const box = t.getBBox();
-          const cx = box.x + box.width / 2;
-          const cy = box.y + box.height / 2;
-          const d = Math.hypot(pt.x - cx, pt.y - cy);
-          if (d < bestDist) {
-            bestDist = d;
-            best = t.textContent.trim();
+          for (const label of calloutLabels(t).filter(l => knownCallouts.has(l))) {
+            const box = calloutBox(t, label);
+            const cx = box.x + box.width / 2;
+            const cy = box.y + box.height / 2;
+            const d = Math.hypot(pt.x - cx, pt.y - cy);
+            if (d < bestDist) {
+              bestDist = d;
+              best = label;
+            }
           }
         }
         if (best) {
@@ -646,6 +671,7 @@
 
     if (inline) {
       stage.addEventListener('keydown', event => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
         if (event.key === '+' || event.key === '=') {
           event.preventDefault(); zoomBy(1.3);
         } else if (event.key === '-' || event.key === '_') {
@@ -680,6 +706,7 @@
   let lightbox = null;
   let lightboxController = null;
   let lightboxTrigger = null;
+  let lightboxRequest = 0; // identifies the newest open, so a slower earlier load is ignored
 
   function ensureLightbox() {
     if (lightbox) return lightbox;
@@ -723,7 +750,7 @@
     });
 
     dialog.addEventListener('keydown', event => {
-      if (!lightboxController) return;
+      if (!lightboxController || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.key === '+' || event.key === '=') {
         event.preventDefault(); lightboxController.zoomBy(1.3);
       } else if (event.key === '-' || event.key === '_') {
@@ -744,6 +771,7 @@
     });
 
     dialog.addEventListener('close', () => {
+      lightboxRequest += 1;
       lightboxController = null;
       dialog.querySelector('.diagram-stage').replaceChildren();
       lightboxTrigger?.focus?.({ preventScroll: true });
@@ -757,6 +785,8 @@
 
   async function openDiagramLightbox(src, title, trigger, callout) {
     const dialog = ensureLightbox();
+    const request = ++lightboxRequest;
+    lightboxController = null;
     lightboxTrigger = trigger || null;
     dialog.querySelector('.diagram-lightbox-title').textContent = title || 'Service drawing';
     dialog.querySelector('a.diagram-bar-link').href = src;
@@ -766,6 +796,7 @@
     if (!dialog.open) dialog.showModal();
     try {
       const markup = await fetchSvgText(src);
+      if (request !== lightboxRequest) return;
       const svgEl = parseSvgElement(markup);
       if (!svgEl) throw new Error('Invalid SVG');
       lightboxController = createVectorCanvas(stage, svgEl, zoom => {
@@ -773,6 +804,7 @@
       });
       if (callout) lightboxController.highlightCallout(callout);
     } catch {
+      if (request !== lightboxRequest) return;
       window.open(src, '_blank', 'noopener');
       dialog.close();
     }
@@ -880,17 +912,6 @@
       return false;
     };
 
-    figure._hasCallout = async num => {
-      try {
-        const markup = await fetchSvgText(src);
-        const want = num.trim();
-        const escaped = want.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        return new RegExp(`>${escaped}</text>`).test(markup);
-      } catch {
-        return false;
-      }
-    };
-
     if (isTallInSplit) {
       figure._autoActivate = () => {
         activateInline('width').catch(() => {});
@@ -981,6 +1002,8 @@
     if (!figures.length || !entries.length) return;
 
     const knownCallouts = new Set(entries.map(el => el.dataset.callout).filter(Boolean));
+    const drawnCallouts = fig => (fig.dataset.callouts || '').split(' ');
+    const locatable = new Set(figures.flatMap(drawnCallouts));
     const highlightEntry = (num, scroll) => {
       let first = null;
       for (const el of entries) {
@@ -998,7 +1021,8 @@
 
     for (const entry of entries) {
       const num = entry.dataset.callout;
-      if (!num) continue;
+      // Many IBM drawings outline their numbers as shapes, leaving no text to find.
+      if (!num || !locatable.has(num)) continue;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'callout-badge';
@@ -1019,7 +1043,7 @@
       btn.addEventListener('click', async () => {
         highlightEntry(num, false);
         for (const fig of figures) {
-          if (fig._hasCallout && await fig._hasCallout(num)) {
+          if (drawnCallouts(fig).includes(num)) {
             if (slides.length > 1) {
               const slideIdx = slides.findIndex(s => s.contains(fig));
               if (slideIdx >= 0) selectSlide(slideIdx);

@@ -1034,7 +1034,7 @@ class SitePageTests(unittest.TestCase):
             ("/parts/2630", "public, max-age=3600, stale-while-revalidate=86400"),
             ("/robots.txt", "public, max-age=3600, stale-while-revalidate=86400"),
             ("/sitemap.xml", "public, max-age=3600, stale-while-revalidate=86400"),
-            ("/api/models/2630.json", "public, max-age=86400"),
+            ("/api/models/2630.json", "public, no-cache"),
             ("/fru", "public, max-age=300"),
             ("/error-codes", "public, max-age=300"),
         ):

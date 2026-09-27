@@ -33,10 +33,13 @@ SCAFFOLDING = re.compile(
 )
 YES_NO = re.compile(r"^Yes\s+No$|^Yes$|^No$")
 GOTO_STEP = re.compile(
-    r"\b(?:Go|return|proceed)\s+to\s+Step\s+(\d{3})(?:\s+on\s+page\s+\d{1,3})?\b", re.I
+    r"\b(?:(?:Go|return|proceed)\s+to|continue\s+(?:with|to))\s+Step\s+(\d{3})(?:\s+on\s+page\s+\d{1,3})?\b",
+    re.I,
 )
 PURE_GOTO = re.compile(
-    r"^(?:Go|return)\s+to\s+Step\s+(\d{3})(?:\s+on\s+page\s+\d{1,3})?\.?$", re.I
+    r"^(?:(?:Go|return)\s+to|continue\s+(?:with|to))\s+Step\s+(\d{3})"
+    r"(?:\s+on\s+page\s+\d{1,3})?\.?$",
+    re.I,
 )
 STEP_REF = re.compile(r"\b(Step\s+)(\d{3})(?:\s+on\s+page\s+\d{1,3})?\b")
 BULLET = re.compile(r"^[•–−-]\s+")
@@ -340,19 +343,23 @@ def _runs_to_html(runs: list[B.Run]) -> str:
     return "".join(out)
 
 
-def _strip_prefix_from_row(row: Row, prefix_len: int) -> Row:
-    """Return a shallow copy of row with the first `prefix_len` visible chars trimmed."""
-    rem = prefix_len
+def _strip_prefix_from_row(row: Row, prefix: str) -> Row:
+    """Return a copy of row without its leading `prefix` ("• ", "1. ").
+
+    Only the marker's visible characters are counted: the space after it may be a
+    gap between spans that `row.text` inserted, which no span contains.
+    """
+    rem = len("".join(prefix.split()))
     new_spans: list[Span] = []
     for s in row.spans:
-        if rem <= 0:
+        if rem <= 0 and new_spans:
             new_spans.append(s)
             continue
         t = s.text
         stripped = t.lstrip()
-        if len(stripped) <= rem:
-            rem -= len(stripped)
-            # Also account for following inter-span space if any.
+        visible = len(stripped.rstrip())
+        if visible <= rem:
+            rem -= visible
             continue
         cut = len(t) - len(stripped) + rem
         rem = 0
@@ -429,7 +436,7 @@ def _render_step_body(
             items.append(("note", [m_note.group(1), [row]]))
             continue
         if BULLET.match(txt):
-            trimmed = _strip_prefix_from_row(row, len(BULLET.match(txt).group(0)))
+            trimmed = _strip_prefix_from_row(row, BULLET.match(txt).group(0))
             if items and items[-1][0] == "ul":
                 items[-1][1].append([trimmed])
             else:
@@ -437,7 +444,7 @@ def _render_step_body(
             continue
         m_ord = ORDERED.match(txt)
         if m_ord:
-            trimmed = _strip_prefix_from_row(row, len(m_ord.group(0)))
+            trimmed = _strip_prefix_from_row(row, m_ord.group(0))
             if items and items[-1][0] == "ol":
                 items[-1][1].append([trimmed])
             else:
@@ -557,9 +564,11 @@ def render_flow(flows: list[B.Flow], ctx, title: str) -> str:
 
         body = _render_step_body(st, flow_id, known, ctx, title)
         question_html = ""
-        if st.question:
-            question_html = (
-                f'<p class="diag-question">{escape(st.question)}</p>\n'
+        if st.has_yn:
+            # When a note follows the question, the question stays in the step's body.
+            if st.question:
+                question_html = f'<p class="diag-question">{escape(st.question)}</p>\n'
+            question_html += (
                 f'<div class="diag-branches">'
                 f'<a class="diag-branch diag-branch-yes" href="#{flow_id}-step-{st.yes_step}" '
                 f'data-choose="yes" data-target="{st.yes_step}">Yes <span class="diag-branch-target">Step {st.yes_step}</span></a>'

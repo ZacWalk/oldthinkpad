@@ -155,6 +155,19 @@ class OutputTests(unittest.TestCase):
             code_patterns("I9990301 I9990302 I9990305"),
             ["I9990301", "I9990302", "I9990305"],
         )
+        self.assertEqual(
+            code_patterns("200352 or 200353 - PMI Error"), ["200352", "200353"]
+        )
+        self.assertEqual(
+            code_patterns("200453 or 200459 - Configuration Error This message"),
+            ["200453", "200459"],
+        )
+        self.assertEqual(
+            code_patterns(
+                "0210XX XA (60MB) 0210XX XI (108MB) 0210XX XU (Size unknown)"
+            ),
+            ["0210XXXA", "0210XXXI", "0210XXXU"],
+        )
 
     def test_drawings_are_recoloured_for_the_dark_theme(self) -> None:
         self.assertEqual(_shade(1, 1, 1), PAPER_HEX)
@@ -322,6 +335,57 @@ class OutputTests(unittest.TestCase):
         self.assertIsNotNone(kb_steps)
         self.assertEqual([s.num for s in kb_steps], ["001", "002", "003"])
         self.assertEqual(len(kb_steps[0].art), 1)
+
+    def test_flow_text_keeps_first_letters_and_every_step_link(self) -> None:
+        from tools.partsgen import flow
+
+        # The gap after a bullet can be between spans, or a space inside one.
+        for spans in (
+            [span("•"), span("Replace it.", 12.0)],
+            [span("• Replace it.")],
+            [span("• "), span("Replace it.", 12.0)],
+            [span("•"), span(" Replace", 12.0), span("it.", 60.0)],
+        ):
+            row = B.Row(spans)
+            prefix = flow.BULLET.match(row.text).group(0)
+            self.assertEqual(
+                flow._strip_prefix_from_row(row, prefix).text, "Replace it."
+            )
+
+        step = flow.PURE_GOTO.match("Continue with Step 014.")
+        self.assertEqual(step.group(1), "014")
+
+    def test_generated_flows_link_every_yes_no_step(self) -> None:
+        parts = Path(__file__).resolve().parents[1] / "templates" / "parts"
+        # A note follows the question in this step, so it has no separate question.
+        html = (parts / "2523.html").read_text(encoding="utf-8")
+        step = html.split('id="flow-general-checkout-step-009"')[1].split("</li>\n<li")[
+            0
+        ]
+        self.assertIn('data-choose="yes" data-target="011"', step)
+        self.assertIn('data-choose="no" data-target="010"', step)
+
+    def test_figures_list_only_the_callouts_drawn_as_text(self) -> None:
+        import fitz
+        from tools.partsgen import render
+
+        class FakeArt:
+            def figure(self, fig, title):
+                return "/static/images/parts/fake/1.svg", 200.0, 300.0
+
+        def figure(*spans) -> str:
+            region = SimpleNamespace(
+                index=1, rect=fitz.Rect(0, 0, 196, 296), spans=list(spans)
+            )
+            return render.render_blocks(
+                [B.Figure(region, page=1)], render.Context([], FakeArt()), level=4
+            )
+
+        self.assertIn(
+            'data-callouts="1 2 3 J4"',
+            figure(span("1"), span("2 3"), span("J4"), span("Front view"), span("2")),
+        )
+        self.assertNotIn("data-callouts", figure(span("Front view")))
 
     def test_tall_figures_and_short_tables_receive_layout_modifiers(self) -> None:
         from types import SimpleNamespace

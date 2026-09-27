@@ -166,9 +166,13 @@
     height: clamp(22rem, 62vh, 42rem);
     background: var(--thinkpad-black);
     overflow: hidden;
-    touch-action: none;
+    touch-action: pan-y; /* one finger scrolls the page; reference.js handles two */
     user-select: none;
     cursor: grab;
+}
+.diagram-lightbox .diagram-stage,
+.diagram-scroll-track {
+    touch-action: none;
 }
 .diagram-stage:focus-visible {
     outline: 2px solid var(--focus-color);
@@ -402,8 +406,8 @@ dialog.diagram-lightbox::backdrop {
     min-width: 0;
     min-height: 0;
 }
-.page-body .explorer-art.is-tabbed > .explorer-slide,
-.page-body .explorer-art:has(> .explorer-slide:only-child > figure.is-live-canvas) > .explorer-slide {
+/* :where() keeps this weaker than the content-height rules for short and stacked panes. */
+.page-body .explorer-art:where(.is-tabbed, :has(> .explorer-slide:only-child > figure.is-live-canvas)) > .explorer-slide {
     flex: 1 1 0;
 }
 .page-body .figure-slide-caption {
@@ -438,8 +442,15 @@ dialog.diagram-lightbox::backdrop {
     min-height: 0;
     height: auto;
 }
-.page-body .callout-explorer.figure-parts-short figure.hmm-figure.is-live-canvas > .diagram-stage {
+.page-body .callout-explorer.figure-parts-short figure.hmm-figure.is-live-canvas > .diagram-stage,
+.page-body .callout-explorer :is(.explorer-key, .callout-legend) figure.hmm-figure.is-live-canvas > .diagram-stage {
     height: clamp(18rem, 44vh, 28rem);
+    flex: 0 0 auto;
+}
+/* Without a fixed-height pane there is nothing to share out, so take the content's height. */
+.page-body .callout-explorer.figure-parts-short > .explorer-art > .explorer-slide,
+.page-body .callout-explorer.figure-parts-short figure.hmm-figure.is-live-canvas,
+.page-body .callout-explorer :is(.explorer-key, .callout-legend) figure.hmm-figure.is-live-canvas {
     flex: 0 0 auto;
 }
 .page-body .callout-explorer figure.hmm-figure:not(.hmm-figure-compact) > a.img-full {
@@ -609,6 +620,10 @@ dialog.diagram-lightbox::backdrop {
         height: auto;
         max-height: none;
         overflow: visible;
+    }
+    .page-body .callout-explorer > .explorer-art > .explorer-slide,
+    .page-body .callout-explorer figure.hmm-figure.is-live-canvas {
+        flex: 0 0 auto;
     }
     .page-body .callout-explorer > .figure-parts-table .table-scroll {
         overflow-x: auto;

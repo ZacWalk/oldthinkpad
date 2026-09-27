@@ -1047,6 +1047,23 @@ def _legend(legend: B.Legend, ctx: Context) -> str:
     return f'<ol class="callout-legend">\n{items}\n</ol>'
 
 
+_CALLOUT = r"(?:\d{1,3}[A-Za-z]?|[A-Za-z]\d{0,2})"
+_CALLOUT_LABELS = re.compile(rf"{_CALLOUT}(?:\s+{_CALLOUT})*")
+
+
+def _drawn_callouts(figure: B.Figure) -> list[str]:
+    """Callout labels present as text in the drawing; many drawings outline theirs instead.
+
+    Neighbouring labels can share one span ("2 3"). reference.js reads labels the same way.
+    """
+    labels: dict[str, None] = {}
+    for span in getattr(figure.region, "spans", None) or ():
+        text = (span.callout or span.text).strip()
+        if span.horizontal and _CALLOUT_LABELS.fullmatch(text):
+            labels.update(dict.fromkeys(text.split()))
+    return list(labels)
+
+
 def _figure(figure: B.Figure, ctx: Context, legend: B.Legend | None = None) -> str:
     title = ctx.titles[-1] if ctx.titles else "Service drawing"
     alt = f"Drawing: {title}"
@@ -1067,6 +1084,9 @@ def _figure(figure: B.Figure, ctx: Context, legend: B.Legend | None = None) -> s
         elif px_w / max(px_h, 1) > 2.2:
             classes.append("figure-wide")
         extra = f' data-diagram-title="{escape(title)}" data-diagram-w="{width:.2f}" data-diagram-h="{height:.2f}"'
+        callouts = _drawn_callouts(figure)
+        if callouts:
+            extra += f' data-callouts="{escape(" ".join(callouts))}"'
     return (
         f'<figure class="{" ".join(classes)}"{extra}><a class="img-full" href="{src}" target="_blank" rel="noopener">'
         f'<img src="{src}" width="{px_w}" height="{px_h}" '

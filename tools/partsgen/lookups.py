@@ -95,15 +95,22 @@ def fru_rows(mt: str, parts: list[ManualPart]) -> list[dict]:
 
 def code_patterns(text: str) -> list[str]:
     """IBM code notation at the start of a table cell: "191XX", "0001 XX XX", "201–203"."""
-    head = re.split(r"\(|\b[a-z]{3,}|:", text, maxsplit=1)[0]
-    head = re.sub(r"(?<=[0-9A-FX])\s+(?=[0-9A-FX]{2}\b)", "", head)  # "0001 XX XX"
+    # A drive capacity after each code separates them: "0 210XX XA (60MB) 0 210XX XB (80MB)".
+    text = re.sub(r"\(\d+\s*[MG]B\)", ",", text)
+    # The description starts at a bracket, a word or a spaced dash: "200006 - Hard Drive Error".
+    head = re.split(
+        r"\(|\b[a-z]{3,}|:|\s[–-]\s+(?!or\b)(?=[A-Za-z]{2,})", text, maxsplit=1
+    )[0]
+    head = re.sub(
+        r"(?<=[0-9A-FX])\s+(?=(?:[0-9A-FX]{2}|X[A-JU])\b)", "", head
+    )  # "0001 XX XX"
     head = re.sub(r"\s*[–-]\s*", "–", head)
     out = []
     for piece in re.split(r"[,;\s]+|\bor\b|\band\b", head):
         m = re.fullmatch(r"(I?\d[0-9A-FX]*)–(I?\d[0-9A-FX]*)", piece)
         if m and len(m[1]) == len(m[2]):
             out.append(f"{m[1]}..{m[2]}")
-        elif re.fullmatch(r"I?\d[0-9A-FX]{1,9}", piece):
+        elif re.fullmatch(r"I?\d(?:[0-9A-FX]{1,9}|[0-9A-FX]{4,7}X[G-JU])", piece):
             out.append(piece)
     return out
 
