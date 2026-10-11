@@ -13,10 +13,12 @@ import re
 
 import fitz
 
-from .layout import Region, centre_in, is_heading
+from .layout import PART_NUMBER as FRU, Region, centre_in, is_heading
 from .pdf import Row, Span, group_rows
 
-FRU = re.compile(r"^(?:\d{2}[A-Z]\d{4}|\d{7})$")
+TRAILING_FRU = re.compile(
+    r"^(.*\S)(?<!P/N)(?<!FRU)(?<!of)(?<!see)\s+(\d{2}[A-Z]\d{4}|\d{7})\s*$"
+)
 NOTE_LABEL = re.compile(
     r"^(Notes?|Attention|Warning|Caution|CAUTION|DANGER|Danger|Important|IMPORTANT)\s*:?$"
 )
@@ -25,6 +27,7 @@ PARTS_TITLE = re.compile(r"\bparts?\b|\bFRU\b|\boptions?\b|\bkeyboards?\b", re.I
 NOT_PARTS = re.compile(
     r"remov|replac|code|symptom|check|index|notice|strategy|procedure", re.I
 )
+FOOTNOTE = re.compile(r"^(?:The|You|If|This|These)\b.{24,}")
 COLUMN_HEADS = {
     "part",
     "parts",
@@ -599,6 +602,13 @@ def _looks_like_parts(rows: list[tuple[Row, int]]) -> bool:
     return len(frus) >= 2 or (len(frus) == 1 and len(rows) <= 4)
 
 
+def _wraps(above: str, label: str, numbered: bool) -> bool:
+    """Is a parts-list line the second half of the description above it?"""
+    if above.count("(") > above.count(")") or label.startswith("and "):
+        return True
+    return above.endswith(",") and not numbered
+
+
 def build_parts(rows: list[tuple[Row, int]]) -> PartsTable:
     """Index / description / FRU rows.
 
@@ -647,11 +657,35 @@ def build_parts(rows: list[tuple[Row, int]]) -> PartsTable:
             for number in numbers:
                 place(number, None)
             continue
+        while m := TRAILING_FRU.match(spans[-1].text):
+            # A long description runs up to its number with no column gap.
+            numbers.insert(0, replace(spans[-1], text=m[2]))
+            spans[-1] = replace(spans[-1], text=m[1])
+        if numbers and len(spans) > 1 and FRU.match(spans[-1].text.strip()):
+            numbers.insert(0, spans.pop())  # "74H0617 74H0617 74H0617"
+        if len(spans) > 1 and spans[-1].text.strip() == "—":
+            spans.pop()  # a part with no number of its own
         index = ""
         if re.fullmatch(r"\d{1,3}[a-z]?", spans[0].text.strip()) and len(spans) > 1:
             index = spans.pop(0).text.strip()
         runs = runs_of(spans)
         label = plain(runs)
+        if (
+            previous is not None
+            and previous[1].kind == "item"
+            and not index
+            and not row.bold
+            and _wraps(plain(previous[1].runs), label, bool(numbers))
+            and not (numbers and previous[1].frus)
+            and 0 < row.baseline - previous[0].baseline <= 1.6 * row.size
+        ):
+            # "Bangladesh, Pakistan," / "South Africa, Sri Lanka"
+            previous[1].runs.extend([Run(" ")] + runs)
+            by_seq[spans[-1].seq] = previous[1]
+            for number in numbers:
+                place(number, previous[1])
+            previous = (row, previous[1])
+            continue
         if (
             previous is not None
             and previous[1].kind == "note"
@@ -666,6 +700,8 @@ def build_parts(rows: list[tuple[Row, int]]) -> PartsTable:
             part = PartRow("group", runs)
         elif re.match(r"^Notes?:", label):
             part = PartRow("note", runs)
+        elif index and not numbers and FOOTNOTE.match(label):
+            part = PartRow("note", [Run(index + " ")] + runs)
         else:
             first_span = spans[0]
             lead = len(first_span.text) - len(first_span.text.lstrip())

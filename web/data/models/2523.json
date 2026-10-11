@@ -18,7 +18,7 @@
     {"id":"suspend","label":"Suspend / resume switch","type":"switch","face":"top","u":0.805,"v":0.944,"options":{"width":12,"height":3},"placement":"drawing","section":"system-top-view"},
     {"id":"suspend-light","label":"Suspend / resume indicator","type":"indicator","face":"top","u":0.829,"v":0.911,"placement":"drawing","section":"system-top-view"},
     {"id":"pen-slot","label":"Right-hand pen storage slot","type":"keyhole","face":"right","u":0.56,"v":0.58,"options":{"width":63,"height":6},"placement":"estimated"},
-    {"id":"battery","label":"Battery cover","type":"door","face":"bottom","u":0.49,"v":0.80,"options":{"width":124,"height":48},"placement":"estimated"}
+    {"id":"battery","label":"Battery cover","type":"door","face":"bottom","u":0.49,"v":0.80,"options":{"width":124,"height":48,"seam":true},"placement":"estimated"}
   ],
   "sources":[
     {"kind":"drawing","ref":"/parts/2523#system-top-view","note":"Face and controls registered to the case outline: three staggered arrow pairs, two round switches, then separate disk, battery and suspend indicators. The disk light is for the HDD configuration."},

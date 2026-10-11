@@ -10,7 +10,7 @@ from unittest import mock
 from tools.partsgen import blocks as B
 from tools.partsgen import specs
 from tools.partsgen.layout import analyse
-from tools.partsgen.lookups import code_patterns
+from tools.partsgen.lookups import code_patterns, fru_rows
 from tools.partsgen.manual import ManualPart, Section, _matches, _wanted
 from tools.partsgen.pdf import Span, clean_text, document, smart_quotes
 from tools.partsgen.sources import Part
@@ -116,6 +116,54 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(rows["-For 770E/770ED/770X"].frus, ["05K9364"])
         self.assertNotIn("PARTS LIST", rows)  # the running head on every parts page
 
+    def test_stacked_tables_keep_the_text_between_them(self) -> None:
+        items = analyse(document("vol4hmm.pdf").page(131)).items
+        kinds = [getattr(i, "kind", "row") for i in items]
+        first, last = kinds.index("table"), len(kinds) - 1 - kinds[::-1].index("table")
+        self.assertLess(first, last)
+        between = items[first + 1 : last]
+        self.assertIn(
+            "• For 3-pin power cords:", [getattr(i, "text", "") for i in between]
+        )
+        # The Note's bottom rule is drawn with the table below it.
+        note = next(i for i in between if getattr(i, "kind", "") == "box")
+        self.assertIn("compliance.", [s.text.strip() for s in note.spans])
+
+    def test_one_legend_number_keeps_both_its_labels(self) -> None:
+        # The 3546 indicators set "Docked" above and "Power On" below number 1.
+        items = analyse(document("tpvol1.pdf").page(464)).items
+        self.assertIn("[1] Docked / Power On", [getattr(i, "text", "") for i in items])
+
+    def test_parts_rows_survive_wrapping_and_repeated_numbers(self) -> None:
+        def row(y: float, *cells: tuple[float, str]) -> tuple[B.Row, int]:
+            spans = [
+                span(text, x0=x, y0=y - 8, y1=y + 2, baseline=y, seq=int(y * 10 + x))
+                for x, text in cells
+            ]
+            return B.Row(spans), 1
+
+        table = B.build_parts(
+            [
+                row(10, (0, "1"), (20, "Fan assembly"), (200, "11J8133")),
+                row(20, (0, "2"), (20, "Hinge 74H0617 74H0617"), (200, "74H0617")),
+                row(30, (20, "Cable (part of P/N 11J8133)")),
+                row(40, (0, "3"), (20, "Bangladesh, Pakistan,"), (200, "14F0015")),
+                row(50, (20, "South Africa")),
+                row(60, (0, "1"), (20, "The fan is supplied with the system board.")),
+            ]
+        )
+        rows = [(r.kind, r.index, B.plain(r.runs), r.frus) for r in table.rows]
+        self.assertEqual(
+            rows,
+            [
+                ("item", "1", "Fan assembly", ["11J8133"]),
+                ("item", "2", "Hinge", ["74H0617"] * 3),
+                ("item", "", "Cable (part of P/N 11J8133)", []),
+                ("item", "3", "Bangladesh, Pakistan, South Africa", ["14F0015"]),
+                ("note", "", "1 The fan is supplied with the system board.", []),
+            ],
+        )
+
 
 class ManualTests(unittest.TestCase):
     def test_bookmarks_match_their_headings(self) -> None:
@@ -143,6 +191,28 @@ class ManualTests(unittest.TestCase):
 
 
 class OutputTests(unittest.TestCase):
+    def test_fru_lookup_names_the_list_behind_a_language_or_country(self) -> None:
+        def listing(title: str, *rows: B.PartRow) -> Section:
+            return Section(title, 1, 1, blocks=[B.PartsTable(list(rows), page=1)])
+
+        def item(text: str, number: str, index: str = "") -> B.PartRow:
+            return B.PartRow("item", [B.Run(text)], index=index, frus=[number], level=0)
+
+        part = ManualPart(
+            None,
+            None,
+            1,
+            1,
+            [
+                listing("Keyboard", item("U.S. English", "11J8133")),
+                listing("Parts Listing", item("Hinge", "74H0617", "1")),
+            ],
+        )
+        self.assertEqual(
+            [r["description"] for r in fru_rows("2620", [part])],
+            ["Keyboard – U.S. English", "Hinge"],
+        )
+
     def test_error_code_notation(self) -> None:
         self.assertEqual(code_patterns("191XX"), ["191XX"])
         self.assertEqual(code_patterns("0001 XX XX (not listed above)"), ["0001XXXX"])

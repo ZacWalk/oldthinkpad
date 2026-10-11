@@ -100,6 +100,82 @@ function checkKeyProfiles(machine) {
   }
 }
 
+// The base's console and posts fill the notches in the display: nothing on the
+// display may enter the circle they swing in, and none may leave a gap of sky.
+function checkHingeBlocks(machine) {
+  const { lid } = machine.spec;
+  if (!lid?.blocks) return;
+  const assembly = machine.parts.find((p) => p.id === 'lcd-assembly').object;
+  const axis = lid.axisHeight ?? lid.thickness / 2, reach = lid.notchRadius - 0.25;
+  const toLid = assembly.matrixWorld.clone().invert(), point = new THREE.Vector3();
+  const axisZ = lid.thickness / 2 - axis;
+  assembly.traverse((mesh) => {
+    if (!mesh.isMesh) return;
+    const local = toLid.clone().multiply(mesh.matrixWorld), box = new THREE.Box3();
+    let nearest = Infinity;
+    const at = mesh.geometry.attributes.position;
+    for (let i = 0; i < at.count; i++) {
+      point.fromBufferAttribute(at, i).applyMatrix4(local);
+      box.expandByPoint(point);
+      nearest = Math.min(nearest, Math.hypot(point.y, point.z - axisZ));
+    }
+    // The coves follow the blocks closest; all else, in the bezel's plane or
+    // behind it, stays outside the box that the bezel's lower edge clears.
+    const cove = mesh.name === 'notch-cove';
+    if (!cove) {
+      nearest = Math.hypot(Math.max(box.min.y, -box.max.y, 0), Math.max(box.min.z - axisZ, axisZ - box.max.z, 0));
+    }
+    const across = lid.blocks.filter(([a, b]) => box.min.x + lid.width / 2 < b - 0.1 && box.max.x + lid.width / 2 > a + 0.1);
+    const swept = ([, , bank]) => (cove && !bank && lid.postNotchRadius ? lid.postNotchRadius - 0.25 : cove ? reach : lid.panelInset - 0.45);
+    expect(across.every((block) => nearest > swept(block)), 'The display swings through the console or posts between its hinges');
+  });
+  if (lid.barrels) {
+    // A barrel swells from the bezel's own plane, with no cover standing on it.
+    const arms = assembly.getObjectsByProperty('name', 'hinge-arm');
+    const face = lid.thickness / 2 - (lid.skirt?.depth ?? 0);
+    expect(arms.length === 2, 'Each side of the console needs one hinge barrel');
+    for (const arm of arms) {
+      const at = arm.geometry.attributes.position;
+      let front = -Infinity;
+      for (let i = 0; i < at.count; i++) if (at.getY(i) > 0) front = Math.max(front, at.getZ(i));
+      expect(Math.abs(front - face) < 0.5, 'A hinge barrel must run into the bezel at its surface');
+    }
+  }
+  const profiles = [...lid.blockProfile.map((p) => [...p, reach]),
+    ...(lid.postProfile ?? []).map((p) => [...p, lid.postNotchRadius - 0.25])];
+  // A sloping console's foot may run forward under the bezel, below the closed display's skirt.
+  const foot = lid.skirt?.depth ?? 0;
+  for (const [z, y, limit] of profiles) {
+    // Points behind the circle must also clear the display opened right back.
+    const lean = THREE.MathUtils.degToRad((lid.maxAngle ?? 140) - 90), up = y - axis;
+    const along = up * Math.cos(lean) - z * Math.sin(lean), out = z * Math.cos(lean) + up * Math.sin(lean);
+    expect(Math.hypot(z, up) <= limit + 0.01 || y <= foot || along < lid.panelInset || out < axis - lid.thickness,
+      'The console stands where the display opens');
+  }
+}
+
+// Look at the hinge line as a seated user would, across the whole width. Only
+// the L40, as IBM's brochure shows it, is open between its hinges, and a pen
+// display stands clear of its feet.
+function checkHingeSightlines(machine) {
+  const { lid, chassis, mt } = machine.spec;
+  if (!lid || lid.penFrame || mt === '8543') return;
+  const deck = chassis.height / 2, z = -chassis.depth / 2 + lid.hingeOffset;
+  for (const down of [0, 0.3, 0.6]) {
+    const direction = new THREE.Vector3(0, -down, -1).normalize();
+    for (let u = 0.02; u < 0.99; u += 0.04) {
+      for (let y = 0.7; y < lid.thickness + 8; y += 0.7) {
+        // The half-millimetre clearance beside a block is not a gap, so try to either side of it.
+        const blocked = [0, 0.8].some((dx) => new THREE.Raycaster(
+          new THREE.Vector3((u - 0.5) * lid.width + dx, deck + y, z).addScaledVector(direction, -400), direction)
+          .intersectObject(machine.root).length);
+        expect(blocked,
+          `Sky shows between the hinges at ${u.toFixed(2)} across, ${y.toFixed(1)} mm up`);
+      }
+    }
+  }
+}
+
 export function checkOpenModel(machine) {
   const { spec, featureNodes } = machine;
   const nodes = new Map(featureNodes.map((node) => [node.userData.meta.id, node]));
@@ -172,6 +248,10 @@ export function checkOpenModel(machine) {
       'The 300 badge and diskette drive belong on the right');
   }
   if (spec.mt === '8551') {
+    const { legends, slides } = spec.features.find((f) => f.id === 'status').options;
+    const n51 = spec.configuration.startsWith('n51');
+    expect(slides.length === (n51 ? 3 : 4) && legends === (n51 ? 'symbols' : 'words'),
+      'The N51 has three console switches and symbols; the N33 has four and words');
     const external = nodes.has('feature:external-floppy');
     expect(external === (spec.configuration === 'n33-16'), 'Only the pictured N33 configuration includes the separate drive');
     if (external) {
@@ -246,7 +326,9 @@ export function checkOpenModel(machine) {
         `Front ${id} must follow the pen-model figure`);
     }
   }
-  return spec.features.filter((f) => f.type === 'indicator-bank' || f.type === 'ps2-status').map((f) => {
+  checkHingeBlocks(machine);
+  checkHingeSightlines(machine);
+  return spec.features.filter((f) => ['console-bank', 'indicator-bank', 'ps2-status'].includes(f.type)).map((f) => {
     const node = feature(f.id);
     return { node, open: bounds(node) };
   });
@@ -271,7 +353,8 @@ export function checkClosedLid(machine, banks, penMode = false) {
     expect(bounds(node).equals(open), 'Hinge indicator moved with the lid');
     // Test individual pieces: a box round the whole lid fills the gap between its feet.
     lid.traverse((piece) => {
-      if (piece.isMesh) expect(!bounds(piece).intersectsBox(open), 'Closed display overlaps fixed indicators');
+      // Pieces that hug the console, whose boxes overlap though they do not touch.
+      if (piece.isMesh && !['notch-cove', 'back-lip'].includes(piece.name)) expect(!bounds(piece).intersectsBox(open), 'Closed display overlaps fixed indicators');
     });
   }
   if (penMode) {

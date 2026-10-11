@@ -39,18 +39,64 @@ def _cell_text(cell: B.Cell) -> str:
     return "; ".join(p for p in parts if p)
 
 
+# Keyboards, power cords and modems are listed by language or country alone;
+# those rows need the title of their list to mean anything in a lookup.
+LOCALE = re.compile(
+    r"(?:(?:U\.?\s?S\.?A?\.?|U\.?\s?K\.?|E\.?M\.?E\.?A\.?|A/P|ISO|New|Latin|South|North|Hong|Sri|Saudi|"
+    r"Speaking|World|Black|White|English|America|Canada|United|Kingdom|States|Kong|Lanka|"
+    r"Africa|Zealand|Asia|Pacific|Europe|Middle|East|and|or|other|all|countries|"
+    r"Argentina|Australian?|Austrian?|Bahrain|Bangladesh|Belg(?:ium|ian)|Bolivia|Brazil(?:ian)?|"
+    r"Bulgarian?|Burma|Canadian|Chile|China|Chinese|Colombia|Croatian?|C[zh]ech|Danish|"
+    r"Denmark|Dutch|Egypt|Ethiopia|Finland|Finnish|Flemish|France|French|German|Germany|"
+    r"Greece|Greek|Hebrew|Hungarian|Hungary|Iceland|Icelandic|India|Indonesia|Iran|Ireland|Israel|"
+    r"Italian|Italy|Japan|Japanese|Jordan|Korean?|Kuwait|Lebanon|Libya|Liechtenstein|"
+    r"Luxembourg|Malaysia|Mexico|Netherlands|Nigeria|Norway|Norwegian|Pakistan|Paraguay|"
+    r"Peru|Philippines|Poland|Polish|Portugal|Portuguese|Republic|Romanian?|Russian?|"
+    r"Singapore|Slovak(?:ian?)?|Slovenian?|Spain|Spanish|Sweden|Swedish|Swiss|"
+    r"Switzerland|Taiwan(?:ese)?|Thai(?:land)?|Turkey|Turkish|Uruguay|Venezuela|Yugoslavia|Arabic|"
+    r"American|Arabia|Abu|Dhabi|Albania|Antigua|Brunei|Dubai|Fiji|Kenya|Macao|Oman|Qatar|"
+    r"People.s|of|PRC|including)[\s,/&().\d-]*)+",
+    re.I,
+)
+PER_COUNTRY = re.compile(r"cord|key(?:board|pad)|modem|DAA|PSTN", re.I)
+COLUMN_TITLE = re.compile(
+    r"\b(?:FRU|P/N)\b|^Country|^Nomenclature|^Notes?\b|^Warning|^\d+/\d+W|^\d-Prong"
+)
+
+
+def _title(text: str) -> str:
+    """The text as a parts-list title, or "" for column heads and sentences."""
+    text = re.sub(r"^For (?=\d-pin)", "", text.strip().rstrip(":"))
+    if not text or len(text) > 60 or text.endswith(".") or COLUMN_TITLE.search(text):
+        return ""
+    return text
+
+
 def fru_rows(mt: str, parts: list[ManualPart]) -> list[dict]:
     rows = []
     for part in parts:
         for section in part.walk():
+            caption = _title(section.title)
             for block in _walk(section.blocks):
-                if isinstance(block, B.PartsTable):
+                if isinstance(block, (B.Para, B.Heading)):
+                    caption = _title(B.plain(block.runs)) or caption
+                elif isinstance(block, B.PartsTable):
                     parent = ""
+                    title = caption
                     for row in block.rows:
+                        text = B.plain(row.runs)
+                        if row.kind == "group" and _title(text):
+                            title, parent = _title(text), ""
                         if row.kind != "item":
                             continue
-                        text = B.plain(row.runs)
-                        if row.index or not row.level:
+                        locale = LOCALE.fullmatch(text) is not None
+                        if locale and (
+                            PER_COUNTRY.search(title)
+                            if row.index
+                            else not row.level or not parent
+                        ):
+                            text = f"{title} – {text}"
+                        elif row.index or not row.level:
                             parent = text
                         description = (
                             text
@@ -67,6 +113,7 @@ def fru_rows(mt: str, parts: list[ManualPart]) -> list[dict]:
                                     description=description or parent,
                                 )
                             )
+                    caption = title
                 elif isinstance(block, B.Table):
                     for cells in block.rows[block.header_rows :]:
                         texts = [_cell_text(c) for c in cells]
@@ -80,6 +127,9 @@ def fru_rows(mt: str, parts: list[ManualPart]) -> list[dict]:
                             and not B.FRU.match(t)
                             and not re.fullmatch(r"\d{1,3}", t)
                         ]
+                        if words and LOCALE.fullmatch(words[0]):
+                            if PER_COUNTRY.search(caption):
+                                words.insert(0, caption)
                         for number in numbers:
                             rows.append(
                                 dict(

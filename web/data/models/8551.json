@@ -1,28 +1,30 @@
 {
   "mt":"8551","model":"PS/2 Notes N33 and N51","year":1991,"units":"mm","page":"/parts/8551",
   "configurations":[
-    {"id":"n51sx","label":"IBM PS/2 Note N51 SX","closed":51,"exterior":{"drives":[["diskette","right",0.53]],"palette":{"case":"#37363a","caseSoft":"#393839"}}},
-    {"id":"n33-16","label":"IBM PS/2 Note N33 SX (16 MHz, external diskette drive)","viewDirection":[0.16,0.61,1.19],
-     "exterior":{"keys":"early700","keyProfile":"early","keyWidth":274,"hinges":[[0.063,0.158],[0.843,0.938]],"bezelBadge":false,
-       "externalFloppy":{"width":93,"depth":185,"height":22,"gap":11},"palette":{"case":"#343235","caseSoft":"#39373a","keys":"#302f31","glass":"#384d61"}},
-     "lid":{"panelInset":16,"defaultAngle":102,"cornerRadius":2.8,"skirt":{"depth":3,"wall":1.6},"features":[
-       {"id":"upper-slide","label":"Upper display adjustment","type":"slider","u":0.962,"v":0.63,"options":{"height":44,"width":6},"placement":"photo"},
-       {"id":"lower-slide","label":"Lower display adjustment","type":"slider","u":0.962,"v":0.28,"options":{"height":44,"width":6},"placement":"photo"},
-       {"id":"bezel-vents","label":"Upper-right bezel vents","type":"vent","u":0.96,"v":0.827,"options":{"width":9,"height":11,"slots":4},"placement":"photo"},
-       {"id":"bezel-badge","label":"Oval IBM badge","type":"ps2-badge","u":0.882,"v":0.817,"turn":18,"options":{"width":21,"height":14},"placement":"photo"}
-     ]}},
-    {"id":"n33-12","label":"IBM PS/2 Note N33 SX (12 MHz, hard-disk configuration)"},
-    {"id":"n51slc","label":"IBM PS/2 Note N51 SLC","closed":51,"exterior":{"drives":[["diskette","right",0.53]],"palette":{"case":"#37363a","caseSoft":"#393839"}}}
+    {"id":"n51sx","label":"IBM PS/2 Note N51 SX","exterior":{"drives":[["diskette","right",0.53]]}},
+    {"id":"n33-16","label":"IBM PS/2 Note N33 SX (16 MHz, external diskette drive)","closed":47,"viewDirection":[0.16,0.61,1.19],
+     "exterior":{"externalFloppy":{"width":93,"depth":185,"height":22,"gap":11}}},
+    {"id":"n33-12","label":"IBM PS/2 Note N33 SX (12 MHz, hard-disk configuration)","closed":47},
+    {"id":"n51slc","label":"IBM PS/2 Note N51 SLC","exterior":{"keys":"noteCtrlFirst","drives":[["diskette","right",0.53]]}}
   ],
-  "confidence":{"chassis":"estimated-from-panel-and-photographs","featurePlacement":"photograph-and-service-manual"},
-  "chassis":{"width":285,"depth":214,"height":24,"cornerRadius":3},
-  "lid":{"thickness":17,"defaultAngle":108,"features":[
-    {"id":"contrast","label":"Display adjustment","type":"slider","u":0.94,"v":0.46,"options":{"height":37},"placement":"photo"}
+  "confidence":{"chassis":"published-dimensions-with-averaged-height","featurePlacement":"photograph-and-service-manual"},
+  "chassis":{"width":297,"depth":210,"height":31,"cornerRadius":3},
+  "lid":{"thickness":17,"axisHeight":7.5,"defaultAngle":108,"cornerRadius":2.8,"skirt":{"depth":3,"wall":2.2},"features":[
+    {"id":"upper-slide","label":"Upper display adjustment","type":"slider","u":0.951,"v":0.59,"options":{"height":58,"width":9.5,"ribbed":true},"placement":"photo"},
+    {"id":"lower-slide","label":"Lower display adjustment","type":"slider","u":0.951,"v":0.27,"options":{"height":54,"width":9.5,"ribbed":true},"placement":"photo"},
+    {"id":"bezel-vents","label":"Upper-right bezel vents","type":"vent","u":0.955,"v":0.825,"options":{"width":7.5,"height":21,"slots":4},"placement":"photo"},
+    {"id":"bezel-badge-n51sx","label":"Oval IBM PS/2 note badge","type":"note-badge","u":0.867,"v":0.82,"turn":22,"options":{"model":"N51 sx"},"placement":"photo","configurations":["n51sx"]},
+    {"id":"bezel-badge-n51slc","label":"Oval IBM PS/2 note badge","type":"note-badge","u":0.867,"v":0.82,"turn":22,"options":{"model":"N51 slc"},"placement":"photo","configurations":["n51slc"]},
+    {"id":"bezel-badge-n33","label":"Oval IBM PS/2 note badge","type":"note-badge","u":0.867,"v":0.82,"turn":22,"options":{"model":"N33 sx"},"placement":"photo","configurations":["n33-16","n33-12"]}
   ]},
-  "exterior":{"keys":"ps2","keyWidth":268,"point":"none","palm":9,"panel":[9.5,"blue"],"hingeOffset":10,"lidFrontInset":7,"topShare":0.41,"badge":"ps2-badge","bezelBadge":[0.91,0.85],"palette":{"case":"#343035","caseSoft":"#3a3438","keys":"#3f3839"}},
+  "exterior":{"barrels":true,"console":[0.15,0.905],"posts":[[0,0.05],[0.98,1]],"consoleSlope":true,"consoleFoot":13.5,"keys":"noteCtrlLast","keyProfile":"early","keyWidth":285,"point":"none","palm":11,"panel":[9.5,"blue"],"screenOffset":-15,"hingeOffset":14,"lidFrontInset":2,"topShare":0.43,"badge":"ps2-badge","bezelBadge":false,
+    "palette":{"case":"#343235","caseSoft":"#39373a","keys":"#302f31","legendInks":{"#d9b45f":"Esc PrtSc ScrLk Pause Ins Home PgUp Del End PgDn Tab Caps Shift Enter Backspace Ctrl ← ↑ ↓ →","#5fae86":"Alt"}}},
+  "features":[
+    {"id":"rear-perforations","label":"Perforations behind the keyboard","type":"vent","face":"top","u":0.5,"v":0.25,"options":{"width":240,"height":1.2,"slots":60},"placement":"photo"}
+  ],
   "featureGroups":[
-    {"variants":["n33-16"],"features":[{"id":"status","label":"Fixed indicator and switch console","type":"indicator-bank","face":"top","u":0.5,"v":0.058,"options":{"width":191,"height":13.6,"depth":12,"lampWidth":57,"offset":25,"count":5,"switchPositions":[-69,-44,-23,68]},"placement":"photo"}]},
-    {"variants":["n33-12","n51sx","n51slc"],"features":[{"id":"status","label":"Indicator row","type":"led-panel","face":"top","u":0.53,"v":0.32,"options":{"width":76,"height":7},"placement":"estimated"}]}
+    {"variants":["n51sx","n51slc"],"features":[{"id":"status","label":"Indicator console with volume, invert and power switches","type":"console-bank","face":"top","u":0.5,"v":0.067,"options":{"legends":"symbols","slides":[{"at":0.17,"travel":17,"knob":0.35,"mark":"blue"},{"at":0.325},{"at":0.836,"mark":"legend"}]},"placement":"photo","section":"parts-listing"}]},
+    {"variants":["n33-16","n33-12"],"features":[{"id":"status","label":"Indicator console with volume, invert, Auto/Man and power switches","type":"console-bank","face":"top","u":0.5,"v":0.067,"options":{"legends":"words","slides":[{"at":0.17,"travel":17,"knob":0.35,"mark":"blue"},{"at":0.325},{"at":0.445},{"at":0.85,"mark":"legend"}]},"placement":"photo"}]}
   ],
   "interiors":[{"variants":["n51sx","n51slc"],"drawing":"/static/images/parts/tpvol1/p117-1.svg","section":"parts-listing","assemblies":{"lcd-assembly":{"index":4,"name":"LCD Rear Cover"},"keyboard-unit":{"index":28,"name":"Keyboard"},"base-cover":{"index":31,"name":"Cover, Keyboard"},"bottom-cover":{"index":20,"name":"Bottom Cover"}},"tiers":[["lcd-assembly"],["keyboard-unit"],["base-cover"],["system-board"],["io-panel"],["diskette-unit"],["battery-pack"],["bottom-cover"]],"parts":[
     {"id":"battery-pack","index":19,"name":"Removable battery pack","material":"battery","at":[52,11,82],"size":[174,17,44]},
@@ -31,7 +33,11 @@
     {"id":"io-panel","index":10,"name":"Rear I/O panel assembly","material":"board","at":[0,15,-101],"size":[241,23,3]}
   ]}],
   "sources":[
-    {"kind":"pdf","ref":"/static/pdf/tpvol1.pdf#page=113","note":"N51 exploded view: internal diskette unit, top case and display assembly."},
-    {"kind":"web","ref":"https://ret.rocks/index.php/ps-notes/ps-note-n33-sx-2","note":"16 MHz N33 SX: the switch console between the hinges includes the display-invert control. The separate diskette drive is shown beside the notebook; its enclosure is fitted visually, not dimensioned in the manual."}
+    {"kind":"pdf","ref":"/static/pdf/tpvol1.pdf#page=113","note":"N51 exploded view: internal diskette unit, two bezel slides, and a console with three switches between the display's hinge barrels."},
+    {"kind":"web","ref":"https://www.ardent-tool.com/8551/192-065.txt","note":"IBM's N51 SX announcement: 297 mm wide, 210 mm deep, and 43 mm high at the front rising to 53.5 mm at the rear. The model's level case uses the mean height."},
+    {"kind":"web","ref":"https://www.ardent-tool.com/8551/192-072.txt","note":"IBM's N51 SLC announcement gives the same dimensions."},
+    {"kind":"web","ref":"https://www.ardent-tool.com/8533/ZG92-0162.txt","note":"IBM's 16 MHz N33 SX announcement: 297 by 210 mm, and 43 mm high at the front rising to 51.5 mm at the rear."},
+    {"kind":"web","ref":"https://ret.rocks/index.php/ps-notes/ps-note-n51-sx-and-slc","note":"N51 photographs: hinge barrels at the corners of the display, the sloping console with its symbols, badge, bezel slides and keyboard. IBM fitted keyboards with the right Ctrl key on either side of the arrows; the SX is shown with one and the SLC with the other."},
+    {"kind":"web","ref":"https://ret.rocks/index.php/ps-notes/ps-note-n33-sx-2","note":"16 MHz N33 SX: four console switches with printed words. The separate diskette drive is shown beside the notebook; its enclosure is fitted visually. The 12 MHz N33 is modelled with the same case."}
   ]
 }

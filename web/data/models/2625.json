@@ -12,19 +12,20 @@
   ],
   "confidence":{"chassis":"published-envelope","featurePlacement":"service-drawings"},
   "chassis":{"width":297,"depth":211,"height":34,"cornerRadius":5},
-  "lid":{"thickness":17,"panelInset":14,"defaultAngle":109,"features":[{"id":"brightness","label":"Brightness control","type":"slider","u":0.956,"v":0.22,"options":{"height":30},"placement":"drawing"}]},
+  "lid":{"thickness":17,"defaultAngle":109,"features":[{"id":"brightness","label":"Brightness control","type":"slider","u":0.956,"v":0.22,"options":{"height":30},"placement":"drawing"}]},
   "viewDirection":[0.47,0.77,1.18],
-  "exterior":{"keys":"classic","keyWidth":279,"point":"stick","palm":17,"panel":[10.4,"tft"],"buttons":"plain","section":"system-front-view","bezelBadge":[0.93,0.84],"drives":[["optical","front",0.26]]},
+  "exterior":{"console":[0.29,0.8],"hinges":[[0.05,0.11],[0.9,0.95]],"keys":"classic","keyWidth":279,"point":"stick","palm":17,"panel":[10.4,"tft"],"buttons":"plain","section":"system-front-view","bezelBadge":[0.93,0.84],"drives":[["optical","front",0.26]]},
   "features":[
     {"id":"speaker","label":"Built-in speaker","type":"speaker-grille","face":"top","u":0.193,"v":0.152,"options":{"width":25,"height":11,"pitch":2.2},"placement":"drawing"},
     {"id":"volume","label":"Speaker volume control","type":"wheel","face":"top","u":0.11,"v":0.15,"placement":"drawing"},
-    {"id":"indicators","label":"Status indicator between the hinges","type":"indicator-bank","face":"top","u":0.53,"v":0.05,"options":{"width":146,"height":10,"depth":13},"placement":"drawing"},
+    {"id":"indicators","label":"Status indicator between the hinges","type":"console-bank","face":"top","u":0.545,"v":0.05,"options":{"wrap":true},"placement":"drawing"},
     {"id":"cards","label":"PCMCIA slots and eject buttons","type":"pcmcia-slot","face":"right","u":0.76,"v":0.50,"options":{"count":2},"placement":"drawing"},
     {"id":"release-r","label":"Right LCD and keyboard latch","type":"latch","face":"right","u":0.06,"v":0.69,"placement":"drawing"},
     {"id":"release-l","label":"Left LCD and keyboard latch","type":"latch","face":"left","u":0.94,"v":0.69,"placement":"drawing"},
     {"id":"keyhole","label":"Locking device keyhole","type":"keyhole","face":"right","u":0.40,"v":0.49,"placement":"drawing"},
     {"id":"audio","label":"Headphone, line-in and microphone jacks","type":"jack-audio","face":"left","u":0.148,"v":0.49,"options":{"count":3},"placement":"drawing"},
-    {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.957,"v":0.50,"placement":"drawing"}
+    {"id":"switch","label":"Power switch","type":"switch","face":"left","u":0.34,"v":0.49,"placement":"drawing"},
+    {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.957,"v":0.5,"placement":"drawing"}
   ],
   "featureGroups":[
     {"variants":["365cs","365csd","365e","365ed"],"lidFeatures":[{"id":"contrast","label":"Contrast control","type":"slider","u":0.956,"v":0.423,"options":{"height":30},"placement":"drawing"}]},

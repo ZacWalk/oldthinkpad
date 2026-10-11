@@ -15,26 +15,52 @@
     {"id":"speaker-right","label":"Right display-bezel speaker grille","type":"speaker-grille","u":0.69,"v":0.056,"options":{"width":51,"height":9,"pitch":2.4},"placement":"photo"}
   ]},
   "viewDirection":[0.72,0.75,1.1],
-  "exterior":{"keys":"classic","keyWidth":285,"point":"stick","palm":73,"panel":[14.1,"tft"],"buttons":"oval","bezelBadge":[0.87,0.066],"section":"status-indicators","drives":[["optical","right",0.36,0.38],["diskette","right",0.38,0.79]]},
-  "features":[
-    {"id":"rear-vents","label":"Fan louvres","type":"vent","face":"left","u":0.24,"v":0.63,"options":{"width":45,"height":11,"slots":10},"placement":"estimated"}
-  ],
+  "exterior":{"keys":"classic","keyWidth":285,"point":"stick","palm":73,"panel":[14.1,"tft"],"buttons":"oval","bezelBadge":[0.87,0.066],"section":"status-indicators"},
+  "features":[],
   "featureGroups":[
     {"variants":["390","390e"],"features":[
-      {"id":"status","label":"Drive, lock and power indicators","type":"led-panel","face":"top","u":0.50,"v":0.103,"options":{"width":41,"height":5,"count":5},"placement":"drawing","section":"status-indicators"}
+      {"id":"status","label":"Drive, lock and power indicators","type":"led-panel","face":"top","u":0.50,"v":0.103,"options":{"width":41,"height":5,"count":5},"placement":"drawing","section":"status-indicators"},
+      {"id":"optical-tray","label":"Optical drive tray","type":"optical","face":"right","u":0.205,"v":0.38,"options":{"width":104},"placement":"drawing","section":"status-indicators"},
+      {"id":"diskette-drive","label":"3½-inch diskette drive","type":"diskette","face":"right","u":0.22,"v":0.79,"options":{"width":100,"height":11},"placement":"drawing","section":"status-indicators"},
+      {"id":"side-vent","label":"Fan louver","type":"vent","face":"right","u":0.49,"v":0.52,"options":{"width":39,"height":9,"slots":11},"placement":"drawing","section":"status-indicators"},
+      {"id":"cards","label":"PC Card slots and eject buttons","type":"pcmcia-slot","face":"right","u":0.765,"v":0.62,"options":{"count":2,"eject":"left"},"placement":"drawing","section":"status-indicators"},
+      {"id":"volume","label":"Volume control","type":"wheel","face":"right","u":0.637,"v":0.15,"placement":"drawing","section":"status-indicators"},
+      {"id":"audio","label":"Microphone, headphone and line-in jacks","type":"jack-audio","face":"right","u":0.79,"v":0.2,"options":{"count":3,"pitch":11},"placement":"drawing","section":"status-indicators"},
+      {"id":"modem","label":"Modem jack","type":"port-modular","face":"right","u":0.925,"v":0.45,"placement":"drawing","section":"status-indicators"},
+      {"id":"parallel","label":"Parallel connector","type":"port-parallel","face":"rear","u":0.275,"v":0.5,"placement":"drawing","section":"status-indicators"},
+      {"id":"serial","label":"Serial connector","type":"port-serial","face":"rear","u":0.706,"v":0.5,"placement":"drawing","section":"status-indicators"},
+      {"id":"video","label":"External monitor connector","type":"port-video","face":"rear","u":0.816,"v":0.5,"placement":"drawing","section":"status-indicators"},
+      {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.947,"v":0.42,"placement":"drawing","section":"status-indicators"},
+      {"id":"ir","label":"Infrared port","type":"ir-window","face":"left","u":0.4,"v":0.5,"options":{"width":13,"height":9},"placement":"drawing","section":"status-indicators"},
+      {"id":"rear-vents","label":"Fan louver","type":"vent","face":"left","u":0.53,"v":0.52,"options":{"width":36,"height":11,"slots":10},"placement":"drawing","section":"status-indicators"}
     ],"lidFeatures":[
       {"id":"battery-light","label":"Battery indicator","type":"indicator","u":0.481,"v":0.055,"options":{"radius":1.5},"placement":"drawing","section":"status-indicators"},
       {"id":"suspend-light","label":"Suspend indicator","type":"indicator","u":0.519,"v":0.055,"options":{"radius":1.5},"placement":"drawing","section":"status-indicators"},
       {"id":"closed-battery","label":"Battery indicator, cover closed","type":"indicator","face":"back","u":0.519,"v":0.021,"options":{"radius":1.5},"placement":"drawing","section":"status-indicators"},
       {"id":"closed-suspend","label":"Suspend indicator, cover closed","type":"indicator","face":"back","u":0.481,"v":0.021,"options":{"radius":1.5},"placement":"drawing","section":"status-indicators"}
     ]},
-    {"variants":["390x"],"features":[{"id":"status","label":"System status lights","type":"led-panel","face":"top","u":0.55,"v":0.115,"options":{"width":101,"height":7,"count":7},"placement":"estimated"}]}
+    {"variants":["390x"],"features":[
+      {"id":"optical-tray","label":"Optical drive tray","type":"optical","face":"right","u":0.205,"v":0.38,"options":{"width":104},"placement":"estimated"},
+      {"id":"diskette-drive","label":"3½-inch diskette drive","type":"diskette","face":"right","u":0.22,"v":0.79,"options":{"width":100,"height":11},"placement":"estimated"},
+      {"id":"side-vent","label":"Fan louver","type":"vent","face":"right","u":0.49,"v":0.52,"options":{"width":39,"height":9,"slots":11},"placement":"estimated"},
+      {"id":"cards","label":"PC Card slots and eject buttons","type":"pcmcia-slot","face":"right","u":0.765,"v":0.62,"options":{"count":2,"eject":"left"},"placement":"estimated"},
+      {"id":"volume","label":"Volume control","type":"wheel","face":"right","u":0.637,"v":0.15,"placement":"estimated"},
+      {"id":"audio","label":"Microphone, headphone and line-in jacks","type":"jack-audio","face":"right","u":0.79,"v":0.2,"options":{"count":3,"pitch":11},"placement":"estimated"},
+      {"id":"modem","label":"Modem jack","type":"port-modular","face":"right","u":0.925,"v":0.45,"placement":"estimated"},
+      {"id":"parallel","label":"Parallel connector","type":"port-parallel","face":"rear","u":0.275,"v":0.5,"placement":"estimated"},
+      {"id":"serial","label":"Serial connector","type":"port-serial","face":"rear","u":0.706,"v":0.5,"placement":"estimated"},
+      {"id":"video","label":"External monitor connector","type":"port-video","face":"rear","u":0.816,"v":0.5,"placement":"estimated"},
+      {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.947,"v":0.42,"placement":"estimated"},
+      {"id":"ir","label":"Infrared port","type":"ir-window","face":"left","u":0.4,"v":0.5,"options":{"width":13,"height":9},"placement":"estimated"},
+      {"id":"rear-vents","label":"Fan louver","type":"vent","face":"left","u":0.53,"v":0.52,"options":{"width":36,"height":11,"slots":10},"placement":"estimated"},
+      {"id":"status","label":"System status lights","type":"led-panel","face":"top","u":0.55,"v":0.115,"options":{"width":101,"height":7,"count":7},"placement":"estimated"}
+    ]}
   ],
   "sources":[
     {"kind":"drawing","ref":"/parts/2626#status-indicators","note":"390E: battery and suspend are above the other five indicators, between the bezel speakers. The inset shows the same two indications with the cover closed. Not a 15-inch 390X drawing."},
-    {"kind":"pdf","ref":"/static/pdf/390hmm.pdf#page=31","note":"The 390 manual repeats the two rows and the closed-cover view."},
+    {"kind":"pdf","ref":"/static/pdf/390hmm.pdf#page=31","note":"The 390 manual repeats the two rows and the closed-cover view. The drawings do not label the ports, so connectors are identified by shape and by IBM's port list; the 390X keeps the same order at estimated positions."},
     {"kind":"drawing","ref":"/parts/2626#system-unit-parts-listing","note":"Exploded view showing the modular bay below the palm rest."},
-    {"kind":"pdf","ref":"/static/pdf/twbook.pdf#page=35","note":"IBM 390 through 390X footprints, panel sizes and drive options (pages 35–38)."},
+    {"kind":"pdf","ref":"/static/pdf/twbook.pdf#page=35","note":"IBM 390 through 390X footprints, panel sizes and drive options (pages 35–38): UltraBay FX and volume dial on the right, battery and infrared port on the left, one serial, parallel and USB port."},
     {"kind":"web","ref":"https://www.ret.rocks/index.php/thinkpad-2-3-5-6-7-8xx/300-series/390","note":"Restoration photographs show the oval button surround and compare 14- and 15-inch cases. The 15-inch model moves its speakers from the display bezel to the base."}
   ]
 }

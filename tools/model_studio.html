@@ -7,14 +7,14 @@
 <script type="module">
   import * as THREE from 'three';
   import { buildMachine } from '/js/model/generator.js';
-  import { fitCamera, lightStudio, groundShadow, LENS } from '/js/model/studio.js';
+  import { fitCamera, lightStudio, groundShadow, setDepthRange, LENS } from '/js/model/studio.js';
   import { checkOpenModel, checkClosedLid } from '/model_checks.js';
 
   const { specs, check, cutout, brand } = JSON.parse(document.querySelector('#job').textContent);
   const results = [];
   let current;
   try {
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: !check, alpha: true, preserveDrawingBuffer: true });
     const [width, height] = cutout ? [1600, 1200] : check ? [360, 240] : [1080, 720];
     renderer.setSize(width, height, false);
     const scene = new THREE.Scene();
@@ -45,6 +45,32 @@
         if (x < 2 || y < 2 || x >= w - 2 || y >= h - 2) throw new Error('Model reaches the frame edge');
       }
       if (occupied < w * h * 0.10) throw new Error('Model is blank or too small');
+    }
+    // Surfaces that share a plane flicker in the viewer: which one shows depends on draw order.
+    const order = canvas2d(width, height);
+    function checkDepthOrder(machine) {
+      const meshes = [], target = new THREE.Vector3(0, machine.root.position.y + 30, 0);
+      machine.root.traverse((node) => { if (node.isMesh) meshes.push(node); });
+      const draw = (direction) => {
+        meshes.forEach((mesh, i) => { mesh.renderOrder = direction * i; });
+        renderer.render(scene, camera);
+        order.clearRect(0, 0, width, height);
+        order.drawImage(renderer.domElement, 0, 0);
+        return order.getImageData(0, 0, width, height).data;
+      };
+      for (const from of [[350, 300, 520], [-250, 260, -560], [0, 640, 60]]) {
+        camera.position.set(...from).add(target);
+        camera.lookAt(target);
+        setDepthRange(camera, target);
+        const a = draw(1), b = draw(-1);
+        const differs = (i) => Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 24;
+        // Count solid patches: two faces that merely meet leave a line one pixel wide.
+        let differ = 0;
+        for (let i = 0; i + 4 * width + 4 < a.length; i += 4)
+          if (differs(i) && differs(i + 4) && differs(i + 4 * width) && differs(i + 4 * width + 4)) differ++;
+        if (differ > 4) throw new Error(`Surfaces share a plane and will flicker: ${differ} pixels from ${from}`);
+      }
+      meshes.forEach((mesh) => { mesh.renderOrder = 0; });
     }
     function encode(width) {
       const ctx = canvas2d(width, width * 2 / 3), { height } = ctx.canvas;
@@ -117,6 +143,7 @@
         else if (!check) result.images = { 360: encode(360), 720: encode(720) };
         if (check) {
           const banks = checkOpenModel(machine);
+          checkDepthOrder(machine);
           machine.setCutaway(true, 1); photograph(machine, true); machine.setCutaway(false);
           if (source.mt === '8543') {
             camera.position.set(0, -500, 0.1);

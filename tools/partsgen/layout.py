@@ -13,7 +13,8 @@ Everything else is returned as rows for the block builder.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from types import SimpleNamespace
 import re
 
 import fitz
@@ -88,6 +89,9 @@ def centre_in(span: Span, rect, margin: float = 1.5) -> bool:
         rect.x0 - margin <= span.cx <= rect.x1 + margin
         and rect.y0 - margin <= span.cy <= rect.y1 + margin
     )
+
+
+PART_NUMBER = re.compile(r"^(?:\d{2}[A-Z]\d{4}|\d{7})$")
 
 
 def is_heading(row: Row) -> bool:
@@ -190,13 +194,16 @@ def frame_of(rect, segs: list[tuple], rows: list[Row] | None = None) -> bool:
     )
 
 
-def extract_boxes(members: list[dict], rows: list[Row]) -> list[fitz.Rect]:
+def extract_boxes(
+    members: list[dict], rows: list[Row], page_segs: list[tuple] = ()
+) -> list[fitz.Rect]:
     """Split a straight-line cluster into one or more stacked ruled boxes.
 
     SCRIPT/VS often puts one box's bottom rule into the same PDF path as the
     next box's top and sides, so `cluster()` merges stacked Safety Notice or
     Attention boxes together. Grouping matching left/right vertical edge pairs
-    recovers each individual box cleanly.
+    recovers each individual box cleanly. A box above a table can likewise
+    have its bottom rule in the table's path, so `page_segs` may close it.
     """
     segs = [s for d in members for s in segments(d)]
     upright = [s for s in segs if abs(s[2] - s[0]) < 0.6 and s[3] - s[1] >= 18]
@@ -234,7 +241,7 @@ def extract_boxes(members: list[dict], rows: list[Row]) -> list[fitz.Rect]:
         )
         if not (
             top_ok
-            and _edge_coverage(segs, True, bottom, left, right) >= 0.8
+            and _edge_coverage(page_segs or segs, True, bottom, left, right) >= 0.8
             and _edge_coverage(segs, False, left, top, bottom) >= 0.8
             and _edge_coverage(segs, False, right, top, bottom) >= 0.8
         ):
@@ -286,6 +293,10 @@ def is_label(row: Row, body: float, on_art: bool) -> bool:
     text = row.text
     if row.spans[0].callout and len(row.spans) > 1:
         return False  # a legend entry: callout then its label
+    if len(row.spans) > 1 and PART_NUMBER.match(row.spans[-1].text.strip()):
+        return False  # a parts-list row directly under an exploded view
+    if row.bold and re.match(r"Index\b", text):
+        return False  # the parts list's column heads
     if re.match(r"(\d{1,2}\.|•|–|−)\s", text + " ") and len(text) > 3:
         return False
     short = len(text) <= 32 and len(text.split()) <= 5
@@ -293,6 +304,90 @@ def is_label(row: Row, body: float, on_art: bool) -> bool:
     if on_art:
         return short or small
     return (small and short) or len(text.replace(" ", "")) <= 4
+
+
+def join_split_labels(items: list) -> list:
+    """Reunite a legend number with the two labels centred above and below it."""
+    out = list(items)
+    for i in range(len(out) - 2, 0, -1):
+        above, marker, below = out[i - 1 : i + 2]
+        if (
+            not all(
+                isinstance(r, Row) and len(r.spans) == 1 for r in out[i - 1 : i + 2]
+            )
+            or not marker.spans[0].callout
+            or above.spans[0].callout
+            or below.spans[0].callout
+            or abs(above.x0 - below.x0) > 1
+            or above.x0 <= marker.x1
+            or abs(above.baseline + below.baseline - 2 * marker.baseline) > 1
+            or below.baseline - above.baseline > 5 * marker.size
+        ):
+            continue
+        first, second = above.spans[0], below.spans[0]
+        x0 = first.x1 + 1
+        out[i - 1 : i + 2] = [
+            Row(
+                [
+                    marker.spans[0],
+                    replace(first, baseline=marker.baseline),
+                    replace(
+                        second,
+                        text=" / " + second.text.strip(),
+                        x0=x0,
+                        x1=x0 + second.x1 - second.x0,
+                        baseline=marker.baseline,
+                    ),
+                ]
+            )
+        ]
+    return out
+
+
+def split_table(table, segs: list) -> list:
+    """Separate stacked tables that PyMuPDF joined because their columns align.
+
+    The text between them is reported as a full-width row, but no rule runs
+    down its left side as one does beside the real rows.
+    """
+    x0 = table.bbox[0]
+    sides = [
+        s for s in segs if abs(s[2] - s[0]) < 0.6 and abs((s[0] + s[2]) / 2 - x0) < 2
+    ]
+
+    def ruled(row) -> bool:
+        middle = (row.bbox[1] + row.bbox[3]) / 2
+        return any(min(s[1], s[3]) <= middle <= max(s[1], s[3]) for s in sides)
+
+    rows = list(table.rows)
+    if all(ruled(r) for r in rows) or not (ruled(rows[0]) and ruled(rows[-1])):
+        return [table]
+    parts: list[list] = [[]]
+    for row in rows:
+        if ruled(row) or sum(1 for c in row.cells if c) != 1:
+            parts[-1].append(row)
+        elif parts[-1]:
+            parts.append([])
+    if len(parts) == 1:
+        return [table]
+    split = []
+    for part in parts:
+        cells = [c for row in part for c in row.cells if c]
+        split.append(
+            SimpleNamespace(
+                rows=part,
+                cells=cells,
+                bbox=(
+                    min(c[0] for c in cells),
+                    min(c[1] for c in cells),
+                    max(c[2] for c in cells),
+                    max(c[3] for c in cells),
+                ),
+                row_count=len(part),
+                col_count=table.col_count,
+            )
+        )
+    return split
 
 
 def analyse(page: Page, in_flow: bool = False) -> Layout:
@@ -350,7 +445,7 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
         tables = page.page.find_tables().tables
     except Exception:  # noqa: BLE001 - PyMuPDF occasionally fails on odd geometry
         tables = []
-    for table in tables:
+    for table in (part for found in tables for part in split_table(found, segs)):
         rect = fitz.Rect(table.bbox)
         if rect.width < 60 or table.row_count * table.col_count < 2 or not free(rect):
             continue
@@ -381,7 +476,7 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
             and inner
             and any(len(r.text) > 25 for r in inner)
         ):
-            boxes = extract_boxes(members, rows)
+            boxes = extract_boxes(members, rows, segs)
             if boxes:
                 for box_rect in boxes:
                     regions.append(Region("box", box_rect, drawings=members, page=page))
@@ -532,6 +627,7 @@ def analyse(page: Page, in_flow: bool = False) -> Layout:
             ]
         items.append(region)
     items.sort(key=lambda item: (round(item.y0), item.x0))
+    items = join_split_labels(items)
     for number, figure in enumerate(
         (i for i in items if isinstance(i, Region) and i.kind == "figure"), 1
     ):

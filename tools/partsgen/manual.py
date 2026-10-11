@@ -161,9 +161,12 @@ def build_part(part: Part) -> ManualPart:
                 and len(norm(mark.title)) > len(norm(heading.text)) + 3
                 and _matches(heading.text + " " + blocks[nxt].text, mark.title)
             ):
+                wrapped = len(norm(heading.text + " " + blocks[nxt].text))
                 heading.runs = [B.Run(mark.title, True)]
-                del blocks[nxt]
-                del origins[nxt]
+                # "TFT 1 (12J1600)" says more than its bookmark, so it stays.
+                if wrapped <= len(norm(mark.title)) + 3:
+                    del blocks[nxt]
+                    del origins[nxt]
         blocks[found].level = mark.level - base
         entries.append((found, mark))
         cursor = found + 1

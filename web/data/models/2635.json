@@ -19,33 +19,36 @@
     {"id":"latch-r","label":"Right LCD latch","type":"latch","face":"top","u":0.84,"v":0.63,"placement":"drawing"}
   ]},
   "viewDirection":[0.68,0.51,1.15],
-  "exterior":{"keys":"classic","keyWidth":278,"point":"stick","palm":51,"panel":[12.1,"tft"],"section":"specifications","drives":[["diskette","right",0.34,0.28],["optical","right",0.34,0.67]]},
+  "exterior":{"hinges":[[0,0.04],[0.42,0.54],[0.96,1]],"keys":"classic","keyWidth":278,"point":"stick","palm":51,"panel":[12.1,"tft"],"section":"specifications","drives":[["diskette","right",0.34,0.28],["optical","right",0.34,0.67]]},
   "features":[
-    {"id":"status-display","label":"Status indicators","type":"led-panel","face":"top","u":0.45,"v":0.125,"options":{"width":58,"height":8},"placement":"drawing"},
-    {"id":"cards","label":"PC Card slots","type":"pcmcia-slot","face":"left","u":0.49,"v":0.52,"options":{"count":2},"placement":"drawing"}
+    {"id":"status-display","label":"Status indicators","type":"led-panel","face":"top","u":0.45,"v":0.125,"options":{"width":58,"height":8},"placement":"drawing"}
   ],
   "featureGroups":[
     {"variants":["380","380d","380e","385d","385cd"],"lidFeatures":[{"id":"adjust","label":"Contrast control (DSTN)","type":"slider","u":0.96,"v":0.39,"options":{"height":41},"placement":"drawing"}]},
     {"variants":["380ed","385ed","380xd","385xd","380z"],"lidFeatures":[{"id":"adjust","label":"Brightness control (TFT)","type":"slider","u":0.963,"v":0.39,"options":{"height":41},"placement":"drawing"}]},
-    {"variants":["380","380d","380e","380ed","385d","385cd","385ed"],"features":[
+    {"variants":["380","380d","380e","380ed","385d","385cd","385ed"],"lidFeatures":[{"id":"closed-suspend","label":"External suspend indicator","type":"indicator","face":"back","u":0.49,"v":0.03,"options":{"radius":1.5},"placement":"drawing","section":"rear-view"},{"id":"closed-battery","label":"External battery indicator","type":"indicator","face":"back","u":0.585,"v":0.03,"options":{"radius":1.5},"placement":"drawing","section":"rear-view"}],"features":[
       {"id":"speaker","label":"Single front speaker","type":"speaker-grille","face":"front","u":0.51,"v":0.54,"options":{"width":33,"height":14,"pitch":2.2},"placement":"drawing","section":"front-view"},
       {"id":"audio","label":"Headphone and microphone jacks","type":"jack-audio","face":"right","u":0.91,"v":0.37,"options":{"count":2},"placement":"drawing","section":"front-view"},
       {"id":"volume","label":"Volume control","type":"wheel","face":"right","u":0.762,"v":0.37,"placement":"drawing","section":"front-view"},
-      {"id":"ir","label":"Infrared port","type":"ir-window","face":"left","u":0.077,"v":0.52,"placement":"drawing","section":"rear-view"},
+      {"id":"ir","label":"Infrared port","type":"ir-window","face":"left","u":0.107,"v":0.28,"placement":"drawing","section":"rear-view"},
       {"id":"mic","label":"Built-in microphone","type":"hole","face":"top","u":0.10,"v":0.83,"placement":"drawing","section":"front-view"},
       {"id":"fan","label":"Fan louver behind the keyboard","type":"vent","face":"top","u":0.23,"v":0.108,"options":{"width":34,"height":7,"slots":10},"placement":"drawing","section":"front-view"},
       {"id":"video","label":"External monitor connector","type":"port-video","face":"rear","u":0.13,"v":0.52,"placement":"drawing","section":"rear-view"},
       {"id":"parallel","label":"Parallel connector","type":"port-parallel","face":"rear","u":0.294,"v":0.52,"placement":"drawing","section":"rear-view"},
       {"id":"serial","label":"Serial connector","type":"port-serial","face":"rear","u":0.457,"v":0.52,"placement":"drawing","section":"rear-view"},
       {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.70,"v":0.52,"placement":"drawing","section":"rear-view"},
-      {"id":"input","label":"External input device connector","type":"port-round","face":"rear","u":0.787,"v":0.52,"placement":"drawing","section":"rear-view"}
+      {"id":"input","label":"External input device connector","type":"port-round","face":"rear","u":0.787,"v":0.52,"placement":"drawing","section":"rear-view"},
+      {"id":"power-switch","label":"Power switch","type":"switch","face":"left","u":0.12,"v":0.77,"options":{"width":22,"height":8},"placement":"drawing","section":"rear-view"},
+      {"id":"cards","label":"PC Card slots","type":"pcmcia-slot","face":"left","u":0.327,"v":0.47,"options":{"count":2,"eject":"none"},"placement":"drawing","section":"rear-view"},
+      {"id":"card-eject","label":"PC Card eject button","type":"button","face":"left","u":0.505,"v":0.52,"options":{"width":16,"height":10},"placement":"drawing","section":"rear-view"},
+      {"id":"keyhole","label":"Security keyhole","type":"keyhole","face":"left","u":0.81,"v":0.31,"options":{"width":3.4,"height":7},"placement":"drawing","section":"rear-view"}
     ]},
-    {"variants":["380xd","385xd","380z"],"features":[
+    {"variants":["380xd","385xd","380z"],"lidFeatures":[{"id":"closed-suspend","label":"External suspend indicator","type":"indicator","face":"back","u":0.5,"v":0.03,"options":{"radius":1.5},"placement":"drawing"},{"id":"closed-battery","label":"External battery indicator","type":"indicator","face":"back","u":0.565,"v":0.03,"options":{"radius":1.5},"placement":"drawing"}],"features":[
       {"id":"speaker-l","label":"Left front speaker","type":"speaker-grille","face":"front","u":0.168,"v":0.53,"options":{"width":66,"height":21,"pitch":2.3,"panel":true},"placement":"drawing"},
       {"id":"speaker-r","label":"Right front speaker","type":"speaker-grille","face":"front","u":0.805,"v":0.53,"options":{"width":69,"height":21,"pitch":2.3,"panel":true},"placement":"drawing"},
       {"id":"subwoofer","label":"Box speaker above the keyboard","type":"speaker-grille","face":"top","u":0.20,"v":0.122,"options":{"width":28,"height":12,"pitch":2.2},"placement":"drawing"},
-      {"id":"audio","label":"Headphone and microphone jacks","type":"jack-audio","face":"left","u":0.204,"v":0.5,"options":{"count":2},"placement":"drawing"},
-      {"id":"volume","label":"Volume control","type":"wheel","face":"left","u":0.287,"v":0.50,"placement":"drawing"},
+      {"id":"audio","label":"Headphone and microphone jacks","type":"jack-audio","face":"left","u":0.17,"v":0.38,"options":{"count":2},"placement":"drawing"},
+      {"id":"volume","label":"Volume control","type":"wheel","face":"left","u":0.262,"v":0.38,"placement":"drawing"},
       {"id":"fan","label":"Fan louver","type":"vent","face":"right","u":0.815,"v":0.66,"options":{"width":47,"height":12,"slots":11},"placement":"drawing"},
       {"id":"ir","label":"Infrared port","type":"ir-window","face":"right","u":0.88,"v":0.31,"placement":"drawing"},
       {"id":"mic","label":"Built-in microphone","type":"hole","face":"top","u":0.61,"v":0.12,"placement":"drawing"},
@@ -54,7 +57,10 @@
       {"id":"serial","label":"Serial connector","type":"port-serial","face":"rear","u":0.485,"v":0.50,"placement":"drawing"},
       {"id":"usb","label":"USB connector","type":"port-usb","face":"rear","u":0.614,"v":0.50,"placement":"drawing"},
       {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.678,"v":0.50,"placement":"drawing"},
-      {"id":"input","label":"External input device connector","type":"port-round","face":"rear","u":0.75,"v":0.50,"placement":"drawing"}
+      {"id":"input","label":"External input device connector","type":"port-round","face":"rear","u":0.75,"v":0.50,"placement":"drawing"},
+      {"id":"power-switch","label":"Power switch","type":"switch","face":"left","u":0.175,"v":0.77,"options":{"width":20,"height":8},"placement":"drawing"},
+      {"id":"cards","label":"PC Card slots and eject buttons","type":"pcmcia-slot","face":"left","u":0.445,"v":0.46,"options":{"count":2},"placement":"drawing"},
+      {"id":"keyhole","label":"Security keyhole","type":"keyhole","face":"left","u":0.816,"v":0.35,"placement":"drawing"}
     ]}
   ],
   "interiors":[{"variants":["380xd","385xd"],"drawing":"/static/images/parts/38xhmm/p115-1.svg","section":"380xd-parts-listing","assemblies":{"lcd-assembly":{"index":1,"name":"LCD Assembly"},"keyboard-unit":{"index":34,"name":"Keyboard"},"base-cover":{"index":33,"name":"Keyboard Bezel"},"bottom-cover":{"index":20,"name":"Base Cover Assembly"}},"tiers":[["lcd-assembly"],["keyboard-unit"],["base-cover"],["box-speaker"],["card-slot"],["hard-disk"],["cd-unit","diskette-unit"],["bottom-cover"]],"parts":[

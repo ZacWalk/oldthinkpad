@@ -3,19 +3,21 @@
   "configurations":[{"id":"500","label":"ThinkPad 500"}],
   "confidence":{"chassis":"published-envelope","featurePlacement":"service-drawing-and-photograph"},
   "chassis":{"width":257,"depth":183,"height":25,"cornerRadius":3},
-  "lid":{"thickness":16,"panelInset":14,"defaultAngle":109,"features":[
-    {"id":"contrast-up","label":"Contrast up","type":"button","u":0.88,"v":0.34,"options":{"width":5,"height":5,"material":"blue"},"placement":"photo"},
-    {"id":"contrast-down","label":"Contrast down","type":"button","u":0.93,"v":0.34,"options":{"width":5,"height":5,"material":"blue"},"placement":"photo"},
-    {"id":"light-up","label":"Brightness up","type":"button","u":0.88,"v":0.265,"options":{"width":5,"height":5,"material":"blue"},"placement":"photo"},
-    {"id":"light-down","label":"Brightness down","type":"button","u":0.93,"v":0.265,"options":{"width":5,"height":5,"material":"blue"},"placement":"photo"},
+  "lid":{"thickness":16,"axisHeight":3,"defaultAngle":109,"features":[
+    {"id":"contrast-up","label":"Contrast up","type":"button","u":0.88,"v":0.34,"options":{"width":5,"height":5,"material":"blue"},"placement":"drawing","section":"locations"},
+    {"id":"contrast-down","label":"Contrast down","type":"button","u":0.88,"v":0.265,"options":{"width":5,"height":5,"material":"blue"},"placement":"drawing","section":"locations"},
+    {"id":"light-up","label":"Brightness up","type":"button","u":0.93,"v":0.34,"options":{"width":5,"height":5,"material":"blue"},"placement":"drawing","section":"locations"},
+    {"id":"light-down","label":"Brightness down","type":"button","u":0.93,"v":0.265,"options":{"width":5,"height":5,"material":"blue"},"placement":"drawing","section":"locations"},
     {"id":"release-left","label":"Left top cover release","type":"latch","u":0.026,"v":0.954,"options":{"width":6,"height":10},"placement":"drawing","section":"locations"},
     {"id":"release-right","label":"Right top cover release","type":"latch","u":0.974,"v":0.954,"options":{"width":6,"height":10},"placement":"drawing","section":"locations"}
   ]},
-  "exterior":{"keys":"compact","keyWidth":242,"point":"stick","buttons":"split","palm":6,"panel":[7.4,"mono"],"topShare":0.36,"section":"locations","bezelBadge":[0.105,0.83]},
+  "exterior":{"console":[0.105,0.91],"hinges":[[0.025,0.09],[0.925,0.98]],"hingeOffset":10,"keys":"compact","keyWidth":242,"point":"stick","buttons":"split","palm":6,"panel":[7.4,"mono"],"topShare":0.36,"section":"locations","bezelBadge":[0.105,0.83]},
   "features":[
-    {"id":"indicators","label":"Status indicator LEDs on the hinge plinth","type":"indicator-bank","face":"top","u":0.5,"v":0.055,"options":{"width":176,"lampWidth":92,"offset":-38,"height":10,"depth":13},"placement":"drawing","section":"locations"},
-    {"id":"card","label":"PCMCIA slot","type":"pcmcia-slot","face":"right","u":0.43,"v":0.58,"placement":"drawing","section":"locations"},
-    {"id":"power","label":"On/off button","type":"button","face":"right","u":0.78,"v":0.54,"placement":"drawing","section":"locations"},
+    {"id":"indicators","label":"Status indicator LEDs on the hinge plinth","type":"console-bank","face":"top","u":0.5075,"v":0.055,"options":{"lampWidth":92,"offset":-38,"wrap":true,"topLcd":{"width":58,"offset":58},"switchPositions":[-94]},"placement":"drawing","section":"locations"},
+    {"id":"card","label":"PCMCIA slot","type":"pcmcia-slot","face":"right","u":0.22,"v":0.36,"options":{"eject":"none"},"placement":"drawing","section":"locations"},
+    {"id":"card-eject","label":"PCMCIA eject button","type":"button","face":"right","u":0.44,"v":0.4,"options":{"width":14,"height":5},"placement":"drawing","section":"locations"},
+    {"id":"memory-panel","label":"Memory card access panel","type":"door","face":"front","u":0.465,"v":0.45,"options":{"width":62,"height":15,"seam":true,"grip":false},"placement":"drawing","section":"locations"},
+    {"id":"power","label":"On/off button","type":"button","face":"right","u":0.67,"v":0.54,"placement":"drawing","section":"locations"},
     {"id":"vga","label":"Round external display connector","type":"port-round","face":"rear","u":0.32,"v":0.5,"placement":"estimated"}
   ],
   "interiors":[{"drawing":"/static/images/parts/tpvol1/p265-1.svg","section":"parts-listing","assemblies":{"lcd-assembly":{"index":2,"name":"LCD Assembly"},"keyboard-unit":{"index":1,"name":"Keyboard Assembly"},"bottom-cover":{"index":7,"name":"Base Cover Assembly"}},"tiers":[["lcd-assembly"],["keyboard-unit"],["base-cover"],["power-card"],["battery-pack"],["system-board"],["bottom-cover"],["hard-disk"]],"parts":[
@@ -25,7 +27,7 @@
     {"id":"power-card","index":4,"name":"Power card","material":"board","at":[73,21,-45],"size":[47,2,39]}
   ]}],
   "sources":[
-    {"kind":"pdf","ref":"/static/pdf/tpvol1.pdf#page=263","note":"Front view for the 500: separate pointing buttons, four display controls and status strip."},
+    {"kind":"pdf","ref":"/static/pdf/tpvol1.pdf#page=263","note":"Front view for the 500: separate pointing buttons over the memory card access panel, status strip, and four display controls with contrast in the left column and brightness in the right."},
     {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=13","note":"IBM compares the cases and panel sizes of the 500 and 510Cs."},
     {"kind":"web","ref":"https://ret.rocks/index.php/thinkpad-2-3-5-6-7-8xx/500-series/500","note":"Side-by-side photographs show the small blue bezel buttons unique to the 500."}
   ]

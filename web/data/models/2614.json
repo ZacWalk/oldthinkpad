@@ -3,14 +3,14 @@
   "configurations":[{"id":"n45sl","label":"IBM PS/note N45 SL"}],
   "confidence":{"chassis":"estimated-from-sibling","featurePlacement":"photographs-and-parts-drawing"},
   "chassis":{"width":307,"depth":216,"height":28,"cornerRadius":3,"bevel":1.1},
-  "lid":{"thickness":16,"panelInset":19,"cornerRadius":3,"defaultAngle":106,"skirt":{"depth":3.8,"wall":1.8},"features":[
+  "lid":{"thickness":16,"cornerRadius":3,"defaultAngle":106,"skirt":{"depth":3.8,"wall":1.8},"features":[
     {"id":"cover-badge","label":"Square PS/note badge","type":"ps2-badge","face":"back","u":0.88,"v":0.86,"options":{"width":26,"height":24},"placement":"photo"},
     {"id":"brightness","label":"Display brightness control","type":"slider","u":0.903,"v":0.28,"options":{"height":39,"width":6,"edgeMark":true},"placement":"estimated"},
     {"id":"contrast","label":"Display contrast control","type":"slider","u":0.903,"v":0.57,"options":{"height":39,"width":6,"edgeMark":true},"placement":"estimated"}]},
   "viewDirection":[-0.6,0.5,1.15],
-  "exterior":{"keys":"ps2","keyWidth":294,"keyProfile":"early","point":"none","palm":8,"panel":[9.5,"mono"],"topShare":0.42,"screenOffset":-6,"hingeOffset":13,"hinges":[[0.073,0.165],[0.834,0.926]],"palette":{"case":"#3b3b3e","caseSoft":"#444447","rim":"#2b2b2e","keys":"#2f3034"}},
+  "exterior":{"console":[0.26,0.73],"posts":[[0.073,0.165],[0.834,0.926]],"hinges":[],"keys":"ps2","keyWidth":294,"keyProfile":"early","point":"none","palm":8,"panel":[9.5,"mono"],"topShare":0.42,"screenOffset":-6,"hingeOffset":13,"palette":{"case":"#3b3b3e","caseSoft":"#444447","rim":"#2b2b2e","keys":"#2f3034"}},
   "features":[
-    {"id":"status","label":"Status indicators in the hinge console","type":"indicator-bank","face":"top","u":0.50,"v":0.066,"options":{"width":192,"height":10,"depth":13,"lampWidth":60},"placement":"estimated"},
+    {"id":"status","label":"Status indicators in the hinge console","type":"console-bank","face":"top","u":0.495,"v":0.066,"options":{"lampWidth":60},"placement":"estimated"},
     {"id":"drive-0","label":"Left-side diskette drive","type":"diskette","face":"left","u":0.68,"v":0.45,"options":{"width":99,"height":16},"placement":"photo"},
     {"id":"power-jack","label":"Power jack","type":"jack-power","face":"left","u":0.1,"v":0.5,"placement":"photo"},
     {"id":"rear-door","label":"Rear connector door","type":"door","face":"rear","u":0.5,"v":0.5,"options":{"width":200,"height":15,"grip":false},"placement":"photo"}

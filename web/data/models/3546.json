@@ -1,43 +1,62 @@
 {
-  "mt":"3546","model":"ThinkPad Dock II","units":"mm","page":"/parts/3546",
-  "configurations":[{"id":"dock-ii","label":"ThinkPad Dock II"}],
-  "confidence":{"chassis":"published-envelope","featurePlacement":"service-drawings"},
-  "chassis":{"width":380,"depth":400,"height":124},
-  "viewDirection":[0.62,0.52,1],
-  "unit":{
-    "blocks":[
-      {"id":"bottom-cover","index":1,"name":"Bottom Cover Assembly","box":[376,6,396],"at":[0,0,0],"radius":6,"bevel":1},
-      {"id":"main-cabinet","index":6,"name":"Main Cabinet Group","box":[380,124,400],"at":[0,0,0],
-       "profile":[[200,6],[200,64],[197,67],[5,67],[0,72],[0,100],[-6,111],[-18,119],[-34,123],[-50,124],[-188,124],[-197,121],[-200,115],[-200,6]]},
-      {"id":"tray-unit","index":12,"name":"Tray Unit Group","box":[300,4,186],"at":[0,67,102],"radius":3,"bevel":0.8,"material":"caseSoft"}
+  "mt": "3546",
+  "model": "ThinkPad Dock II",
+  "units": "mm",
+  "page": "/parts/3546",
+  "configurations": [{"id": "dock-ii", "label": "ThinkPad Dock II"}],
+  "confidence": {"chassis": "published-envelope", "featurePlacement": "service-drawings"},
+  "chassis": {"width": 380, "depth": 400, "height": 124},
+  "viewDirection": [0.62, 0.52, 1],
+  "unit": {
+    "blocks": [
+      {"id": "bottom-cover", "index": 1, "name": "Bottom Cover Assembly", "box": [376, 6, 396], "at": [0, 0, 0], "radius": 6, "bevel": 1},
+      {"id": "main-cabinet", "index": 6, "name": "Main Cabinet Group", "box": [380, 124, 400], "at": [0, 0, 0], "profile": [[200, 6], [200, 64], [197, 67], [-28, 67], [-28, 104], [-32, 115], [-42, 122], [-54, 124], [-194, 124], [-200, 119], [-200, 6]]},
+      {"id": "speaker-housings", "name": "Speaker housings", "box": [420, 68, 128], "at": [0, 52, -93], "corners": {"fl": 52, "fr": 52, "rl": 52, "rr": 52}},
+      {"id": "tray-unit", "index": 12, "name": "Tray Unit Group", "box": [336, 4, 210], "at": [0, 66, 80], "radius": 3, "bevel": 0.8, "material": "caseSoft"}
     ]
   },
-  "features":[
-    {"id":"device-bay","label":"5.25-inch device bay","type":"bay","block":"main-cabinet","face":"front","u":0.7,"v":0.3,"options":{"width":146,"height":42},"placement":"drawing"},
-    {"id":"small-bay","label":"3.5-inch device bay","type":"bay","block":"main-cabinet","face":"front","u":0.36,"v":0.3,"options":{"width":102,"height":26},"placement":"drawing"},
-    {"id":"keylock","label":"Keylock","type":"keyhole","block":"main-cabinet","face":"front","u":0.13,"v":0.33,"options":{"width":9,"height":4},"placement":"drawing"},
-    {"id":"power","label":"Power switch","type":"round-button","block":"main-cabinet","face":"front","u":0.2,"v":0.33,"options":{"radius":5},"placement":"drawing"},
-    {"id":"status-lcd","label":"Status display","type":"lcd-strip","block":"main-cabinet","face":"front","u":0.165,"v":0.44,"options":{"width":40,"height":10},"placement":"drawing"},
-    {"id":"speaker-left","label":"Left speaker grille","type":"speaker-grille","block":"main-cabinet","face":"left","u":0.28,"v":0.62,"options":{"width":90,"height":40},"placement":"drawing"},
-    {"id":"speaker-right","label":"Right speaker grille","type":"speaker-grille","block":"main-cabinet","face":"right","u":0.72,"v":0.62,"options":{"width":90,"height":40},"placement":"drawing"},
-    {"id":"power-inlet","label":"Power inlet","type":"jack-power","block":"main-cabinet","face":"rear","u":0.08,"v":0.5,"placement":"drawing"},
-    {"id":"rear-vents","label":"Power supply vents","type":"vent","block":"main-cabinet","face":"rear","u":0.14,"v":0.76,"options":{"width":60,"height":24,"slots":8},"placement":"drawing"},
-    {"id":"scsi","label":"External SCSI connector","type":"port-expansion","block":"main-cabinet","face":"rear","u":0.27,"v":0.35,"options":{"width":60,"height":12},"placement":"drawing"},
-    {"id":"parallel","label":"Parallel connector","type":"port-parallel","block":"main-cabinet","face":"rear","u":0.43,"v":0.35,"placement":"drawing"},
-    {"id":"serial","label":"Serial connector","type":"port-serial","block":"main-cabinet","face":"rear","u":0.58,"v":0.35,"placement":"drawing"},
-    {"id":"video","label":"External display connector","type":"port-video","block":"main-cabinet","face":"rear","u":0.69,"v":0.35,"placement":"drawing"},
-    {"id":"audio","label":"Audio jacks","type":"jack-audio","block":"main-cabinet","face":"rear","u":0.81,"v":0.35,"options":{"count":3},"placement":"drawing"},
-    {"id":"keyboard-mouse","label":"Keyboard and mouse connectors","type":"port-round","block":"main-cabinet","face":"rear","u":0.93,"v":0.35,"placement":"drawing"}
+  "features": [
+    {"id": "headphone", "label": "Headphone jack", "type": "jack-audio", "block": "main-cabinet", "face": "front", "u": 0.945, "v": 0.19, "placement": "drawing", "section": "locations"},
+    {"id": "volume", "label": "Volume control", "type": "wheel", "block": "main-cabinet", "face": "front", "u": 0.945, "v": 0.08, "placement": "drawing", "section": "locations"},
+    {"id": "half-height-drive", "label": "Half-height drive", "type": "bay", "block": "main-cabinet", "face": "front", "u": 0.71, "v": 0.275, "options": {"width": 162, "height": 43, "eject": "none"}, "placement": "drawing", "section": "locations"},
+    {"id": "status-lcd", "label": "Status indicator", "type": "lcd-strip", "block": "main-cabinet", "face": "front", "u": 0.335, "v": 0.375, "options": {"width": 98, "height": 13}, "placement": "drawing", "section": "locations"},
+    {"id": "one-inch-drive", "label": "1-inch-high drive", "type": "bay", "block": "main-cabinet", "face": "front", "u": 0.33, "v": 0.17, "options": {"width": 116, "height": 26, "eject": "none"}, "placement": "drawing", "section": "locations"},
+    {"id": "power", "label": "Power switch", "type": "button", "block": "main-cabinet", "face": "front", "u": 0.135, "v": 0.29, "options": {"width": 11, "height": 24, "depth": 2.5}, "placement": "drawing", "section": "locations"},
+    {"id": "eject-switch", "label": "Eject switch", "type": "round-button", "block": "main-cabinet", "face": "front", "u": 0.045, "v": 0.37, "options": {"radius": 5}, "placement": "drawing", "section": "locations"},
+    {"id": "eject-lever", "label": "Eject lever", "type": "slider", "block": "main-cabinet", "face": "left", "u": 0.76, "v": 0.29, "turn": 90, "options": {"width": 13, "height": 58}, "placement": "drawing", "section": "locations"},
+    {"id": "security-lock", "label": "Security lock", "type": "keyhole", "block": "main-cabinet", "face": "left", "u": 0.585, "v": 0.15, "turn": 90, "options": {"width": 11, "height": 4.5}, "placement": "drawing", "section": "locations"},
+    {"id": "unlatch-hole", "label": "Unlatch hole", "type": "hole", "block": "main-cabinet", "face": "left", "u": 0.575, "v": 0.27, "options": {"radius": 2}, "placement": "drawing", "section": "locations"},
+    {"id": "reserved-lever", "label": "Reserved lever", "type": "slider", "block": "main-cabinet", "face": "left", "u": 0.345, "v": 0.26, "turn": 90, "options": {"width": 7, "height": 40}, "placement": "drawing", "section": "locations"},
+    {"id": "speaker-left", "label": "Left speaker", "type": "vent", "block": "speaker-housings", "face": "left", "u": 0.55, "v": 0.5, "turn": 90, "options": {"width": 44, "height": 40, "slots": 8}, "placement": "drawing", "section": "locations"},
+    {"id": "notebook-connector", "label": "Notebook connector (male-type, 240-pin)", "type": "port-expansion", "block": "main-cabinet", "face": "front", "u": 0.68, "v": 0.7, "lift": -228, "options": {"width": 100, "height": 12}, "placement": "drawing", "section": "locations"},
+    {"id": "security-hole", "label": "Security hole", "type": "keyhole", "block": "main-cabinet", "face": "rear", "u": 0.907, "v": 0.88, "options": {"width": 8, "height": 3.5}, "placement": "drawing", "section": "locations"},
+    {"id": "audio-in", "label": "Audio-in and audio-out", "type": "jack-audio", "block": "main-cabinet", "face": "rear", "u": 0.885, "v": 0.6, "options": {"count": 2}, "placement": "drawing", "section": "locations"},
+    {"id": "audio-out", "label": "Audio-in and audio-out", "type": "jack-audio", "block": "main-cabinet", "face": "rear", "u": 0.885, "v": 0.69, "options": {"count": 2}, "placement": "drawing", "section": "locations"},
+    {"id": "parallel", "label": "Parallel connector (25-pin)", "type": "port-parallel", "block": "main-cabinet", "face": "rear", "u": 0.79, "v": 0.56, "placement": "drawing", "section": "locations"},
+    {"id": "serial", "label": "Serial connector (9-pin)", "type": "port-serial", "block": "main-cabinet", "face": "rear", "u": 0.675, "v": 0.56, "placement": "drawing", "section": "locations"},
+    {"id": "mouse", "label": "Mouse/pointing device connector (6-pin)", "type": "port-round", "block": "main-cabinet", "face": "rear", "u": 0.612, "v": 0.56, "options": {"radius": 6}, "placement": "drawing", "section": "locations"},
+    {"id": "keyboard", "label": "Keyboard/numeric keypad connector", "type": "port-round", "block": "main-cabinet", "face": "rear", "u": 0.57, "v": 0.56, "options": {"radius": 6}, "placement": "drawing", "section": "locations"},
+    {"id": "scsi", "label": "External SCSI connector", "type": "port-expansion", "block": "main-cabinet", "face": "rear", "u": 0.485, "v": 0.56, "options": {"width": 42, "height": 11}, "placement": "drawing", "section": "locations"},
+    {"id": "video", "label": "External display connector (15-pin)", "type": "port-video", "block": "main-cabinet", "face": "rear", "u": 0.38, "v": 0.56, "placement": "drawing", "section": "locations"},
+    {"id": "fdd", "label": "External diskette drive connector (26-pin)", "type": "port-fdd", "block": "main-cabinet", "face": "rear", "u": 0.285, "v": 0.56, "placement": "drawing", "section": "locations"},
+    {"id": "power-inlet", "label": "Power cord connector", "type": "port-modular", "block": "main-cabinet", "face": "rear", "u": 0.27, "v": 0.83, "options": {"width": 28, "height": 20}, "placement": "drawing", "section": "locations"},
+    {"id": "rear-vents", "label": "Power supply vents", "type": "vent", "block": "main-cabinet", "face": "rear", "u": 0.13, "v": 0.72, "options": {"width": 50, "height": 44, "slots": 11}, "placement": "drawing", "section": "locations"},
+    {"id": "thumbscrew-left", "label": "Thumb screw", "type": "round-button", "block": "main-cabinet", "face": "rear", "u": 0.03, "v": 0.9, "options": {"radius": 5, "material": "metal"}, "placement": "drawing", "section": "locations"},
+    {"id": "thumbscrew-right", "label": "Thumb screw", "type": "round-button", "block": "main-cabinet", "face": "rear", "u": 0.97, "v": 0.9, "options": {"radius": 5, "material": "metal"}, "placement": "drawing", "section": "locations"},
+    {"id": "pcmcia", "label": "PCMCIA slots", "type": "pcmcia-slot", "block": "main-cabinet", "face": "right", "u": 0.895, "v": 0.48, "options": {"count": 2, "eject": "none"}, "placement": "drawing", "section": "locations"},
+    {"id": "isa-slots", "label": "ISA slots", "type": "door", "block": "main-cabinet", "face": "right", "u": 0.8, "v": 0.2, "options": {"width": 100, "height": 36, "seam": true, "grip": false}, "placement": "drawing", "section": "locations"},
+    {"id": "speaker-right", "label": "Right speaker", "type": "vent", "block": "speaker-housings", "face": "right", "u": 0.45, "v": 0.5, "turn": 90, "options": {"width": 44, "height": 40, "slots": 8}, "placement": "drawing", "section": "locations"}
   ],
-  "interiors":[{"drawing":"/static/images/parts/tpvol1/p470-1.svg","section":"parts-listing","anchor":"bottom-cover",
-    "tiers":[["tray-unit"],["main-cabinet"],["riser-card"],["power-supply"],["main-card"],["bottom-cover"]],"parts":[
-    {"id":"power-supply","index":5,"name":"Power supply unit","material":"drive","at":[-110,52,-110],"size":[130,70,150]},
-    {"id":"main-card","index":2,"name":"Main card assembly","material":"board","at":[30,12,-40],"size":[300,3,260]},
-    {"id":"riser-card","index":3,"name":"Riser card assembly","material":"board","at":[100,50,-120],"size":[150,60,3]}
-  ]}],
-  "sources":[
-    {"kind":"pdf","ref":"/static/pdf/tpvol1.pdf#page=439","note":"Physical characteristics: 400 mm deep, 380 mm wide, 67 mm high at the front and 124 mm at the rear."},
-    {"kind":"drawing","ref":"/parts/3546#locations","note":"Front, side and rear location drawings: the raised rear section with its speakers, the tray in front, the bays and the rear connector bank. Feature positions are read from the drawings, not measured."},
-    {"kind":"drawing","ref":"/parts/3546#parts-listing","note":"Exploded Dock II: tray unit, main cabinet, cards, power supply and bottom cover. Internal positions are illustrative."}
+  "interiors": [
+    {"drawing": "/static/images/parts/tpvol1/p470-1.svg", "section": "parts-listing", "anchor": "bottom-cover", "tiers": [["tray-unit"], ["main-cabinet", "speaker-housings"], ["power-supply"], ["main-card"], ["riser-card"], ["bottom-cover"]], "parts": [
+      {"id": "power-supply", "index": 5, "name": "Power supply unit", "material": "drive", "at": [95, 60, -112], "size": [150, 52, 150]},
+      {"id": "main-card", "index": 2, "name": "Main card assembly", "material": "board", "at": [30, 12, -40], "size": [300, 3, 260]},
+      {"id": "riser-card", "index": 3, "name": "Riser card assembly", "material": "board", "at": [95, 14, -70], "size": [130, 44, 3]}
+    ] }
+  ],
+  "sources": [
+    {"kind": "pdf", "ref": "/static/pdf/tpvol1.pdf#page=439", "note": "Physical characteristics: 400 mm deep, 380 mm wide, 67 mm high at the front and 124 mm at the rear. The drawings show the cabinet at those proportions with the speaker housings standing out from its sides."},
+    {"kind": "drawing", "ref": "/parts/3546#locations", "note": "Front, side and rear location drawings: every labelled control, bay and connector is placed from them. Positions are read from the drawings, not measured."},
+    {"kind": "drawing", "ref": "/parts/3546#parts-listing", "note": "Exploded Dock II: tray unit, main cabinet, cards, power supply and bottom cover. Internal positions are illustrative."}
   ]
 }

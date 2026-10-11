@@ -42,6 +42,15 @@ const l40 = [
 ];
 const early700 = [...classic.slice(0, -1),
   { ...row([1.5, -1, 1.4, 5.35, 1.25, 1.5], 'Ctrl Alt Space Alt Ctrl'), cursorPad: true }];
+// The PS/2 Notes' arrows drop below the space bar's row into a cutout in the
+// palm rest. IBM fitted two bottom rows, with the right Ctrl beside AltGr or
+// beyond the arrows; `cursorPad` gives the arrows' first column and their drop.
+const noteTop = (first) => [
+  row(first, classic[0].legends, 0.75), { ...classic[1], pitch: 0.8 }, ...letters];
+const noteCtrlLast = [...noteTop([1, -7.2, 0.9, 0.9, 0.9, -1.4, 0.9, 0.9, 0.9]),
+  { ...row([1.5, -1, 1.4, 5.6, 1.25, -3, 1.25], 'Ctrl Alt Space Alt Ctrl'), cursorPad: { at: 10.75, drop: 0.35 } }];
+const noteCtrlFirst = [...noteTop(classic[0].widths),
+  { ...early700[early700.length - 1], cursorPad: { at: 12, drop: 0.35 } }];
 // A full desktop layout (the P70's keyboard): editing block and numeric keypad.
 // The keypad's tall + and Enter keys take their upper row; the space below is a gap.
 const full = [
@@ -53,7 +62,7 @@ const full = [
   row([2.25, ...ones(10), 2.75, -1.5, 1, -1.5, 1, 1, 1, -1], 'Shift Z X C V B N M , . / Shift ↑ 1 2 3'),
   row([1.5, -1, 1.5, 7, 1.5, -1, 1.5, -0.5, 1, 1, 1, -0.5, 2, 1, -1], 'Ctrl Alt Space Alt Ctrl ← ↓ → 0 .'),
 ];
-const layouts = { classic, compact, ps2, wide, l40, early700, full };
+const layouts = { classic, compact, ps2, wide, l40, early700, noteCtrlLast, noteCtrlFirst, full };
 const layoutUnits = { wide: 17.35, l40: 17, full: 23 };
 
 /** A key tooling's rows and its row width in keys. */
@@ -84,6 +93,51 @@ function bezelFor(lid, topShare = 0.4, offset = 0) {
 function drives(list) {
   return list.map(([type, face, u, v = 0.5], i) => feature(`drive-${i}`,
     type === 'diskette' ? '3½-inch diskette drive' : 'Optical drive tray', type, face, u, v));
+}
+
+/**
+ * Mouldings on the base that stand between the display's hinges: the console
+ * and any corner posts, given as fractions of the width. The display is notched
+ * round them, so they stay inside the circle its notch sweeps about the hinge
+ * axis, and within that are as tall as the shut display. An axis nearer the
+ * deck (`lid.axisHeight`) lets the console stand forward of the open display.
+ *
+ * `consoleFoot` runs a sloping console's face on, under the bezel, to a foot
+ * that far forward of the axis. The bezel then stops short of the foot, while
+ * the back of the display still follows the console's top round. Posts beside
+ * such a console keep an upright front.
+ */
+function fitHingeBlocks(spec, e, lid) {
+  const axis = lid.axisHeight ?? lid.thickness / 2;
+  const above = lid.thickness - axis - 0.2;
+  const foot = e.consoleFoot;
+  const reach = above + 0.55;
+  lid.panelInset = foot ? foot + 1 : reach + 0.45;
+  const chord = (d, r = reach) => Math.sqrt(r ** 2 - d ** 2);
+  const top = axis + above, front = foot ?? reach * 0.93, rear = lid.hingeOffset - 0.2;
+  // Behind the swept circle, a deep console falls away below the open display.
+  const lean = ((lid.maxAngle ?? 140) - 90) * Math.PI / 180;
+  const back = Math.min(top - 1, rear < front ? axis + chord(rear)
+    : axis + (reach - rear * Math.sin(lean)) / Math.cos(lean));
+  lid.blockProfile = [[-rear, 0], [front, 0], [front, e.consoleSlope ? 2 : Math.min(axis + chord(front), top - 1)],
+    [chord(above), top], [-Math.min(chord(above), rear - 0.5), top], [-rear, back]];
+  lid.notchRadius = reach + 0.25;
+  if (foot) {
+    // As far forward as leaves no slot between a post and the display's back.
+    const post = Math.min(foot, Math.hypot(above, above - 0.5)), face = post * 0.93;
+    lid.postProfile = [[-rear, 0], [face, 0], [face, axis + chord(face, post)],
+      [chord(above, post), top], [-Math.min(chord(above, post), rear - 0.5), top], [-rear, back]];
+    lid.postNotchRadius = post + 0.25;
+  }
+  const bank = spec.features.find((f) => f.type === 'console-bank');
+  const [a, b] = e.console.map((x) => x * lid.width);
+  lid.blocks = [...(e.posts ?? []).map((p) => [p[0] * lid.width, p[1] * lid.width, false]), [a, b, Boolean(bank)]]
+    .sort((p, q) => p[0] - q[0]);
+  if (bank) {
+    spec.features = spec.features.map((f) => (f === bank ? { ...f,
+      u: 0.5 + ((a + b) / 2 - lid.width / 2) / spec.chassis.width, v: lid.hingeOffset / spec.chassis.depth,
+      options: { ...f.options, width: b - a, profile: lid.blockProfile } } : f));
+  }
 }
 
 /** Resolve one retail configuration without mutating the spec (or other models). */
@@ -129,7 +183,7 @@ export function resolveConfiguration(source, id = source.configurations[0].id) {
   spec.exterior = e;
   lid.penFrame = e.penFrame;
   lid.projector = e.projector;
-  lid.hingeArms = e.hingeArms;
+  lid.barrels = e.barrels;
   const width = lid.width;
   lid.knuckles = { radius: lid.thickness / 2,
     spans: (e.hinges ?? [[0.035, 0.15], [0.85, 0.965]]).map(([a, b]) => [a * width, b * width]) };
@@ -137,12 +191,14 @@ export function resolveConfiguration(source, id = source.configurations[0].id) {
   if (!rows) throw new Error(`Unknown keyboard tooling: ${e.keys}`);
   const units = layoutUnits[e.keys] ?? 15;
   const stick = e.point === 'stick';
-  const keyboard = { width: e.keyWidth, surround: e.keySurround, profile: e.keyProfile, rows, units, trackpoint: stick
+  const drop = rows[rows.length - 1].cursorPad?.drop ?? 0;
+  const keyboard = { width: e.keyWidth, frontLip: drop && drop * e.keyWidth / units, surround: e.keySurround, profile: e.keyProfile, rows, units, trackpoint: stick
     ? { x: 6.75, row: rows.findIndex((r) => r.legends.startsWith('Shift Z')), label: 'TrackPoint', section: e.section, placement: 'estimated' } : false };
   spec.deck = { keyboard, palmrestDepth: e.palm, keyboardDrop: 5.8 };
   const groups = (source.featureGroups ?? []).filter((g) => g.variants.includes(id));
   spec.features = [...(source.features ?? []), ...groups.flatMap((g) => g.features ?? []),
     ...(config.features ?? []), ...drives(e.drives ?? [])];
+  if (e.console) fitHingeBlocks(spec, e, lid);
   if (stick) {
     const fromKeys = e.buttonPocket ? 1 + e.buttonPocket.depth / 2 - (e.buttonPocket.forward ?? 0) : 8;
     const v = 1 - Math.max(7, e.palm - fromKeys) / chassis.depth;

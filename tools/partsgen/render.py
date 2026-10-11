@@ -163,10 +163,12 @@ class Context:
                 )
             ]
             if hits:
-                if physical:
-                    hits.sort(
-                        key=lambda t: 0 if t[3] - 1 <= physical <= t[4] + 1 else 1
+                hits.sort(
+                    key=lambda t: (
+                        bool(physical) and not t[3] - 1 <= physical <= t[4] + 1,
+                        norm(t[1]) != want,
                     )
+                )
                 return "#" + hits[0][2]
             if want.startswith("product overview"):
                 return "#specifications"

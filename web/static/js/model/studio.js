@@ -73,6 +73,15 @@ export function orbitStep(camera, controls, azimuth = 0, polar = 0, zoom = 1) {
   controls.update();
 }
 
+// Depth precision depends on the near plane. Fixed at 1 mm it resolves only about 0.1 mm at
+// arm's length, coarser than the hinge joints, which then flicker as the view turns.
+export function setDepthRange(camera, target) {
+  const near = Math.max(1, camera.position.distanceTo(target) / 20);
+  if (Math.abs(near - camera.near) < near * 0.01) return;
+  camera.near = near;
+  camera.updateProjectionMatrix();
+}
+
 export function fitCamera(camera, machine, study = false, cutaway = false, orbitDirection) {
   // An exploded stack is seen from lower down than the assembled machine, so its gaps
   // read; a spec whose parts separate front to back gives its own direction.
@@ -105,5 +114,6 @@ export function fitCamera(camera, machine, study = false, cutaway = false, orbit
   centre.applyMatrix4(basis);
   camera.position.copy(centre).addScaledVector(direction, fit);
   camera.lookAt(centre);
+  setDepthRange(camera, centre);
   return centre;
 }

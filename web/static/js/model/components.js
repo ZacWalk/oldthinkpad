@@ -23,6 +23,7 @@ export const MAT = {
   red: new THREE.MeshStandardMaterial({ color: 0xbe1622, roughness: 0.45 }),
   stick: new THREE.MeshStandardMaterial({ color: 0xb01725, roughness: 0.94 }),
   blue: new THREE.MeshStandardMaterial({ color: 0x547899, roughness: 0.6 }),
+  legend: new THREE.MeshStandardMaterial({ color: 0xd8d8d2, roughness: 0.7 }),
   ball: new THREE.MeshStandardMaterial({ color: 0x85888a, roughness: 0.5 }),
   screen: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.30 }),
   led: new THREE.MeshStandardMaterial({ color: 0x364336, roughness: 0.34 }),
@@ -137,8 +138,88 @@ function thinkPadBadge({ width = 20, angle = 26, oval = false, dark = false }) {
   return g;
 }
 
+// The PS/2 Notes' oval: a striped blue IBM, with the model's name below it.
+function noteBadge({ width = 26, height = width * 0.72, model }) {
+  const name = `noteBadge ${model}`;
+  if (!MAT[name]) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 184;
+    const ctx = c.getContext('2d');
+    ctx.beginPath(); ctx.ellipse(128, 92, 125, 89, 0, 0, 2 * Math.PI);
+    ctx.fillStyle = '#1c1c1f'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#4a4a4e'; ctx.stroke();
+    ctx.fillStyle = '#4a72d8'; ctx.font = 'bold 92px Georgia, serif'; ctx.textAlign = 'center';
+    ctx.fillText('IBM', 122, 104, 184);
+    ctx.fillStyle = '#1c1c1f';
+    for (let y = 43; y < 104; y += 9) ctx.fillRect(20, y, 210, 3);
+    ctx.fillStyle = '#e4e4e0'; ctx.font = 'bold 25px Arial, sans-serif';
+    ctx.fillText('PS/2 note', 152, 132); ctx.fillText(model, 152, 158);
+    const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace;
+    MAT[name] = new THREE.MeshStandardMaterial({ map, transparent: true, roughness: 0.6 });
+  }
+  const badge = new THREE.Mesh(new THREE.PlaneGeometry(width, height), MAT[name]);
+  badge.position.z = 0.18;
+  return new THREE.Group().add(badge);
+}
+
+// The legends printed on a PS/2 Note's console: symbols on the N51, words on
+// the N33. Positions are fractions of the console's width.
+function consoleLegends(width, height, style) {
+  const name = `console ${style}`;
+  if (!MAT[name]) {
+    const c = document.createElement('canvas'), k = 2048 / width;
+    c.width = 2048; c.height = Math.round(height * k);
+    const ctx = c.getContext('2d');
+    // Millimetres from the middle of the console, y down from the top of its face.
+    ctx.scale(k, k);
+    ctx.fillStyle = ctx.strokeStyle = '#c9c9c4'; ctx.lineWidth = 0.38;
+    const upper = height * 0.33, lower = height * 0.58;
+    const at = (t, y, draw) => { ctx.save(); ctx.translate(t * width, y); ctx.beginPath(); draw(); ctx.restore(); };
+    const path = (points) => points.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x, y));
+    const words = (t, y, text, size = 2.5) => at(t, y, () => {
+      ctx.font = `${size}px Arial, sans-serif`; ctx.textAlign = 'center';
+      text.split('/').forEach((line, i, all) => ctx.fillText(line, 0, (i - (all.length - 1) / 2) * size + size * 0.36));
+    });
+    const boxed = (t, solid) => at(t, lower, () => {
+      ctx.rect(-1.6, -1.6, 3.2, 3.2); ctx[solid ? 'fill' : 'stroke']();
+      ctx.fillStyle = solid ? '#1c1c1f' : '#c9c9c4';
+      ctx.font = 'bold 3.2px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('a', 0, 1);
+    });
+    at(0.108, lower, () => {
+      path([[-1.7, -0.8], [-0.4, -0.8], [1.6, -2.1], [1.6, 2.1], [-0.4, 0.8], [-1.7, 0.8]]); ctx.closePath(); ctx.stroke();
+    });
+    at(0.17, upper - 0.6, () => { path([[-3, 0.7], [3, 0.7], [3, -0.9]]); ctx.fill(); });
+    boxed(0.278, true); boxed(0.372, false);
+    if (style === 'words') {
+      words(0.402, lower, 'Auto'); words(0.488, lower, 'Man');
+      words(0.53, upper, 'Battery'); words(0.58, upper, 'Charge');
+      words(0.704, upper, 'Num/Lock'); words(0.75, upper, 'Caps/Lock'); words(0.794, upper, 'Scroll/Lock');
+      words(0.808, lower, 'Off'); words(0.892, lower, 'Resume/On');
+    } else {
+      at(0.408, upper, () => {
+        ctx.rect(-3, -1.5, 6, 3); ctx.rect(3, -0.6, 0.6, 1.2); path([[0.8, 0], [2.4, 0]]); path([[1.6, -0.8], [1.6, 0.8]]); ctx.stroke();
+      });
+      at(0.44, upper, () => { path([[-1.2, 0], [1.1, -1.5], [1.1, 1.5]]); ctx.closePath(); ctx.stroke(); });
+      at(0.473, upper, () => {
+        ctx.ellipse(0, -1.2, 1.2, 0.6, 0, 0, 2 * Math.PI); path([[-1.2, -1.2], [-1.2, 1.4], [1.2, 1.4], [1.2, -1.2]]); ctx.stroke();
+      });
+      at(0.51, upper, () => { ctx.rect(-1.6, -1.6, 3.2, 3.2); ctx.rect(-0.8, -1.6, 1.6, 1.1); ctx.rect(-0.9, 0.2, 1.8, 1.4); ctx.stroke(); });
+      for (const t of [0.583, 0.628]) at(t, upper, () => {
+        path([[-0.8, 1.6], [-0.8, 0], [-1.9, 0], [0, -1.8], [1.9, 0], [0.8, 0], [0.8, 1.6]]); ctx.closePath(); ctx.stroke();
+      });
+      at(0.674, upper, () => { ctx.rect(-1.7, -1.6, 3.4, 3.2); path([[0, -1.2], [0, 1.2]]); path([[-0.7, 0.5], [0, 1.2], [0.7, 0.5]]); ctx.stroke(); });
+      at(0.741, upper, () => { ctx.arc(0, 0, 1.7, 0, 2 * Math.PI); path([[-1.1, -0.4], [0, 0.7], [1.1, -0.4]]); ctx.stroke(); });
+      at(0.779, lower, () => { ctx.arc(0, 0, 1.6, 0, 2 * Math.PI); ctx.stroke(); });
+      at(0.892, lower, () => { path([[0, -1.6], [0, 1.6]]); ctx.stroke(); });
+    }
+    const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+    MAT[name] = new THREE.MeshStandardMaterial({ map, transparent: true, depthWrite: false, roughness: 0.8 });
+  }
+  return new THREE.Mesh(new THREE.PlaneGeometry(width, height).translate(0, 0, 0.12), MAT[name]);
+}
+
 const BUILDERS = {
   badge: thinkPadBadge,
+  'note-badge': noteBadge,
   'status-marks': ({ width }) => {
     if (!MAT.statusMarks) {
       const c = document.createElement('canvas'); c.width = 288; c.height = 32;
@@ -261,10 +342,10 @@ const BUILDERS = {
       box(4, 1, 0.4, MAT.led, width / 2 - 30, -2.5, 1.12));
     return group;
   },
-  'port-serial': () => connector(30.8, 12.5, 3.0),
-  'port-parallel': () => connector(53.0, 16.2, 3.6),
-  'port-video': () => connector(30.8, 12.5, 3.0),
-  'port-midi': () => connector(38.0, 13.0, 3.0),
+  'port-serial': ({ height = 12.5 } = {}) => connector(30.8, height, 3.0),
+  'port-parallel': ({ height = 16.2 } = {}) => connector(53.0, height, 3.6),
+  'port-video': ({ height = 12.5 } = {}) => connector(30.8, height, 3.0),
+  'port-midi': ({ height = 13 } = {}) => connector(38.0, height, 3.0),
   'port-fdd': () => connector(38.0, 13.0, 3.0),
   'port-usb': () => {
     const g = opening(roundedRectShape(13, 5.4, 0.8));
@@ -346,12 +427,71 @@ const BUILDERS = {
     }
     return g;
   },
+  // A moulding on the base that fills a notch in the display. Profile points are
+  // [forward of the hinge axis, above the deck], from the rear foot round the front.
+  'hinge-block': ({ width, profile }) => {
+    const bevel = 0.5, mid = (profile[0][0] + profile[1][0]) / 2;
+    const shape = new THREE.Shape(profile.map(([z, y]) =>
+      new THREE.Vector2(z - Math.sign(z - mid) * bevel, y > 0 ? y - bevel : bevel)));
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: width - 2 * bevel,
+      bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2 });
+    // Shape x is towards the user (-y on the top face) and shape y is up.
+    geo.applyMatrix4(new THREE.Matrix4().set(0, 0, -1, width / 2 - bevel, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1));
+    return new THREE.Group().add(new THREE.Mesh(geo, MAT.case));
+  },
+  // The console between the hinges: lamp windows on its front bevel (and, with
+  // `wrap`, over its top edge, so that they still show with the display shut).
+  // A console with `legends` has printed symbols or words and ribbed slide
+  // switches, each `at` a fraction of its width, instead of a strip of lamps.
+  'console-bank': ({ width, profile, legends, slides = [], count = 7, lampWidth = width - 8, offset = 0, wrap = false, lcd = false, topLcd, switchPositions = [] }) => {
+    const g = BUILDERS['hinge-block']({ width, profile });
+    const [, , [zf, yf], [zt, top], [zb]] = profile;
+    const facet = Math.hypot(zf - zt, top - yf);
+    const onFace = (node, x) => {
+      node.rotation.x = Math.atan2(top - yf, zf - zt);
+      node.position.set(x, -(zf + zt) / 2, (yf + top) / 2);
+      g.add(node);
+    };
+    if (legends) {
+      onFace(consoleLegends(width, facet - 1, legends), 0);
+      for (const { at, travel = 13, knob = 0.5, mark } of slides) {
+        const slide = new THREE.Group(), x = (knob - 0.5) * (travel - 7.5), y = (facet - 1) * -0.08;
+        slide.add(box(travel, 6, 0.2, MAT.recess, 0, y, 0.1), box(7, 5.2, 1.1, MAT.caseSoft, x, y, 0.3));
+        for (let i = -2; i <= 2; i++) slide.add(box(0.5, 5.2, 0.35, MAT.rim, x + i * 1.2, y, 1.4));
+        if (mark) slide.add(box(0.8, 5.2, 0.45, MAT[mark], x - 3.1, y, 1.4));
+        onFace(slide, (at - 0.5) * width);
+      }
+      return g;
+    }
+    onFace(lcd ? BUILDERS['lcd-strip']({ width: lampWidth, height: Math.min(9, facet - 1) })
+      : BUILDERS['led-panel']({ width: lampWidth, height: Math.min(6, facet - 1), count, windows: wrap }), offset);
+    for (const x of switchPositions) onFace(BUILDERS.switch({ width: 7, height: 3.6 }), x);
+    if (wrap) {
+      const depth = Math.min(4, (zt - zb) * 0.4);
+      const lenses = BUILDERS['led-panel']({ width: lampWidth, height: depth, count, windows: true });
+      lenses.name = 'top-status-windows';
+      lenses.position.set(offset, depth / 2 + 0.2 - zt, top);
+      g.add(lenses);
+    }
+    if (topLcd) {
+      const strip = BUILDERS['lcd-strip']({ width: topLcd.width, height: (zt - zb) * 0.75 });
+      strip.position.set(topLcd.offset, -(zt + zb) / 2, top);
+      g.add(strip);
+    }
+    return g;
+  },
   // A base-mounted bank between the hinge knuckles, not lights on the flat deck or moving LCD.
   'indicator-bank': ({ width, height = 5.6, depth = 7, count = 7, lampWidth = width - 4, offset = 0, wrap = false, lcd = false, switchPositions = [] }) => {
     const g = new THREE.Group(), section = new THREE.Shape();
     const run = depth * (wrap ? 0.40 : 0.65);
     section.moveTo(-depth / 2, 0); section.lineTo(depth / 2, 0);
-    section.lineTo(depth / 2, height); section.lineTo(run - depth / 2, height); section.closePath();
+    section.lineTo(depth / 2, height);
+    if (wrap) {
+      // A bead along the rear edge, flush with the shut lid, meets the open lid's returned skin.
+      section.lineTo(depth / 2 - 0.6, height + 1.35); section.lineTo(depth / 2 - 2, height + 1.35);
+      section.lineTo(depth / 2 - 2.4, height);
+    }
+    section.lineTo(run - depth / 2, height); section.closePath();
     const rail = new THREE.ExtrudeGeometry(section, { depth: width, bevelEnabled: false });
     rail.rotateX(Math.PI / 2); rail.rotateZ(Math.PI / 2); rail.translate(-width / 2, 0, 0);
     g.add(new THREE.Mesh(rail, MAT.caseSoft));
@@ -368,7 +508,7 @@ const BUILDERS = {
     if (wrap) {
       const vents = BUILDERS.vent({ width: 60, height: 3.1, slots: 25 });
       vents.position.set(-width / 2 + 34, run / 2, height);
-      const lenses = BUILDERS['led-panel']({ width: lampWidth, height: 3.6, count, windows: true });
+      const lenses = BUILDERS['led-panel']({ width: lampWidth, height: 3, count, windows: true });
       lenses.name = 'top-status-windows';
       lenses.position.set(offset, run / 2, height);
       g.add(vents, lenses);
@@ -490,8 +630,16 @@ const BUILDERS = {
   },
 
   // A slide control in a slot; `knob` is the knob's position along the slot (0-1).
-  slider: ({ width = 5, height = 40, knob = 0.5, material = 'caseSoft', symbol, edgeMark = false }) => {
+  // `ribbed` is the PS/2 Notes' long flat slide, which nearly fills its channel.
+  slider: ({ width = 5, height = 40, knob = 0.5, material = 'caseSoft', symbol, edgeMark = false, ribbed = false }) => {
     const g = new THREE.Group();
+    if (ribbed) {
+      const length = height * 0.7, y = (knob - 0.5) * (height - length);
+      g.add(box(width, height, 0.2, MAT.recess, 0, 0, 0.1), box(width - 1, length, 0.9, MAT.caseSoft, 0, y, 0.3),
+        box(width - 1, 1.5, 0.25, MAT.blue, 0, y + length / 2 - 0.9, 1.15));
+      for (let i = 2; i < length - 1; i += 1.3) g.add(box(width - 1.4, 0.5, 0.2, MAT.rim, 0, y + length / 2 - i - 1, 1.15));
+      return g;
+    }
     if (symbol) {
       const y = (knob - 0.5) * (height - 8);
       g.add(box(width, height, 0.42, MAT.rim), box(width - 0.6, height - 0.7, 0.42, MAT.blue, 0, 0, 0.43),

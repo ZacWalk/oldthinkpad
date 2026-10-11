@@ -102,6 +102,7 @@ async function mount(stage, options = {}) {
         if (t >= 1) { steps.shift(); step.done?.(); }
         if (steps.length) invalidate();
       }
+      studio.setDepthRange(camera, controls.target);
       renderer.render(scene, camera);
     }
     function invalidate() { if (!frame) frame = requestAnimationFrame(draw); }

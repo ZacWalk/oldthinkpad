@@ -4,7 +4,7 @@
   "confidence":{"chassis":"approximate-family-envelope","featurePlacement":"service-drawings"},
   "chassis":{"width":297,"depth":211,"height":29,"cornerRadius":4},
   "lid":{"thickness":17,"defaultAngle":107,"features":[{"id":"adjust","label":"Brightness control","type":"slider","u":0.954,"v":0.235,"options":{"height":29},"placement":"drawing","section":"locations"}]},
-  "exterior":{"keys":"classic","keyWidth":281,"point":"stick","palm":15,"buttons":"plain","topShare":0.34,"panel":[9.4,"mono"],"section":"locations","bezelBadge":[0.935,0.82],"drives":[["diskette","front",0.24]]},
+  "exterior":{"hinges":[[0.05,0.11],[0.29,0.8],[0.9,0.95]],"keys":"classic","keyWidth":281,"point":"stick","palm":15,"buttons":"plain","topShare":0.34,"panel":[9.4,"mono"],"section":"locations","bezelBadge":[0.935,0.82],"drives":[["diskette","front",0.24]]},
   "features":[
     {"id":"status","label":"Status indicator","type":"led-panel","face":"top","u":0.75,"v":0.17,"options":{"width":43,"height":8},"placement":"drawing","section":"locations"}
   ],
@@ -16,7 +16,9 @@
       {"id":"input","label":"External input device connector","type":"port-round","face":"rear","u":0.075,"v":0.52,"placement":"drawing","section":"system-rear-view"},
       {"id":"power","label":"Power jack","type":"jack-power","face":"rear","u":0.142,"v":0.52,"placement":"drawing","section":"system-rear-view"},
       {"id":"reset","label":"Reset pushbutton","type":"hole","face":"rear","u":0.202,"v":0.52,"placement":"drawing","section":"system-rear-view"},
+      {"id":"serial","label":"Serial connector","type":"port-serial","face":"rear","u":0.31,"v":0.52,"placement":"drawing","section":"system-rear-view"},
       {"id":"card","label":"PCMCIA slot behind the connector door","type":"pcmcia-slot","face":"rear","u":0.51,"v":0.51,"options":{"eject":"none"},"placement":"drawing","section":"system-rear-view"},
+      {"id":"parallel","label":"Parallel connector","type":"port-parallel","face":"rear","u":0.72,"v":0.52,"placement":"drawing","section":"system-rear-view"},
       {"id":"display","label":"External display connector","type":"port-video","face":"rear","u":0.908,"v":0.52,"placement":"drawing","section":"system-rear-view"}
     ]}
   ],
@@ -28,7 +30,7 @@
   ]}],
   "sources":[
     {"kind":"drawing","ref":"/parts/2610#locations","note":"340 front view: long rear deck, right-hand status panel and front diskette opening."},
-    {"kind":"drawing","ref":"/parts/2610#system-rear-view","note":"340x rear, door open: rear PC Card slot, display and input connectors. IBM labels both #2 and #4 'Serial Connector'; those sockets are left unspecified. This is not a separate 345 rear view."},
+    {"kind":"drawing","ref":"/parts/2610#system-rear-view","note":"340x rear, door open: rear PC Card slot, display and input connectors. IBM labels both #2 and #4 'Serial Connector'; the system board key names the wide one Parallel Connector, as modelled. This is not a separate 345 rear view."},
     {"kind":"drawing","ref":"/parts/2610#parts-listing","note":"340 and 340CSE top covers and LCDs in the exploded parts view."},
     {"kind":"pdf","ref":"/static/pdf/Thinkpad_Online_Reference.pdf#page=8","note":"IBM 345CS/345C display and size comparison; 340 dimensions are approximate."}
   ]

@@ -3,13 +3,13 @@
   "configurations":[{"id":"300","label":"ThinkPad 300 (monochrome)"},{"id":"300c","label":"ThinkPad 300C","panel":[8.4,"tft"]}],
   "confidence":{"chassis":"published-envelope","featurePlacement":"service-drawing-and-photographs"},
   "chassis":{"width":307,"depth":216,"height":27,"cornerRadius":3,"bevel":1.1},
-  "lid":{"thickness":16,"panelInset":19,"cornerRadius":3,"defaultAngle":106,"skirt":{"depth":3.8,"wall":1.8},"features":[
+  "lid":{"thickness":16,"cornerRadius":3,"defaultAngle":106,"skirt":{"depth":3.8,"wall":1.8},"features":[
     {"id":"brightness","label":"Lower LCD adjustment","type":"slider","u":0.903,"v":0.28,"options":{"height":39,"width":6,"edgeMark":true},"placement":"photo"},
     {"id":"bezel-badge","label":"Oval IBM ThinkPad bezel badge","type":"badge","u":0.913,"v":0.872,"options":{"width":22,"oval":true,"dark":true},"placement":"photo"}]},
   "viewDirection":[0.59,0.51,1.18],
-  "exterior":{"keys":"ps2","keyWidth":294,"keyProfile":"early","point":"none","palm":8,"panel":[9.5,"mono"],"topShare":0.42,"screenOffset":-6,"hingeOffset":13,"hinges":[[0.073,0.165],[0.834,0.926]],"palette":{"case":"#454548","caseSoft":"#4d4d51","rim":"#303033","keys":"#2f3034"}},
+  "exterior":{"console":[0.26,0.73],"posts":[[0.073,0.165],[0.834,0.926]],"hinges":[],"keys":"ps2","keyWidth":294,"keyProfile":"early","point":"none","palm":8,"panel":[9.5,"mono"],"topShare":0.42,"screenOffset":-6,"hingeOffset":13,"palette":{"case":"#454548","caseSoft":"#4d4d51","rim":"#303033","keys":"#2f3034"}},
   "features":[
-    {"id":"status","label":"Monochrome status display in fixed hinge console","type":"indicator-bank","face":"top","u":0.50,"v":0.066,"options":{"width":192,"height":10,"depth":13,"lampWidth":72,"lcd":true},"placement":"photo"},
+    {"id":"status","label":"Monochrome status display in fixed hinge console","type":"console-bank","face":"top","u":0.495,"v":0.066,"options":{"lampWidth":72,"lcd":true},"placement":"photo"},
     {"id":"drive-0","label":"Right-side diskette drive with blue eject","type":"diskette","face":"right","u":0.36,"v":0.48,"options":{"width":99,"height":16,"uprightEject":true},"placement":"photo"}],
   "featureGroups":[{"variants":["300"],"lidFeatures":[{"id":"contrast","label":"Upper LCD adjustment (monochrome panel)","type":"slider","u":0.903,"v":0.57,"options":{"height":39,"width":6,"edgeMark":true},"placement":"photo"}]}],
   "interiors":[{"drawing":"/static/images/parts/tpvol1/p213-1.svg","section":"parts-listing","assemblies":{"lcd-assembly":{"index":1,"name":"Top Cover Assembly"},"keyboard-unit":{"index":12,"name":"Keyboard"},"bottom-cover":{"index":9,"name":"Bottom Cover Assembly"}},"tiers":[["lcd-assembly"],["keyboard-unit"],["base-cover"],["system-board"],["hard-disk"],["diskette-unit"],["bottom-cover"],["battery-pack"]],"parts":[

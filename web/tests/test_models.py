@@ -415,6 +415,25 @@ class ModelSpecTests(unittest.TestCase):
                         f"{item['label']!r} is callout {item['callout']} {labels[item['callout']]!r}",
                     )
 
+    def test_docks_model_every_part_named_in_their_location_drawings(self) -> None:
+        # Groups of parts rather than something visible on the outside.
+        assemblies = {"main cabinet group", "tray unit"}
+        for mt in ("3545", "3546"):
+            labels = {_normalise(f["label"]) for f in self.specs[mt]["features"]}
+            legends = self.pages[mt].find(id="locations").select("ol.callout-legend")
+            for legend in legends[:2]:  # the front and rear views
+                for entry in legend.find_all("li", recursive=False):
+                    entry.select_one(".callout-num").extract()
+                    name = _normalise(entry.get_text(" ", strip=True))
+                    with self.subTest(mt=mt, part=name):
+                        self.assertTrue(
+                            name in assemblies
+                            or any(
+                                label.startswith(name) or name.startswith(label)
+                                for label in labels
+                            )
+                        )
+
     def test_elevation_placements_follow_the_drawing(self) -> None:
         # Side and rear elevations number their callouts left to right as the
         # face is seen from outside, which is the spec's u direction.

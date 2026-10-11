@@ -339,10 +339,12 @@ function keyPlacements(layout) {
       x += span;
     });
     if (row.cursorPad) {
-      // The inverted T shares one row with the spacebar; the arrows are half-height.
-      for (const [col, half, label] of [[1, -1, '↑'], [0, 1, '←'], [1, 1, '↓'], [2, 1, '→']]) {
-        placements.push({ cx: x + (col + 0.5) * rowDepth, z: z + half * rowDepth / 4,
-          kw: rowDepth - 1.3 * scale, rowH: rowDepth / 2 - 1.2 * scale, label, row: r });
+      // The inverted T shares one row with the spacebar, or drops a little below it.
+      const { at, drop = 0 } = row.cursorPad;
+      const half = rowDepth * (1 + drop) / 2, left = at === undefined ? x : at * rowDepth - width / 2;
+      for (const [col, line, label] of [[1, 0, '↑'], [0, 1, '←'], [1, 1, '↓'], [2, 1, '→']]) {
+        placements.push({ cx: left + (col + 0.5) * rowDepth, z: z - rowDepth / 2 + (line + 0.5) * half,
+          kw: rowDepth - 1.3 * scale, rowH: half - 1.2 * scale, label, row: r });
       }
     }
   });
@@ -354,6 +356,21 @@ function buildKeyField(layout, placements, finish, outline, surround = MAT.rim) 
   const geometry = outline ? extrudeOutline(outline, layout.pan, 0.7)
     : roundedSlab(layout.width + 4, layout.depth + 4, layout.pan, 2, 0.7);
   group.add(new THREE.Mesh(geometry, surround), keycaps(layout, placements, finish));
+  return group;
+}
+
+/**
+ * The palm rest's edge up to the bottom row, either side of the cutout that
+ * dropped cursor keys sit in. In field coordinates, up to the deck at `top`.
+ */
+function cursorSurround(layout, top) {
+  const { at, drop } = layout.rows[layout.rows.length - 1].cursorPad;
+  const group = new THREE.Group();
+  const key = layout.rowDepth, x0 = -layout.width / 2;
+  const z1 = layout.depth / 2 + 4, z0 = layout.depth / 2 - drop * key;
+  for (const [a, b] of [[x0 - 4, x0 + at * key], [x0 + (at + 3) * key, layout.width / 2 + 4]]) {
+    if (b - a > 5) group.add(new THREE.Mesh(deckBlock(a, b, z0, z1, layout.pan, top), MAT.case));
+  }
   return group;
 }
 
@@ -378,7 +395,8 @@ function buildTrackpoint(spec, tpSpec, layout) {
 
 /** Where the hinge axis crosses the lid's thickness, in the lid's own frame. */
 function lidAxisZ(lid) {
-  return lid.hinge ? lid.thickness / 2 - (lid.hinge.height ?? 0) : 0;
+  if (lid.hinge) return lid.thickness / 2 - (lid.hinge.height ?? 0);
+  return lid.axisHeight == null ? 0 : lid.thickness / 2 - lid.axisHeight;
 }
 
 // Profile in lid-local (y,z): the barrel rolls about the pin, but its skin
@@ -469,16 +487,28 @@ function sweepX(shape, x0, x1, material = MAT.case, bevel = 0) {
 /**
  * The hinge end of a display, in the lid's (y, z) frame: the full thickness
  * from `top` down to the axis at (axisY, axisZ), finished as a half-round
- * about the axis so that it rolls on the deck as the display turns. `inset`
- * shrinks the outline for a bevel to grow back.
+ * about the axis so that it rolls on the deck as the display turns. About an
+ * axis nearer the bezel, the round runs out in a slope up to the back, which
+ * clears the deck to 140 degrees. `inset` shrinks the outline for a bevel to
+ * grow back. With `face`, the round carries on until it meets that plane.
  */
-function hingeEndProfile(t, axisY, axisZ, top, inset = 0) {
-  const r = t / 2 - inset;
+function hingeEndProfile(t, axisY, axisZ, top, inset = 0, face = t / 2) {
+  const r = t / 2 - axisZ - inset;
+  const back = -t / 2 + inset, front = Math.min(face - inset, axisZ + r);
+  const end = Math.asin(Math.min(1, (front - axisZ) / r));
   const s = new THREE.Shape();
-  s.moveTo(top - inset, axisZ - r);
-  s.lineTo(axisY, axisZ - r);
-  s.absarc(axisY, axisZ, r, Math.PI * 1.5, Math.PI / 2, true);
-  s.lineTo(top - inset, axisZ + r);
+  s.moveTo(top - inset, back);
+  if (axisZ > 0.01) {
+    const lean = THREE.MathUtils.degToRad(50);
+    const y = axisY - r * Math.cos(lean), z = axisZ - r * Math.sin(lean);
+    s.lineTo(y + (z - back) * Math.tan(lean), back);
+    s.lineTo(y, z);
+    s.absarc(axisY, axisZ, r, Math.PI + lean, end, true);
+  } else {
+    s.lineTo(axisY, back);
+    s.absarc(axisY, axisZ, r, Math.PI * 1.5, end, true);
+  }
+  s.lineTo(top - inset, front);
   s.closePath();
   return s;
 }
@@ -489,7 +519,7 @@ function mitredHousing(lid, a, b, fixed) {
   const end = inset + lid.panelInset;
   // Coordinates are easiest to fit closed: forward from the rear, up from
   // the base's deck. Fixed pieces are placed at the deck by the caller.
-  const profile = fixed ? [[0.4, 0], [0.4, height], [run - 0.5, 0]]
+  const profile = fixed ? [[0.4, 0], [0.4, height + 0.8], [run - 0.5, 0]]
     : [[0.6, t - 0.12], [end + 0.8, t - 0.12], [end + 0.8, 0.85], [run, 0.85], [0.6, height + 1]];
   const points = profile.map(([d, y]) => fixed ? [y, d] : [d - end, t / 2 - y]);
   return crossSection(points, a - lid.width / 2, b - lid.width / 2);
@@ -583,33 +613,81 @@ function steppedLidRim(lid, from, grade) {
 
 /**
  * The display's hinge end where it turns on plain knuckles. With a raised
- * panel (`rise`), arms continuous with the sides carry it down to the axis
- * at each knuckle, as on the 750 and 500; otherwise the whole lower edge is
- * rounded about the axis, with a seam marking each hinge cover. Either way the
- * end rolls on the deck instead of standing on it as a separate barrel.
+ * panel (`rise`), the display still comes down to the deck everywhere except
+ * round the base's `lid.blocks`, or only at its knuckles where it has none, as
+ * on the L40. Without one, the whole lower edge is rounded about the axis.
+ * Either way the end rolls on the deck instead of standing on it as a separate
+ * barrel, and each knuckle beside a block or on a plain edge is a fitted cover.
+ *
+ * With `lid.barrels` the arms are themselves the hinge covers, as on the PS/2
+ * Notes: flush with the bezel, then swelling into a plain round barrel.
  */
-function addHingeEnds(group, lid, spans, { w, t, rise, axisZ, r, bevel }) {
-  const top = r + 1;
-  const edge = 0.6;
+function addHingeEnds(group, lid, spans, { w, t, rise, axisZ, bevel, top = t / 2 - axisZ + 1 }) {
   if (rise > 0) {
-    spans.forEach(([a, b]) => {
-      const left = a + b < w;
-      const inset = lid.hingeArms === 'inset';
-      const x0 = left && !inset && a < 0.2 * w ? 0 : a;
-      const x1 = !left && !inset && b > 0.8 * w ? w : b;
-      const arm = sweepX(hingeEndProfile(t, -rise, axisZ, top, edge), x0 - w / 2, x1 - w / 2, MAT.case, edge);
+    const edge = 0.6;
+    const arms = lid.blocks ? lidArmSpans(lid)
+      : spans.map(([a, b]) => [a < 0.2 * w ? 0 : a, b > 0.8 * w ? w : b]);
+    arms.forEach(([a, b]) => {
+      const profile = lid.barrels ? hingeEndProfile(t, -rise, axisZ, 1.2, edge, t / 2 - (lid.skirt?.depth ?? 0))
+        : hingeEndProfile(t, -rise, axisZ, top, edge);
+      const arm = sweepX(profile, a - w / 2, b - w / 2, MAT.case, edge);
       arm.name = 'hinge-arm';
       group.add(arm);
     });
-    return;
+    if (!lid.blocks) return;
+    if (!lid.penFrame) {
+      const gap = lid.barrels ? hingeGap(lid) : 0;
+      lid.blocks.forEach(([a, b, bank]) => group.add(notchCove(lid, a - gap - w / 2, b + gap - w / 2, axisZ,
+        bank ? lid.notchRadius : lid.postNotchRadius)));
+    }
+    if (lid.barrels) return;
+  } else {
+    const end = sweepX(hingeEndProfile(t, 0, axisZ, top, bevel / 2), -w / 2, w / 2, MAT.case, bevel / 2);
+    end.name = 'hinge-end';
+    group.add(end);
   }
-  const end = sweepX(hingeEndProfile(t, 0, axisZ, top, bevel / 2), -w / 2, w / 2, MAT.case, bevel / 2);
-  end.name = 'hinge-end';
-  group.add(end);
-  const seam = hingeEndProfile(t + 0.12, 0, axisZ, top - 1.5);
-  spans.flat().filter((x) => x > r && x < w - r).forEach((x) => {
-    group.add(sweepX(seam, x - w / 2 - 0.3, x - w / 2 + 0.3, MAT.recess));
+  const capTop = lid.skirt ? top : Math.min(top + 5, lid.bezel.bottom - rise - 3);
+  spans.forEach(([a, b]) => {
+    const x0 = Math.max(a, 1) - w / 2, x1 = Math.min(b, w - 1) - w / 2;
+    // A dark joint, then the cover a hair prouder inside it.
+    group.add(sweepX(hingeEndProfile(t + 0.12, -rise, axisZ, capTop), x0, x1, MAT.recess));
+    const cap = sweepX(hingeEndProfile(t + 0.3, -rise, axisZ, capTop - 0.6), x0 + 0.5, x1 - 0.5);
+    cap.name = 'hinge-cap';
+    group.add(cap);
   });
+}
+
+/**
+ * The upper edge of a notch, behind the axis: hollowed about it so that the
+ * back of the display follows the base's block round, with no slot to see through.
+ */
+function notchCove(lid, x0, x1, axisZ, r = lid.notchRadius) {
+  const { panelInset: rise, thickness: t } = lid;
+  const sweep = Math.asin(Math.min(0.97, (axisZ + t / 2) / r));
+  const s = new THREE.Shape();
+  s.moveTo(1.5, -t / 2);
+  s.lineTo(1.5, axisZ);
+  s.lineTo(r - rise, axisZ);
+  s.absarc(-rise, axisZ, r, 0, -sweep, true);
+  s.lineTo(r * Math.cos(sweep) - rise, -t / 2);
+  s.closePath();
+  const cove = sweepX(s, x0, x1);
+  cove.name = 'notch-cove';
+  return cove;
+}
+
+/** Working clearance beside the base's blocks: a barrel turns closer than a square-ended arm. */
+const hingeGap = (lid) => (lid.barrels ? 0.2 : 0.5);
+
+/** Where the display reaches the deck: its width less the base's blocks, with working clearance. */
+function lidArmSpans(lid) {
+  const gap = hingeGap(lid), spans = [];
+  let x = 0;
+  [...lid.blocks, [lid.width + gap, lid.width + gap]].forEach(([a, b]) => {
+    if (a - gap - x > 2) spans.push([x, a - gap]);
+    x = b + gap;
+  });
+  return spans;
 }
 
 /**
@@ -625,7 +703,7 @@ function buildLid(spec, featureNodes, slopedRim) {
   const lid = spec.lid;
   const group = new THREE.Group();
   const w = lid.width;
-  // Some panels stop above a fixed indicator bank; only the hinge feet reach the axis.
+  // Notched for the base's console and posts; arms beside those reach the axis.
   const rise = lid.panelInset ?? 0;
   const h = lid.height - rise;
   const t = lid.thickness;
@@ -681,7 +759,7 @@ function buildLid(spec, featureNodes, slopedRim) {
       }
       plain.push([a, b]);
     });
-    if (plain.length) addHingeEnds(group, lid, plain, { w, t, rise, axisZ, r, bevel });
+    if (plain.length || lid.blocks) addHingeEnds(group, lid, plain, { w, t, rise, axisZ, bevel });
     if (lid.hinge?.mitre) {
       // The back skin returns over the sloping face of the fixed rail. The
       // rear windows stay exposed when shut; open, there is no slot of sky.
@@ -689,6 +767,7 @@ function buildLid(spec, featureNodes, slopedRim) {
       const [left, right] = lid.knuckles.spans;
       const lip = crossSection([[start, -t / 2 + 0.10], [0.7, -t / 2 + 0.10],
         [0.7, -t / 2 + 0.54], [start, -t / 2 + 0.54]], left[1] - w / 2, right[0] - w / 2);
+      lip.name = 'back-lip';
       group.add(lip);
     }
   } else {
@@ -1126,7 +1205,7 @@ function buildPenDisplay(spec, nodes) {
   const pivot = new THREE.Group();
   const pinY = (h + (lid.panelInset ?? 0)) / 2;
   pivot.position.y = pinY;
-  const panel = buildLid({ ...spec, lid: { ...lid, width: w - 16, knuckles: { spans: [] },
+  const panel = buildLid({ ...spec, lid: { ...lid, width: w - 16, blocks: null, knuckles: { spans: [] },
     bezel: { ...lid.bezel, left: lid.bezel.left - 8, right: lid.bezel.right - 8 } } }, nodes);
   panel.position.y = -pinY;
   pivot.add(panel);
@@ -1138,6 +1217,13 @@ function buildPenDisplay(spec, nodes) {
     pin.rotation.z = Math.PI / 2;
     pin.position.set(arm.position.x, pinY, 0);
     carrier.add(arm, pin);
+  }
+  if (lid.blocks) {
+    // The frame's feet stop short of the panel, which turns over between its arms.
+    const feet = new THREE.Group();
+    addHingeEnds(feet, lid, [], { w, t, rise: lid.panelInset, axisZ: 0, top: -0.8 });
+    feet.position.y = lid.panelInset;
+    carrier.add(feet);
   }
   return { carrier, pivot };
 }
@@ -1502,6 +1588,14 @@ export function buildMachine(source, configuration) {
       shell.add(shoulder);
     }
   }
+  // Corner posts, and a console without lamps of its own (a bank draws its own).
+  (spec.lid.blocks ?? []).filter(([, , bank]) => !bank).forEach(([a, b]) => {
+    const block = makeComponent('hinge-block', { width: b - a, profile: spec.lid.postProfile ?? spec.lid.blockProfile });
+    block.name = 'hinge-block';
+    block.position.set((a + b - spec.lid.width) / 2, dim.h, -dim.d / 2 + spec.lid.hingeOffset);
+    orient(block, [1, 0, 0], [0, 0, -1]);
+    shell.add(block);
+  });
   base.add(register(shell, {
     id: 'base-cover',
     name: chassis.label ?? 'Base cover',
@@ -1562,6 +1656,8 @@ export function buildMachine(source, configuration) {
   } else {
     kbGroup.add(buildKeyField(layout, keys, finish, null, MAT[kbSpec.surround]));
   }
+
+  if (layout.rows[layout.rows.length - 1].cursorPad?.drop) kbGroup.add(cursorSurround(layout, keyboardDrop));
 
   const tpSpec = kbSpec.trackpoint;
   if (tpSpec !== false) {
@@ -1701,7 +1797,7 @@ export function buildMachine(source, configuration) {
     // thickness above the deck less however far it recesses.
     hingePivot.position.set(
       0,
-      dim.h + lidSpec.thickness / 2 - (lidSpec.hingeDrop ?? 0),
+      dim.h + (lidSpec.axisHeight ?? lidSpec.thickness / 2) - (lidSpec.hingeDrop ?? 0),
       -dim.d / 2 + (lidSpec.hingeOffset ?? 8),
     );
   }

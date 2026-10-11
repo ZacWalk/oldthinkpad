@@ -10,10 +10,13 @@
   "confidence":{"chassis":"published-envelope","featurePlacement":"770-specific-maintenance-manual"},
   "chassis":{"width":312,"depth":241,"height":40,"cornerRadius":9,"bevel":2},
   "lid":{"thickness":16,"defaultAngle":108,"cornerRadius":7,"features":[
-    {"id":"brightness","label":"Brightness control knob","type":"slider","u":0.35,"v":0.061,"turn":90,"options":{"height":33,"width":4},"placement":"drawing"}
+    {"id":"brightness","label":"Brightness control knob","type":"slider","u":0.35,"v":0.061,"turn":90,"options":{"height":33,"width":4},"placement":"drawing"},
+    {"id":"closed-power","label":"Power-on indicator","type":"indicator","face":"back","u":0.59,"v":0.03,"options":{"radius":1.5},"placement":"drawing","section":"rear-view"},
+    {"id":"closed-suspend","label":"Suspend indicator","type":"indicator","face":"back","u":0.63,"v":0.03,"options":{"radius":1.5},"placement":"drawing","section":"rear-view"},
+    {"id":"closed-charge","label":"Charge indicator","type":"indicator","face":"back","u":0.72,"v":0.03,"options":{"radius":1.5},"placement":"drawing","section":"rear-view"}
   ]},
   "viewDirection":[0.61,0.53,1.16],
-  "exterior":{"keys":"classic","keyWidth":285,"point":"stick","palm":54,"panel":[13.3,"tft"],"buttons":"three","buttonPocket":{"width":101,"depth":32,"shoulder":15,"drop":2.2,"forward":4},"palmBadge":true,"section":"specifications","topShare":0.35,"drives":[["optical","right",0.36]]},
+  "exterior":{"keys":"classic","keyWidth":285,"point":"stick","palm":54,"panel":[13.3,"tft"],"buttons":"three","buttonPocket":{"width":101,"depth":32,"shoulder":15,"drop":2.2,"forward":4},"palmBadge":true,"section":"specifications","topShare":0.35,"drives":[["optical","right",0.315]]},
   "features":[
     {"id":"left-speaker","label":"Left stereo speaker","type":"speaker-grille","face":"front","u":0.24,"v":0.51,"options":{"width":29,"height":20,"pitch":2.1,"oval":true},"placement":"drawing"},
     {"id":"right-speaker","label":"Right stereo speaker","type":"speaker-grille","face":"front","u":0.735,"v":0.51,"options":{"width":29,"height":20,"pitch":2.1,"oval":true},"placement":"drawing"},
@@ -22,9 +25,25 @@
     {"id":"bay-l","label":"Left bay release latch","type":"latch","face":"front","u":0.348,"v":0.49,"options":{"width":8,"height":10},"placement":"drawing"},
     {"id":"bay-r","label":"Right bay release latch","type":"latch","face":"front","u":0.623,"v":0.49,"options":{"width":8,"height":10},"placement":"drawing"},
     {"id":"eject","label":"Bay eject levers","type":"button","face":"front","u":0.485,"v":0.37,"options":{"width":39,"height":6},"placement":"drawing"},
+    {"id":"front-ir","label":"Front infrared port","type":"ir-window","face":"front","u":0.5,"v":0.1,"options":{"width":26,"height":5},"placement":"drawing","section":"bottom-view"},
     {"id":"indicators","label":"Indicator panel","type":"lcd-strip","face":"top","u":0.38,"v":0.10,"options":{"width":52,"height":9},"placement":"drawing"},
     {"id":"mic","label":"Built-in microphone","type":"hole","face":"top","u":0.21,"v":0.10,"placement":"drawing"},
-    {"id":"cards","label":"PC Card slots","type":"pcmcia-slot","face":"right","u":0.82,"v":0.49,"options":{"count":2},"placement":"drawing"}
+    {"id":"cards","label":"PC Card slots","type":"pcmcia-slot","face":"right","u":0.765,"v":0.49,"options":{"count":2,"eject":"left"},"placement":"drawing"},
+    {"id":"floppy-parallel","label":"External diskette drive and parallel ports behind the rear door","type":"port-expansion","face":"rear","u":0.175,"v":0.42,"options":{"width":56,"height":16},"placement":"drawing","section":"rear-view"},
+    {"id":"fan-right","label":"Fan louver","type":"vent","face":"rear","u":0.135,"v":0.82,"options":{"width":12,"height":7,"slots":4},"placement":"drawing","section":"rear-view"},
+    {"id":"video","label":"External display port","type":"port-video","face":"rear","u":0.32,"v":0.5,"placement":"drawing","section":"rear-view"},
+    {"id":"rear-ir","label":"Rear infrared port","type":"ir-window","face":"rear","u":0.415,"v":0.74,"options":{"width":24,"height":8},"placement":"drawing","section":"rear-view"},
+    {"id":"docking","label":"System expansion port","type":"port-expansion","face":"rear","u":0.525,"v":0.32,"options":{"width":84,"height":14},"placement":"drawing","section":"rear-view"},
+    {"id":"fan-left","label":"Fan louver","type":"vent","face":"rear","u":0.585,"v":0.74,"options":{"width":26,"height":7,"slots":6},"placement":"drawing","section":"rear-view"},
+    {"id":"usb","label":"Universal serial bus port","type":"port-usb","face":"rear","u":0.73,"v":0.76,"placement":"drawing","section":"rear-view"},
+    {"id":"serial","label":"Serial port","type":"port-serial","face":"rear","u":0.73,"v":0.4,"placement":"drawing","section":"rear-view"},
+    {"id":"input","label":"External input device port","type":"port-round","face":"rear","u":0.815,"v":0.5,"placement":"drawing","section":"rear-view"},
+    {"id":"power","label":"AC power jack","type":"jack-power","face":"rear","u":0.875,"v":0.5,"placement":"drawing","section":"rear-view"},
+    {"id":"keyhole","label":"Security keyhole","type":"keyhole","face":"left","u":0.04,"v":0.3,"options":{"width":3.4,"height":7},"placement":"drawing","section":"rear-view"},
+    {"id":"reset","label":"Reset switch","type":"hole","face":"left","u":0.095,"v":0.68,"placement":"drawing","section":"rear-view"},
+    {"id":"power-switch","label":"Power switch","type":"switch","face":"left","u":0.225,"v":0.55,"options":{"width":26,"height":9},"placement":"drawing","section":"rear-view"},
+    {"id":"audio","label":"Headphone and microphone/line-in jacks","type":"jack-audio","face":"left","u":0.405,"v":0.5,"options":{"count":2,"pitch":11},"placement":"drawing","section":"rear-view"},
+    {"id":"volume","label":"Volume control","type":"wheel","face":"left","u":0.56,"v":0.5,"placement":"drawing","section":"rear-view"}
   ],
   "interiors":[{"variants":["770"],"drawing":"/static/images/parts/ibm-service-manual-thinkpad770series/p123-1.svg","section":"parts-list","assemblies":{"lcd-assembly":{"index":1,"name":"LCD Assembly"},"base-cover":{"index":27,"name":"Keyboard Bezel"},"keyboard-unit":{"index":3,"name":"Keyboard"},"bottom-cover":{"index":13,"name":"Base Cover"}},"tiers":[["lcd-assembly"],["base-cover"],["keyboard-unit"],["hard-disk"],["card-slots"],["battery-pack"],["system-board"],["bottom-cover"]],"parts":[
     {"id":"hard-disk","index":26,"name":"Hard disk drive","material":"drive","form":"hdd","at":[-105,20,70],"size":[70,11,95]},
@@ -34,7 +53,8 @@
   ]}],
   "sources":[
     {"kind":"web","ref":"https://www.macdat.net/laptops/ibm/thinkpad/770.php","note":"The 770ED family photograph shows the inset three-button group, with the shorter blue-marked scroll button below. The representative 770 retains its own 13.3-inch display and shorter case."},
-    {"kind":"pdf","ref":"/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=120","note":"770-series front: cover releases outboard of the two speakers, bay latches and eject levers between them, and UltraBay II on the right. Rear video and Dolby ports require the optional adapter (p. 121); not assumed here. Some inherited parts-page illustrations depict the 760."},
+    {"kind":"pdf","ref":"/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=120","note":"770-series front: cover releases outboard of the two speakers, bay latches and eject levers between them, and UltraBay II on the right. PC Card eject buttons on the front side of the slots."},
+    {"kind":"pdf","ref":"/static/pdf/ibm-service-manual-thinkpad770series.pdf#page=121","note":"770-series rear and left side, and the three indicators on the closed lid. Video and Dolby ports require the optional adapter; not assumed here. Some inherited parts-page illustrations depict the 760."},
     {"kind":"pdf","ref":"/static/pdf/twbook.pdf#page=79","note":"IBM 770 through 770Z, pages 79–82: two case depths and a 5:4 SXGA option on the 770X/Z."}
   ]
 }

@@ -356,7 +356,7 @@ async function initialise() {
   new ResizeObserver(resize).observe(viewport);
   resize();
   renderer.setAnimationLoop(() => {
-    try { controls.update(); renderer.render(scene, camera); }
+    try { controls.update(); studio.setDepthRange(camera, controls.target); renderer.render(scene, camera); }
     catch (error) { fail('The graphics preview stopped. Reload to restart 3D.', error, true); }
   });
   const params = new URLSearchParams(location.search);

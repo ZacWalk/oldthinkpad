@@ -3,14 +3,23 @@
   "configurations":[{"id":"cl57sx","label":"IBM PS/2 CL57 SX"}],
   "confidence":{"chassis":"approximate-envelope","featurePlacement":"brochure-and-exploded-view"},
   "chassis":{"width":325,"depth":278,"height":46,"cornerRadius":5},
-  "lid":{"thickness":25,"defaultAngle":107,"features":[
-    {"id":"brightness","label":"Brightness control","type":"slider","u":0.91,"v":0.48,"options":{"height":37},"placement":"drawing"}
+  "lid":{"thickness":25,"axisHeight":8,"maxAngle":112,"defaultAngle":107,"features":[
+    {"id":"contrast","label":"Color contrast control","type":"slider","u":0.93,"v":0.58,"options":{"height":50},"placement":"drawing"},
+    {"id":"brightness","label":"Brightness control","type":"slider","u":0.93,"v":0.27,"options":{"height":50},"placement":"drawing"},
+    {"id":"release-left","label":"Left top cover latch","type":"latch","u":0.13,"v":0.97,"placement":"drawing"},
+    {"id":"release-right","label":"Right top cover latch","type":"latch","u":0.87,"v":0.97,"placement":"drawing"}
   ]},
   "viewDirection":[0.74,0.81,1.1],
-  "exterior":{"keys":"wide","keyWidth":303,"point":"ball","ballV":0.50,"palm":8,"panel":[10.4,"tft"],"topShare":0.33,"hingeOffset":27,"lidFrontInset":13,"badge":"ps2-badge","bezelBadge":[0.095,0.87],"drives":[["diskette","right",0.48]],"palette":{"case":"#30323a","caseSoft":"#383941","keys":"#46454d"}},
+  "exterior":{"console":[0.16,0.81],"posts":[[0,0.07],[0.92,1]],"hinges":[[0.08,0.15],[0.82,0.91]],"keys":"wide","keyWidth":303,"point":"ball","ballV":0.50,"palm":8,"panel":[10.4,"tft"],"topShare":0.33,"hingeOffset":27,"lidFrontInset":13,"badge":"ps2-badge","bezelBadge":[0.095,0.87],"drives":[["diskette","right",0.48]],"palette":{"case":"#30323a","caseSoft":"#383941","keys":"#46454d"}},
   "features":[
-    {"id":"indicators","label":"System status indicators","type":"led-panel","face":"top","u":0.52,"v":0.28,"options":{"width":106,"height":9,"count":9},"placement":"drawing","section":"parts-listing"},
-    {"id":"speaker","label":"Speaker grille","type":"vent","face":"top","u":0.51,"v":0.35,"options":{"width":116,"height":7,"slots":28},"placement":"estimated"}
+    {"id":"indicators","label":"System status indicators, with speaker volume and power switches","type":"console-bank","face":"top","u":0.485,"v":0.086,"options":{"lampWidth":100,"offset":-5,"count":9,"switchPositions":[-71,73]},"placement":"drawing","section":"parts-listing"},
+    {"id":"input","label":"External input device connector","type":"port-round","face":"rear","u":0.218,"v":0.6,"placement":"drawing"},
+    {"id":"serial","label":"Serial connector","type":"port-serial","face":"rear","u":0.276,"v":0.27,"placement":"drawing"},
+    {"id":"parallel","label":"Parallel connector","type":"port-parallel","face":"rear","u":0.335,"v":0.6,"placement":"drawing"},
+    {"id":"video","label":"External display connector","type":"port-video","face":"rear","u":0.477,"v":0.6,"placement":"drawing"},
+    {"id":"expansion","label":"System expansion connector","type":"port-expansion","face":"rear","u":0.53,"v":0.27,"options":{"width":105},"placement":"drawing"},
+    {"id":"power-control","label":"Power control switch","type":"switch","face":"rear","u":0.788,"v":0.25,"options":{"width":16},"placement":"drawing"},
+    {"id":"power","label":"Power jack","type":"port-modular","face":"rear","u":0.907,"v":0.18,"options":{"width":16,"height":9},"placement":"drawing"}
   ],
   "interiors":[{"drawing":"/static/images/parts/tpvol1/p153-1.svg","section":"parts-listing","assemblies":{"lcd-assembly":{"index":4,"name":"Cover, LCD Rear"},"base-cover":{"index":1,"name":"Frame, Keyboard"},"keyboard-unit":{"index":28,"name":"Keyboard"},"bottom-cover":{"index":17,"name":"Bottom Cover"}},"tiers":[["lcd-assembly"],["base-cover"],["keyboard-unit"],["io-panel"],["system-board"],["bottom-cover"],["hard-disk","diskette-unit"]],"parts":[
     {"id":"diskette-unit","index":14,"name":"Diskette drive assembly","fru":"72X6074","material":"drive","form":"diskette","at":[92,19,7],"size":[132,22,102]},
@@ -19,7 +28,8 @@
     {"id":"io-panel","index":27,"name":"I/O panel assembly","material":"board","at":[-23,22,-126],"size":[230,34,3]}
   ]}],
   "sources":[
-    {"kind":"pdf","ref":"/static/pdf/ibm-ps2modelcl57sx.pdf#page=2","note":"IBM CL57 SX brochure: trackball at the upper right of the keyboard, dark shell, display controls and diskette drive."},
+    {"kind":"pdf","ref":"/static/pdf/ibm-ps2modelcl57sx.pdf#page=2","note":"IBM CL57 SX brochure: trackball at the upper right of the keyboard, dark shell, separate contrast and brightness controls, and the switches and indicators on the console between the hinges."},
+    {"kind":"pdf","ref":"/static/pdf/ibm-ps2modelcl57sx.pdf#page=3","note":"IBM's rear view names each connector. The removable rear cover is left off."},
     {"kind":"drawing","ref":"/parts/8554#parts-listing","note":"Exploded view of the LCD, keyboard frame, trackball and case."},
     {"kind":"web","ref":"https://ret.rocks/index.php/ps-notes/ps-2-model-cl57-sx","note":"Photographs of the surviving CL57 SX in its black desktop-replacement case."}
   ]

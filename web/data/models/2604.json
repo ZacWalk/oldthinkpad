@@ -3,15 +3,17 @@
   "configurations":[{"id":"510cs","label":"ThinkPad 510Cs"}],
   "confidence":{"chassis":"published-envelope","featurePlacement":"service-drawing-and-photograph"},
   "chassis":{"width":257,"depth":183,"height":25,"cornerRadius":3},
-  "lid":{"thickness":18,"panelInset":14,"defaultAngle":107,"features":[
+  "lid":{"thickness":18,"axisHeight":3,"defaultAngle":107,"features":[
     {"id":"release-left","label":"Left top cover release","type":"latch","u":0.026,"v":0.954,"options":{"width":6,"height":10},"placement":"drawing","section":"locations"},
     {"id":"release-right","label":"Right top cover release","type":"latch","u":0.974,"v":0.954,"options":{"width":6,"height":10},"placement":"drawing","section":"locations"}
   ]},
-  "exterior":{"keys":"compact","keyWidth":242,"point":"stick","buttons":"split","palm":6,"panel":[7.7,"dstn"],"topShare":0.36,"bezelBadge":[0.10,0.83],"section":"locations"},
+  "exterior":{"console":[0.105,0.91],"hinges":[[0.025,0.09],[0.925,0.98]],"hingeOffset":10,"keys":"compact","keyWidth":242,"point":"stick","buttons":"split","palm":6,"panel":[7.7,"dstn"],"topShare":0.36,"bezelBadge":[0.10,0.83],"section":"locations"},
   "features":[
-    {"id":"status","label":"Status indicator LEDs on the hinge plinth","type":"indicator-bank","face":"top","u":0.5,"v":0.055,"options":{"width":176,"lampWidth":92,"offset":-38,"height":10,"depth":13},"placement":"drawing","section":"locations"},
-    {"id":"card","label":"PCMCIA slot","type":"pcmcia-slot","face":"right","u":0.44,"v":0.56,"placement":"drawing","section":"locations"},
-    {"id":"power","label":"On/off switch","type":"switch","face":"right","u":0.78,"v":0.54,"placement":"drawing","section":"locations"},
+    {"id":"status","label":"Status indicator LEDs on the hinge plinth","type":"console-bank","face":"top","u":0.5075,"v":0.055,"options":{"lampWidth":92,"offset":-38,"wrap":true,"topLcd":{"width":58,"offset":58},"switchPositions":[-94]},"placement":"drawing","section":"locations"},
+    {"id":"card","label":"PCMCIA slot","type":"pcmcia-slot","face":"right","u":0.22,"v":0.36,"options":{"eject":"none"},"placement":"drawing","section":"locations"},
+    {"id":"card-eject","label":"PCMCIA eject button","type":"button","face":"right","u":0.44,"v":0.4,"options":{"width":14,"height":5},"placement":"drawing","section":"locations"},
+    {"id":"memory-panel","label":"Memory card access panel","type":"door","face":"front","u":0.465,"v":0.45,"options":{"width":62,"height":15,"seam":true,"grip":false},"placement":"drawing","section":"locations"},
+    {"id":"power","label":"On/off switch","type":"switch","face":"right","u":0.67,"v":0.54,"placement":"drawing","section":"locations"},
     {"id":"expansion","label":"Expansion connector","type":"port-expansion","face":"rear","u":0.49,"v":0.48,"placement":"estimated"}
   ],
   "interiors":[{"drawing":"/static/images/parts/tpvol1/p294-1.svg","section":"parts-listing","assemblies":{"lcd-assembly":{"index":2,"name":"Color LCD Assembly"},"keyboard-unit":{"index":1,"name":"Keyboard Assembly"},"bottom-cover":{"index":7,"name":"Base Cover Assembly"}},"tiers":[["lcd-assembly"],["keyboard-unit"],["base-cover"],["power-card"],["battery-pack"],["system-board"],["bottom-cover"],["hard-disk"]],"parts":[
